@@ -1,0 +1,134 @@
+{
+  "voices": {
+    "K": "Женский голос (Kobieta)",
+    "M": "Мужской голос (Mężczyzna)"
+  },
+  "sluchanie": [
+    {
+      "part": 1,
+      "title": "Короткие объявления",
+      "how": "Один голос. Обычный темп, как объявление на вокзале или в магазине.",
+      "items": [
+        {"file": "s1-01", "lines": [["K", "Uwaga, uwaga! Pociąg pośpieszny z Krakowa do Gdańska, planowany przyjazd o godzinie czternastej dwadzieścia, przyjedzie z opóźnieniem około trzydziestu minut. Przepraszamy za utrudnienia."]],
+         "q": "Co się stało z pociągiem?", "opts": ["przyjedzie wcześniej", "jest opóźniony o pół godziny", "został odwołany"], "a": 1},
+        {"file": "s1-02", "lines": [["M", "Drodzy klienci! Tylko dzisiaj wszystkie owoce i warzywa są tańsze o dwadzieścia procent. Zapraszamy do działu spożywczego na parterze. Promocja trwa do godziny dwudziestej."]],
+         "q": "Do kiedy trwa promocja?", "opts": ["do końca tygodnia", "do jutra rana", "do dwudziestej dzisiaj"], "a": 2},
+        {"file": "s1-03", "lines": [["K", "Dzień dobry, tu Anna z przychodni na Długiej. Dzwonię w sprawie pani wizyty u dentysty. Niestety, lekarz jest chory, więc musimy przełożyć wizytę z wtorku na czwartek, na tę samą godzinę. Proszę o telefon, jeśli ten termin pani nie pasuje."]],
+         "q": "Dlaczego wizyta jest przełożona?", "opts": ["lekarz jest chory", "przychodnia jest zamknięta", "pacjentka o to prosiła"], "a": 0},
+        {"file": "s1-04", "lines": [["M", "A teraz prognoza pogody na jutro. Rano będzie pochmurno i chłodno, około pięciu stopni. Po południu zacznie padać deszcz, a wieczorem w górach może spaść śnieg. Weźcie ze sobą parasol!"]],
+         "q": "Jaka będzie pogoda jutro po południu?", "opts": ["słonecznie", "deszczowo", "śnieg w całym kraju"], "a": 1},
+        {"file": "s1-05", "lines": [["K", "Szanowni rodzice! Informujemy, że w piątek lekcje w naszej szkole skończą się o godzinie dwunastej, ponieważ nauczyciele mają szkolenie. Po lekcjach dzieci mogą zostać w świetlicy do szesnastej."]],
+         "q": "Co dzieci mogą zrobić po lekcjach w piątek?", "opts": ["pojechać na wycieczkę", "mieć dodatkowe zajęcia", "zostać w świetlicy"], "a": 2}
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Диалоги",
+      "how": "Два голоса: женский и мужской. Живой разговорный темп, короткая пауза между репликами.",
+      "items": [
+        {"file": "s2-01", "lines": [["K", "Tomek, spotkajmy się jutro o piątej."], ["M", "Dobrze. Może przed kinem?"], ["K", "Nie, lepiej w kawiarni na rynku, tam jest ciepło."], ["M", "W porządku, do jutra!"]],
+         "q": "Gdzie spotkają się Ania i Tomek?", "opts": ["przed kinem", "w kawiarni na rynku", "na przystanku"], "a": 1},
+        {"file": "s2-02", "lines": [["K", "Dzień dobry, chciałabym zapisać się do lekarza na czwartek."], ["M", "Niestety, w czwartek nie ma już wolnych terminów. Może być piątek o dziesiątej rano?"], ["K", "Dobrze, biorę piątek."]],
+         "q": "Kiedy kobieta pójdzie do lekarza?", "opts": ["w czwartek", "w piątek rano", "w piątek wieczorem"], "a": 1},
+        {"file": "s2-03", "lines": [["M", "Przepraszam, ile kosztuje ten płaszcz?"], ["K", "Normalnie trzysta złotych, ale dziś mamy promocję: minus pięćdziesiąt procent."], ["M", "Świetnie, w takim razie go biorę."]],
+         "q": "Ile mężczyzna zapłaci za płaszcz?", "opts": ["300 zł", "50 zł", "150 zł"], "a": 2},
+        {"file": "s2-04", "lines": [["K", "Cześć, Marek! Jak było na wakacjach?"], ["M", "Super, ale krótko. Byliśmy tylko tydzień nad morzem, bo żona musiała wrócić do pracy."], ["K", "A pogoda?"], ["M", "Pierwsze trzy dni padało, potem było już słońce."]],
+         "q": "Jak długo Marek był na wakacjach?", "opts": ["trzy dni", "tydzień", "dwa tygodnie"], "a": 1},
+        {"file": "s2-05", "lines": [["M", "Kasiu, możesz kupić chleb w drodze do domu?"], ["K", "Mogę, ale sklep na rogu jest dziś zamknięty. Pójdę do piekarni obok poczty."], ["M", "Dzięki! I weź jeszcze mleko."]],
+         "q": "Gdzie Kasia kupi chleb?", "opts": ["w sklepie na rogu", "na poczcie", "w piekarni obok poczty"], "a": 2},
+        {"file": "s2-06", "lines": [["K", "Przepraszam, jak dojść do dworca?"], ["M", "Proszę iść prosto do świateł, a potem skręcić w lewo. Dworzec będzie po prawej stronie, obok dużego hotelu."], ["K", "Daleko to?"], ["M", "Nie, jakieś dziesięć minut pieszo."]],
+         "q": "Gdzie jest dworzec?", "opts": ["obok hotelu, po prawej stronie", "przy światłach, po lewej stronie", "za hotelem"], "a": 0}
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Интервью",
+      "how": "Два голоса: журналистка (женский) и гость (мужской). Спокойный темп радиоинтервью.",
+      "items": [
+        {"file": "s3-01", "lines": [
+          ["K", "Dzień dobry, naszym gościem jest dziś Paweł Nowak, kucharz, który otworzył restaurację w Lublinie. Panie Pawle, skąd pomysł na własną restaurację?"],
+          ["M", "Dzień dobry. Gotuję od dziecka, bo w moim domu wszyscy lubili dobrze zjeść. Po studiach pracowałem pięć lat w restauracjach we Francji i tam postanowiłem, że kiedyś otworzę coś swojego w Polsce."],
+          ["K", "Co można u pana zjeść?"],
+          ["M", "Przede wszystkim kuchnię regionalną, ale w nowoczesnej wersji. Na przykład pierogi z kaszą i grzybami, ale podane z sosem, którego nauczyłem się we Francji."],
+          ["K", "Czy trudno było zacząć?"],
+          ["M", "Bardzo. Pierwszy rok był najgorszy, bo mieliśmy mało gości i dużo kosztów. Pomogli mi znajomi, którzy opowiadali o nas w internecie."],
+          ["K", "A plany na przyszłość?"],
+          ["M", "Chciałbym otworzyć małą szkołę gotowania dla dzieci. Uważam, że dzieci powinny wiedzieć, skąd bierze się jedzenie."]],
+         "questions": [
+           {"q": "Gdzie Paweł pracował po studiach?", "opts": ["we Francji", "w Lublinie", "w szkole gotowania"], "a": 0},
+           {"q": "Jaką kuchnię serwuje restauracja?", "opts": ["tylko francuską", "włoską", "regionalną w nowoczesnej wersji"], "a": 2},
+           {"q": "Dlaczego pierwszy rok był trudny?", "opts": ["było mało gości i dużo kosztów", "brakowało kucharzy", "restauracja była zamknięta"], "a": 0},
+           {"q": "Kto pomógł Pawłowi?", "opts": ["bank", "znajomi, którzy pisali w internecie", "rodzina z Francji"], "a": 1},
+           {"q": "Co Paweł chce zrobić w przyszłości?", "opts": ["otworzyć drugą restaurację", "wrócić do Francji", "otworzyć szkołę gotowania dla dzieci"], "a": 2}
+         ]}
+      ]
+    },
+    {
+      "part": 4,
+      "title": "Правда или неправда",
+      "how": "Один женский голос. Спокойный рассказ о себе.",
+      "items": [
+        {"file": "s4-01", "lines": [["K", "Nazywam się Iryna i od czterech lat mieszkam w Poznaniu. Przyjechałam tu na studia, ale po studiach zostałam, bo dostałam pracę w agencji reklamowej. Na początku polski był dla mnie bardzo trudny, szczególnie wymowa i końcówki. Teraz rozumiem prawie wszystko, ale czasem jeszcze mylę rodzaje, kiedy mówię o przeszłości. Najbardziej lubię w Poznaniu stare miasto i rogale świętomarcińskie, które jem każdego jedenastego listopada. W przyszłym roku chcę zdać egzamin z polskiego na poziomie B2, bo potrzebuję go do pracy."]],
+         "tf": [
+           {"s": "Iryna mieszka w Poznaniu od czterech lat.", "a": true},
+           {"s": "Iryna przyjechała do Polski do pracy.", "a": false},
+           {"s": "Teraz Iryna nie ma żadnych problemów z polskim.", "a": false},
+           {"s": "Iryna lubi stare miasto w Poznaniu.", "a": true},
+           {"s": "Iryna chce zdać egzamin na poziomie B1.", "a": false}
+         ]}
+      ]
+    },
+    {
+      "part": 5,
+      "title": "Кто что сказал",
+      "how": "Четыре коротких мнения о работе из дома. Голоса чередуются: женский, мужской, женский, мужской. Лучше взять 4 разных голоса, если есть.",
+      "items": [
+        {"file": "s5-01", "speaker": 1, "lines": [["K", "Pracuję z domu od trzech lat i nie wyobrażam sobie powrotu do biura. Oszczędzam dwie godziny dziennie na dojazdach."]]},
+        {"file": "s5-02", "speaker": 2, "lines": [["M", "Dla mnie praca zdalna to samotność. Brakuje mi rozmów z kolegami przy kawie, dlatego dwa razy w tygodniu jeżdżę do biura."]]},
+        {"file": "s5-03", "speaker": 3, "lines": [["K", "Najtrudniejsze jest oddzielenie pracy od życia prywatnego. Kiedy laptop leży w kuchni, pracuję nawet wieczorem."]]},
+        {"file": "s5-04", "speaker": 4, "lines": [["M", "Moja firma nie pozwala na pracę z domu. Szkoda, bo mam małe dziecko i byłoby mi łatwiej."]]}
+      ],
+      "match": [
+        {"s": "Tęskni za kontaktem z ludźmi.", "a": 2},
+        {"s": "Chciałby pracować z domu, ale nie może.", "a": 4},
+        {"s": "Ma problem, żeby skończyć pracę o normalnej porze.", "a": 3},
+        {"s": "Dzięki pracy zdalnej ma więcej czasu.", "a": 1}
+      ]
+    }
+  ],
+  "dyktando": {
+    "how": "Один женский голос, чёткая дикция, чуть медленнее обычного. Каждая фраза — отдельный файл.",
+    "items": [
+      "Musimy kupić bilety na pociąg.",
+      "Oni sądzą, że to dobry pomysł.",
+      "Znajdujemy wszystko w internecie.",
+      "Idę z mamą do sklepu.",
+      "Zimą często tęsknimy za słońcem.",
+      "Moja siostra mieszka w Gdańsku.",
+      "Wczoraj zgubiłam klucze od mieszkania.",
+      "Chcę się nauczyć dobrze mówić po polsku.",
+      "Dziękuję za pomoc, to bardzo miłe.",
+      "Ona zawsze pije herbatę bez cukru.",
+      "W przyszłym tygodniu jedziemy nad morze.",
+      "Proszę zamknąć drzwi, bo jest zimno.",
+      "Rzadko chodzę do kina, wolę czytać książki.",
+      "Kupiłyśmy z siostrą nowy aparat.",
+      "Ten chłopiec ma dużo zabawek.",
+      "Przepraszam, czy ten autobus jedzie do centrum?",
+      "Wieczorem oglądaliśmy ciekawy film.",
+      "Nie mogę znaleźć mojego telefonu.",
+      "Każdego ranka robię sobie kawę z mlekiem.",
+      "Ich dzieci chodzą do tej samej szkoły.",
+      "Lekarz powiedział, że muszę więcej odpoczywać.",
+      "Gdybym miała czas, pojechałabym w góry.",
+      "Na śniadanie zjadłam jajecznicę z chlebem.",
+      "Mój brat pracuje w dużej firmie.",
+      "Zapomniałam parasola i zmokłam.",
+      "Pociąg odjeżdża z peronu trzeciego.",
+      "Wszyscy cieszą się z dobrej pogody.",
+      "Musisz się pospieszyć, bo spóźnisz się na spotkanie.",
+      "Ona mówi po polsku lepiej niż ja.",
+      "Jutro będę pisała egzamin z gramatyki."
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Группа · грамматика</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.tabs{display:flex;gap:6px;margin:8px 0 4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:1;text-align:center;padding:6px 0;border-radius:99px;font:700 15px "Cormorant Garamond",serif;color:#cfc4ea;text-decoration:none;background:#0008;box-shadow:inset 0 0 0 1px #c9973f55}
+.tabs a.on{color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 10px #ffcf6a66}
+.list{flex:1;overflow-y:auto;margin:4px -2px 0;padding:0 2px 8px;scrollbar-width:none}
+.row{display:flex;align-items:center;gap:12px;padding:9px 10px;margin-top:6px;border-radius:16px;background:linear-gradient(90deg,#1b1530e6,#120e22d9);box-shadow:inset 0 0 0 1px #c9973f44,0 4px 10px #0007;cursor:pointer}
+.row .ring{--w:52px}
+.row .t{flex:1;min-width:0}
+.row b{display:block;font:700 20px/1.1 "Cormorant Garamond",serif}
+.row span{display:block;font:500 12.5px/1.3 Lora;color:#b8a9e6}
+.row .gold{font-size:30px;padding-bottom:0}
+.more{display:none;padding:2px 10px 10px 74px}
+.row.open{border-radius:16px 16px 0 0;box-shadow:inset 0 0 0 1px #f3d28b99,0 0 14px #ffcf6a33}
+.row.open+.more{display:block;background:#120e22d9;border-radius:0 0 16px 16px;box-shadow:inset 0 0 0 1px #f3d28b99;margin-top:-1px}
+.more p{font-size:13.5px;line-height:1.45;color:#eee6ff;margin:6px 0 10px}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script>
+<div class="note">Темы группы списком: слабые наверху. Тап по строке раскрывает, что хромает, и кнопку «Тренировать». Сверху можно переключать группы.</div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".5" stop-color="#F5BE4E"/><stop offset="1" stop-color="#FFE08A"/></linearGradient></defs></svg>
+
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
+  <div class="screen">
+    <div class="head"><a class="back" href="kotel.html" aria-label="Назад"></a><h1 id="gt"></h1><span class="gold" id="gp"></span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"></div>
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script src="js/gram.js"></script>
+<script>
+function show(){const id=location.hash.slice(1)||'padezhi';const g=GRAM.find(x=>x.id==id)||GRAM[0];
+ gt.textContent=g.name;gp.innerHTML=avg(g)+'<small>%</small>';
+ tabs.innerHTML=GRAM.map(x=>`<a href="#${x.id}" class="${x.id==g.id?'on':''}">${x.name}</a>`).join('');
+ const it=[...g.items].sort((a,b)=>a[4]-b[4]);
+ list.innerHTML=it.map((d,k)=>`<div class="row${d[4]<40?' weak':''}${d[4]>=80?' done':''}${k==0?' open':''}">
+   <div class="ring">${ringSVG(d[4])}<img src="${d[0]}" alt=""></div>
+   <div class="t"><b>${d[1]}</b><span>${d[2]} · ${d[3]}</span></div><span class="gold">${d[4]}<small>%</small></span></div>
+   <div class="more"><p>${d[5]}</p><button class="train" data-t="${d.id}">Тренировать</button></div>`).join('');
+ list.querySelectorAll('.row').forEach(r=>r.onclick=()=>{const o=r.classList.contains('open');list.querySelectorAll('.row.open').forEach(x=>x.classList.remove('open'));if(!o)r.classList.add('open')});
+ list.querySelectorAll('.train').forEach(b=>b.onclick=e=>{e.stopPropagation();location.href='zadanie.html?t='+b.dataset.t})}
+function toast(e){if(e&&e.preventDefault)e.preventDefault();let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
+ t.textContent='Этот экран ещё в работе';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',toast));
+addEventListener('hashchange',show);show();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

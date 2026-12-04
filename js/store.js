@@ -1,0 +1,92 @@
+/* Эликсир: хранилище прогресса (только на этом устройстве, localStorage).
+   Забывание: у каждой темы есть «период полураспада» (half, в днях). Пока вы не повторяете тему,
+   её сила падает по формуле p × (0.4 + 0.6 × 2^(−дни/half)). Успешные занятия удлиняют half
+   (знание держится дольше), провальные — укорачивают. Идея взята из моделей интервального
+   повторения (кривая Эббингауза, half-life regression Duolingo, Settles & Meeder 2016). */
+(function(){
+  const KEY='eliksir.v1', DAY=864e5;
+  const PARTS=['sluchanie','czytanie','gramatyka','pisanie','mowienie'];
+  const B1_TOPICS=['g01','g02','g03','g04','g05','g06','g07','g08','g09','g10','g11','g12','g13','g14','g15','g16','g17','g18'];
+  // стартовые значения — по диагностике 30.11.2026
+  const SEED_TOPICS={g01:.9,g02:.6,g03:.5,g04:.7,g05:.45,g06:.55,g07:.3,g08:.4,g09:.75,g10:.55,g11:.2,g12:.3,g13:.35,g14:.6,g15:.25,g16:.8,g17:.7,g18:.45};
+  const SEED_PARTS={sluchanie:.73,czytanie:.87,pisanie:null,mowienie:null};
+  const SEED_ERRORS=[
+    ['g08','My (z siostrą) wczoraj ___ nowy aparat.','kupić · вы с сестрой','kupiłyśmy','kupiliśmy','Мужчин в группе нет → <b>-łyśmy</b>.'],
+    ['g08','Wczoraj ___ ten film w kinie.','widzieć · я, женщина','widziałam','widziała','«Я» + женщина → <b>-łam</b>. Без -m получается «она».'],
+    ['g15','Tęsknimy ___ słońcem zimą.','предлог','za','po','<b>tęsknić za</b> + творительный: za słońcem.'],
+    ['g10','Jutro ___ do Krakowa.','jechać · мы','jedziemy','jechaliśmy','«Jutro» — это будущее: <b>jedziemy</b>, не прошедшее.'],
+    ['g12','___ pizzę na kolację!','zamówić · давайте, мы','zamówmy','zamawiaj','«Давайте» → 1-е лицо мн. числа, совершенный вид: <b>zamówmy</b>.'],
+    ['g09','Oni ___ zdać egzamin.','musieć · они','muszą','muszom','На конце пишется носовое <b>-ą</b>, а не «-om».'],
+    ['g11','Kalkulator zawsze szybko ___ wynik.','obliczać / obliczyć','oblicza','obliczy','«Zawsze» — регулярно → <b>несовершенный</b> вид.'],
+    ['g18','Po ___ przyjechałaś? — Po siostrę.','вопрос','kogo','kiedy','<b>po</b> + винительный: po kogo? — po siostrę.']
+  ];
+  const now=()=>Date.now();
+  const dayKey=t=>{const d=new Date(t||now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+  function fresh(){
+    const t=now(), s={v:1,created:t,days:{},xp:0,topics:{},parts:{},errors:[],recipe:{},stats:{endingsOk:0,recipesDone:0},settings:{remind:true},exams:[]};
+    for(const k in SEED_TOPICS) s.topics[k]={p:SEED_TOPICS[k],last:t,half:3,n:0};
+    for(const k in SEED_PARTS) s.parts[k]=SEED_PARTS[k]==null?null:{p:SEED_PARTS[k],last:t,half:5,n:0};
+    s.errors=SEED_ERRORS.map((e,i)=>({id:'seed'+i,t:e[0],s:e[1],hint:e[2],a:e[3],wrote:e[4],why:e[5],from:t,due:t,step:0}));
+    return s;
+  }
+  let S;
+  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!S||S.v!==1)S=fresh();
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  save();
+
+  // сила темы с учётом забывания
+  function eff(o){if(!o)return null;const d=(now()-o.last)/DAY;return o.p*(0.4+0.6*Math.pow(2,-d/o.half))}
+  function learn(o,ratio){ // ratio — доля верных ответов за занятие
+    o.p=o.p+0.35*(ratio-o.p);o.p=Math.max(0,Math.min(1,o.p));
+    o.half=ratio>=.7?Math.min(60,o.half*1.6):ratio<.5?Math.max(2,o.half*.7):o.half;
+    o.last=now();o.n++;
+  }
+  const pct=x=>x==null?null:Math.round(x*100);
+
+  const Store={
+    dayKey,
+    raw:()=>S,
+    topicPct:id=>pct(eff(S.topics[id])),
+    groupPct:ids=>{const v=ids.map(i=>eff(S.topics[i])).filter(x=>x!=null);return v.length?pct(v.reduce((a,b)=>a+b,0)/v.length):null},
+    partPct(part){if(part==='gramatyka')return Store.groupPct(B1_TOPICS);return pct(eff(S.parts[part]))},
+    parts(){const o={};PARTS.forEach(p=>o[p]=Store.partPct(p));return o},
+    // путь к B2: B1 (все части ≥ 50%) — это 60% пути
+    elixir(){const v=PARTS.map(p=>Store.partPct(p)||0);return Math.round(v.reduce((a,b)=>a+b,0)/v.length*0.6)},
+    weakest(){const pp=Store.parts();let best=null;for(const k of PARTS){const v=pp[k];const score=v==null?-1:v;if(best==null||score<best[1])best=[k,score]}return{part:best[0],pct:pp[best[0]]}},
+    weakestTopic(){let b=null;for(const k of B1_TOPICS){const v=eff(S.topics[k]);if(b==null||v<b[1])b=[k,v]}return b[0]},
+    // результат занятия по теме грамматики
+    recordTopic(id,ok,total){if(!total)return;const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;S.xp+=ok*10;Store.touch();save()},
+    recordPart(part,ok,total){if(!total)return;const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);S.xp+=ok*10;Store.touch();save()},
+    touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;save()},
+    streak(){let n=0,t=now();if(!S.days[dayKey(t)])t-=DAY;while(S.days[dayKey(t)]){n++;t-=DAY}return n},
+    studiedToday:()=>!!S.days[dayKey()],
+    xp:()=>S.xp,
+    // ошибки и интервальное повторение
+    addError(e){const id=(e.t||'')+'|'+e.s;const old=S.errors.find(x=>x.id===id);if(old){old.wrote=e.wrote;old.due=now();old.step=0}else S.errors.push(Object.assign({id,from:now(),due:now(),step:0},e));save()},
+    due:()=>S.errors.filter(e=>e.due<=now()).sort((a,b)=>a.due-b.due),
+    dueCounts(){const t=now(),d=[0,0,0];S.errors.forEach(e=>{if(e.due<=t)d[0]++;else if(e.due<=t+DAY*1.5)d[1]++;else if(e.due<=t+DAY*3.5)d[2]++});return d},
+    gradeError(id,g){const e=S.errors.find(x=>x.id===id);if(!e)return;const IV=[1,3,7,14,30,60];
+      if(g===0){e.step=0;e.due=now()+10*60e3}else if(g===1){e.due=now()+DAY}else{e.due=now()+IV[Math.min(e.step,IV.length-1)]*DAY;e.step++}
+      if(g>0)S.xp+=5;save()},
+    // рецепт дня
+    recipeDone(i){const k=dayKey();const r=S.recipe[k]||(S.recipe[k]=[]);if(!r.includes(i))r.push(i);if(r.length===4)S.stats.recipesDone++;Store.touch();save()},
+    recipeToday:()=>S.recipe[dayKey()]||[],
+    recipeTopic(){S.rtopic=S.rtopic||{};const k=dayKey();if(!S.rtopic[k]){S.rtopic[k]=Store.weakestTopic();save()}return S.rtopic[k]},
+    // экзамены
+    addExam(r){S.exams.unshift(Object.assign({date:now()},r));save()},
+    exams:()=>S.exams,
+    // награды
+    badges(){const st=Store.streak();return{
+      diligent:st>=5,endings:S.stats.endingsOk>=50,firstBrew:S.stats.recipesDone>=1,
+      scroll:Object.keys(S.days).length>=3,stone:S.exams.some(e=>e.passed),fire:st>=30}},
+    stats:()=>S.stats,
+    setting(k,v){if(v===undefined)return S.settings[k];S.settings[k]=v;save()},
+    // копия прогресса
+    exportJSON:()=>JSON.stringify(S),
+    importJSON(txt){const o=JSON.parse(txt);if(!o||o.v!==1)throw new Error('Это не файл прогресса Эликсира');S=o;save()},
+    reset(){S=fresh();save()}
+  };
+  window.Store=Store;
+})();

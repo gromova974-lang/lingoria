@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Экзамен</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-awards.webp) center/cover}
+.phone::before{background:linear-gradient(#0006,#0000 20%,#0000 80%,#0007)}
+.screen{padding:0 24px}
+.title{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.title h1{flex:none;font-size:38px}
+.title img{height:28px;transform:rotate(-90deg)}
+.title img.r{transform:rotate(90deg) scaleX(-1)}
+.chip{align-self:center;height:32px;display:flex;align-items:center;padding:0 2px;margin-top:2px;border:0 solid;border-width:0 22px;border-image:url(img/t-pill.webp) 0 100 fill / 0 22px;font:700 16px "Cormorant Garamond",serif;color:var(--gold)}
+
+.count{display:flex;align-items:center;justify-content:space-between;margin-top:10px;border:solid;border-width:16px 22px;border-image:url(img/a-plate1.webp) 50 70 fill / 16px 22px;padding:0 4px}
+.count small{display:block;font:500 12.5px Lora;color:#c8bde8}
+.count .gold{font-size:46px;padding:0}
+.count .gold small{display:inline;font-size:22px;color:inherit}
+.count .r{text-align:right}
+.count .r b{display:block;font:700 22px/1 "Cormorant Garamond",serif;color:var(--gold)}
+
+.ready{margin-top:10px;border:solid;border-width:16px 22px;border-image:url(img/a-plate3.webp) 60 80 fill / 16px 22px;padding:0 2px}
+.ready .hd{display:flex;justify-content:space-between;align-items:baseline}
+.ready h3{font:700 22px "Cormorant Garamond",serif;color:var(--cream)}
+.ready .hd span{font:500 12px Lora;color:#c8bde8}
+.pt{display:flex;align-items:center;gap:10px;margin-top:7px}
+.pt img{width:38px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+.pt.none img{filter:grayscale(1) brightness(.5)}
+.pt .m{flex:1;min-width:0}
+.pt .n{display:flex;justify-content:space-between;align-items:baseline;font:600 14px Lora}
+.pt .n .gold{font-size:22px;padding:0}
+.pt .n em{font:500 12px Lora;font-style:normal;color:#9d93b8}
+.thr{position:relative;height:7px;border-radius:9px;background:#0009;box-shadow:inset 0 1px 2px #000,0 0 0 1px #c9973f55;margin-top:3px}
+.thr i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,var(--c),#fff9);box-shadow:0 0 6px var(--c)}
+.thr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
+
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:56px;margin-top:12px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
+.go b{font:700 22px/1 "Cormorant Garamond",serif}
+.go span{font:600 11.5px Lora;opacity:.8}
+.part{display:block;width:100%;height:46px;margin-top:8px;border:0 solid;border-width:0 24px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 24px;background:none;font:700 19px "Cormorant Garamond",serif;color:#f3e9ff;cursor:pointer}
+.hist{display:flex;justify-content:space-between;font:500 12.5px Lora;color:#b8add6;margin-top:10px;padding:0 4px}
+.hist b{color:var(--gold);font:700 16px "Cormorant Garamond",serif}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script>
+<div class="note">Экран «Экзамен». Золотая засечка на шкалах — порог 50%, ниже которого часть не сдана. Тап по части показывает, что в ней проверяют.</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
+  <i class="fly" style="left:10%;top:40%;--x:30px;--y:-50px;--d:8s"></i>
+  <i class="fly" style="left:90%;top:28%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
+
+  <div class="screen">
+    <div class="title"><img src="img/a-laurel.webp" alt=""><h1>Экзамен</h1><img class="r" src="img/a-laurel.webp" alt=""></div>
+    <div class="chip">B1 · июнь 2027</div>
+
+    <div class="count">
+      <div><small>до экзамена</small><span class="gold">≈ 200 <small>дней</small></span></div>
+      <div class="r"><small>потом B2</small><b>ноябрь</b></div>
+    </div>
+
+    <div class="ready">
+      <div class="hd"><h3>Готовность</h3><span>нужно ≥ 50% в каждой</span></div>
+      <div class="pt" data-d="Аудирование: короткие фразы, диалоги, интервью. 30 баллов."><img src="img/art-3.webp" alt=""><div class="m"><div class="n">Аудирование<span class="gold">73<small>%</small></span></div><div class="thr" style="--p:73%;--c:#B79BFF"><i></i></div></div></div>
+      <div class="pt" data-d="Чтение: тексты, правда/неправда, заголовки. 30 баллов."><img src="img/art-2.webp" alt=""><div class="m"><div class="n">Чтение<span class="gold">87<small>%</small></span></div><div class="thr" style="--p:87%;--c:#FFB547"><i></i></div></div></div>
+      <div class="pt" data-d="Грамматика: формы слов, падежи, время. 30 баллов."><img src="img/art-1.webp" alt=""><div class="m"><div class="n">Грамматика<span class="gold">58<small>%</small></span></div><div class="thr" style="--p:58%;--c:#3FD49A"><i></i></div></div></div>
+      <div class="pt none" data-d="Письмо: 2 текста, короткий и длинный. 30 баллов. Ещё не проверяли."><img src="img/art-4.webp" alt=""><div class="m"><div class="n">Письмо<em>нет данных</em></div><div class="thr" style="--p:0%;--c:#FF5C7A"><i></i></div></div></div>
+      <div class="pt none" data-d="Говорение: монолог, диалог, мнение. 40 баллов. Ещё не проверяли."><img src="img/art-5.webp" alt=""><div class="m"><div class="n">Говорение<em>нет данных</em></div><div class="thr" style="--p:0%;--c:#6EC8FF"><i></i></div></div></div>
+    </div>
+
+    <button class="go" onclick="location.href='probnyj.html'"><b>Пробный экзамен</b><span>5 частей · 2 ч 45 мин</span></button>
+    <button class="part" data-soon>Тренировать одну часть</button>
+    <a class="hist" href="rezultat.html" style="text-decoration:none"><span>14.12 · пробный экзамен ›</span><b>108 / 160</b></a>
+    <div class="hist" style="margin-top:4px"><span>30.11 · диагностика (июнь 2024)</span><b>65 / 90</b></div>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a class="on" href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
+ t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
+document.querySelectorAll('.pt').forEach(p=>p.onclick=()=>toast(p.dataset.d));
+document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Этот экран ещё в работе'));
+</script>
+<script>
+(function(){const ORDER=['sluchanie','czytanie','gramatyka','pisanie','mowienie'],pp=Store.parts();
+ document.querySelectorAll('.ready .pt').forEach((el,i)=>{const k=ORDER[i],v=pp[k];el.classList.toggle('none',v==null);
+  el.querySelector('.n').innerHTML=UI.PARTS[k]+(v==null?'<em>нет данных</em>':'<span class="gold">'+v+'<small>%</small></span>');
+  el.querySelector('.thr').style.setProperty('--p',(v||0)+'%')});
+ const d=Math.max(0,Math.ceil((new Date('2027-06-19')-Date.now())/864e5));
+ document.querySelector('.count .gold').innerHTML='≈ '+d+' <small>'+UI.plural(d,'день','дня','дней')+'</small>';
+ const ex=Store.exams();const H=document.querySelectorAll('.hist');
+ if(ex.length){const e=ex[0],r=e.parts.sluchanie;H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';
+  H[0].querySelector('b').textContent=r?Math.round(r[0]/r[1]*30)+' / 30':'—'}else H[0].style.display='none';
+})();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

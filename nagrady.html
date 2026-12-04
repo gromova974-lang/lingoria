@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Награды</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-awards.webp) center/cover}
+.phone::before{background:linear-gradient(#0006,#0000 20%,#0000 80%,#0007)}
+.screen{padding:0 26px}
+.orn{display:block;width:100px;margin:-4px auto -8px;filter:drop-shadow(0 0 10px #ffcf6a66)}
+.title{display:flex;align-items:center;justify-content:center;gap:10px}
+.title h1{flex:none;font-size:38px}
+.title img{height:30px;transform:rotate(-90deg)}
+.title img.r{transform:rotate(90deg) scaleX(-1)}
+
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 4px;margin-top:2px}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:transform .15s}
+.bd:active{transform:scale(.94)}
+.bd img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 4px 8px #000a)}
+.bd.got img{animation:shine 3s ease-in-out infinite}
+.bd.lock img{opacity:.85}
+.bd b{font:700 16.5px/1.05 "Cormorant Garamond",serif;margin-top:2px;color:#fff3d6}
+.bd span{font:500 11.5px/1.25 Lora;color:#c8bde8;margin-top:2px}
+.bd.lock b{color:#e3daf5}
+
+.card{display:flex;align-items:center;gap:12px;margin-top:6px;border:solid;border-width:16px 22px;padding:0 2px}
+.amulet{border-image:url(img/a-plate1.webp) 50 70 fill / 16px 22px}
+.amulet img{width:50px;margin:-12px 0}
+.card b{display:block;font:700 22px/1.1 "Cormorant Garamond",serif}
+.card span{font:500 13.5px Lora;color:#cfc4ea}
+.fines{display:block;border-image:url(img/a-plate3.webp) 60 80 fill / 16px 22px}
+.fines h3{font:700 22px "Cormorant Garamond",serif;color:#ff8f86;display:flex;align-items:center;gap:10px}
+.fines h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c9973f99,#0000)}
+.fines p{font:500 13px/1.35 Lora;color:#eee6ff;margin-top:2px}
+.fines p em{font-style:normal;color:#ffcf9a}
+.remind{border-image:url(img/a-plate2.webp) 50 70 fill / 16px 22px}
+.remind .t{flex:1}
+.sw{position:relative;width:68px;height:35px;flex-shrink:0;cursor:pointer;background:url(img/toggle-track.webp) center/100% 100% no-repeat;filter:grayscale(.9) brightness(.55);transition:filter .3s}
+.sw::after{content:"";position:absolute;top:11%;height:77.5%;width:40%;left:6%;background:url(img/toggle-knob.webp) center/100% 100% no-repeat;transition:left .3s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 2px 2px #0008)}
+.sw.on{filter:drop-shadow(0 0 8px #ffcf6a88)}
+.sw.on::after{left:54%}
+.bd.lock img{filter:grayscale(1) brightness(.5) drop-shadow(0 4px 8px #000a)}
+.backup{display:flex;gap:8px;margin:10px 0 6px}
+.backup button{flex:1;min-width:0;padding:9px 6px;border-radius:12px;border:0;cursor:pointer;font:600 12.5px Lora;color:#e6dcff;background:#140f26cc;box-shadow:inset 0 0 0 1px #c9973f77}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script>
+<div class="note">Экран наград. Тап по награде показывает, за что она. Переключатель напоминания работает.</div>
+
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
+  <i class="fly" style="left:10%;top:40%;--x:30px;--y:-50px;--d:8s"></i>
+  <i class="fly" style="left:90%;top:30%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
+  <i class="fly" style="left:50%;top:85%;--x:20px;--y:-40px;--d:9s;animation-delay:4s"></i>
+
+  <div class="screen">
+    <img class="orn" src="img/a-orn.webp" alt="">
+    <div class="title"><img src="img/a-laurel.webp" alt=""><h1>Награды</h1><img class="r" src="img/a-laurel.webp" alt=""></div>
+
+    <div class="badges">
+      <div class="bd got" data-d="Прилежный ученик: занимались 5 дней подряд."><img src="img/b-book.webp" alt=""><b>Прилежный ученик</b><span>5 дней подряд</span></div>
+      <div class="bd got" data-d="Укротитель окончаний: 50 верных окончаний."><img src="img/b-puzzle.webp" alt=""><b>Укротитель окончаний</b><span>50 верных окончаний</span></div>
+      <div class="bd got" data-d="Первая варка: прошли первый рецепт дня."><img src="img/b-flask.webp" alt=""><b>Первая варка</b><span>1-й рецепт дня</span></div>
+      <div class="bd lock" data-d="Появляется неожиданно. Что внутри — сюрприз."><img src="img/b-scroll.webp" alt=""><b>Тайный свиток</b><span>случайный бонус</span></div>
+      <div class="bd lock" data-d="Главная награда: сдайте экзамен B1."><img src="img/b-stone.webp" alt=""><b>Философский камень</b><span>сдать B1</span></div>
+      <div class="bd lock" data-d="Занимайтесь 30 дней подряд. Сейчас: 12."><img src="img/b-fire.webp" alt=""><b>Вечный огонь</b><span>30 дней подряд</span></div>
+    </div>
+
+    <div class="card amulet"><img src="img/a-amulet.webp" alt=""><div><b>Защитный амулет · 1</b><span>спасает 1 пропуск</span></div></div>
+
+    <div class="card fines">
+      <h3>Штрафы</h3>
+      <p><em>Пропуск дня:</em> эликсир теряет силу, серия сгорает.</p>
+      <p><em>3 дня без занятий:</em> Искра грустит, награды за серию сбрасываются.</p>
+    </div>
+
+    <div class="card remind"><div class="t"><b>Напоминать в 19:00</b><span>если сегодня ещё не занимались</span></div><div class="sw on" id="sw" role="switch" aria-checked="true"></div></div>
+
+    <div class="backup"><button id="bExp">Сохранить копию прогресса</button><button id="bImp">Загрузить копию</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a class="on" href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
+ t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+document.querySelectorAll('.bd').forEach(b=>b.onclick=()=>toast(b.dataset.d));
+sw.onclick=()=>{const on=sw.classList.toggle('on');sw.setAttribute('aria-checked',on);toast(on?'Напомню в 19:00':'Напоминание выключено')};
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Этот экран ещё в работе')}));
+</script>
+<script>
+(function(){const B=Store.badges(),K=['diligent','endings','firstBrew','scroll','stone','fire'],st=Store.streak();
+ document.querySelectorAll('.bd').forEach((b,i)=>{const got=B[K[i]];b.classList.toggle('got',got);b.classList.toggle('lock',!got)});
+ const fire=document.querySelectorAll('.bd')[5];fire.dataset.d='Занимайтесь 30 дней подряд. Сейчас: '+st+'.';
+ const dil=document.querySelectorAll('.bd')[0];if(!B.diligent)dil.dataset.d='Занимайтесь 5 дней подряд. Сейчас: '+st+'.';
+ const end=document.querySelectorAll('.bd')[1];if(!B.endings)end.dataset.d='Нужно 50 верных окончаний. Сейчас: '+Store.stats().endingsOk+'.';
+ const on=Store.setting('remind');sw.classList.toggle('on',!!on);sw.setAttribute('aria-checked',!!on);
+ sw.onclick=e=>{e.stopImmediatePropagation();const v=!sw.classList.contains('on');sw.classList.toggle('on',v);Store.setting('remind',v);UI.toast(v?'Напомню в 19:00':'Напоминание выключено')};
+ bExp.onclick=()=>{const blob=new Blob([Store.exportJSON()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eliksir-progress-'+Store.dayKey()+'.json';a.click();UI.toast('Копия сохранена в загрузки')};
+ bImp.onclick=()=>fImp.click();
+ fImp.onchange=()=>{const f=fImp.files[0];if(!f)return;f.text().then(t=>{try{Store.importJSON(t);UI.toast('Прогресс загружен');setTimeout(()=>location.reload(),800)}catch(e){UI.toast(e.message)}})};
+})();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

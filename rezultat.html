@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Результат экзамена</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-awards.webp) center/cover}
+.phone::before{background:linear-gradient(#0006,#0000 20%,#0000 80%,#0007)}
+.screen{padding:0 24px}
+.head{margin-top:2px}
+.title{flex:1;text-align:center;font:600 13px Lora;color:#c8bde8}
+.verdict{text-align:center;margin-top:6px}
+.verdict h2{font:700 34px/1 "Cormorant Garamond",serif;color:#ffb8a8;text-shadow:0 2px 0 #000,0 0 18px #ff8a7a55}
+.verdict .gold{font-size:58px;line-height:1;display:inline-block;margin-top:2px}
+.verdict .gold small{font-size:26px}
+.verdict p{font:500 13px Lora;color:#c8bde8;margin-top:-2px}
+
+.parts{margin-top:10px;border:solid;border-width:16px 22px;border-image:url(img/a-plate3.webp) 60 80 fill / 16px 22px;padding:0 2px}
+.pt{display:flex;align-items:center;gap:10px;padding:5px 0}
+.pt+.pt{border-top:1px solid #ffffff12}
+.pt img{width:38px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+.pt .m{flex:1;min-width:0}
+.pt .n{display:flex;justify-content:space-between;align-items:baseline;font:600 14px Lora}
+.pt .n b{font:700 20px "Cormorant Garamond",serif;color:var(--gold)}
+.pt .n b small{font-size:13px;color:#b8add6}
+.pt.bad .n b{color:#ff8f86}
+.thr{position:relative;height:7px;border-radius:9px;background:#0009;box-shadow:inset 0 1px 2px #000,0 0 0 1px #c9973f55;margin-top:3px}
+.thr i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,var(--c),#fff9);box-shadow:0 0 6px var(--c)}
+.thr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
+.seal{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 13px system-ui;color:#fff;border:2px solid #F3D28B;box-shadow:0 0 0 1px #5a3a12,0 2px 4px #000a}
+.seal.ok{background:radial-gradient(#3fd49a,#16794a)}
+.seal.no{background:radial-gradient(#ff6b6b,#9c2020);animation:glow 1.6s infinite}
+
+.next{margin-top:10px;border:solid;border-width:16px 22px;border-image:url(img/a-plate1.webp) 50 70 fill / 16px 22px;padding:0 2px}
+.next h3{font:700 20px "Cormorant Garamond",serif;color:var(--gold)}
+.next p{font:500 13px/1.45 Lora;color:#e6dcff;margin-top:2px}
+.next p b{color:#fff3c4}
+.go{display:block;width:100%;height:50px;margin-top:12px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 21px "Cormorant Garamond",serif;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script>
+<div class="note">Результат пробного экзамена. Сразу видно, какая часть не дотянула до порога 50%, и как приложение меняет рецепт дня. Тап по части — сколько не хватило.</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
+  <i class="fly" style="left:10%;top:40%;--x:30px;--y:-50px;--d:8s"></i>
+  <i class="fly" style="left:90%;top:28%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
+
+  <div class="screen">
+    <div class="head"><a class="back" href="ekzamen.html" aria-label="Назад"></a><div class="title">Пробный экзамен · 14 декабря</div><span style="width:42px"></span></div>
+
+    <div class="verdict">
+      <h2>Почти сдали</h2>
+      <span class="gold">108<small> / 160</small></span>
+      <p>не хватило одной части: письмо ниже 50%</p>
+    </div>
+
+    <div class="parts">
+      <div class="pt" data-d="Аудирование: 23 из 30, порог 15. С запасом."><img src="img/art-3.webp" alt=""><div class="m"><div class="n">Аудирование<b>23<small> / 30</small></b></div><div class="thr" style="--p:77%;--c:#B79BFF"><i></i></div></div><span class="seal ok">✓</span></div>
+      <div class="pt" data-d="Чтение: 25 из 30, порог 15. Ваша сильная часть."><img src="img/art-2.webp" alt=""><div class="m"><div class="n">Чтение<b>25<small> / 30</small></b></div><div class="thr" style="--p:83%;--c:#FFB547"><i></i></div></div><span class="seal ok">✓</span></div>
+      <div class="pt" data-d="Грамматика: 19 из 30, порог 15. Запас 4 балла — держим."><img src="img/art-1.webp" alt=""><div class="m"><div class="n">Грамматика<b>19<small> / 30</small></b></div><div class="thr" style="--p:63%;--c:#3FD49A"><i></i></div></div><span class="seal ok">✓</span></div>
+      <div class="pt bad" data-d="Письмо: 11 из 30, порог 15. Не хватило 4 баллов."><img src="img/art-4.webp" alt=""><div class="m"><div class="n">Письмо<b>11<small> / 30</small></b></div><div class="thr" style="--p:37%;--c:#FF5C7A"><i></i></div></div><span class="seal no">✕</span></div>
+      <div class="pt" data-d="Говорение: 30 из 40, порог 20."><img src="img/art-5.webp" alt=""><div class="m"><div class="n">Говорение<b>30<small> / 40</small></b></div><div class="thr" style="--p:75%;--c:#6EC8FF"><i></i></div></div><span class="seal ok">✓</span></div>
+    </div>
+
+    <div class="next">
+      <h3>Что дальше</h3>
+      <p>Письму не хватило <b>4 баллов</b>. На 2 недели в рецепт дня добавлено <b>20 минут письма</b>, грамматика — 20 минут вместо 30.</p>
+    </div>
+
+    <button class="go" onclick="location.href='povtorenie.html'">Разобрать ошибки</button>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a class="on" href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
+ t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
+document.querySelectorAll('.pt').forEach(p=>p.onclick=()=>toast(p.dataset.d));
+document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Этот экран ещё в работе'));
+</script>
+<script>
+(function(){const ex=Store.exams()[0];if(!ex)return; // без попыток остаётся пример
+ const ORDER=[['sluchanie','art-3','#B79BFF',30],['czytanie','art-2','#FFB547',30],['gramatyka','art-1','#3FD49A',30],['pisanie','art-4','#FF5C7A',30],['mowienie','art-5','#6EC8FF',40]];
+ let got=0,max=0,miss=0,fail=[];
+ document.querySelector('.parts').innerHTML=ORDER.map(([k,img,c,M])=>{const r=ex.parts[k];
+  if(!r){miss++;return`<div class="pt" style="opacity:.55"><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b style="color:#9d93b8;font-size:14px">не проходили</b></div><div class="thr" style="--p:0%;--c:${c}"><i></i></div></div><span class="seal" style="background:#444">?</span></div>`}
+  const sc=Math.round(r[0]/r[1]*M),pc=Math.round(r[0]/r[1]*100),ok=pc>=50;got+=sc;max+=M;if(!ok)fail.push([k,Math.ceil(M/2)-sc]);
+  return`<div class="pt${ok?'':' bad'}" data-d="${UI.PARTS[k]}: ${sc} из ${M}, порог ${M/2}."><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b>${sc}<small> / ${M}</small></b></div><div class="thr" style="--p:${pc}%;--c:${c}"><i></i></div></div><span class="seal ${ok?'ok':'no'}">${ok?'✓':'✕'}</span></div>`}).join('');
+ document.querySelector('.title').textContent='Пробный экзамен · '+new Date(ex.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+ const v=document.querySelector('.verdict');
+ v.querySelector('h2').textContent=miss?'Пройдена часть экзамена':fail.length?'Почти сдали':'Сдали!';
+ v.querySelector('.gold').innerHTML=got+'<small> / '+max+'</small>';
+ v.querySelector('p').textContent=fail.length?'ниже порога: '+fail.map(f=>UI.PARTS[f[0]].toLowerCase()).join(', '):miss?'остальные части появятся в следующих версиях':'все части выше 50%';
+ document.querySelector('.next p').innerHTML=fail.length?`${UI.PARTS[fail[0][0]]}: не хватило <b>${fail[0][1]} ${UI.plural(fail[0][1],'балла','баллов','баллов')}</b>. Эта часть будет чаще появляться в рецепте дня.`:'Держите темп: повторяйте ошибки и занимайтесь каждый день, чтобы эликсир не выдыхался.';
+ document.querySelectorAll('.pt[data-d]').forEach(p=>p.onclick=()=>UI.toast(p.dataset.d));
+})();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>
