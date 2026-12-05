@@ -33,7 +33,8 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .panel .gold{font-size:26px!important}
 
 /* Короткие экраны: основной блок по центру между шапкой и меню */
-.cm-top{margin-top:auto!important}.cm-bot{margin-bottom:auto!important}
+.cm-top{margin-top:0!important}
+.screen:has(.cm-top)::before{content:"";display:block;flex:1 1 0;min-height:8px;max-height:4.5vh;order:-1}.cm-bot{margin-bottom:auto!important}
 .screen:has(.cm-top) .nav{margin-top:0!important}
 .screen:has(.cm-top){padding-bottom:0!important}
 /* Шестерёнка настроек */
@@ -48,8 +49,9 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .opt:active{transform:scale(.98)}
 .opt i{position:absolute!important;left:22px!important;top:50%!important;width:24px!important;height:24px!important;margin-top:-12px;border-radius:50%;box-shadow:none!important;background:none!important;
   display:grid!important;place-items:center;font:700 13px Lora,serif!important;font-style:normal!important;color:#5a3a12!important}
-.opt.on{background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 52px) 100% no-repeat!important;
-  color:#3b2414!important;filter:drop-shadow(0 0 10px #ffcf6a66)}
+.opt.on{background:none!important;color:#3b2414!important;filter:drop-shadow(0 0 10px #ffcf6a66)}
+.opt.on::before{content:"";position:absolute;left:-24px;right:-24px;top:-15%;bottom:-10%;z-index:0;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
+.opt>*{position:relative;z-index:1}
 .opt.on i{opacity:0}
 .opts,.choices{gap:4px!important}
 /* Кнопка воспроизведения — деревянная с лозой */

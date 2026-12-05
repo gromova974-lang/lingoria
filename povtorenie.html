@@ -17,9 +17,9 @@
 .chip{height:30px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 18px;border-image:url(img/t-pill.webp) 0 100 fill / 0 18px;font:600 12.5px Lora;color:#cfc4ea;white-space:nowrap}
 .chip.on{color:var(--gold);font-weight:700}
 
-.card{position:relative;z-index:5;min-height:440px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;border:solid 34px;border-image:url(img/card-frame.webp) 130 fill / 34px;padding:6px 4px 2px;transition:transform .35s,opacity .35s}
+.card{position:relative;z-index:5;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;border:solid 34px;border-image:url(img/card-frame.webp) 130 fill / 34px;padding:6px 4px 2px;transition:transform .35s,opacity .35s}
 .deck{position:relative;margin:auto 0;padding:14px 0 80px;display:flex;flex-direction:column}
-.card .acts{margin-top:auto!important}.card.shown .ask{margin-top:auto}
+.card .acts{margin-top:18px!important}.card.shown .ask{margin-top:14px}
 .ghost{position:absolute;left:0;right:0;top:0;top:14px;bottom:80px;border:solid 34px;border-image:url(img/card-frame.webp) 130 fill / 34px;pointer-events:none;transform-origin:50% 100%;
   transform:translateY(calc(var(--i)*22px)) scale(calc(1 - var(--i)*.06));opacity:1;filter:brightness(calc(.75 - var(--i)*.15));z-index:calc(4 - var(--i));transition:transform .35s,opacity .35s}
 .ghost.none{opacity:0}
@@ -29,15 +29,15 @@
 .card.in{animation:cin .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes cin{from{transform:translateY(14px) scale(.95);opacity:.6}}
 .swipe{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 12px Lora;color:#a99cc9}
-.eyebrow{display:flex;justify-content:space-between;font:600 12px Lora;color:#b8a9e6}
+.eyebrow{display:flex;justify-content:space-between;font:600 13.5px Lora;color:#b8a9e6}
 .eyebrow b{color:var(--gold);font-weight:600}
-.sent{font:600 21px/1.5 Lora;color:#fff3d6;margin-top:10px}
-.sent input{font:700 21px Lora;color:#ffe7a0;background:linear-gradient(#0000 70%,#ffcf6a22);border:0;border-bottom:2.5px solid #c9973f;outline:none;padding:0 3px;border-radius:4px 4px 0 0}
+.sent{font:600 24px/1.5 Lora;color:#fff3d6;margin-top:10px}
+.sent input{font:700 24px Lora;color:#ffe7a0;background:linear-gradient(#0000 70%,#ffcf6a22);border:0;border-bottom:2.5px solid #c9973f;outline:none;padding:0 3px;border-radius:4px 4px 0 0}
 .sent input:focus{border-color:#f3b13f}
 .sent input.ok{color:#5BE39B;border-color:#2fbf71}
 .sent input.bad{color:#ff8f86;border-color:#e0533f}
-.hint{font:500 13px Lora;color:#a99cc9;margin-top:6px}
-.was{font:500 13.5px Lora;color:#c8bde8;margin-top:10px}
+.hint{font:500 15px Lora;color:#a99cc9;margin-top:6px}
+.was{font:500 15px Lora;color:#c8bde8;margin-top:10px}
 .was s{color:#ff8f86;text-decoration-thickness:2px;font-weight:700}
 .rule{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:500 14px/1.45 Lora;color:#eee6ff}
 .rule b{color:var(--gold)}
@@ -85,7 +85,7 @@
   <i class="fly" style="left:12%;top:35%;--x:30px;--y:-50px;--d:8s"></i>
   <i class="fly" style="left:85%;top:62%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
   <div class="screen">
-    <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Повторение</h1><span class="gold" id="cnt"></span></div>
+    <div class="head cm-top"><a class="back" href="index.html" aria-label="Назад"></a><h1>Повторение</h1><span class="gold" id="cnt"></span></div>
     <div class="tube" id="tube" style="--p:0%"><img src="img/t2-empty.webp" alt=""><div class="liq"><img src="img/t2-liquid.webp" alt=""></div></div>
     <div class="chips"><span class="chip on" id="today"></span><span class="chip" id="tmr">завтра 5</span><span class="chip">через 3 дня 8</span></div>
 
