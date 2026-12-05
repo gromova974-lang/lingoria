@@ -47,6 +47,11 @@
       `<label><span>Год</span><select class="dsel" data-k="y">${[Y,Y+1,Y+2,Y+3].map(y=>opt(y,y,vy||Y+1)).join('')}</select></label></div>`;
     const get=()=>{const q=k=>el.querySelector(`[data-k=${k}]`).value,d=q('d');return q('y')+'-'+String(q('m')).padStart(2,'0')+(d?'-'+String(d).padStart(2,'0'):'')};
     el.querySelectorAll('select').forEach(x=>x.onchange=()=>on&&on(get()));return get}
+
+  // Экран открыт из галереи отдельно (адрес …/app/имя.html, не в рамке) — кнопка назад к витрине.
+  if(window.top===window&&/\/app\/[^/]*$/.test(location.pathname)){const go=()=>{const a=document.createElement('a');a.href='../index.html';a.textContent='← Все экраны';
+    a.style.cssText='position:fixed;z-index:999;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);padding:10px 16px;border-radius:24px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 15px Lora,serif;text-decoration:none;box-shadow:0 4px 14px #0009';
+    document.body.appendChild(a)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()}
   window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
