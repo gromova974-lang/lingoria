@@ -92,3 +92,7 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .sbar .up{top:0;background:url(../img/sb-top.webp) center top/100% 100% no-repeat}
 .sbar .dn{bottom:0;background:url(../img/sb-bot.webp) center bottom/100% 100% no-repeat}
 .sbar b{position:absolute;left:2.5px;right:2.5px;background:url(../img/sb-thumb.webp) center/100% 100% no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
+
+/* Меню: только значки, без подписей (текст остаётся для экранных чтецов) */
+.nav a{font-size:0!important;gap:0!important}
+.nav img{height:40px!important;max-width:56px!important}
