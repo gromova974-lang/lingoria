@@ -85,11 +85,6 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .weak small i{font-style:normal;color:#a3301f}
 .weak b{font:700 30px/32px "Cormorant Garamond",serif!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.words .bar::after{display:none}
-/* шесть карточек должны помещаться на экран без прокрутки */
-.grid{gap:12px!important}
-.art{height:80px!important;width:92px!important}
-.pc{font-size:34px!important;bottom:-6px!important}
-.weak{border-width:18px!important;padding:2px 2px 2px 8px!important}
 .weak .go{height:44px;font-size:18px;flex-shrink:0}
 /* лист со всеми тренажёрами части */
 .shade{position:absolute;inset:0;z-index:20;background:#05030ccc;opacity:0;visibility:hidden;transition:.3s}
@@ -162,11 +157,6 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
       </div>
     </div>
 
-    <div class="weak">
-      <div class="t"><small id="wks"></small><b id="wk"></b></div>
-      <button class="go" id="wkgo">Заняться</button>
-    </div>
-
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
       <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
@@ -200,8 +190,7 @@ document.querySelectorAll('.grid .card:not(#wcard)').forEach((c,i)=>{const k=ORD
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc)pc.innerHTML=v==null?'—':v+'<small>%</small>';
  const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
  c.onclick=()=>openPart(k)});
-const w=Store.weakest();wk.textContent=UI.PARTS[w.part];wks.innerHTML='<i>Слабое звено</i>'+(w.pct==null?'':' · '+w.pct+'% из 50%');
-wkgo.onclick=()=>openPart(w.part);wcard.onclick=()=>openPart('slowa');
+wcard.onclick=()=>openPart('slowa');
 </script>
 </body>
 </html>
