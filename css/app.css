@@ -77,9 +77,9 @@ html:has(link[href$="night.css"]) .screen:not(:has(.nav))::after{flex-grow:1}
 /* Широкая рамка с пером и свитком: верх и низ не тянутся, тянется только полоса лозы между ними.
    Размеры — в долях ширины родителя (cqw), поэтому украшения не искажаются. */
 html:has(link[href$="night.css"]) .screen{container-type:inline-size}
-.fr2{flex-shrink:0;border:0!important;border-image:none!important;min-height:75cqw;padding:17cqw 14cqw 21cqw!important;
+.fr2{flex-shrink:0;border:0!important;border-image:none!important;min-height:75cqw;padding:17cqw 19cqw 25cqw 14cqw!important;
   background:url(../img/fr2-top.webp) center top/100% auto no-repeat,url(../img/fr2-bot.webp) center bottom/100% auto no-repeat,url(../img/fr2-band.webp) 0 29cqw/100% calc(100% - 67.74cqw) no-repeat!important}
 /* Фон-библиотека для знакомства и экзамена */
 .lib .phone,.phone.lib{background:linear-gradient(#0b0a12aa,#0b0a1255 35%,#0b0a1266),url(../img/bg-library.webp) center/cover,#0b0a12!important}
 html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
-.parts.fr2{padding-right:17cqw!important}
+.parts.fr2{padding-right:19cqw!important}
