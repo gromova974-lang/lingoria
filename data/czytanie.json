@@ -2383,6 +2383,1253 @@
      "эффективный"
     ]
    ]
+  },
+  {
+   "id": "c31",
+   "lvl": "A2",
+   "kind": "Ogłoszenie",
+   "title": "Godziny otwarcia w listopadzie",
+   "src": "Informacja na drzwiach sklepu",
+   "text": [
+    "<b>Drodzy Klienci!</b>",
+    "1 listopada (sobota, Wszystkich Świętych) sklep będzie <b>zamknięty</b>. 31 października zapraszamy do 20:00 — w tym dniu w ofercie także znicze i chryzantemy.",
+    "2 listopada to niedziela niehandlowa, więc sklep również będzie nieczynny. Od poniedziałku 3 listopada pracujemy normalnie: od 6:00 do 22:00.",
+    "Najbliższa czynna w niedzielę jest mała Żabka przy ulicy Kwiatowej. Przypominamy też, że butelki i puszki z kaucją można oddać w automacie przy wejściu."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Kiedy sklep jest zamknięty?",
+     "opts": [
+      "tylko 1 listopada",
+      "1 i 2 listopada",
+      "od 31 października do 3 listopada"
+     ],
+     "a": 1,
+     "why": "1 listopada — święto, 2 listopada — niedziela niehandlowa."
+    },
+    {
+     "type": "tf",
+     "q": "31 października sklep jest otwarty dłużej niż zwykle.",
+     "a": false,
+     "why": "Обычно до 22:00, а 31 октября — только до 20:00."
+    },
+    {
+     "type": "choice",
+     "q": "Co można kupić 31 października?",
+     "opts": [
+      "prezenty",
+      "znicze i kwiaty",
+      "pączki"
+     ],
+     "a": 1,
+     "why": "«w ofercie także znicze i chryzantemy» — свечи и хризантемы для кладбища."
+    },
+    {
+     "type": "tf",
+     "q": "W niedzielę można zrobić zakupy w Żabce przy ulicy Kwiatowej.",
+     "a": true,
+     "why": "«Najbliższa czynna w niedzielę jest mała Żabka»."
+    },
+    {
+     "type": "choice",
+     "q": "Gdzie można oddać butelki?",
+     "opts": [
+      "w kasie",
+      "w automacie przy wejściu",
+      "w Żabce"
+     ],
+     "a": 1,
+     "why": "«w automacie przy wejściu»."
+    }
+   ]
+  },
+  {
+   "id": "c32",
+   "lvl": "A2",
+   "kind": "E-mail",
+   "title": "Zaproszenie na imieniny",
+   "src": "Wiadomość od koleżanki",
+   "text": [
+    "Cześć, Olu!",
+    "W sobotę 26 lipca mam imieniny — w końcu jestem Anną! 😊 W mojej rodzinie imieniny są ważniejsze niż urodziny, bo tak było zawsze u babci. Robię małe przyjęcie w ogrodzie u rodziców, w Konstancinie.",
+    "Zaczynamy o 17:00. Będzie grill, sałatki i oczywiście tort, a wieczorem wszyscy zaśpiewają mi „Sto lat”. Nie musisz nic przynosić, ale jeśli chcesz, weź jakiś deser albo kwiaty — mama je uwielbia.",
+    "Z Warszawy jedzie autobus L-2 albo możemy cię zabrać samochodem spod metra Wilanowska o 16:15. Daj znać do czwartku!",
+    "Buziaki, Ania"
+   ],
+   "qs": [
+    {
+     "type": "tf",
+     "q": "Ania obchodzi w sobotę urodziny.",
+     "a": false,
+     "why": "«mam imieniny — w końcu jestem Anną» — именины, день святой Анны 26 июля."
+    },
+    {
+     "type": "choice",
+     "q": "Dlaczego w rodzinie Ani imieniny są takie ważne?",
+     "opts": [
+      "bo jest tort",
+      "to tradycja od babci",
+      "bo jest lato"
+     ],
+     "a": 1,
+     "why": "«tak było zawsze u babci»."
+    },
+    {
+     "type": "choice",
+     "q": "Co goście zaśpiewają Ani?",
+     "opts": [
+      "„Sto lat”",
+      "kolędę",
+      "hymn"
+     ],
+     "a": 0,
+     "why": "«wszyscy zaśpiewają mi „Sto lat”» — главная польская поздравительная песня."
+    },
+    {
+     "type": "tf",
+     "q": "Ola musi przynieść deser.",
+     "a": false,
+     "why": "«Nie musisz nic przynosić»."
+    },
+    {
+     "type": "choice",
+     "q": "Do kiedy Ola ma odpowiedzieć?",
+     "opts": [
+      "do środy",
+      "do czwartku",
+      "do soboty"
+     ],
+     "a": 1,
+     "why": "«Daj znać do czwartku»."
+    }
+   ]
+  },
+  {
+   "id": "c33",
+   "lvl": "A2",
+   "kind": "Informacja",
+   "title": "Jak odebrać paczkę z Paczkomatu",
+   "src": "Instrukcja z aplikacji",
+   "text": [
+    "Twoja paczka czeka w Paczkomacie przy ulicy Słonecznej 5! Masz <b>48 godzin</b>, żeby ją odebrać.",
+    "<b>Krok 1.</b> Podejdź do maszyny i wybierz na ekranie „Odbierz paczkę”.",
+    "<b>Krok 2.</b> Wpisz swój numer telefonu i sześciocyfrowy kod odbioru z SMS-a albo zeskanuj kod QR z aplikacji.",
+    "<b>Krok 3.</b> Otworzy się skrytka. Zabierz paczkę i zamknij drzwiczki.",
+    "Nie zdążysz? W aplikacji możesz raz przedłużyć czas odbioru o 24 godziny. Jeśli nie odbierzesz paczki, wróci ona do nadawcy. Za paczkę płacisz przy odbiorze? Zapłacisz kartą albo BLIK-iem — na ekranie maszyny."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ile czasu jest na odbiór paczki?",
+     "opts": [
+      "24 godziny",
+      "48 godzin",
+      "tydzień"
+     ],
+     "a": 1,
+     "why": "«Masz 48 godzin»."
+    },
+    {
+     "type": "choice",
+     "q": "Czego potrzebujesz, żeby otworzyć skrytkę?",
+     "opts": [
+      "dowodu osobistego",
+      "numeru telefonu i kodu",
+      "numeru PESEL"
+     ],
+     "a": 1,
+     "why": "«Wpisz swój numer telefonu i sześciocyfrowy kod»."
+    },
+    {
+     "type": "tf",
+     "q": "Czas odbioru można przedłużyć kilka razy.",
+     "a": false,
+     "why": "«możesz raz przedłużyć» — только один раз."
+    },
+    {
+     "type": "tf",
+     "q": "Paczka, której nikt nie odbierze, wraca do nadawcy.",
+     "a": true,
+     "why": "«wróci ona do nadawcy»."
+    },
+    {
+     "type": "choice",
+     "q": "Jak można zapłacić przy maszynie?",
+     "opts": [
+      "tylko gotówką",
+      "kartą albo BLIK-iem",
+      "przelewem"
+     ],
+     "a": 1,
+     "why": "«Zapłacisz kartą albo BLIK-iem»."
+    }
+   ]
+  },
+  {
+   "id": "c34",
+   "lvl": "B1",
+   "kind": "Artykuł",
+   "title": "Tłusty czwartek, czyli pączkowe szaleństwo",
+   "src": "Artykuł z portalu kulinarnego",
+   "text": [
+    "Tłusty czwartek to ostatni czwartek przed Wielkim Postem. Choć nie jest to święto ani dzień wolny, mało który dzień jest w Polsce tak popularny. Według tradycji tego dnia trzeba zjeść przynajmniej jednego pączka — kto tego nie zrobi, nie będzie miał szczęścia przez cały rok.",
+    "Już od rana przed cukierniami stoją długie kolejki. W najsłynniejszych warszawskich cukierniach ludzie czekają nawet godzinę. W biurach szefowie kupują pudełka pączków dla pracowników, a w szkołach dzieci przynoszą je dla całej klasy. Szacuje się, że Polacy jedzą tego dnia kilkadziesiąt milionów pączków.",
+    "Najbardziej tradycyjny jest pączek z nadzieniem różanym, posypany cukrem pudrem albo polany lukrem i skórką pomarańczową. Dziś cukiernie prześcigają się w nowych smakach: pistacjowym, z kremem, a nawet z bekonem. Drugim przysmakiem tego dnia są faworki, nazywane też chrustem — cienkie, chrupiące ciasteczka smażone na głębokim tłuszczu.",
+    "Dietetycy co roku przypominają, że jeden pączek to około 300 kalorii. Mało kto się jednak tym przejmuje. Jak mówi stare przysłowie: „Powiedział Bartek, że dziś tłusty czwartek”."
+   ],
+   "qs": [
+    {
+     "type": "tf",
+     "q": "Tłusty czwartek jest dniem wolnym od pracy.",
+     "a": false,
+     "why": "«nie jest to święto ani dzień wolny»."
+    },
+    {
+     "type": "choice",
+     "q": "Co według tradycji czeka osobę, która nie zje pączka?",
+     "opts": [
+      "kara w pracy",
+      "brak szczęścia przez rok",
+      "choroba"
+     ],
+     "a": 1,
+     "why": "«nie będzie miał szczęścia przez cały rok»."
+    },
+    {
+     "type": "choice",
+     "q": "Jakie nadzienie jest najbardziej tradycyjne?",
+     "opts": [
+      "pistacjowe",
+      "różane",
+      "czekoladowe"
+     ],
+     "a": 1,
+     "why": "«pączek z nadzieniem różanym» — с вареньем из лепестков роз."
+    },
+    {
+     "type": "choice",
+     "q": "Czym są faworki?",
+     "opts": [
+      "rodzajem pączków z kremem",
+      "cienkimi chrupiącymi ciasteczkami",
+      "ciastem z owocami"
+     ],
+     "a": 1,
+     "why": "«cienkie, chrupiące ciasteczka smażone na głębokim tłuszczu»."
+    },
+    {
+     "type": "tf",
+     "q": "Większość Polaków rezygnuje z pączków z powodu kalorii.",
+     "a": false,
+     "why": "«Mało kto się jednak tym przejmuje» — почти никого это не волнует."
+    }
+   ]
+  },
+  {
+   "id": "c35",
+   "lvl": "B1",
+   "kind": "Nagłówki",
+   "title": "Wielkanoc po polsku",
+   "src": "Poradnik dla obcokrajowców",
+   "text": [
+    "<i>Dopasuj nagłówki A–E do akapitów 1–4. Jeden nagłówek jest dodatkowy.</i>",
+    "<b>1.</b> Tydzień przed Wielkanocą obchodzi się Niedzielę Palmową. Ludzie przynoszą do kościoła kolorowe palmy z suszonych kwiatów i gałązek. W niektórych regionach, na przykład w Lipnicy Murowanej, organizuje się konkursy na najwyższą palmę — rekordowe mają ponad trzydzieści metrów!",
+    "<b>2.</b> W Wielką Sobotę rodziny idą do kościoła ze święconką. To mały koszyczek wyłożony białą serwetką, w którym są pisanki, chleb, sól, pieprz, kawałek kiełbasy, chrzan i cukrowy baranek. Ksiądz święci jedzenie, a dzieci z dumą pokazują swoje pisanki.",
+    "<b>3.</b> W niedzielę rano cała rodzina siada do uroczystego śniadania. Zaczyna się od dzielenia się poświęconym jajkiem i składania życzeń. Na stole króluje żurek z białą kiełbasą i jajkiem, a na deser — mazurek i babka wielkanocna.",
+    "<b>4.</b> Poniedziałek Wielkanocny to dzień pełen śmiechu i… mokrych ubrań. Śmigus-dyngus, czyli lany poniedziałek, polega na oblewaniu się wodą. Dzieci biegają z pistoletami na wodę, a w miastach lepiej uważać, przechodząc obok grupy nastolatków z wiadrami.",
+    "<b>Nagłówki:</b> <b>A</b> Wielkanocny stół · <b>B</b> Woda zamiast prezentów · <b>C</b> Koszyczek do poświęcenia · <b>D</b> Palmy wyższe niż dom · <b>E</b> Post przed świętami"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Akapit 1 — który nagłówek pasuje?",
+     "opts": [
+      "Wielkanocny stół",
+      "Woda zamiast prezentów",
+      "Koszyczek do poświęcenia",
+      "Palmy wyższe niż dom",
+      "Post przed świętami"
+     ],
+     "a": 3,
+     "why": "Главная мысль абзаца 1 — «Palmy wyższe niż dom»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 2 — który nagłówek pasuje?",
+     "opts": [
+      "Wielkanocny stół",
+      "Woda zamiast prezentów",
+      "Koszyczek do poświęcenia",
+      "Palmy wyższe niż dom",
+      "Post przed świętami"
+     ],
+     "a": 2,
+     "why": "Главная мысль абзаца 2 — «Koszyczek do poświęcenia»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 3 — który nagłówek pasuje?",
+     "opts": [
+      "Wielkanocny stół",
+      "Woda zamiast prezentów",
+      "Koszyczek do poświęcenia",
+      "Palmy wyższe niż dom",
+      "Post przed świętami"
+     ],
+     "a": 0,
+     "why": "Главная мысль абзаца 3 — «Wielkanocny stół»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 4 — który nagłówek pasuje?",
+     "opts": [
+      "Wielkanocny stół",
+      "Woda zamiast prezentów",
+      "Koszyczek do poświęcenia",
+      "Palmy wyższe niż dom",
+      "Post przed świętami"
+     ],
+     "a": 1,
+     "why": "Главная мысль абзаца 4 — «Woda zamiast prezentów»."
+    }
+   ]
+  },
+  {
+   "id": "c36",
+   "lvl": "B1",
+   "kind": "Luki",
+   "title": "Andrzejki — wieczór wróżb",
+   "src": "Artykuł z magazynu dla młodzieży",
+   "text": [
+    "<i>Wstaw w luki (1)–(3) brakujące zdania A–D. Jedno zdanie jest dodatkowe.</i>",
+    "Wieczór 29 listopada, w wigilię świętego Andrzeja, to w Polsce czas wróżb. Dawniej wróżyły głównie młode dziewczyny, które chciały wiedzieć, kiedy wyjdą za mąż i jak będzie miał na imię przyszły mąż. <b>(1)</b> ______",
+    "Najbardziej znaną wróżbą jest lanie wosku. Przez dziurkę od klucza leje się gorący wosk do miski z zimną wodą. <b>(2)</b> ______ Potem ogląda się jego cień na ścianie i próbuje odgadnąć, co oznacza: statek to podróż, serce — miłość, a pieniądz — bogactwo.",
+    "Popularne jest też ustawianie butów. Wszyscy zdejmują lewy but i ustawiają buty jeden za drugim od ściany do drzwi. <b>(3)</b> ______ Inna wróżba to kartki z imionami schowane pod poduszką: imię wyciągnięte rano ma być imieniem ukochanej osoby.",
+    "Dziś Andrzejki to przede wszystkim okazja do zabawy. W szkołach organizuje się dyskoteki, a dorośli spotykają się w domach i klubach. Mało kto naprawdę wierzy we wróżby, ale prawie wszyscy chętnie w nich uczestniczą.",
+    "<b>Zdania:</b> <b>A</b> Dziś bawią się wszyscy: dzieci, studenci, a nawet pracownicy w biurach. · <b>B</b> Wosk szybko zastyga i tworzy dziwny kształt. · <b>C</b> Czyj but pierwszy dotknie progu, ta osoba pierwsza weźmie ślub. · <b>D</b> Andrzejki są dniem wolnym od pracy."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (1)?",
+     "opts": [
+      "Dziś bawią się wszyscy: dzieci, studenci, a nawet pracownicy w biurach.",
+      "Wosk szybko zastyga i tworzy dziwny kształt.",
+      "Czyj but pierwszy dotknie progu, ta osoba pierwsza weźmie ślub.",
+      "Andrzejki są dniem wolnym od pracy."
+     ],
+     "a": 0,
+     "why": "После «dawniej wróżyły dziewczyny» — контраст: «а сегодня все»."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (2)?",
+     "opts": [
+      "Dziś bawią się wszyscy: dzieci, studenci, a nawet pracownicy w biurach.",
+      "Wosk szybko zastyga i tworzy dziwny kształt.",
+      "Czyj but pierwszy dotknie progu, ta osoba pierwsza weźmie ślub.",
+      "Andrzejki są dniem wolnym od pracy."
+     ],
+     "a": 1,
+     "why": "Сначала воск застывает, «потом» смотрят на его тень."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (3)?",
+     "opts": [
+      "Dziś bawią się wszyscy: dzieci, studenci, a nawet pracownicy w biurach.",
+      "Wosk szybko zastyga i tworzy dziwny kształt.",
+      "Czyj but pierwszy dotknie progu, ta osoba pierwsza weźmie ślub.",
+      "Andrzejki są dniem wolnym od pracy."
+     ],
+     "a": 2,
+     "why": "Обувь ставят к двери — чья первая коснётся порога."
+    }
+   ]
+  },
+  {
+   "id": "c37",
+   "lvl": "B1",
+   "kind": "Kto to mówi?",
+   "title": "Co was zaskoczyło w Polsce?",
+   "src": "Wypowiedzi z forum dla obcokrajowców",
+   "text": [
+    "<i>Przeczytaj wypowiedzi. Do każdego zdania dopasuj osobę.</i>",
+    "<b>Olga:</b> Przyjechałam z Mińska i myślałam, że wszystko będzie podobne. Najbardziej zdziwiło mnie, że w niedzielę większość sklepów jest zamknięta. Pierwszej niedzieli zostałam bez chleba! Teraz robię duże zakupy w sobotę.",
+    "<b>Diego:</b> Ja do dziś nie mogę się przyzwyczaić do formy „pan” i „pani”. U nas w Hiszpanii wszyscy mówią sobie po imieniu. Tutaj do sąsiada mówię „dzień dobry panu” i czuję się jak w XIX wieku.",
+    "<b>Linh:</b> Zaskoczyły mnie imieniny! Koleżanka z pracy przyniosła tort i wszyscy składali jej życzenia, a urodziny miała pół roku wcześniej. Teraz sprawdzam w kalendarzu, kiedy imieniny mają moi znajomi.",
+    "<b>Giorgi:</b> Dla mnie szokiem był obiad o piętnastej. W Polsce obiad to nie lunch w południe, tylko główny, ciepły posiłek po pracy: zupa i drugie danie. A rano ludzie jedzą jeszcze drugie śniadanie — kanapki w pracy około dziesiątej."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ta osoba musiała zmienić dzień zakupów.",
+     "opts": [
+      "Olga",
+      "Diego",
+      "Linh",
+      "Giorgi"
+     ],
+     "a": 0,
+     "why": "Это говорит Olga: «Teraz robię duże zakupy w sobotę»."
+    },
+    {
+     "type": "choice",
+     "q": "Tę osobę zaskoczyło, że ludzie świętują dzień swojego imienia.",
+     "opts": [
+      "Olga",
+      "Diego",
+      "Linh",
+      "Giorgi"
+     ],
+     "a": 2,
+     "why": "Это говорит Linh: «Zaskoczyły mnie imieniny!»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba uważa polską grzeczność za staromodną.",
+     "opts": [
+      "Olga",
+      "Diego",
+      "Linh",
+      "Giorgi"
+     ],
+     "a": 1,
+     "why": "Это говорит Diego: «czuję się jak w XIX wieku»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba opisuje polski rozkład posiłków.",
+     "opts": [
+      "Olga",
+      "Diego",
+      "Linh",
+      "Giorgi"
+     ],
+     "a": 3,
+     "why": "Это говорит Giorgi: «obiad o piętnastej… drugie śniadanie»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba spodziewała się, że w Polsce będzie jak w jej kraju.",
+     "opts": [
+      "Olga",
+      "Diego",
+      "Linh",
+      "Giorgi"
+     ],
+     "a": 0,
+     "why": "Это говорит Olga: «myślałam, że wszystko będzie podobne»."
+    }
+   ]
+  },
+  {
+   "id": "c38",
+   "lvl": "B1",
+   "kind": "Informacja",
+   "title": "Kaucja i segregacja — co trzeba wiedzieć",
+   "src": "Ulotka urzędu miasta",
+   "text": [
+    "Od października 2025 roku w Polsce działa system kaucyjny. Kupując napój w plastikowej butelce do 3 litrów albo w puszce, płacisz dodatkowo <b>50 groszy</b> kaucji. Za szklaną butelkę wielorazową kaucja wynosi <b>1 zł</b>. Pieniądze odzyskasz, gdy oddasz puste opakowanie w sklepie — do automatu albo przy kasie. Paragon nie jest potrzebny.",
+    "Pozostałe śmieci segregujemy do pięciu pojemników. Do <b>niebieskiego</b> wrzucamy papier i karton, do <b>żółtego</b> — metale i tworzywa sztuczne, na przykład opakowania po jogurtach. <b>Zielony</b> pojemnik jest na szkło, a <b>brązowy</b> na odpady biodegradowalne: obierki, resztki warzyw i owoców. Do <b>czarnego</b> trafia wszystko, czego nie da się posegregować.",
+    "Uwaga: za brak segregacji wspólnota mieszkaniowa może zapłacić wyższą opłatę za śmieci. Stare leki oddajemy do apteki, a baterie — do specjalnych pojemników w sklepach."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ile wynosi kaucja za puszkę?",
+     "opts": [
+      "50 groszy",
+      "1 zł",
+      "nie ma kaucji"
+     ],
+     "a": 0,
+     "why": "«w puszce, płacisz dodatkowo 50 groszy»."
+    },
+    {
+     "type": "tf",
+     "q": "Żeby odzyskać kaucję, trzeba pokazać paragon.",
+     "a": false,
+     "why": "«Paragon nie jest potrzebny»."
+    },
+    {
+     "type": "choice",
+     "q": "Gdzie wyrzucić opakowanie po jogurcie?",
+     "opts": [
+      "do niebieskiego",
+      "do żółtego",
+      "do brązowego"
+     ],
+     "a": 1,
+     "why": "żółty — «metale i tworzywa sztuczne, na przykład opakowania po jogurtach»."
+    },
+    {
+     "type": "choice",
+     "q": "Co wrzucamy do brązowego pojemnika?",
+     "opts": [
+      "szkło",
+      "obierki i resztki owoców",
+      "baterie"
+     ],
+     "a": 1,
+     "why": "brązowy — «odpady biodegradowalne»."
+    },
+    {
+     "type": "choice",
+     "q": "Gdzie oddać stare leki?",
+     "opts": [
+      "do czarnego pojemnika",
+      "do apteki",
+      "do sklepu"
+     ],
+     "a": 1,
+     "why": "«Stare leki oddajemy do apteki»."
+    }
+   ]
+  },
+  {
+   "id": "c39",
+   "lvl": "B1",
+   "kind": "Blog",
+   "title": "Mój pierwszy 1 listopada w Polsce",
+   "src": "Blog Białorusinki w Krakowie",
+   "text": [
+    "Kiedy koleżanka z pracy zapytała mnie, czy pojadę z nią „na groby”, nie wiedziałam, o co chodzi. Okazało się, że 1 listopada, we Wszystkich Świętych, prawie cała Polska odwiedza cmentarze. To dzień wolny od pracy, a w przeddzień na drogach są ogromne korki, bo ludzie jadą do rodzinnych miejscowości.",
+    "Pojechałyśmy na cmentarz Rakowicki. Byłam w szoku: tysiące ludzi, wszędzie chryzantemy i znicze — kolorowe lampki ze świeczką w środku. Ludzie sprzątają groby, rozmawiają cicho, czasem spotykają dawno niewidzianych krewnych. Miasto uruchamia specjalne linie autobusowe, które dowożą ludzi pod cmentarze.",
+    "Najpiękniej było po zmroku. Cały cmentarz świecił tysiącami małych płomieni. Pomyślałam o naszych Dziadach — u nas na Białorusi też wspominamy zmarłych jesienią, chociaż inaczej i bardziej w domu. Nawiasem mówiąc, Adam Mickiewicz napisał dramat „Dziady”, inspirowany obrzędami z terenów dzisiejszej Białorusi.",
+    "Następnego dnia są Zaduszki, ale to już zwykły dzień pracy. Ja w tym roku znowu pojadę z koleżanką. I kupię znicz dla mojej babci, chociaż jej grób jest daleko stąd."
+   ],
+   "qs": [
+    {
+     "type": "tf",
+     "q": "Wszystkich Świętych jest w Polsce dniem wolnym.",
+     "a": true,
+     "why": "«To dzień wolny od pracy»."
+    },
+    {
+     "type": "choice",
+     "q": "Czym są znicze?",
+     "opts": [
+      "kwiatami",
+      "lampkami ze świeczką",
+      "zdjęciami"
+     ],
+     "a": 1,
+     "why": "«znicze — kolorowe lampki ze świeczką w środku»."
+    },
+    {
+     "type": "choice",
+     "q": "Jak miasto pomaga ludziom w tym dniu?",
+     "opts": [
+      "zamyka cmentarze wcześniej",
+      "uruchamia specjalne autobusy",
+      "rozdaje kwiaty"
+     ],
+     "a": 1,
+     "why": "«Miasto uruchamia specjalne linie autobusowe»."
+    },
+    {
+     "type": "tf",
+     "q": "Autorka uważa, że na Białorusi zmarłych wspomina się tak samo.",
+     "a": false,
+     "why": "«też wspominamy… chociaż inaczej i bardziej w domu»."
+    },
+    {
+     "type": "tf",
+     "q": "Zaduszki są dniem wolnym od pracy.",
+     "a": false,
+     "why": "«to już zwykły dzień pracy»."
+    }
+   ]
+  },
+  {
+   "id": "c40",
+   "lvl": "B2",
+   "kind": "Luki",
+   "title": "Hejnał, który urywa się w połowie",
+   "src": "Przewodnik po Krakowie",
+   "text": [
+    "<i>Wstaw w luki (1)–(3) brakujące zdania A–D. Jedno zdanie jest dodatkowe.</i>",
+    "Co godzinę z wyższej wieży kościoła Mariackiego na krakowskim Rynku rozbrzmiewa hejnał — krótka melodia grana na trąbce na cztery strony świata. <b>(1)</b> ______ Turyści, którzy słyszą go po raz pierwszy, często myślą, że trębacz się pomylił albo zabrakło mu tchu.",
+    "Legenda tłumaczy to wydarzeniami z XIII wieku. Strażnik na wieży zobaczył zbliżające się do miasta wojska tatarskie i zaczął grać, żeby ostrzec mieszkańców. <b>(2)</b> ______ Mieszkańcy zdążyli jednak zamknąć bramy i obronić miasto. Na pamiątkę tego bohaterstwa hejnał do dziś urywa się w tym samym miejscu.",
+    "Historycy są sceptyczni: najstarsze wzmianki o hejnale pochodzą dopiero z XIV wieku, a historia o strzale pojawiła się prawdopodobnie znacznie później. <b>(3)</b> ______ Hejnał grają strażacy, którzy pełnią dyżury na wieży przez całą dobę, a w samo południe słychać go w całej Polsce dzięki transmisji w Polskim Radiu.",
+    "<b>Zdania:</b> <b>A</b> Tatarska strzała przebiła mu gardło i melodia nagle się urwała. · <b>B</b> Nie zmienia to faktu, że tradycja jest dla krakowian niezwykle ważna. · <b>C</b> Jego najbardziej charakterystyczną cechą jest to, że kończy się nagle, w połowie frazy. · <b>D</b> Trębacz gra zawsze tę samą melodię dwanaście razy."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (1)?",
+     "opts": [
+      "Tatarska strzała przebiła mu gardło i melodia nagle się urwała.",
+      "Nie zmienia to faktu, że tradycja jest dla krakowian niezwykle ważna.",
+      "Jego najbardziej charakterystyczną cechą jest to, że kończy się nagle, w połowie frazy.",
+      "Trębacz gra zawsze tę samą melodię dwanaście razy."
+     ],
+     "a": 2,
+     "why": "Дальше туристы думают, что трубач ошибся, — значит, перед этим сказано, что мелодия обрывается."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (2)?",
+     "opts": [
+      "Tatarska strzała przebiła mu gardło i melodia nagle się urwała.",
+      "Nie zmienia to faktu, że tradycja jest dla krakowian niezwykle ważna.",
+      "Jego najbardziej charakterystyczną cechą jest to, że kończy się nagle, w połowie frazy.",
+      "Trębacz gra zawsze tę samą melodię dwanaście razy."
+     ],
+     "a": 0,
+     "why": "После «zaczął grać» — что случилось: стрела, мелодия оборвалась."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (3)?",
+     "opts": [
+      "Tatarska strzała przebiła mu gardło i melodia nagle się urwała.",
+      "Nie zmienia to faktu, że tradycja jest dla krakowian niezwykle ważna.",
+      "Jego najbardziej charakterystyczną cechą jest to, że kończy się nagle, w połowie frazy.",
+      "Trębacz gra zawsze tę samą melodię dwanaście razy."
+     ],
+     "a": 1,
+     "why": "Историки сомневаются, «но это не меняет того, что традиция важна»."
+    }
+   ]
+  },
+  {
+   "id": "c41",
+   "lvl": "B2",
+   "kind": "Reportaż",
+   "title": "Działka — polski raj za płotem",
+   "src": "Reportaż z tygodnika",
+   "text": [
+    "Sobota, ósma rano. Rodzinny Ogród Działkowy „Malwa” na obrzeżach Łodzi budzi się do życia. Pan Zdzisław, emerytowany tramwajarz, od czterdziestu lat uprawia tu swoje czterysta metrów kwadratowych. — Pomidory, ogórki, truskawki, wszystko swoje — mówi z dumą, pokazując altankę, którą zbudował własnymi rękami.",
+    "Ogródki działkowe powstały w Polsce jeszcze w XIX wieku, ale prawdziwy rozkwit przeżyły w czasach PRL-u. Mieszkańcy ciasnych bloków dostawali kawałek ziemi, na którym mogli uprawiać warzywa i odpocząć od miasta. Dziś w całym kraju jest blisko milion działek, a na wiele z nich czeka się latami.",
+    "Zmienia się jednak to, kto na nich bywa. Coraz częściej działki przejmują trzydziestolatkowie z dziećmi, dla których to tańsza alternatywa domu z ogrodem. Zamiast rzędów kapusty pojawiają się hamaki, trampoliny i grille. — Starsi działkowcy czasem kręcą nosem, że trawnik jest ważniejszy niż marchewka — śmieje się Marta, która przejęła działkę po babci. — Ale w końcu wszyscy spotykamy się przy wspólnym grillu.",
+    "Problemem bywa przyszłość ogrodów. W dużych miastach tereny działkowe są łakomym kąskiem dla deweloperów, a regulamin ogrodów zabrania mieszkania na działce na stałe. Dla pana Zdzisława sprawa jest jednak prosta: — Tu jest moje drugie życie. Stąd nikt mnie nie wyrzuci."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Kiedy ogródki działkowe były najbardziej popularne?",
+     "opts": [
+      "w XIX wieku",
+      "w czasach PRL-u",
+      "dziś"
+     ],
+     "a": 1,
+     "why": "«prawdziwy rozkwit przeżyły w czasach PRL-u»."
+    },
+    {
+     "type": "tf",
+     "q": "Na działkę zawsze można dostać się od razu.",
+     "a": false,
+     "why": "«na wiele z nich czeka się latami»."
+    },
+    {
+     "type": "choice",
+     "q": "Dla młodych rodzin działka to przede wszystkim…",
+     "opts": [
+      "źródło dochodu",
+      "tańszy zamiennik domu z ogrodem",
+      "miejsce do mieszkania"
+     ],
+     "a": 1,
+     "why": "«tańsza alternatywa domu z ogrodem»."
+    },
+    {
+     "type": "choice",
+     "q": "Co oznacza, że starsi działkowcy „kręcą nosem”?",
+     "opts": [
+      "są zadowoleni",
+      "są niezadowoleni",
+      "są zmęczeni"
+     ],
+     "a": 1,
+     "why": "«kręcić nosem» — выражать недовольство, ворчать."
+    },
+    {
+     "type": "tf",
+     "q": "Regulamin pozwala mieszkać na działce przez cały rok.",
+     "a": false,
+     "why": "«regulamin ogrodów zabrania mieszkania na działce na stałe»."
+    }
+   ]
+  },
+  {
+   "id": "c42",
+   "lvl": "B2",
+   "kind": "Artykuł",
+   "title": "Konstytucja 3 maja i majówka",
+   "src": "Artykuł z portalu historycznego",
+   "text": [
+    "3 maja 1791 roku Sejm Rzeczypospolitej uchwalił ustawę zasadniczą, która przeszła do historii jako Konstytucja 3 maja. Była to pierwsza nowoczesna konstytucja w Europie i druga na świecie, po amerykańskiej. Wprowadzała trójpodział władzy, wzmacniała pozycję mieszczan i miała uratować państwo przed upadkiem.",
+    "Niestety, nie zdążyła. Sąsiednie mocarstwa uznały reformy za zagrożenie i kilka lat później Rzeczpospolita zniknęła z mapy Europy na 123 lata. Pamięć o konstytucji stała się jednak symbolem walki o niepodległość, a w czasach PRL-u władze przez długi czas nie pozwalały oficjalnie obchodzić tego święta.",
+    "Dziś 3 maja jest dniem wolnym od pracy, podobnie jak 1 maja — Święto Pracy. Między nimi przypada 2 maja, Dzień Flagi, który wolny nie jest. Wystarczy jednak wziąć jeden dzień urlopu, by zyskać długi weekend nazywany majówką. To nieoficjalne otwarcie sezonu grillowego: miliony Polaków wyjeżdżają wtedy nad jeziora, w góry albo na działki.",
+    "Historycy żartują, że majówka jest dziś najpopularniejszą formą obchodzenia rocznicy konstytucji. Oficjalne uroczystości odbywają się jednak na placu Zamkowym w Warszawie, a na balkonach w całym kraju wiszą biało-czerwone flagi."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Co wyjątkowego było w Konstytucji 3 maja?",
+     "opts": [
+      "była pierwszą na świecie",
+      "była pierwszą nowoczesną w Europie",
+      "obowiązywała 123 lata"
+     ],
+     "a": 1,
+     "why": "«pierwsza nowoczesna konstytucja w Europie i druga na świecie»."
+    },
+    {
+     "type": "tf",
+     "q": "Konstytucja uratowała Rzeczpospolitą przed rozbiorami.",
+     "a": false,
+     "why": "«Niestety, nie zdążyła» — государство исчезло с карты на 123 года."
+    },
+    {
+     "type": "tf",
+     "q": "2 maja jest dniem wolnym od pracy.",
+     "a": false,
+     "why": "«2 maja, Dzień Flagi, który wolny nie jest»."
+    },
+    {
+     "type": "choice",
+     "q": "Czym jest majówka?",
+     "opts": [
+      "oficjalnym świętem",
+      "długim weekendem na początku maja",
+      "paradą wojskową"
+     ],
+     "a": 1,
+     "why": "«długi weekend nazywany majówką»."
+    },
+    {
+     "type": "choice",
+     "q": "Jaki jest stosunek autora do majówki?",
+     "opts": [
+      "krytyczny",
+      "żartobliwy",
+      "obojętny"
+     ],
+     "a": 1,
+     "why": "«Historycy żartują, że majówka jest… najpopularniejszą formą obchodzenia»."
+    }
+   ]
+  },
+  {
+   "id": "c43",
+   "lvl": "B2",
+   "kind": "Nagłówki",
+   "title": "Wesele po polsku",
+   "src": "Poradnik dla gości z zagranicy",
+   "text": [
+    "<i>Dopasuj nagłówki A–E do akapitów 1–4. Jeden nagłówek jest dodatkowy.</i>",
+    "<b>1.</b> Po ślubie w kościele albo w urzędzie stanu cywilnego nowożeńcy przyjeżdżają na salę weselną. W drzwiach czekają na nich rodzice z chlebem i solą. Chleb ma zapewnić, że młodym nigdy nie zabraknie jedzenia, a sól przypomina, że w życiu bywają też trudne chwile. Para wypija kieliszek — w jednym jest wódka, w drugim woda — i rzuca szkło za siebie. Rozbite szkło przynosi szczęście.",
+    "<b>2.</b> Polskie wesele trwa zwykle do białego rana. Kolejne gorące dania podaje się przez całą noc: rosół, schabowy, pieczeń, a o północy — barszcz albo żurek. Kto chce wcześniej wyjść, musi się liczyć z tym, że gospodarze poczują się urażeni. Nie należy też przesadzać z alkoholem na początku, bo noc jest długa.",
+    "<b>3.</b> Około północy zaczynają się oczepiny. Panna młoda zdejmuje welon i rzuca go niezamężnym dziewczynom, a pan młody rzuca muszkę kawalerom. Osoby, które je złapią, mają wziąć ślub jako następne. Towarzyszą temu konkursy, przyśpiewki i dużo śmiechu.",
+    "<b>4.</b> Następnego dnia wiele rodzin organizuje poprawiny — spokojniejsze spotkanie dla najbliższych, na którym je się to, co zostało z wesela. To dobra okazja, żeby porozmawiać, bo w nocy przy muzyce było to prawie niemożliwe.",
+    "<b>Nagłówki:</b> <b>A</b> Zabawa do białego rana · <b>B</b> Powitanie nowożeńców · <b>C</b> Drugi dzień zabawy · <b>D</b> Prezenty dla gości · <b>E</b> Północna tradycja"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Akapit 1 — który nagłówek pasuje?",
+     "opts": [
+      "Zabawa do białego rana",
+      "Powitanie nowożeńców",
+      "Drugi dzień zabawy",
+      "Prezenty dla gości",
+      "Północna tradycja"
+     ],
+     "a": 1,
+     "why": "Главная мысль абзаца 1 — «Powitanie nowożeńców»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 2 — który nagłówek pasuje?",
+     "opts": [
+      "Zabawa do białego rana",
+      "Powitanie nowożeńców",
+      "Drugi dzień zabawy",
+      "Prezenty dla gości",
+      "Północna tradycja"
+     ],
+     "a": 0,
+     "why": "Главная мысль абзаца 2 — «Zabawa do białego rana»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 3 — który nagłówek pasuje?",
+     "opts": [
+      "Zabawa do białego rana",
+      "Powitanie nowożeńców",
+      "Drugi dzień zabawy",
+      "Prezenty dla gości",
+      "Północna tradycja"
+     ],
+     "a": 4,
+     "why": "Главная мысль абзаца 3 — «Północna tradycja»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 4 — który nagłówek pasuje?",
+     "opts": [
+      "Zabawa do białego rana",
+      "Powitanie nowożeńców",
+      "Drugi dzień zabawy",
+      "Prezenty dla gości",
+      "Północna tradycja"
+     ],
+     "a": 2,
+     "why": "Главная мысль абзаца 4 — «Drugi dzień zabawy»."
+    }
+   ]
+  },
+  {
+   "id": "c44",
+   "lvl": "B1",
+   "kind": "Artykuł",
+   "title": "Studniówka — sto dni do matury",
+   "src": "Artykuł z portalu edukacyjnego",
+   "text": [
+    "Mniej więcej sto dni przed maturą uczniowie ostatnich klas liceów i techników bawią się na studniówce. To pierwszy w ich życiu prawdziwy bal: dziewczyny w długich sukniach, chłopcy w garniturach, a w roli gości — nauczyciele i rodzice.",
+    "Bal tradycyjnie zaczyna się od poloneza. Ten dostojny, powolny taniec uczniowie ćwiczą przez kilka tygodni na lekcjach wychowania fizycznego. Najczęściej tańczy się do „Pożegnania Ojczyzny” Ogińskiego albo do poloneza z filmu „Pan Tadeusz”. Na studniówce panuje też ciekawy przesąd: dziewczyny zakładają czerwoną bieliznę, która ma przynieść szczęście na egzaminie.",
+    "Po polonezie zaczyna się zwykła zabawa z DJ-em, która trwa do rana. Dla wielu uczniów to ostatnia okazja, żeby spotkać się całą klasą przed stresującymi tygodniami nauki.",
+    "Matura odbywa się w maju i jest potrzebna, żeby dostać się na studia. Wszyscy zdają język polski, matematykę i język obcy, a do tego wybrane przedmioty rozszerzone."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Kiedy odbywa się studniówka?",
+     "opts": [
+      "sto dni po maturze",
+      "około stu dni przed maturą",
+      "w maju"
+     ],
+     "a": 1,
+     "why": "«Mniej więcej sto dni przed maturą»."
+    },
+    {
+     "type": "choice",
+     "q": "Jakim tańcem zaczyna się bal?",
+     "opts": [
+      "walcem",
+      "polonezem",
+      "tangiem"
+     ],
+     "a": 1,
+     "why": "«Bal tradycyjnie zaczyna się od poloneza»."
+    },
+    {
+     "type": "tf",
+     "q": "Uczniowie uczą się poloneza na lekcjach WF-u.",
+     "a": true,
+     "why": "«ćwiczą… na lekcjach wychowania fizycznego» — WF."
+    },
+    {
+     "type": "choice",
+     "q": "Co ma przynieść szczęście na maturze?",
+     "opts": [
+      "czerwona bielizna",
+      "nowy garnitur",
+      "taniec z nauczycielem"
+     ],
+     "a": 0,
+     "why": "«czerwoną bieliznę, która ma przynieść szczęście»."
+    },
+    {
+     "type": "tf",
+     "q": "Matematykę zdają tylko chętni.",
+     "a": false,
+     "why": "«Wszyscy zdają język polski, matematykę i język obcy»."
+    }
+   ]
+  },
+  {
+   "id": "c45",
+   "lvl": "B2",
+   "kind": "Felieton",
+   "title": "Jakoś to będzie",
+   "src": "Felieton z tygodnika",
+   "text": [
+    "Każdy naród ma swoje ulubione powiedzenie. Amerykanie mówią „keep smiling”, Anglicy — „keep calm”. Polacy mają „jakoś to będzie”. Słyszę to zdanie, kiedy remont mieszkania przeciąga się o trzy miesiące, kiedy pociąg stoi w polu i kiedy do egzaminu zostały dwa dni, a podręcznik jest wciąż w folii.",
+    "Cudzoziemcy często myślą, że to wyraz lekkomyślności. Moim zdaniem to raczej filozofia przetrwania. Naród, który przez wieki musiał radzić sobie bez własnego państwa, w PRL-u bez papieru toaletowego, a w latach dziewięćdziesiątych bez pewnej pracy, nauczył się improwizować. Stąd drugie narodowe hasło: „Polak potrafi”.",
+    "Oczywiście mamy też swój ulubiony sport narodowy, czyli narzekanie. Na pytanie „Co słychać?” Polak rzadko odpowie „świetnie”. Raczej powie „stara bieda” albo „jakoś leci”. Narzekamy na pogodę, polityków, ceny i sąsiadów, ale — co ciekawe — w badaniach coraz częściej deklarujemy, że jesteśmy zadowoleni z życia.",
+    "Może więc narzekanie to po prostu nasz sposób na rozmowę? Kiedy dwoje nieznajomych na przystanku wspólnie ponarzeka na spóźniony autobus, między nimi rodzi się coś w rodzaju przyjaźni. A autobus? Jakoś przyjedzie."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Jak autor rozumie powiedzenie „jakoś to będzie”?",
+     "opts": [
+      "jako lenistwo",
+      "jako filozofię przetrwania",
+      "jako żart"
+     ],
+     "a": 1,
+     "why": "«Moim zdaniem to raczej filozofia przetrwania»."
+    },
+    {
+     "type": "tf",
+     "q": "Według autora Polacy nauczyli się improwizować z powodu trudnej historii.",
+     "a": true,
+     "why": "«Naród, który przez wieki musiał radzić sobie… nauczył się improwizować»."
+    },
+    {
+     "type": "choice",
+     "q": "Co Polak najczęściej odpowiada na pytanie „Co słychać?”",
+     "opts": [
+      "„świetnie”",
+      "„jakoś leci”",
+      "„nie wiem”"
+     ],
+     "a": 1,
+     "why": "«Raczej powie „stara bieda” albo „jakoś leci”»."
+    },
+    {
+     "type": "tf",
+     "q": "Badania pokazują, że Polacy są coraz mniej zadowoleni z życia.",
+     "a": false,
+     "why": "«coraz częściej deklarujemy, że jesteśmy zadowoleni»."
+    },
+    {
+     "type": "choice",
+     "q": "Jaką funkcję ma według autora narzekanie?",
+     "opts": [
+      "pomaga nawiązać kontakt",
+      "psuje relacje",
+      "jest oznaką choroby"
+     ],
+     "a": 0,
+     "why": "«między nimi rodzi się coś w rodzaju przyjaźni»."
+    }
+   ]
+  },
+  {
+   "id": "c46",
+   "lvl": "B2",
+   "kind": "Artykuł popularnonaukowy",
+   "title": "Maria Skłodowska-Curie: dwa Noble i jedna ojczyzna",
+   "src": "Artykuł z magazynu popularnonaukowego",
+   "text": [
+    "Maria Skłodowska urodziła się w 1867 roku w Warszawie, która była wtedy pod zaborem rosyjskim. Kobiety nie mogły studiować na polskich uczelniach, dlatego Maria uczyła się na tajnym Uniwersytecie Latającym, a potem pracowała jako guwernantka, żeby opłacić studia starszej siostry w Paryżu. Sama wyjechała do Francji dopiero jako dwudziestoczterolatka.",
+    "Na Sorbonie poznała fizyka Pierre’a Curie. Razem badali zjawisko, które Maria nazwała promieniotwórczością. W 1898 roku odkryli dwa nowe pierwiastki. Pierwszy z nich Maria nazwała polonem — na cześć Polski, której wtedy nie było na mapie.",
+    "W 1903 roku małżonkowie otrzymali Nagrodę Nobla z fizyki. Po tragicznej śmierci męża Maria kontynuowała badania i w 1911 roku zdobyła drugiego Nobla, tym razem z chemii. Do dziś jest jedyną kobietą z dwiema Nagrodami Nobla i jedyną osobą nagrodzoną w dwóch różnych dziedzinach nauk ścisłych.",
+    "Mimo życia we Francji zawsze podkreślała swoje polskie pochodzenie. Pomogła założyć Instytut Radowy w Warszawie, a jej siostra Bronisława została jego pierwszą dyrektorką. Maria zmarła w 1934 roku na chorobę spowodowaną wieloletnią pracą z substancjami radioaktywnymi."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Dlaczego Maria nie studiowała w Warszawie?",
+     "opts": [
+      "nie miała pieniędzy",
+      "kobiety nie mogły studiować na uczelniach",
+      "wolała Paryż"
+     ],
+     "a": 1,
+     "why": "«Kobiety nie mogły studiować na polskich uczelniach»."
+    },
+    {
+     "type": "tf",
+     "q": "Maria wyjechała do Paryża razem z siostrą.",
+     "a": false,
+     "why": "Сначала она оплачивала учёбу сестры, «sama wyjechała… dopiero jako dwudziestoczterolatka»."
+    },
+    {
+     "type": "choice",
+     "q": "Skąd pochodzi nazwa „polon”?",
+     "opts": [
+      "od nazwiska męża",
+      "od nazwy Polski",
+      "od miasta Paryż"
+     ],
+     "a": 1,
+     "why": "«nazwała polonem — na cześć Polski»."
+    },
+    {
+     "type": "choice",
+     "q": "Za co Maria dostała drugą Nagrodę Nobla?",
+     "opts": [
+      "za fizykę",
+      "za chemię",
+      "za medycynę"
+     ],
+     "a": 1,
+     "why": "«w 1911 roku zdobyła drugiego Nobla, tym razem z chemii»."
+    },
+    {
+     "type": "tf",
+     "q": "Maria pomogła stworzyć instytut naukowy w Warszawie.",
+     "a": true,
+     "why": "«Pomogła założyć Instytut Radowy w Warszawie»."
+    }
+   ]
+  },
+  {
+   "id": "c47",
+   "lvl": "B1",
+   "kind": "Artykuł",
+   "title": "Puszcza Białowieska — las bez granic",
+   "src": "Artykuł z magazynu podróżniczego",
+   "text": [
+    "Puszcza Białowieska to jeden z ostatnich w Europie lasów, które wyglądają prawie tak jak tysiące lat temu. Leży na granicy Polski i Białorusi, a obie części są wpisane na listę światowego dziedzictwa UNESCO. Po polskiej stronie najcenniejszy fragment chroni Białowieski Park Narodowy, jeden z najstarszych parków narodowych w Europie.",
+    "Symbolem puszczy jest żubr — największe zwierzę lądowe Europy. Na początku XX wieku żubry na wolności całkowicie wyginęły. Uratowano je dzięki kilkunastu zwierzętom z ogrodów zoologicznych. Dziś w puszczy po obu stronach granicy żyje ich ponad tysiąc, a żubr jest bohaterem logo, piw i pamiątek.",
+    "Do najstarszej części parku, tak zwanego obszaru ochrony ścisłej, można wejść tylko z licencjonowanym przewodnikiem. Wycieczka trwa około trzech godzin. Przewodnicy opowiadają o drzewach, które mają kilkaset lat, i o tym, dlaczego martwych drzew się tu nie usuwa — są domem dla tysięcy gatunków grzybów i owadów.",
+    "Najlepiej przyjechać wiosną albo jesienią. Latem jest dużo komarów, a zimą — choć żubry łatwiej zobaczyć przy paśnikach — trzeba się ciepło ubrać. W samej wsi Białowieża są pensjonaty, restauracje z kuchnią regionalną i rezerwat pokazowy, gdzie żubry można obejrzeć z bliska."
+   ],
+   "qs": [
+    {
+     "type": "tf",
+     "q": "Puszcza Białowieska leży tylko w Polsce.",
+     "a": false,
+     "why": "«Leży na granicy Polski i Białorusi»."
+    },
+    {
+     "type": "choice",
+     "q": "Jak uratowano żubry?",
+     "opts": [
+      "przywieziono je z Ameryki",
+      "dzięki zwierzętom z zoo",
+      "zakazano polowań w XIX wieku"
+     ],
+     "a": 1,
+     "why": "«Uratowano je dzięki kilkunastu zwierzętom z ogrodów zoologicznych»."
+    },
+    {
+     "type": "choice",
+     "q": "Jak można zwiedzić obszar ochrony ścisłej?",
+     "opts": [
+      "samemu",
+      "tylko z przewodnikiem",
+      "tylko rowerem"
+     ],
+     "a": 1,
+     "why": "«tylko z licencjonowanym przewodnikiem»."
+    },
+    {
+     "type": "tf",
+     "q": "Martwe drzewa usuwa się z parku, bo są niebezpieczne.",
+     "a": false,
+     "why": "«martwych drzew się tu nie usuwa»."
+    },
+    {
+     "type": "choice",
+     "q": "Dlaczego autor nie poleca lata?",
+     "opts": [
+      "jest za gorąco",
+      "jest dużo komarów",
+      "park jest zamknięty"
+     ],
+     "a": 1,
+     "why": "«Latem jest dużo komarów»."
+    }
+   ]
+  },
+  {
+   "id": "c48",
+   "lvl": "A2",
+   "kind": "Zaproszenie",
+   "title": "Dzień Babci i Dziadka w przedszkolu",
+   "src": "Zaproszenie od przedszkola",
+   "text": [
+    "<b>Kochane Babcie i Kochani Dziadkowie!</b>",
+    "21 stycznia obchodzimy Dzień Babci, a 22 stycznia — Dzień Dziadka. Z tej okazji dzieci z grupy „Biedronki” zapraszają na uroczystość w czwartek 22 stycznia o godzinie 10:00 w sali gimnastycznej.",
+    "W programie: wiersze i piosenki, krótkie przedstawienie „Rzepka” według Juliana Tuwima oraz prezenty, które dzieci przygotowały same. Po występie zapraszamy na herbatę i ciasto.",
+    "Prosimy o potwierdzenie obecności u pani Moniki do poniedziałku. Rodziców prosimy, żeby tego dnia dzieci przyszły w strojach galowych."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Kiedy jest Dzień Dziadka?",
+     "opts": [
+      "21 stycznia",
+      "22 stycznia",
+      "22 lutego"
+     ],
+     "a": 1,
+     "why": "«22 stycznia — Dzień Dziadka»."
+    },
+    {
+     "type": "choice",
+     "q": "Kto przygotował prezenty?",
+     "opts": [
+      "rodzice",
+      "dzieci",
+      "nauczycielki"
+     ],
+     "a": 1,
+     "why": "«prezenty, które dzieci przygotowały same»."
+    },
+    {
+     "type": "tf",
+     "q": "Po występie będzie poczęstunek.",
+     "a": true,
+     "why": "«zapraszamy na herbatę i ciasto»."
+    },
+    {
+     "type": "choice",
+     "q": "Jak dzieci mają być ubrane?",
+     "opts": [
+      "w stroje sportowe",
+      "w stroje galowe",
+      "w przebrania"
+     ],
+     "a": 1,
+     "why": "«w strojach galowych» — нарядная одежда (белый верх, тёмный низ)."
+    }
+   ]
+  },
+  {
+   "id": "c49",
+   "lvl": "B2",
+   "kind": "Kto to mówi?",
+   "title": "Niedziele niehandlowe — dobrze czy źle?",
+   "src": "Sonda uliczna w gazecie lokalnej",
+   "text": [
+    "<i>Przeczytaj wypowiedzi. Do każdego zdania dopasuj osobę.</i>",
+    "<b>Pani Krystyna, kasjerka:</b> Dla mnie to błogosławieństwo. Przez piętnaście lat pracowałam w co drugą niedzielę i nie miałam kiedy spotkać się z wnukami. Teraz niedziela jest dla rodziny i nikt mi nie powie, że muszę przyjść do pracy.",
+    "<b>Pan Robert, przedsiębiorca:</b> To absurd. Państwo nie powinno decydować, kiedy wolno robić zakupy. Ludzie i tak kupują, tylko w sobotę jest tłok, a w niedzielę wszyscy siedzą w małych sklepach na stacjach benzynowych. Straciliśmy klientów i musiałem zwolnić dwie osoby.",
+    "<b>Kasia, studentka:</b> Na początku denerwowało mnie to strasznie, bo w tygodniu nie mam czasu na zakupy. Ale przyzwyczaiłam się. Planuję lepiej i mniej wyrzucam jedzenia. Szkoda tylko, że ludzie zamiast w sklepach siedzą teraz w galeriach… a nie, galerie też są zamknięte!",
+    "<b>Ksiądz Paweł, proboszcz:</b> Uważam, że to dobra zmiana, choć nie tylko z powodów religijnych. Człowiek potrzebuje jednego dnia, kiedy nie musi niczego kupować ani sprzedawać. W parafii widzę, że rodziny częściej chodzą razem na spacery."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ta osoba straciła na nowych przepisach finansowo.",
+     "opts": [
+      "Pani Krystyna, kasjerka",
+      "Pan Robert, przedsiębiorca",
+      "Kasia, studentka",
+      "Ksiądz Paweł, proboszcz"
+     ],
+     "a": 1,
+     "why": "Это говорит Pan Robert, przedsiębiorca: «Straciliśmy klientów i musiałem zwolnić dwie osoby»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba zmieniła zdanie z czasem.",
+     "opts": [
+      "Pani Krystyna, kasjerka",
+      "Pan Robert, przedsiębiorca",
+      "Kasia, studentka",
+      "Ksiądz Paweł, proboszcz"
+     ],
+     "a": 2,
+     "why": "Это говорит Kasia, studentka: «Na początku denerwowało mnie… Ale przyzwyczaiłam się»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba podkreśla, że nie chodzi jej tylko o religię.",
+     "opts": [
+      "Pani Krystyna, kasjerka",
+      "Pan Robert, przedsiębiorca",
+      "Kasia, studentka",
+      "Ksiądz Paweł, proboszcz"
+     ],
+     "a": 3,
+     "why": "Это говорит Ksiądz Paweł, proboszcz: «nie tylko z powodów religijnych»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba odzyskała czas na życie rodzinne.",
+     "opts": [
+      "Pani Krystyna, kasjerka",
+      "Pan Robert, przedsiębiorca",
+      "Kasia, studentka",
+      "Ksiądz Paweł, proboszcz"
+     ],
+     "a": 0,
+     "why": "Это говорит Pani Krystyna, kasjerka: «Teraz niedziela jest dla rodziny»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba uważa, że państwo nie powinno się wtrącać.",
+     "opts": [
+      "Pani Krystyna, kasjerka",
+      "Pan Robert, przedsiębiorca",
+      "Kasia, studentka",
+      "Ksiądz Paweł, proboszcz"
+     ],
+     "a": 1,
+     "why": "Это говорит Pan Robert, przedsiębiorca: «Państwo nie powinno decydować»."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba zauważyła pozytywny wpływ na swoje nawyki.",
+     "opts": [
+      "Pani Krystyna, kasjerka",
+      "Pan Robert, przedsiębiorca",
+      "Kasia, studentka",
+      "Ksiądz Paweł, proboszcz"
+     ],
+     "a": 2,
+     "why": "Это говорит Kasia, studentka: «Planuję lepiej i mniej wyrzucam jedzenia»."
+    }
+   ]
+  },
+  {
+   "id": "c50",
+   "lvl": "B1",
+   "kind": "Informacja",
+   "title": "PESEL i meldunek dla cudzoziemca",
+   "src": "Strona internetowa urzędu dzielnicy",
+   "text": [
+    "<b>Zameldowanie.</b> Jeśli mieszkasz w Polsce dłużej niż 30 dni, powinieneś zameldować się w urzędzie miasta lub gminy. Potrzebujesz paszportu albo karty pobytu oraz umowy najmu. Właściciel mieszkania musi potwierdzić, że mieszkasz pod tym adresem. Zameldowanie jest bezpłatne, a zaświadczenie dostaniesz od ręki.",
+    "<b>Numer PESEL.</b> Przy zameldowaniu urząd automatycznie nada ci numer PESEL. Jeśli nie meldujesz się, możesz złożyć osobny wniosek, gdy PESEL jest ci potrzebny — na przykład do umowy o pracę, w banku albo u lekarza. PESEL ma 11 cyfr; pierwsze sześć to data urodzenia.",
+    "<b>Do czego się przyda?</b> Z numerem PESEL założysz Profil Zaufany, czyli bezpłatny podpis elektroniczny. Dzięki niemu wiele spraw załatwisz przez internet, bez stania w kolejce: zobaczysz swoje e-recepty, wyniki badań i historię wizyt w Internetowym Koncie Pacjenta.",
+    "<b>Godziny pracy urzędu:</b> poniedziałek 8:00–18:00, wtorek–piątek 8:00–16:00. Na wizytę warto umówić się przez internet."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Kiedy trzeba się zameldować?",
+     "opts": [
+      "po 3 dniach",
+      "po 30 dniach pobytu",
+      "po roku"
+     ],
+     "a": 1,
+     "why": "«Jeśli mieszkasz w Polsce dłużej niż 30 dni»."
+    },
+    {
+     "type": "tf",
+     "q": "Za zameldowanie trzeba zapłacić.",
+     "a": false,
+     "why": "«Zameldowanie jest bezpłatne»."
+    },
+    {
+     "type": "choice",
+     "q": "Co oznacza pierwszych sześć cyfr PESEL-u?",
+     "opts": [
+      "numer urzędu",
+      "datę urodzenia",
+      "kod pocztowy"
+     ],
+     "a": 1,
+     "why": "«pierwsze sześć to data urodzenia»."
+    },
+    {
+     "type": "choice",
+     "q": "Do czego służy Profil Zaufany?",
+     "opts": [
+      "do płacenia podatków gotówką",
+      "do załatwiania spraw przez internet",
+      "do rezerwacji biletów"
+     ],
+     "a": 1,
+     "why": "«wiele spraw załatwisz przez internet»."
+    },
+    {
+     "type": "choice",
+     "q": "W który dzień urząd jest otwarty najdłużej?",
+     "opts": [
+      "w poniedziałek",
+      "w piątek",
+      "w sobotę"
+     ],
+     "a": 0,
+     "why": "«poniedziałek 8:00–18:00»."
+    }
+   ]
   }
  ]
 }

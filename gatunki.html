@@ -42,6 +42,7 @@ details.smp pre{white-space:pre-wrap;margin:0 0 12px;font:500 15px/1.6 Lora;colo
 .cmp2{display:flex;flex-direction:column;gap:6px;font:500 14px/1.5 Lora;color:#fff3d6}
 .cmp2 small{display:block;font:600 11.5px Lora;color:#a99cc9;text-transform:uppercase;letter-spacing:.04em}
 .cmp2 .none{color:#ff8f86}
+.nvb{align-self:flex-start;margin-top:-4px;padding:6px 14px;border:0;border-radius:99px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f88;font:600 13.5px Lora;color:#F3D28B;cursor:pointer}
 .ghostb{display:block;width:100%;padding:11px;border:0;border-radius:99px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f;font:700 15px Lora;color:var(--gold);cursor:pointer}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -62,7 +63,7 @@ details.smp pre{white-space:pre-wrap;margin:0 0 12px;font:500 15px/1.6 Lora;colo
     <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку жанров"></button><div class="count" id="cnt"></div></div>
     <div class="card" id="cd" hidden>
       <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
-      <div class="task" id="tk"></div>
+      <div class="task" id="tk"></div><button class="nvb" id="nv" hidden></button>
       <div class="sub">Структура</div><ol class="parts" id="pa"></ol>
       <div class="sub">Фразы <span style="font:500 13px Lora;color:#cfc4ea">— нажмите, чтобы вставить</span></div><div class="phr" id="ph"></div>
       <details class="smp"><summary>Образец текста</summary><pre id="sm"></pre></details>
@@ -88,19 +89,21 @@ const drafts=()=>Store.setting('drafts')||{};
 const words=t=>(t.trim().match(/[\p{L}\-]+/gu)||[]).length;
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','bk','ks','ck'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('sc').hidden=true;$('scr').scrollTop=0}
 function list(){mode(false);const dr=drafts(),dn=Store.setting('writeDone')||[];
- const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.genres.filter(g=>g.tr===TR).concat(D.genres.filter(g=>!g.tr)).map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.tr?'✦ ':''}${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':dr[g.id]?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
+ const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.genres.filter(g=>g.tr&&g.tr===TR).concat(D.genres.filter(g=>!g.tr)).map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.tr?'✦ ':''}${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':Object.keys(dr).some(k=>(k===g.id||k.startsWith(g.id+'#'))&&dr[k])?' · черновик':''}${g.more?' · '+(g.more.length+1)+' задания':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
   '<a class="li" href="pismo.html"><img src="img/t-quill.webp" alt=""><div class="m"><b>Задание с разбором</b><small>Письмо подруге: проверка окончаний и пунктов задания</small></div><span class="ar">›</span></a>';
  $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
-function open(id){G=D.genres.find(g=>g.id===id);mode(true);
+function open(id){const B=D.genres.find(g=>g.id===id),V=[{task:B.task,sample:B.sample}].concat(B.more||[]),gv=Store.setting('gv')||{};let vi=gv[id]||0;if(vi>=V.length)vi=0;
+ G=Object.assign({},B,V[vi],{key:vi?id+'#'+vi:id});mode(true);
+ $('nv').hidden=V.length<2;$('nv').textContent='↻ Другое задание ('+(vi+1)+' из '+V.length+')';$('nv').onclick=()=>{gv[id]=(vi+1)%V.length;Store.setting('gv',gv);open(id)};
  $('cnt').textContent=G.name;$('ey').textContent=G.lvl+' · '+G.ru;$('ti').textContent=G.name;$('tk').textContent=G.task;
  $('pa').innerHTML=G.parts.map(p=>`<li>${p}</li>`).join('');$('sm').textContent=G.sample;
  $('ph').innerHTML=G.phrases.map(p=>`<button>${p}</button>`).join('');
  $('ph').querySelectorAll('button').forEach(b=>b.onclick=()=>ins((($('tx').value&&!/\s$/.test($('tx').value))?' ':'')+b.textContent));
- $('tx').value=drafts()[G.id]||'';upd()}
+ $('tx').value=drafts()[G.key]||'';upd()}
 $('tx').addEventListener('change',upd);
 function ins(s){const t=$('tx'),a=t.selectionStart??t.value.length,b=t.selectionEnd??a;t.value=t.value.slice(0,a)+s+t.value.slice(b);t.setSelectionRange(a+s.length,a+s.length);upd()}
 function upd(){const w=words($('tx').value);const [lo,hi]=G.len;$('wc').textContent=w+' / '+lo+'–'+hi+' слов';$('wc').className=w>=lo&&w<=hi?'ok':w>hi?'no':'';
- const dr=drafts();dr[G.id]=$('tx').value;Store.setting('drafts',dr)}
+ const dr=drafts();dr[G.key]=$('tx').value;Store.setting('drafts',dr)}
 $('tx').oninput=upd;
 $('ks').innerHTML='ąćęłńóśźż'.split('').map(k=>`<button class="key">${k}</button>`).join('');
 $('ks').querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();ins(b.textContent);$('tx').focus()});

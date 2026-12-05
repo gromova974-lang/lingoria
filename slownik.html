@@ -65,7 +65,7 @@ let D=null,TAB='mine',deck=[],LV='';
 $('lvf').querySelectorAll('button').forEach(b=>b.onclick=()=>{LV=b.dataset.l;$('lvf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
 // темы выбранного направления — первыми, чужого направления — скрыты
 const TR=(Store.profile()||{}).track||'none';
-const TOPS=()=>D.topics.filter(t=>t.track===TR).concat(D.topics.filter(t=>!t.track));
+const TOPS=()=>D.topics.filter(t=>t.track&&t.track===TR).concat(D.topics.filter(t=>!t.track));
 const all=()=>TOPS().flatMap(t=>t.words.map(([pl,ru,lv])=>({pl,ru,lv,top:t.name})));
 function tabs(){const n=Store.words().length;
  $('tb').innerHTML=`<button data-t="mine" class="${TAB==='mine'?'on':''}">Мои слова · ${n}</button>`+TOPS().map(t=>`<button data-t="${t.id}" class="${TAB===t.id?'on':''}">${t.track?'✦ ':''}${t.name}</button>`).join('');

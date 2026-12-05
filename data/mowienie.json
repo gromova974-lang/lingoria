@@ -434,6 +434,239 @@
     "Model biznesowy opiera się na miesięcznym abonamencie.",
     "W ciągu roku planujemy…"
    ]
+  },
+  {
+   "id": "r1",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Święta w Polsce i na Białorusi",
+   "plan": [
+    "Jakie święta są najważniejsze w twojej rodzinie?",
+    "Jak obchodzi się Boże Narodzenie w Polsce?",
+    "Co jest podobne, a co inne niż na Białorusi?",
+    "Która polska tradycja podoba ci się najbardziej i dlaczego?"
+   ],
+   "phrases": [
+    "W mojej rodzinie najważniejsze są…",
+    "W Polsce w Wigilię…",
+    "Podobnie jak u nas…",
+    "W przeciwieństwie do Białorusi…",
+    "Najbardziej podoba mi się zwyczaj…"
+   ]
+  },
+  {
+   "id": "r2",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Co mnie zaskoczyło w Polsce",
+   "plan": [
+    "Od kiedy znasz Polskę albo w niej mieszkasz?",
+    "Co cię najbardziej zaskoczyło na początku?",
+    "Do czego musiałaś / musiałeś się przyzwyczaić?",
+    "Co lubisz w Polsce najbardziej?"
+   ],
+   "phrases": [
+    "Na początku zdziwiło mnie, że…",
+    "Nie mogłam / nie mogłem się przyzwyczaić do…",
+    "Na przykład niedziele niehandlowe…",
+    "Teraz już wiem, że…",
+    "Najbardziej lubię…"
+   ]
+  },
+  {
+   "id": "r3",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Polska kuchnia",
+   "plan": [
+    "Jakie polskie dania znasz?",
+    "Które lubisz, a których nie i dlaczego?",
+    "Jakie dania je się w Polsce na święta?",
+    "Jakie danie z Białorusi poleciłabyś / poleciłbyś Polakom?"
+   ],
+   "phrases": [
+    "Najbardziej smakuje mi…",
+    "Nie przepadam za…",
+    "Na Wigilię je się…",
+    "W tłusty czwartek…",
+    "Poleciłabym / poleciłbym…"
+   ]
+  },
+  {
+   "id": "r4",
+   "kind": "monolog",
+   "lvl": "B2",
+   "title": "Polka albo Polak, których podziwiam",
+   "plan": [
+    "Kim była ta osoba i czym się zajmowała?",
+    "Co osiągnęła?",
+    "Dlaczego ją podziwiasz?",
+    "Czego możemy się od niej nauczyć dzisiaj?"
+   ],
+   "phrases": [
+    "Chciałabym / chciałbym opowiedzieć o…",
+    "Urodziła się / urodził się w…",
+    "Jej / jego największym osiągnięciem było…",
+    "Podziwiam ją / go za to, że…",
+    "Myślę, że dziś możemy się od niej / niego nauczyć…"
+   ]
+  },
+  {
+   "id": "r5",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Imieniny koleżanki z pracy",
+   "role": "Koleżanka z pracy ma dziś imieniny i przyniosła do biura tort.",
+   "plan": [
+    "Złóż jej życzenia imieninowe.",
+    "Zapytaj, jak będzie świętować.",
+    "Podziękuj za tort i pochwal go.",
+    "Zaproponuj wspólne wyjście po pracy."
+   ],
+   "phrases": [
+    "Wszystkiego najlepszego z okazji imienin!",
+    "Dużo zdrowia, szczęścia i…",
+    "Jak będziesz świętować?",
+    "Tort jest pyszny, sama piekłaś?",
+    "Może pójdziemy po pracy na kawę?"
+   ]
+  },
+  {
+   "id": "r6",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "W urzędzie: zameldowanie",
+   "role": "Jesteś w urzędzie dzielnicy. Chcesz się zameldować i dostać numer PESEL.",
+   "plan": [
+    "Przywitaj się i powiedz, w jakiej sprawie przychodzisz.",
+    "Zapytaj, jakie dokumenty są potrzebne.",
+    "Wyjaśnij, że właściciela mieszkania nie ma, ale masz jego potwierdzenie.",
+    "Zapytaj, kiedy dostaniesz zaświadczenie i PESEL."
+   ],
+   "phrases": [
+    "Dzień dobry, przyszłam / przyszedłem w sprawie zameldowania.",
+    "Jakie dokumenty są potrzebne?",
+    "Mam umowę najmu i paszport.",
+    "Właściciel nie mógł przyjść, ale…",
+    "Kiedy dostanę zaświadczenie?"
+   ]
+  },
+  {
+   "id": "r7",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Paczka nie dotarła do Paczkomatu",
+   "role": "Dzwonisz na infolinię firmy kurierskiej. Twoja paczka miała być w Paczkomacie trzy dni temu.",
+   "plan": [
+    "Przedstaw się i podaj numer przesyłki.",
+    "Opisz problem.",
+    "Zapytaj, co się stało z paczką.",
+    "Poproś o konkretne rozwiązanie i termin."
+   ],
+   "phrases": [
+    "Dzień dobry, dzwonię w sprawie przesyłki numer…",
+    "Paczka miała być w Paczkomacie przy ulicy…",
+    "W aplikacji nadal widzę status…",
+    "Czy mogą Państwo sprawdzić, gdzie jest?",
+    "Kiedy mogę się jej spodziewać?"
+   ]
+  },
+  {
+   "id": "r8",
+   "kind": "sytuacja",
+   "lvl": "B2",
+   "title": "Zaproszenie na Wigilię",
+   "role": "Polska koleżanka zaprasza cię na Wigilię do swojej rodziny. Pierwszy raz będziesz na polskiej Wigilii.",
+   "plan": [
+    "Podziękuj za zaproszenie i przyjmij je.",
+    "Zapytaj o zwyczaje, żeby nie popełnić gafy.",
+    "Zapytaj, co możesz przynieść.",
+    "Zaproponuj, że przygotujesz coś z białoruskiej kuchni."
+   ],
+   "phrases": [
+    "Bardzo dziękuję, to dla mnie zaszczyt!",
+    "Nie chciałabym / nie chciałbym popełnić gafy…",
+    "Jak wygląda dzielenie się opłatkiem?",
+    "Co mogę przynieść?",
+    "A może przygotuję coś białoruskiego?"
+   ]
+  },
+  {
+   "id": "r9",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "W cukierni w tłusty czwartek",
+   "role": "Jest tłusty czwartek. Stoisz w kolejce w cukierni i chcesz kupić pączki dla całego biura.",
+   "plan": [
+    "Przywitaj się i zapytaj, jakie są pączki.",
+    "Zamów odpowiednią liczbę pączków.",
+    "Zapytaj o pudełko.",
+    "Zapytaj, czy można zapłacić kartą albo BLIK-iem."
+   ],
+   "phrases": [
+    "Dzień dobry, jakie mają Państwo pączki?",
+    "Poproszę dwanaście pączków z różą.",
+    "Czy mogę prosić o pudełko?",
+    "Mogę zapłacić BLIK-iem?",
+    "Dziękuję, smacznego czwartku!"
+   ]
+  },
+  {
+   "id": "r10",
+   "kind": "opinia",
+   "lvl": "B2",
+   "title": "Niedziele niehandlowe",
+   "plan": [
+    "Przedstaw swoje stanowisko.",
+    "Podaj co najmniej dwa argumenty.",
+    "Odnieś się do argumentu przeciwnego.",
+    "Podsumuj."
+   ],
+   "phrases": [
+    "Uważam, że niedziele niehandlowe…",
+    "Po pierwsze, pracownicy handlu…",
+    "Z drugiej strony przedsiębiorcy twierdzą, że…",
+    "Trudno się nie zgodzić, że…, jednak…",
+    "Podsumowując…"
+   ]
+  },
+  {
+   "id": "r11",
+   "kind": "opinia",
+   "lvl": "B2",
+   "title": "Czy święta stały się zbyt komercyjne?",
+   "plan": [
+    "Przedstaw swoje stanowisko.",
+    "Podaj argumenty i przykłady.",
+    "Odnieś się do argumentu przeciwnego.",
+    "Podsumuj."
+   ],
+   "phrases": [
+    "Jestem zdania, że…",
+    "Już w listopadzie w sklepach…",
+    "Przykładem może być…",
+    "Zwolennicy prezentów twierdzą, że…",
+    "Reasumując…"
+   ]
+  },
+  {
+   "id": "r12",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Moje ulubione polskie miejsce",
+   "plan": [
+    "Jakie to miejsce i gdzie się znajduje?",
+    "Kiedy i z kim tam byłaś / byłeś?",
+    "Co można tam zobaczyć i zrobić?",
+    "Dlaczego warto tam pojechać?"
+   ],
+   "phrases": [
+    "Moim ulubionym miejscem jest…",
+    "Znajduje się ono w…",
+    "Byłam tam / byłem tam z…",
+    "Można tam zobaczyć…",
+    "Każdemu polecam, bo…"
+   ]
   }
  ]
 }

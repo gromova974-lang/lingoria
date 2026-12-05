@@ -195,6 +195,176 @@
       "mieszkańcy zapłacą podwójnie"
      ],
      "a": 0
+    },
+    {
+     "file": "s1-12",
+     "lines": [
+      [
+       "K",
+       "Szanowni Państwo, informujemy, że z okazji Wszystkich Świętych od 31 października do 2 listopada autobusy linii C1 i C2 będą kursować bezpłatnie pod cmentarz Rakowicki co dziesięć minut."
+      ]
+     ],
+     "q": "Co jest bezpłatne?",
+     "opts": [
+      "parking przy cmentarzu",
+      "specjalne autobusy pod cmentarz",
+      "znicze i kwiaty"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-13",
+     "lines": [
+      [
+       "M",
+       "Drodzy klienci, przypominamy, że w najbliższą niedzielę sklep będzie nieczynny. Zapraszamy w sobotę od siódmej do dwudziestej drugiej."
+      ]
+     ],
+     "q": "Kiedy sklep będzie zamknięty?",
+     "opts": [
+      "w sobotę",
+      "w niedzielę",
+      "w poniedziałek"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-14",
+     "lines": [
+      [
+       "K",
+       "Uwaga! W tłusty czwartek nasza cukiernia jest otwarta już od piątej rano. Pączki z różą kupicie tylko na miejscu, zamówienia telefoniczne przyjmujemy do środy."
+      ]
+     ],
+     "q": "Do kiedy można zamówić pączki telefonicznie?",
+     "opts": [
+      "do wtorku",
+      "do środy",
+      "do czwartku rano"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-15",
+     "lines": [
+      [
+       "M",
+       "Paczka numer 4 4 7 czeka na Ciebie w Paczkomacie przy ulicy Długiej. Kod odbioru znajdziesz w aplikacji. Masz czas do piątku do godziny dwunastej."
+      ]
+     ],
+     "q": "Do kiedy trzeba odebrać paczkę?",
+     "opts": [
+      "do czwartku",
+      "do piątku do południa",
+      "do piątku wieczorem"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-16",
+     "lines": [
+      [
+       "K",
+       "Szanowni Państwo, w związku z obchodami Święta Niepodległości 11 listopada w godzinach od dwunastej do szesnastej ulice w centrum miasta będą zamknięte dla ruchu. Tramwaje pojadą objazdem przez most Grunwaldzki."
+      ]
+     ],
+     "q": "Dlaczego ulice będą zamknięte?",
+     "opts": [
+      "z powodu remontu",
+      "z powodu obchodów święta",
+      "z powodu maratonu"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s1-17",
+     "lines": [
+      [
+       "M",
+       "Kochani słuchacze, jak co roku zapraszamy na topienie Marzanny. Dwudziestego pierwszego marca o jedenastej spotykamy się na bulwarach nad Wisłą. Dzieci z przedszkoli przyniosą własne kukły. Na koniec dla wszystkich ciepła herbata."
+      ]
+     ],
+     "q": "Gdzie odbędzie się impreza?",
+     "opts": [
+      "w przedszkolu",
+      "nad rzeką",
+      "na rynku"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s1-18",
+     "lines": [
+      [
+       "K",
+       "Uwaga, ważny komunikat dla mieszkańców bloku przy ulicy Leśnej 8. Od przyszłego miesiąca śmieci zmieszane będą odbierane w poniedziałki, a segregowane — w czwartki. Prosimy nie wystawiać worków przy altanie śmietnikowej."
+      ]
+     ],
+     "q": "Kiedy będą odbierane śmieci segregowane?",
+     "opts": [
+      "w poniedziałki",
+      "w czwartki",
+      "w soboty"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s1-19",
+     "lines": [
+      [
+       "M",
+       "Informujemy, że w Wigilię, dwudziestego czwartego grudnia, nasz urząd jest nieczynny. W piątek dwudziestego szóstego grudnia także nie pracujemy. Zapraszamy od poniedziałku dwudziestego dziewiątego."
+      ]
+     ],
+     "q": "Od kiedy urząd znów będzie otwarty?",
+     "opts": [
+      "od 25 grudnia",
+      "od 27 grudnia",
+      "od 29 grudnia"
+     ],
+     "a": 2,
+     "lvl": "B1"
+    },
+    {
+     "file": "s1-20",
+     "lines": [
+      [
+       "K",
+       "Szanowni Państwo, przypominamy, że od października kupując napoje w puszkach i plastikowych butelkach, płacą Państwo kaucję. Puste opakowania można oddać w automacie przy wejściu do sklepu. Pieniądze zostaną zwrócone w formie bonu na zakupy albo gotówką w kasie."
+      ]
+     ],
+     "q": "Jak można odzyskać pieniądze za butelki?",
+     "opts": [
+      "tylko gotówką",
+      "bonem albo gotówką",
+      "przelewem na konto"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s1-21",
+     "lines": [
+      [
+       "M",
+       "Dzień dobry, mówi Polskie Radio. Za chwilę, jak codziennie w samo południe, usłyszą Państwo hejnał z wieży Mariackiej w Krakowie, a po nim najnowsze wiadomości."
+      ]
+     ],
+     "q": "Co usłyszą słuchacze przed wiadomościami?",
+     "opts": [
+      "hymn narodowy",
+      "melodię z wieży kościoła",
+      "prognozę pogody"
+     ],
+     "a": 1,
+     "lvl": "B2"
     }
    ]
   },
@@ -578,6 +748,296 @@
       "przeprowadzić się"
      ],
      "a": 0
+    },
+    {
+     "file": "s2-13",
+     "lines": [
+      [
+       "K",
+       "Marek, wszystkiego najlepszego z okazji imienin!"
+      ],
+      [
+       "M",
+       "Dziękuję! Skąd wiedziałaś? Nawet mama zapomniała."
+      ],
+      [
+       "K",
+       "Mam kalendarz z imionami w telefonie. Proszę, to dla ciebie, mała czekolada."
+      ],
+      [
+       "M",
+       "To w takim razie po pracy zapraszam na kawę."
+      ]
+     ],
+     "q": "Z jakiej okazji kobieta składa życzenia?",
+     "opts": [
+      "urodzin",
+      "imienin",
+      "nowej pracy"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-14",
+     "lines": [
+      [
+       "M",
+       "Dzień dobry, poproszę dwa pączki z różą."
+      ],
+      [
+       "K",
+       "Niestety, z różą już się skończyły. Zostały z budyniem i z czekoladą."
+      ],
+      [
+       "M",
+       "To poproszę jeden z budyniem i jeden z czekoladą. Mogę zapłacić BLIK-iem?"
+      ],
+      [
+       "K",
+       "Oczywiście, proszę podać kod."
+      ]
+     ],
+     "q": "Jakie pączki kupi mężczyzna?",
+     "opts": [
+      "dwa z różą",
+      "z budyniem i z czekoladą",
+      "dwa z czekoladą"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-15",
+     "lines": [
+      [
+       "K",
+       "Przepraszam, gdzie wyrzucić słoik po dżemie?"
+      ],
+      [
+       "M",
+       "Szkło wrzucamy do zielonego pojemnika. Tylko proszę zdjąć metalową pokrywkę."
+      ],
+      [
+       "K",
+       "A pokrywkę gdzie?"
+      ],
+      [
+       "M",
+       "Do żółtego, razem z plastikiem i metalem."
+      ]
+     ],
+     "q": "Gdzie kobieta powinna wyrzucić pokrywkę?",
+     "opts": [
+      "do zielonego pojemnika",
+      "do żółtego pojemnika",
+      "do czarnego pojemnika"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-16",
+     "lines": [
+      [
+       "M",
+       "Ola, co robisz w Wigilię? Może przyjdziesz do nas? Mama zawsze robi dodatkowe nakrycie dla gościa."
+      ],
+      [
+       "K",
+       "Naprawdę? To bardzo miłe. A co mam przynieść?"
+      ],
+      [
+       "M",
+       "Nic, naprawdę. Tylko nie jedz za dużo w ciągu dnia, bo będzie dwanaście potraw. I bądź o szesnastej, zanim pojawi się pierwsza gwiazdka."
+      ],
+      [
+       "K",
+       "Dobrze. Upiekę chociaż makowiec."
+      ]
+     ],
+     "q": "O której Ola ma przyjść?",
+     "opts": [
+      "o czternastej",
+      "o szesnastej",
+      "o osiemnastej"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-17",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, chciałabym się zameldować."
+      ],
+      [
+       "M",
+       "Proszę paszport i umowę najmu. Czy właściciel mieszkania jest z panią?"
+      ],
+      [
+       "K",
+       "Nie, ale mam jego podpisane potwierdzenie."
+      ],
+      [
+       "M",
+       "W porządku. Zaraz wydrukuję zaświadczenie. Numer PESEL dostanie pani automatycznie."
+      ]
+     ],
+     "q": "Czego potrzebuje kobieta, poza paszportem?",
+     "opts": [
+      "zdjęcia",
+      "umowy najmu",
+      "karty płatniczej"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-18",
+     "lines": [
+      [
+       "M",
+       "Słyszałaś, że w poniedziałek śmigus-dyngus? Lepiej nie zakładaj nowego płaszcza."
+      ],
+      [
+       "K",
+       "Jak to? Ludzie naprawdę oblewają się wodą na ulicy?"
+      ],
+      [
+       "M",
+       "No pewnie. Dzieci mają pistolety na wodę, a nastolatki potrafią nawet wylać całe wiadro."
+      ],
+      [
+       "K",
+       "To w poniedziałek zostaję w domu!"
+      ]
+     ],
+     "q": "Co zrobi kobieta w poniedziałek?",
+     "opts": [
+      "założy płaszcz",
+      "zostanie w domu",
+      "kupi pistolet na wodę"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-19",
+     "lines": [
+      [
+       "K",
+       "Proszę pana, ja tu chyba źle zapłaciłam. Na paragonie mam dwa złote więcej."
+      ],
+      [
+       "M",
+       "To kaucja za cztery butelki, po pięćdziesiąt groszy. Odzyska je pani, jak odda pani puste butelki."
+      ],
+      [
+       "K",
+       "Aha, to nie trzeba trzymać paragonu?"
+      ],
+      [
+       "M",
+       "Nie, wystarczy oddać butelki w automacie."
+      ]
+     ],
+     "q": "Za co kobieta zapłaciła dodatkowe dwa złote?",
+     "opts": [
+      "za torbę",
+      "za kaucję za butelki",
+      "za dostawę"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-20",
+     "lines": [
+      [
+       "M",
+       "Babciu, wszystkiego najlepszego z okazji Dnia Babci! To laurka ode mnie."
+      ],
+      [
+       "K",
+       "Och, sam narysowałeś? Jaka piękna! A gdzie dziadek?"
+      ],
+      [
+       "M",
+       "Dziadek ma swoje święto jutro, więc dla niego zrobię laurkę dziś wieczorem."
+      ],
+      [
+       "K",
+       "Mądry chłopiec. Chodź, zrobię ci kakao."
+      ]
+     ],
+     "q": "Kiedy jest Dzień Dziadka?",
+     "opts": [
+      "tego samego dnia",
+      "następnego dnia",
+      "za tydzień"
+     ],
+     "a": 1,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-21",
+     "lines": [
+      [
+       "K",
+       "Słuchaj, w tym roku na majówkę jedziemy na Mazury. Wzięłam wolne drugiego maja."
+      ],
+      [
+       "M",
+       "Mądrze. A ja niestety pracuję w piątek, więc mam tylko długi weekend od soboty."
+      ],
+      [
+       "K",
+       "Szkoda. Możesz dojechać w sobotę rano pociągiem do Giżycka."
+      ],
+      [
+       "M",
+       "Dobry pomysł, tylko muszę szybko kupić bilet, bo na majówkę wszystko się wyprzedaje."
+      ]
+     ],
+     "q": "Dlaczego mężczyzna musi się spieszyć?",
+     "opts": [
+      "bo pociąg odjeżdża rano",
+      "bo bilety szybko się kończą",
+      "bo kobieta już wyjeżdża"
+     ],
+     "a": 1,
+     "lvl": "B2"
+    },
+    {
+     "file": "s2-22",
+     "lines": [
+      [
+       "M",
+       "Pani Agnieszko, czy mogę jutro wziąć wolne? Moja córka ma studniówkę i obiecałem, że pomogę przy organizacji."
+      ],
+      [
+       "K",
+       "Studniówka w piątek? To pewnie trzeba też zatańczyć poloneza z rodzicami?"
+      ],
+      [
+       "M",
+       "Właśnie dlatego. Ćwiczymy z żoną od tygodnia w salonie."
+      ],
+      [
+       "K",
+       "No to proszę brać wolne. I powodzenia na parkiecie!"
+      ]
+     ],
+     "q": "Po co mężczyzna potrzebuje wolnego dnia?",
+     "opts": [
+      "żeby pojechać na wesele",
+      "żeby pomóc przy studniówce córki",
+      "żeby zdać egzamin"
+     ],
+     "a": 1,
+     "lvl": "B2"
     }
    ]
   },
@@ -925,13 +1385,167 @@
        "a": 0
       }
      ]
+    },
+    {
+     "file": "s3-05",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry Państwu. Moim gościem jest pan Henryk Wróbel, którego rodzina od trzydziestu lat robi pisanki. Panie Henryku, czym różnią się pisanki od zwykłych kolorowych jajek?"
+      ],
+      [
+       "M",
+       "Dzień dobry. Od razu powiem, że to moja żona jest mistrzynią, ja tylko pomagam. Pisanki robi się metodą batikową: na jajku rysuje się wzór gorącym woskiem, a potem zanurza je w farbie. Tam, gdzie był wosk, kolor nie wchodzi."
+      ],
+      [
+       "K",
+       "Ile czasu zajmuje jedna pisanka?"
+      ],
+      [
+       "M",
+       "Prosta — godzinę. Ale najbardziej skomplikowane, z wieloma kolorami, nawet cały dzień. Żona robi ich przed Wielkanocą około stu."
+      ],
+      [
+       "K",
+       "Czy młodzi ludzie jeszcze się tym interesują?"
+      ],
+      [
+       "M",
+       "Coraz bardziej! Prowadzimy warsztaty w domu kultury i zawsze brakuje miejsc. Przychodzą też obcokrajowcy, w zeszłym roku mieliśmy grupę studentów z Mińska i z Wilna."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Kto w tej rodzinie jest mistrzem pisanek?",
+       "opts": [
+        "mężczyzna",
+        "jego żona",
+        "ich córka"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Do czego używa się wosku?",
+       "opts": [
+        "do rysowania wzoru",
+        "do klejenia ozdób",
+        "do błyszczenia jajek"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Ile czasu zajmuje skomplikowana pisanka?",
+       "opts": [
+        "godzinę",
+        "kilka godzin",
+        "nawet cały dzień"
+       ],
+       "a": 2
+      },
+      {
+       "q": "Ile pisanek robi żona przed Wielkanocą?",
+       "opts": [
+        "około dziesięciu",
+        "około stu",
+        "około tysiąca"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Jak wygląda zainteresowanie warsztatami?",
+       "opts": [
+        "jest coraz mniejsze",
+        "zawsze brakuje miejsc",
+        "przychodzą tylko dzieci"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "file": "s3-06",
+     "lvl": "B2",
+     "lines": [
+      [
+       "K",
+       "Witamy w audycji „Smaki regionów”. Naszym gościem jest Jan Gąsienica, juhas z Podhala, który wyrabia oscypki. Panie Janie, czym jest oscypek?"
+      ],
+      [
+       "M",
+       "To wędzony ser z mleka owczego, z dodatkiem krowiego. Robi się go tylko w Tatrach i w okolicach, od maja do września, kiedy owce pasą się na halach. Od dwa tysiące siódmego roku nazwa jest chroniona w Unii Europejskiej."
+      ],
+      [
+       "K",
+       "Co to znaczy w praktyce?"
+      ],
+      [
+       "M",
+       "To znaczy, że ser zrobiony poza regionem albo tylko z mleka krowiego nie może się nazywać oscypek. Zimą na straganach w Zakopanem sprzedaje się więc często „ser góralski” — wygląda podobnie, ale to nie jest oryginał."
+      ],
+      [
+       "K",
+       "A jak się go je?"
+      ],
+      [
+       "M",
+       "Najlepszy jest grillowany, z żurawiną. Ale ja wolę zimny, do piwa albo po prostu z chlebem. Prawdziwy oscypek jest twardy, trochę słony i pachnie dymem."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Z jakiego mleka robi się oscypek?",
+       "opts": [
+        "tylko krowiego",
+        "owczego z dodatkiem krowiego",
+        "koziego"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Kiedy produkuje się oscypki?",
+       "opts": [
+        "przez cały rok",
+        "od maja do września",
+        "tylko zimą"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co oznacza ochrona nazwy w UE?",
+       "opts": [
+        "ser jest droższy",
+        "ser spoza regionu nie może się tak nazywać",
+        "ser można sprzedawać tylko w sklepach"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co często sprzedaje się zimą w Zakopanem?",
+       "opts": [
+        "oryginalne oscypki",
+        "ser góralski",
+        "ser z żurawiną"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Jak gość najbardziej lubi jeść oscypek?",
+       "opts": [
+        "grillowany z żurawiną",
+        "zimny",
+        "w zupie"
+       ],
+       "a": 1
+      }
+     ]
     }
    ]
   },
   {
    "part": 4,
    "title": "Правда или неправда",
-   "how": "Один женский голос. Спокойный рассказ о себе.",
+   "how": "Один голос (женский или мужской). Спокойный рассказ о себе.",
    "items": [
     {
      "file": "s4-01",
@@ -1060,6 +1674,102 @@
        "a": false
       }
      ]
+    },
+    {
+     "file": "s4-05",
+     "lines": [
+      [
+       "K",
+       "Mam na imię Natalia i pochodzę z Grodna. W Polsce mieszkam od dwóch lat. Pierwsze polskie Boże Narodzenie spędziłam u rodziny mojego chłopaka pod Lublinem. Bardzo się stresowałam, bo nie znałam zwyczajów. Kiedy wszyscy wstali i zaczęli dzielić się opłatkiem, nie wiedziałam, co mówić. Na szczęście jego babcia złożyła mi życzenia pierwsza i pomogła mi. Najbardziej smakowały mi pierogi z kapustą i grzybami, ale karpia nie spróbowałam, bo nie lubię ryb. W tym roku to ja zapraszam rodzinę chłopaka do nas i przygotuję kilka białoruskich potraw."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Natalia mieszka w Polsce od dwóch lat.",
+       "a": true
+      },
+      {
+       "s": "Pierwsze święta spędziła w Grodnie.",
+       "a": false
+      },
+      {
+       "s": "Babcia chłopaka pomogła jej przy opłatku.",
+       "a": true
+      },
+      {
+       "s": "Natalii bardzo smakował karp.",
+       "a": false
+      },
+      {
+       "s": "W tym roku Natalia chce ugotować białoruskie dania.",
+       "a": true
+      }
+     ],
+     "lvl": "B1"
+    },
+    {
+     "file": "s4-06",
+     "lines": [
+      [
+       "K",
+       "Nazywam się Ewa i jestem nauczycielką w liceum. Co roku w styczniu pomagam uczniom przygotować studniówkę. Najwięcej pracy jest z polonezem: ćwiczymy go przez miesiąc na lekcjach WF-u, a chłopcy zawsze narzekają, że nie umieją tańczyć. W tym roku po raz pierwszy uczniowie sami wybrali muzykę i zamiast klasycznego poloneza Ogińskiego tańczyli do poloneza Kilara z filmu „Pan Tadeusz”. Bal zaczął się o dwudziestej i trwał do piątej rano. Ja wyszłam o północy, bo następnego dnia miałam dyżur w szkole."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Ewa pracuje w szkole podstawowej.",
+       "a": false
+      },
+      {
+       "s": "Uczniowie ćwiczą poloneza przez miesiąc.",
+       "a": true
+      },
+      {
+       "s": "Chłopcy bardzo lubią tańczyć.",
+       "a": false
+      },
+      {
+       "s": "W tym roku muzykę wybrali uczniowie.",
+       "a": true
+      },
+      {
+       "s": "Ewa została na balu do rana.",
+       "a": false
+      }
+     ],
+     "lvl": "B1"
+    },
+    {
+     "file": "s4-07",
+     "lines": [
+      [
+       "M",
+       "Jestem Piotr i od dziesięciu lat mam działkę w ogrodzie działkowym na Mokotowie. Dostałem ją po dziadku, który uprawiał tam głównie ziemniaki i kapustę. Ja zostawiłem tylko kilka grządek z pomidorami i ziołami, a resztę zamieniłem w trawnik dla dzieci. Starsi sąsiedzi na początku patrzyli na to krzywo, ale teraz razem organizujemy grilla na koniec sezonu. Martwi mnie tylko, że miasto chce zabrać część ogrodu pod nowe osiedle. Zbieramy podpisy pod petycją i mamy nadzieję, że ogród zostanie."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Piotr kupił działkę dziesięć lat temu.",
+       "a": false
+      },
+      {
+       "s": "Dziadek Piotra uprawiał głównie warzywa.",
+       "a": true
+      },
+      {
+       "s": "Piotr zlikwidował wszystkie grządki.",
+       "a": false
+      },
+      {
+       "s": "Relacje z sąsiadami z czasem się poprawiły.",
+       "a": true
+      },
+      {
+       "s": "Miasto planuje budowę na części ogrodu.",
+       "a": true
+      }
+     ],
+     "lvl": "B2"
     }
    ]
   },
@@ -1262,6 +1972,136 @@
        "a": 3
       }
      ]
+    },
+    {
+     "title": "Imieniny czy urodziny?",
+     "lvl": "B1",
+     "how": "Четыре коротких мнения: что важнее — именины или день рождения. Голоса чередуются.",
+     "items": [
+      {
+       "file": "s5-13",
+       "speaker": 1,
+       "lines": [
+        [
+         "K",
+         "W mojej rodzinie zawsze ważniejsze były imieniny. Babcia mówiła, że urodziny to sprawa prywatna, a imieniny świętuje się z całą rodziną i sąsiadami."
+        ]
+       ]
+      },
+      {
+       "file": "s5-14",
+       "speaker": 2,
+       "lines": [
+        [
+         "M",
+         "Ja świętuję tylko urodziny. Mam na imię Kevin, więc w polskim kalendarzu nawet nie ma moich imienin!"
+        ]
+       ]
+      },
+      {
+       "file": "s5-15",
+       "speaker": 3,
+       "lines": [
+        [
+         "K",
+         "Świętuję jedno i drugie, bo to podwójna okazja do tortu. W pracy przynoszę ciasto na imieniny, a urodziny spędzam z przyjaciółmi."
+        ]
+       ]
+      },
+      {
+       "file": "s5-16",
+       "speaker": 4,
+       "lines": [
+        [
+         "M",
+         "Szczerze mówiąc, nie pamiętam ani imienin, ani urodzin znajomych. Na szczęście telefon mi przypomina, a ja wysyłam wtedy krótki SMS."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Ta osoba korzysta z przypomnień w telefonie.",
+       "a": 4
+      },
+      {
+       "s": "Ta osoba nie ma imienin w kalendarzu.",
+       "a": 2
+      },
+      {
+       "s": "Ta osoba świętuje oba dni.",
+       "a": 3
+      },
+      {
+       "s": "Dla tej osoby rodzinna tradycja jest najważniejsza.",
+       "a": 1
+      }
+     ]
+    },
+    {
+     "title": "Święta poza domem",
+     "lvl": "B2",
+     "how": "Четыре мнения: можно ли провести Рождество не дома. Голоса чередуются.",
+     "items": [
+      {
+       "file": "s5-17",
+       "speaker": 1,
+       "lines": [
+        [
+         "K",
+         "W zeszłym roku pierwszy raz pojechaliśmy na święta w góry, do pensjonatu. Gospodyni przygotowała wigilię dla wszystkich gości i było naprawdę rodzinnie, chociaż nikt się nie znał."
+        ]
+       ]
+      },
+      {
+       "file": "s5-18",
+       "speaker": 2,
+       "lines": [
+        [
+         "M",
+         "Dla mnie to nie do pomyślenia. Święta to dom, mama, zapach pierników i stół, przy którym siedzę od dziecka. W hotelu to byłaby zwykła kolacja."
+        ]
+       ]
+      },
+      {
+       "file": "s5-19",
+       "speaker": 3,
+       "lines": [
+        [
+         "K",
+         "Pracuję w szpitalu i często mam dyżur w Wigilię. Na oddziale też dzielimy się opłatkiem, z pacjentami i pielęgniarkami. To bywa bardziej wzruszające niż w domu."
+        ]
+       ]
+      },
+      {
+       "file": "s5-20",
+       "speaker": 4,
+       "lines": [
+        [
+         "M",
+         "Mieszkam za granicą i bilety do Polski na święta są strasznie drogie. Organizujemy więc wigilię z innymi Polakami. Ktoś zawsze przywiezie opłatek z kraju."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Ta osoba spędza święta w pracy.",
+       "a": 3
+      },
+      {
+       "s": "Ta osoba świętuje z rodakami za granicą.",
+       "a": 4
+      },
+      {
+       "s": "Ta osoba nie wyobraża sobie świąt poza domem.",
+       "a": 2
+      },
+      {
+       "s": "Ta osoba była mile zaskoczona atmosferą u obcych ludzi.",
+       "a": 1
+      }
+     ]
     }
    ]
   }
@@ -1298,7 +2138,17 @@
    "Wszyscy cieszą się z dobrej pogody.",
    "Musisz się pospieszyć, bo spóźnisz się na spotkanie.",
    "Ona mówi po polsku lepiej niż ja.",
-   "Jutro będę pisała egzamin z gramatyki."
+   "Jutro będę pisała egzamin z gramatyki.",
+   "W Wigilię dzielimy się opłatkiem i składamy sobie życzenia.",
+   "Na stole jest dwanaście potraw bez mięsa.",
+   "W tłusty czwartek zjadłam trzy pączki z różą.",
+   "W lany poniedziałek dzieci oblewają się wodą.",
+   "Pierwszego listopada palimy znicze na grobach.",
+   "Moja przyjaciółka ma imieniny w lipcu.",
+   "Hejnał z wieży Mariackiej słychać co godzinę.",
+   "W Puszczy Białowieskiej żyją żubry.",
+   "Na majówkę pojechaliśmy nad jezioro na Mazury.",
+   "Butelki z kaucją oddaję w sklepie przy wejściu."
   ]
  }
 }

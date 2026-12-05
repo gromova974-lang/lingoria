@@ -42,10 +42,20 @@
     ],
     [
      "Приглашение",
-     "(zaprasz|przyjedź|odwiedź)"
+     "(zaprasz|przyjedź|przyjedzi|przyjeżdżaj|odwiedź|odwiedzi|wpadnij)"
     ]
    ],
-   "sample": "Droga Aniu!\n\nDziękuję za Twój ostatni list. Przepraszam, że odpisuję dopiero teraz, ale w sierpniu byłam na wakacjach nad morzem.\n\nPojechałam z siostrą do Sopotu. Codziennie chodziłyśmy na plażę, a wieczorem spacerowałyśmy po molo. Najbardziej podobała mi się wycieczka statkiem na Hel.\n\nMoże przyjedziesz do mnie w październiku? Pokażę Ci moje miasto. Napisz, co u Ciebie słychać!\n\nŚciskam,\nOla"
+   "sample": "Droga Aniu!\n\nDziękuję za Twój ostatni list. Przepraszam, że odpisuję dopiero teraz, ale w sierpniu byłam na wakacjach nad morzem.\n\nPojechałam z siostrą do Sopotu. Codziennie chodziłyśmy na plażę, a wieczorem spacerowałyśmy po molo. Najbardziej podobała mi się wycieczka statkiem na Hel.\n\nMoże przyjedziesz do mnie w październiku? Pokażę Ci moje miasto. Napisz, co u Ciebie słychać!\n\nŚciskam,\nOla",
+   "more": [
+    {
+     "task": "Napisz list do koleżanki z Polski. Opisz, jak spędziłaś / spędziłeś pierwsze polskie święta Bożego Narodzenia, co cię zaskoczyło, i zaproś ją do siebie na białoruską kolację.",
+     "sample": "Droga Kasiu!\n\nDziękuję za życzenia świąteczne! Jak się masz? Jak minęły Twoje święta?\n\nJa pierwszy raz spędziłam Wigilię w Polsce, u rodziny kolegi z pracy. Najbardziej zaskoczyło mnie dzielenie się opłatkiem. Wszyscy składali sobie życzenia, a ja nie wiedziałam, co powiedzieć, więc tylko się uśmiechałam. Na stole było dwanaście potraw, ale bez mięsa. Najbardziej smakowały mi pierogi z kapustą i grzybami. Bardzo podobało mi się też puste nakrycie dla niespodziewanego gościa.\n\nMoże przyjedziesz do mnie w styczniu? Zapraszam Cię na białoruską kolację — usmażę draniki!\n\nNapisz, co u Ciebie słychać!\nŚciskam mocno,\nOla"
+    },
+    {
+     "task": "Napisz list do kolegi z Polski. Opisz, jak spędziłaś / spędziłeś majówkę: gdzie byłaś / byłeś i co robiłaś / robiłeś. Zaproś go na wspólny wyjazd w wakacje.",
+     "sample": "Cześć, Tomku!\n\nCo u Ciebie? Jak minęła Twoja majówka?\n\nJa w tym roku pierwszy raz pojechałam na Mazury z przyjaciółmi z kursu. Wynajęliśmy mały domek nad jeziorem niedaleko Giżycka. Codziennie pływaliśmy łódką, jeździliśmy na rowerach, a wieczorem robiliśmy grilla. Trochę padało, ale i tak było super. Najbardziej podobał mi się wschód słońca nad jeziorem — wstałam specjalnie o piątej rano!\n\nW lipcu znowu chcemy tam pojechać, tym razem na tydzień. Zapraszam Cię, będzie wesoło! Daj znać, czy masz wtedy urlop.\n\nPozdrawiam serdecznie,\nOla"
+    }
+   ]
   },
   {
    "id": "zaproszenie",
@@ -89,7 +99,17 @@
      "(potwierd|daj(cie)? znać|odpowiedz)"
     ]
    ],
-   "sample": "Kochani!\n\nSerdecznie zapraszam Was na pożegnalną kolację z okazji końca kursu. Spotykamy się w sobotę, 14 czerwca, o 19:00 u mnie w domu, ul. Długa 5/12. Każdy przynosi jedną potrawę ze swojego kraju.\n\nProszę o potwierdzenie do czwartku.\n\nDo zobaczenia!\nOla"
+   "sample": "Kochani!\n\nSerdecznie zapraszam Was na pożegnalną kolację z okazji końca kursu. Spotykamy się w sobotę, 14 czerwca, o 19:00 u mnie w domu, ul. Długa 5/12. Każdy przynosi jedną potrawę ze swojego kraju.\n\nProszę o potwierdzenie do czwartku.\n\nDo zobaczenia!\nOla",
+   "more": [
+    {
+     "task": "Zaproś znajomych na swoje imieniny. Napisz, kiedy i gdzie będzie przyjęcie, co planujesz i do kiedy trzeba potwierdzić obecność.",
+     "sample": "Kochani!\n\nW sobotę 26 lipca obchodzę imieniny i serdecznie zapraszam Was na przyjęcie w ogrodzie u moich rodziców w Konstancinie. Zaczynamy o 17:00. Będzie grill, tort i oczywiście „Sto lat”! Prezenty nie są potrzebne. Proszę, potwierdźcie przyjście do czwartku.\n\nDo zobaczenia!\nAnia"
+    },
+    {
+     "task": "Zaproś sąsiadów na wspólne malowanie pisanek przed Wielkanocą. Napisz, gdzie i kiedy się spotkacie, co trzeba przynieść i do kiedy dać znać.",
+     "sample": "Drodzy Sąsiedzi!\n\nZapraszam wszystkich, małych i dużych, na wspólne malowanie pisanek. Spotykamy się w Wielki Czwartek, 2 kwietnia, o godzinie 17:00 w świetlicy na parterze. Farby i wosk zapewniam, proszę przynieść tylko ugotowane jajka. Dajcie znać do wtorku, ile osób przyjdzie.\n\nPozdrawiam,\nOla z mieszkania 12"
+    }
+   ]
   },
   {
    "id": "ogloszenie",
@@ -128,7 +148,17 @@
      "(tel|telefon|numer|kontakt|e-?mail|@)"
     ]
    ],
-   "sample": "ZGUBIONO PLECAK\n\nW poniedziałek, 3 marca, około 8:00 zgubiłam w autobusie linii 175 granatowy plecak z czerwonym breloczkiem. W środku były dokumenty, laptop i książki do polskiego.\n\nDla znalazcy nagroda! Proszę o kontakt: tel. 600 123 456."
+   "sample": "ZGUBIONO PLECAK\n\nW poniedziałek, 3 marca, około 8:00 zgubiłam w autobusie linii 175 granatowy plecak z czerwonym breloczkiem. W środku były dokumenty, laptop i książki do polskiego.\n\nDla znalazcy nagroda! Proszę o kontakt: tel. 600 123 456.",
+   "more": [
+    {
+     "task": "1 listopada na cmentarzu znalazłaś / znalazłeś portfel. Napisz ogłoszenie: co znalazłaś / znalazłeś, gdzie i kiedy, i jak się z tobą skontaktować.",
+     "sample": "ZNALEZIONO PORTFEL\n\n1 listopada około godziny 16:00 na cmentarzu Rakowickim, przy głównej alei, znalazłam brązowy skórzany portfel z dokumentami. Właściciela proszę o kontakt pod numerem tel. 600 123 456. Oddam po podaniu imienia i nazwiska z dowodu."
+    },
+    {
+     "task": "Chcesz sprzedać sukienkę i buty, które miałaś na studniówce. Napisz ogłoszenie: opisz rzeczy, podaj cenę i kontakt.",
+     "sample": "SPRZEDAM SUKIENKĘ NA STUDNIÓWKĘ\n\nDługa granatowa sukienka, rozmiar 38, założona tylko raz. Do tego czarne buty na obcasie, rozmiar 39. Cena: sukienka 250 zł, buty 80 zł. Odbiór w centrum Lublina. Kontakt: tel. 512 345 678 (najlepiej po 17:00)."
+    }
+   ]
   },
   {
    "id": "gratulacje",
@@ -167,7 +197,17 @@
      "^(drog|kochan|szanown|cześć|hej)"
     ]
    ],
-   "sample": "Droga Kasiu!\n\nZ całego serca gratuluję Ci awansu! To zasłużony sukces, bo od lat pracujesz z ogromnym zaangażowaniem. Życzę Ci wielu ciekawych projektów i satysfakcji z nowego stanowiska.\n\nŚciskam,\nOla"
+   "sample": "Droga Kasiu!\n\nZ całego serca gratuluję Ci awansu! To zasłużony sukces, bo od lat pracujesz z ogromnym zaangażowaniem. Życzę Ci wielu ciekawych projektów i satysfakcji z nowego stanowiska.\n\nŚciskam,\nOla",
+   "more": [
+    {
+     "task": "Twoja młodsza koleżanka zdała maturę i dostała się na wymarzone studia. Napisz krótką wiadomość z gratulacjami i życzeniami.",
+     "sample": "Droga Zosiu!\n\nSerdecznie gratuluję zdanej matury i dostania się na medycynę! Wiem, ile godzin spędziłaś nad książkami, więc to w pełni zasłużony sukces. Życzę Ci, żeby studia były ciekawe, a sesje — łatwe. Trzymam kciuki za każdy egzamin!\n\nŚciskam,\nOla"
+    },
+    {
+     "task": "Twoi znajomi biorą ślub. Napisz kartkę z gratulacjami i życzeniami dla młodej pary.",
+     "sample": "Kochani Kasiu i Michale!\n\nZ całego serca gratuluję Wam z okazji ślubu! Życzę Wam miłości, cierpliwości i dużo śmiechu każdego dnia. Niech Wasz dom zawsze będzie pełen gości, a chleba i soli nigdy Wam nie zabraknie. Sto lat dla młodej pary!\n\nOla"
+    }
+   ]
   },
   {
    "id": "formalny",
@@ -209,7 +249,17 @@
      "(z poważaniem|z wyrazami szacunku|łączę wyrazy)"
     ]
    ],
-   "sample": "Warszawa, 10 października 2027 r.\n\nSzanowna Pani Dyrektor,\n\nzwracam się z uprzejmą prośbą o przeniesienie mnie z grupy porannej B2 do grupy wieczornej. Od listopada zmieniają się moje godziny pracy i nie będę mogła uczestniczyć w zajęciach o 9:00.\n\nZależy mi na kontynuowaniu nauki, ponieważ w listopadzie przystępuję do egzaminu certyfikatowego. Jeśli w grupie wieczornej nie ma wolnych miejsc, chętnie skorzystam z zajęć w soboty.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby.\n\nZ poważaniem\nOlga Kowalewska"
+   "sample": "Warszawa, 10 października 2027 r.\n\nSzanowna Pani Dyrektor,\n\nzwracam się z uprzejmą prośbą o przeniesienie mnie z grupy porannej B2 do grupy wieczornej. Od listopada zmieniają się moje godziny pracy i nie będę mogła uczestniczyć w zajęciach o 9:00.\n\nZależy mi na kontynuowaniu nauki, ponieważ w listopadzie przystępuję do egzaminu certyfikatowego. Jeśli w grupie wieczornej nie ma wolnych miejsc, chętnie skorzystam z zajęć w soboty.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby.\n\nZ poważaniem\nOlga Kowalewska",
+   "more": [
+    {
+     "task": "Napisz list do administracji osiedla. Zgłoś, że pojemniki na odpady segregowane są za małe i często przepełnione. Opisz problem i zaproponuj rozwiązanie.",
+     "sample": "Szanowni Państwo,\n\nzwracam się do Państwa w imieniu mieszkańców bloku przy ulicy Leśnej 8 w sprawie odbioru odpadów segregowanych.\n\nOd początku roku pojemniki na plastik i papier są przepełnione już w poniedziałek, chociaż śmieci odbierane są dopiero w czwartek. Mieszkańcy zostawiają worki obok pojemników, co przyciąga ptaki i bezdomne koty. Wokół altany śmietnikowej jest brudno, a kilka razy wiatr rozniósł odpady po całym podwórku. Problem pogłębił się, odkąd w sąsiednim bloku zamknięto altanę i jego mieszkańcy korzystają z naszych pojemników.\n\nUprzejmie proszę o rozważenie dwóch rozwiązań. Po pierwsze, o ustawienie dodatkowego żółtego i niebieskiego pojemnika. Po drugie, jeśli to możliwe, o odbiór odpadów dwa razy w tygodniu. Mieszkańcy są gotowi pomóc w uporządkowaniu altany i przygotować przy niej tablicę z zasadami segregacji. Chętnie też weźmiemy udział w spotkaniu, na którym moglibyśmy wspólnie omówić szczegóły. Jestem przekonana, że te zmiany poprawią czystość i komfort życia na naszym osiedlu.\n\nBędę wdzięczna za informację o podjętej decyzji.\n\nZ poważaniem\nOlga Nowik\nmieszkanie nr 12"
+    },
+    {
+     "task": "Napisz list do dyrektora firmy z prośbą o dwa dni urlopu przed świętami (22 i 23 grudnia), bo chcesz pojechać do rodziny na Białoruś. Wyjaśnij przyczynę i zaproponuj, jak zorganizujesz swoją pracę.",
+     "sample": "Szanowny Panie Dyrektorze,\n\nzwracam się z uprzejmą prośbą o udzielenie mi urlopu wypoczynkowego w dniach 22 i 23 grudnia.\n\nMoja rodzina mieszka na Białorusi, w Grodnie. Podróż autobusem razem z odprawą na granicy trwa nawet dziesięć godzin, dlatego tylko dzięki tym dwóm dniom zdążę dojechać do domu przed Wigilią. Od trzech lat nie spędzałam świąt z rodzicami i bardzo mi na tym zależy.\n\nZdaję sobie sprawę, że koniec roku to intensywny czas w naszym dziale. Dlatego proponuję, że wszystkie raporty, za które odpowiadam, przygotuję do 19 grudnia. Rozmawiałam też z koleżanką, panią Martą Zielińską, która zgodziła się przejąć moje bieżące sprawy i odbierać telefony od klientów. W razie pilnej potrzeby będę dostępna mailowo i telefonicznie. Po powrocie, 29 grudnia, od razu zajmę się zaległymi sprawami, tak aby nikt w zespole nie odczuł mojej nieobecności. Jeśli będzie to konieczne, mogę również odpracować te dni w styczniu.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby.\n\nZ wyrazami szacunku\nOlga Nowik\nspecjalistka ds. marketingu"
+    }
+   ]
   },
   {
    "id": "reklamacja",
@@ -255,7 +305,17 @@
      "(z poważaniem|z wyrazami szacunku)"
     ]
    ],
-   "sample": "Kraków, 5 marca 2027 r.\n\nSzanowni Państwo,\n\nskładam reklamację dotyczącą ekspresu do kawy, zamówienie nr 45812, zakupionego w Państwa sklepie internetowym 20 lutego.\n\nPo tygodniu użytkowania urządzenie przestało podgrzewać wodę, a na wyświetlaczu pojawia się komunikat o błędzie. Ekspres był używany zgodnie z instrukcją.\n\nNa podstawie przepisów o rękojmi żądam wymiany produktu na nowy, a jeśli to niemożliwe — zwrotu pieniędzy. Oczekuję odpowiedzi w ciągu 14 dni.\n\nZ poważaniem\nOlga Kowalewska"
+   "sample": "Kraków, 5 marca 2027 r.\n\nSzanowni Państwo,\n\nskładam reklamację dotyczącą ekspresu do kawy, zamówienie nr 45812, zakupionego w Państwa sklepie internetowym 20 lutego.\n\nPo tygodniu użytkowania urządzenie przestało podgrzewać wodę, a na wyświetlaczu pojawia się komunikat o błędzie. Ekspres był używany zgodnie z instrukcją.\n\nNa podstawie przepisów o rękojmi żądam wymiany produktu na nowy, a jeśli to niemożliwe — zwrotu pieniędzy. Oczekuję odpowiedzi w ciągu 14 dni.\n\nZ poważaniem\nOlga Kowalewska",
+   "more": [
+    {
+     "task": "Paczka z prezentami świątecznymi, zamówiona do Paczkomatu, przyszła uszkodzona i niekompletna. Napisz reklamację do sklepu internetowego.",
+     "sample": "Szanowni Państwo,\n\nskładam reklamację dotyczącą zamówienia nr 77341, które zakupiłam w Państwa sklepie internetowym 10 grudnia.\n\nZamówienie zawierało zestaw bombek choinkowych, dwa kubki ze świątecznym motywem oraz kalendarz adwentowy. Paczka miała zostać dostarczona do Paczkomatu przy ulicy Słonecznej 5. Odebrałam ją 14 grudnia i od razu zauważyłam, że karton jest zgnieciony. Po otwarciu okazało się, że trzy bombki są stłuczone, a w paczce brakuje jednego kubka. Zdjęcia uszkodzeń oraz potwierdzenie zamówienia przesyłam w załączniku. Kurier nie zostawił żadnej informacji o uszkodzeniu przesyłki, a kartonu nie dało się wcześniej sprawdzić, ponieważ Paczkomat wydaje paczki bez obecności pracownika.\n\nPonieważ były to prezenty na święta, sytuacja jest dla mnie szczególnie przykra. Proszę o wymianę uszkodzonych bombek i dosłanie brakującego kubka najpóźniej do 20 grudnia. Jeśli nie będzie to możliwe, oczekuję zwrotu pieniędzy za brakujące i uszkodzone produkty w kwocie 89 zł.\n\nProszę o odpowiedź w ciągu 14 dni, zgodnie z przepisami.\n\nZ poważaniem\nOlga Nowik"
+    },
+    {
+     "task": "W cukierni zamówiłaś / zamówiłeś tort na imieniny mamy. Tort był inny niż zamówiony i nieświeży. Napisz reklamację.",
+     "sample": "Szanowni Państwo,\n\npiszę, aby złożyć reklamację tortu, który zamówiłam w Państwa cukierni przy ulicy Długiej i kupiłam w sobotę 26 lipca.\n\nTort był przeznaczony na imieniny mojej mamy. Tydzień wcześniej zamówiłam tort czekoladowy z malinami i napisem „Sto lat, Aniu!”. Przy odbiorze w pośpiechu nie sprawdziłam zawartości pudełka. Dopiero w domu okazało się, że to tort śmietankowy z truskawkami, a napis brzmi „Sto lat, Ani!”. Co gorsza, krem miał kwaśny smak i kilku gości źle się poczuło. Na szczęście nic poważnego się nie stało, ale przyjęcie było zepsute.\n\nZałączam paragon oraz zdjęcia tortu. Oczekuję zwrotu pełnej kwoty, czyli 180 zł, na moje konto bankowe. Mam też nadzieję, że w przyszłości pracownicy będą dokładniej sprawdzać zamówienia przed wydaniem. Do tej pory byłam zadowoloną klientką Państwa cukierni i co roku zamawiałam u Państwa ciasta na święta, dlatego tym bardziej jestem rozczarowana.\n\nLiczę na szybką odpowiedź.\n\nZ poważaniem\nOlga Nowik"
+    }
+   ]
   },
   {
    "id": "rozprawka",
@@ -305,7 +365,17 @@
      "(podsumowując|reasumując|w związku z tym|dlatego)"
     ]
    ],
-   "sample": "Wiele osób zastanawia się, czy media społecznościowe zbliżają ludzi, czy raczej ich od siebie oddalają. Moim zdaniem bardziej łączą, pod warunkiem że korzystamy z nich rozsądnie.\n\nPo pierwsze, pozwalają utrzymywać kontakt z rodziną i przyjaciółmi, którzy mieszkają daleko. Przykładem mogą być osoby pracujące za granicą, które codziennie rozmawiają z bliskimi.\n\nPonadto dzięki grupom tematycznym łatwo znaleźć ludzi o podobnych zainteresowaniach.\n\nPrzeciwnicy twierdzą, że portale zastępują prawdziwe spotkania. Trudno jednak zgodzić się z tym całkowicie, ponieważ wiele znajomości zaczyna się w internecie, a kontynuuje w realnym świecie.\n\nPodsumowując, uważam, że media społecznościowe są narzędziem, które łączy ludzi, jeśli nie zastępują one bezpośrednich relacji."
+   "sample": "Wiele osób zastanawia się, czy media społecznościowe zbliżają ludzi, czy raczej ich od siebie oddalają. Moim zdaniem bardziej łączą, pod warunkiem że korzystamy z nich rozsądnie.\n\nPo pierwsze, pozwalają utrzymywać kontakt z rodziną i przyjaciółmi, którzy mieszkają daleko. Przykładem mogą być osoby pracujące za granicą, które codziennie rozmawiają z bliskimi.\n\nPonadto dzięki grupom tematycznym łatwo znaleźć ludzi o podobnych zainteresowaniach.\n\nPrzeciwnicy twierdzą, że portale zastępują prawdziwe spotkania. Trudno jednak zgodzić się z tym całkowicie, ponieważ wiele znajomości zaczyna się w internecie, a kontynuuje w realnym świecie.\n\nPodsumowując, uważam, że media społecznościowe są narzędziem, które łączy ludzi, jeśli nie zastępują one bezpośrednich relacji.",
+   "more": [
+    {
+     "task": "Czy niedziele niehandlowe to dobre rozwiązanie? Napisz rozprawkę i przedstaw swoje zdanie.",
+     "sample": "W Polsce od kilku lat w większość niedziel sklepy są zamknięte. Moim zdaniem jest to dobre rozwiązanie, chociaż ma też swoje wady.\n\nPo pierwsze, wolna niedziela to ogromna korzyść dla pracowników handlu. Kasjerki i sprzedawcy wreszcie mogą spędzać czas z rodziną, odpocząć albo zająć się swoimi pasjami. Co więcej, wiele osób zaczęło lepiej planować zakupy i mniej marnować jedzenia, bo kupuje tylko to, czego naprawdę potrzebuje. Poza tym zamknięte galerie handlowe sprawiają, że rodziny częściej wybierają spacer, wycieczkę rowerową albo wizytę w muzeum.\n\nZ drugiej strony przeciwnicy zakazu podkreślają, że państwo nie powinno decydować, kiedy obywatele robią zakupy. Zwracają też uwagę, że w soboty w sklepach są ogromne kolejki, a niektóre firmy straciły klientów i musiały zwolnić pracowników. Trudno się z tym nie zgodzić, jednak moim zdaniem to problemy przejściowe. Ludzie szybko przyzwyczajają się do nowych zasad, a sklepy mogą wydłużyć godziny otwarcia w inne dni tygodnia. Dla osób, które naprawdę potrzebują czegoś w niedzielę, otwarte są apteki, stacje benzynowe i małe sklepy osiedlowe.\n\nPodsumowując, uważam, że niedziele niehandlowe przynoszą więcej korzyści niż strat. Jeden spokojny dzień w tygodniu jest potrzebny zarówno pracownikom, jak i klientom."
+    },
+    {
+     "task": "Czy tradycje świąteczne są dziś jeszcze ważne dla młodych ludzi? Napisz rozprawkę i przedstaw swoje zdanie.",
+     "sample": "Coraz częściej słyszy się, że młodzi ludzie nie przywiązują wagi do tradycji. Jestem zdania, że to tylko pozory, a tradycje świąteczne wciąż są dla nich ważne, choć w nieco innej formie.\n\nPrzede wszystkim święta to dla młodych okazja do spotkania z rodziną. Nawet ci, którzy studiują albo pracują daleko od domu, wracają na Wigilię, żeby podzielić się opłatkiem z bliskimi. Ponadto wiele zwyczajów młodzi chętnie przejmują i zmieniają po swojemu: pieką pierniki według przepisu babci, ale dekorują je według filmików z internetu. Również popularność warsztatów malowania pisanek pokazuje, że tradycja może być modna.\n\nZ drugiej strony trzeba przyznać, że niektóre obyczaje znikają. Coraz mniej osób chodzi na pasterkę, a zamiast dwunastu potraw na stole bywa kilka. Część młodych traktuje święta głównie jako czas wolny i okazję do wyjazdu. Nie oznacza to jednak, że tradycja umiera — raczej się zmienia, tak jak zmieniała się zawsze. Przecież nawet choinka, bez której dziś trudno wyobrazić sobie święta, przyszła do Polski dopiero na przełomie XVIII i XIX wieku.\n\nPodsumowując, uważam, że dla młodych ludzi tradycje świąteczne są ważne, ale nie jako zbiór sztywnych reguł, tylko jako sposób na budowanie więzi z bliskimi."
+    }
+   ]
   },
   {
    "id": "tg_oferta_m",
