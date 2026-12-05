@@ -37,6 +37,7 @@
     <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Словарь</h1></div>
     <input class="inp" id="q" type="search" placeholder="Найти слово по-польски или по-русски" autocomplete="off">
     <div class="chips2" id="tb"></div>
+    <div class="chips2" id="lvf"><button class="on" data-l="">Все уровни</button><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div>
     <div class="card fc" id="fc" hidden><div class="eyebrow" id="fn"></div><div class="pl" id="fpl"></div><div class="ru" id="fru"></div>
       <button class="ghost" id="show">Показать перевод</button><div class="row" id="frow" hidden><button class="ghost" id="again">Ещё раз</button><button class="go" id="know">Знаю</button></div></div>
     <button class="go" id="drill" hidden>Учить карточками</button>
@@ -52,15 +53,18 @@
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let D=null,TAB='mine',deck=[];
+let D=null,TAB='mine',deck=[],LV='';
+$('lvf').querySelectorAll('button').forEach(b=>b.onclick=()=>{LV=b.dataset.l;$('lvf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
 const all=()=>D.topics.flatMap(t=>t.words.map(([pl,ru,lv])=>({pl,ru,lv,top:t.name})));
 function tabs(){const n=Store.words().length;
  $('tb').innerHTML=`<button data-t="mine" class="${TAB==='mine'?'on':''}">Мои слова · ${n}</button>`+D.topics.map(t=>`<button data-t="${t.id}" class="${TAB===t.id?'on':''}">${t.name}</button>`).join('');
- $('tb').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;$('q').value='';tabs();render()})}
+ $('tb').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;$('q').value='';tabs();render()});const on=$('tb').querySelector('.on');if(on)$('tb').scrollLeft=on.offsetLeft-($('tb').clientWidth-on.offsetWidth)/2}
 function row(w){const mine=Store.hasWord(w.pl);return`<div class="w"><div class="m"><b>${w.pl}</b><small>${w.ru}${w.lv?' · '+w.lv:''}</small></div><button class="say" data-pl="${w.pl}" aria-label="Произнести"></button><button class="add ${mine?'on':''}" data-pl="${w.pl}" data-ru="${w.ru}" aria-label="${mine?'Убрать из моих слов':'Добавить в мои слова'}">${mine?'✓':'+'}</button></div>`}
 function render(){$('fc').hidden=true;const q=$('q').value.trim().toLowerCase();let L;
  if(q)L=all().concat(Store.words().filter(w=>!all().some(a=>a.pl===w.pl))).filter(w=>w.pl.toLowerCase().includes(q)||w.ru.toLowerCase().includes(q));
  else if(TAB==='mine')L=Store.words();else L=all().filter(w=>w.top===D.topics.find(t=>t.id===TAB).name);
+ if(LV&&TAB!=='mine')L=L.filter(w=>w.lv===LV);
+ $('lvf').hidden=TAB==='mine'&&!q;
  $('drill').hidden=!(TAB==='mine'&&!q&&Store.words().length>=3);
  $('wl').innerHTML=L.length?L.map(row).join(''):`<div class="empty">${q?'Ничего не нашлось':'Здесь будут ваши слова. Добавляйте их кнопкой «+» из тем ниже или после чтения текстов.'}</div>`;
  $('wl').querySelectorAll('.say').forEach(b=>b.onclick=()=>UI.play('w-none',[['K',b.dataset.pl]],.9));

@@ -29,6 +29,7 @@
 .book{margin:6px -4px 0;border:solid;border-width:40px 36px 44px 34px;border-image:url(img/t-book.webp) 130 110 130 100 fill / 40px 36px 44px 34px;
   color:#2b1a0e;display:flex;flex-direction:column;padding:0 10px 0 12px;filter:drop-shadow(0 12px 14px #000c)}
 .sent{font:600 24px/1.5 Lora,serif;margin-top:2px}
+.sent.long{font-size:20px;line-height:1.45}.sent.xlong{font-size:18px;line-height:1.45}
 .sent input{font:700 24px Lora,serif;color:#7a4a0c;max-width:100%;border:0;border-bottom:3px solid #c9973f;background:linear-gradient(#0000 70%,#ffcf6a33);outline:none;padding:0 2px;border-radius:4px 4px 0 0}
 .sent input:focus{border-color:#f3b13f;box-shadow:0 6px 10px -6px #f3b13f}
 .sent input.ok{color:#1d7a46;border-color:#2fbf71}
@@ -189,10 +190,19 @@ UI.data('zadania').then(d=>{EX=d.examples;
   // уровень заданий: A1 — для начинающих (A0–A2), B2 — когда цель B2 или уровень уже B1+
   {const PR=Store.profile()||{},L=PR.level||'A2',hi=PR.goal==='B2'||L==='B1'||L==='B2',lo=L==='A0'||L==='A1'||L==='A2';
    d.items=d.items.filter(x=>!x.lvl||(x.lvl==='A1'?lo:x.lvl==='B2'?hi||x.t===T:true))}
-  let mine=UI.shuffle(d.items.filter(x=>x.t===T));
-  if(mine.length<8){const others=Object.keys(d.topics).filter(k=>k!==T&&!['g19','g20'].includes(k)).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
-    for(const k of others){if(mine.length>=10)break;mine=mine.concat(UI.shuffle(d.items.filter(x=>x.t===k)).slice(0,10-mine.length))}}
-  Q=mine.slice(0,10);load()});
+  // Подбор по силе темы: слабая тема — короткие простые предложения (d1), средняя — d2,
+  // сильная — длинные сложные (d3). Задания, которые вы видели за последние 7 дней, уходят в конец очереди.
+  const SEEN=Store.setting('seen')||{},NOW=Date.now(),WEEK=7*864e5;
+  const dif=x=>x.d||(x.lvl==='A1'?1:x.s.length<45?1:x.s.length<80?2:3);
+  const pick=(k,n)=>{const p=Store.topicPct(k)??30,tg=p<35?1:p<65?2:3;
+    return d.items.filter(x=>x.t===k).map(x=>[x,Math.abs(dif(x)-tg)+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0])};
+  let mine=pick(T,10);
+  if(mine.length<10){const others=Object.keys(d.topics).filter(k=>k!==T&&!['g19','g20'].includes(k)).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
+    for(const k of others){if(mine.length>=10)break;mine=mine.concat(pick(k,10-mine.length))}}
+  Q=UI.shuffle(mine.slice(0,10)).sort((a,b)=>dif(a)-dif(b));
+  // отметить показанные; старше 30 дней — забыть
+  for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
+  load()});
 const answers=q=>[].concat(q.a).map(UI.norm);
 function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
@@ -200,12 +210,12 @@ function load(){const q=Q[n];hinted=false;checked=false;
  who.textContent=q.who||UI.TOPICS[q.t];inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.hint||'';
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
-  sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');
+  sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
   document.querySelector('.kbd').style.display='none';bh.style.display='none';ch.style.display='';document.querySelector('.note2').style.display='none';
-  ch.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('');
+  ch.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('');
   ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));inp().textContent=b.dataset.v})
  }else{
-  sent.innerHTML=q.s.replace('___',`<input id="ans" style="width:${w*.56+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+  sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');sent.innerHTML=q.s.replace('___',`<input id="ans" style="width:${w*.56+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
   document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';document.querySelector('.note2').style.display=q.hint?'':'none';
   inp().onkeydown=e=>{if(e.key=='Enter')check()};setTimeout(()=>inp().focus(),150)}
  bh.disabled=!q.hint;bc.disabled=false;sheet.className='sheet'}

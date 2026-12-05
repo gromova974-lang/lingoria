@@ -1,1774 +1,485 @@
 {
- "_info": "Банк грамматических заданий. type: fill — вписать форму, choice — выбрать вариант. a — верный ответ (строка или список допустимых). t — тема (id ингредиента котла). lvl — уровень по CEFR (A1/B2; без пометки — A2–B1). Темы и грамматика уровней — по «Standardy wymagań egzaminacyjnych» PKPJ.",
- "topics": {
-  "g01": "Именительный падеж",
-  "g02": "Родительный падеж",
-  "g03": "Дательный падеж",
-  "g04": "Винительный падеж",
-  "g05": "Творительный падеж",
-  "g06": "Предложный падеж",
-  "g07": "Звательный падеж",
-  "g08": "Прошедшее время",
-  "g09": "Настоящее время",
-  "g10": "Будущее время",
-  "g11": "Вид глагола",
-  "g12": "Повелительное наклонение",
-  "g13": "Условное наклонение",
-  "g14": "Предлоги",
-  "g15": "Управление глаголов",
-  "g16": "Союзы",
-  "g17": "Степени сравнения",
-  "g18": "Вопросительные слова",
-  "g19": "Страдательный залог",
-  "g20": "Причастия и деепричастия"
- },
- "examples": {
-  "fill": "<b>Пример:</b> Ona wczoraj <u>czytała</u> książkę. <i>(czytać)</i>",
-  "choice": "<b>Пример:</b> Nie mam <u>czasu</u>. <i>(czas / czasu / czasem)</i>"
- },
+ "_info": "Банк грамматических заданий. type: fill — вписать форму, choice — выбрать вариант. a — верный ответ (строка или список допустимых). t — тема (id ингредиента котла). lvl — уровень по CEFR (A1/B2; без пометки — A2–B1). Темы и грамматика уровней — по «Standardy wymagań egzaminacyjnych» PKPJ. d — сложность 1–3 (1: короткое простое предложение, 3: длинное книжное). only — только для женского/мужского рода говорящего.",
+ "topics": {"g01": "Именительный падеж", "g02": "Родительный падеж", "g03": "Дательный падеж", "g04": "Винительный падеж", "g05": "Творительный падеж", "g06": "Предложный падеж", "g07": "Звательный падеж", "g08": "Прошедшее время", "g09": "Настоящее время", "g10": "Будущее время", "g11": "Вид глагола", "g12": "Повелительное наклонение", "g13": "Условное наклонение", "g14": "Предлоги", "g15": "Управление глаголов", "g16": "Союзы", "g17": "Степени сравнения", "g18": "Вопросительные слова", "g19": "Страдательный залог", "g20": "Причастия и деепричастия"},
+ "examples": {"fill": "<b>Пример:</b> Ona wczoraj <u>czytała</u> książkę. <i>(czytać)</i>", "choice": "<b>Пример:</b> Nie mam <u>czasu</u>. <i>(czas / czasu / czasem)</i>"},
  "items": [
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ja wczoraj ___ ten film w kinie.",
-   "inf": "widzieć",
-   "who": "Говорите вы (женщина)",
-   "a": "widziałam",
-   "hint": "Я + женщина: окончание -łam.",
-   "why": "«Ja» и говорит женщина: widział + <b>-am</b> → widziałam. Мужчина сказал бы widziałem.",
-   "trap": 1,
-   "a_m": "widziałem",
-   "who_m": "Говорите вы (мужчина)",
-   "hint_m": "Я + мужчина: окончание -łem.",
-   "why_m": "«Ja» и говорит мужчина: widział + <b>-em</b> → widziałem. Женщина сказала бы widziałam."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ty, Kasiu, ___ na imprezie u Marka?",
-   "inf": "być",
-   "who": "Обращение к девушке",
-   "a": "byłaś",
-   "hint": "Ты + женщина: -łaś.",
-   "why": "Kasia — девушка: był + <b>-aś</b> → byłaś. Парню сказали бы byłeś.",
-   "trap": 1
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "On ___ kawę i szybko wyszedł.",
-   "inf": "wypić",
-   "a": "wypił",
-   "hint": "Он: просто -ł.",
-   "why": "On: <b>-ł</b> без окончания → wypił."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "My (z siostrą) wczoraj ___ nowy aparat.",
-   "inf": "kupić",
-   "who": "Вы и сестра — только женщины",
-   "a": "kupiłyśmy",
-   "hint": "Мы без мужчин: -łyśmy.",
-   "why": "Вы с сестрой — мужчин нет, значит <b>-łyśmy</b>. Окончание -liśmy — только если в группе есть хотя бы один мужчина.",
-   "trap": 1
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "One ___ obiad dla całej rodziny.",
-   "inf": "zrobić",
-   "who": "Только женщины",
-   "a": "zrobiły",
-   "hint": "Они (не мужчины): -ły.",
-   "why": "One — не мужско-личная форма: zrobi + <b>-ły</b>.",
-   "trap": 1
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Oni ___ do Krakowa pociągiem.",
-   "inf": "jechać",
-   "who": "В группе есть мужчина",
-   "a": "jechali",
-   "hint": "Они с мужчинами: -li.",
-   "why": "Oni — есть мужчина: «ł» меняется на «l», окончание <b>-li</b>."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ja (Ola) ___ list do urzędu.",
-   "inf": "napisać",
-   "who": "Говорите вы (женщина)",
-   "a": "napisałam",
-   "hint": "Я + женщина: -łam.",
-   "why": "Ola — женщина: napisał + <b>-am</b>.",
-   "trap": 1,
-   "only": "f"
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Wy (Anna i Marta) ___ już ten raport?",
-   "inf": "przeczytać",
-   "who": "Две женщины",
-   "a": "przeczytałyście",
-   "hint": "Вы (только женщины): -łyście.",
-   "why": "Женщины → <b>-łyście</b>. С мужчиной было бы przeczytaliście.",
-   "trap": 1
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ona ___ wszystko sama.",
-   "inf": "zorganizować",
-   "a": "zorganizowała",
-   "hint": "Она: -ła.",
-   "why": "Ona: <b>-ła</b> → zorganizowała."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "My (ja i Tomek) ___ razem nad projektem.",
-   "inf": "pracować",
-   "who": "В группе есть мужчина",
-   "a": "pracowaliśmy",
-   "hint": "Мы с мужчиной: -liśmy.",
-   "why": "Tomek — мужчина, поэтому <b>-liśmy</b>."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Dzieci ___ w parku cały dzień.",
-   "inf": "bawić się",
-   "a": [
-    "bawiły się"
-   ],
-   "hint": "Dzieci — не мужско-личная форма.",
-   "why": "Dzieci — как «one»: <b>-ły</b> → bawiły się."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Wy (Piotr i Ewa) ___ już obiad?",
-   "inf": "jeść",
-   "who": "В группе есть мужчина",
-   "a": "jedliście",
-   "hint": "Вы с мужчиной: -liście. Основа меняется: jadł → jedli.",
-   "why": "jeść: jadł, jadła, <b>jedli</b>, jedliście."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ja (Marek) nie ___ na to pytanie.",
-   "inf": "odpowiedzieć",
-   "who": "Говорит мужчина",
-   "a": "odpowiedziałem",
-   "hint": "Я + мужчина: -łem.",
-   "why": "Мужчина: odpowiedział + <b>-em</b>.",
-   "only": "m"
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Koty ___ całą noc.",
-   "inf": "spać",
-   "a": "spały",
-   "hint": "Животные — не мужско-личная форма.",
-   "why": "Koty — как «one»: <b>-ły</b> → spały."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ty, Pawle, ___ wczoraj do pracy?",
-   "inf": "pójść",
-   "who": "Обращение к мужчине",
-   "a": "poszedłeś",
-   "hint": "pójść: poszedł, poszła.",
-   "why": "pójść → poszedł + <b>-eś</b> → poszedłeś. Женщине: poszłaś."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "My (ja i koleżanka) ___ się w kawiarni.",
-   "inf": "spotkać",
-   "who": "Только женщины",
-   "a": [
-    "spotkałyśmy"
-   ],
-   "hint": "Мы без мужчин: -łyśmy.",
-   "why": "Вы с подругой — <b>-łyśmy</b>: spotkałyśmy się.",
-   "trap": 1
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ona ___ do domu późno w nocy.",
-   "inf": "wrócić",
-   "a": "wróciła",
-   "hint": "Она: -ła.",
-   "why": "Ona: wróci + <b>-ła</b>."
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Ja (kobieta) ___ wziąć parasol.",
-   "inf": "zapomnieć",
-   "who": "Говорите вы (женщина)",
-   "a": "zapomniałam",
-   "hint": "zapomnieć → zapomniał-.",
-   "why": "zapomniał + <b>-am</b> → zapomniałam.",
-   "trap": 1,
-   "s_m": "Ja (mężczyzna) ___ wziąć parasol.",
-   "a_m": "zapomniałem",
-   "who_m": "Говорите вы (мужчина)",
-   "why_m": "zapomniał + <b>-em</b> → zapomniałem."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "Gdybym miała więcej czasu, ___ w góry.",
-   "inf": "pojechać",
-   "who": "Говорите вы (женщина)",
-   "a": "pojechałabym",
-   "hint": "Женщина + «бы»: -łabym.",
-   "why": "pojechała + <b>-bym</b> → pojechałabym.",
-   "trap": 1,
-   "s_m": "Gdybym miał więcej czasu, ___ w góry.",
-   "a_m": "pojechałbym",
-   "who_m": "Говорите вы (мужчина)",
-   "hint_m": "Мужчина + «бы»: -łbym.",
-   "why_m": "pojechał + <b>-bym</b> → pojechałbym."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "Ja ___ zamówić pizzę niż sushi.",
-   "inf": "woleć",
-   "who": "Говорите вы (женщина)",
-   "a": "wolałabym",
-   "hint": "-łabym для женщины.",
-   "why": "wolała + <b>-bym</b>. Без -m получается «она бы».",
-   "trap": 1,
-   "a_m": "wolałbym",
-   "who_m": "Говорите вы (мужчина)",
-   "hint_m": "-łbym для мужчины.",
-   "why_m": "wolał + <b>-bym</b> → wolałbym."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "One ___ tę książkę, gdyby była tańsza.",
-   "inf": "wziąć",
-   "a": "wzięłyby",
-   "hint": "Они (женщины) + бы: -łyby. wziąć → wzięł-.",
-   "why": "wziąć → wzięły + <b>-by</b> → wzięłyby."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "My (ja i mąż) ___ kupić większe mieszkanie.",
-   "inf": "chcieć",
-   "who": "В группе есть мужчина",
-   "a": "chcielibyśmy",
-   "hint": "Мы с мужчиной + бы: -libyśmy.",
-   "why": "chcieli + <b>-byśmy</b>."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "Czy ___ pan mi pomóc?",
-   "inf": "móc",
-   "who": "Вежливо к мужчине",
-   "a": "mógłby",
-   "hint": "pan → форма 3-го лица: -łby.",
-   "why": "С «pan» глагол в 3-м лице: <b>mógłby</b> pan."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "Kasiu, ___ pójść z nami do kina?",
-   "inf": "chcieć",
-   "who": "Обращение к девушке",
-   "a": "chciałabyś",
-   "hint": "Ты + женщина + бы: -łabyś.",
-   "why": "chciała + <b>-byś</b>."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "On ___ więcej, gdyby nie był taki zmęczony.",
-   "inf": "pracować",
-   "a": "pracowałby",
-   "hint": "Он + бы: -łby.",
-   "why": "pracował + <b>-by</b>."
-  },
-  {
-   "t": "g13",
-   "type": "fill",
-   "s": "Dziewczyny, ___ z nami na koncert?",
-   "inf": "pojechać",
-   "who": "Только девушки",
-   "a": "pojechałybyście",
-   "hint": "Вы (женщины) + бы: -łybyście.",
-   "why": "pojechały + <b>-byście</b>."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "___ pizzę na kolację!",
-   "inf": "zamówić, давайте (my)",
-   "a": "zamówmy",
-   "hint": "«Давайте» = 1-е лицо мн. числа: -my.",
-   "why": "«Давайте закажем» → <b>Zamówmy</b> (совершенный вид, разовое действие).",
-   "trap": 1
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "Dzieci, ___ miejsca!",
-   "inf": "zająć, wy",
-   "a": "zajmijcie",
-   "hint": "zająć → zajmij, zajmijcie.",
-   "why": "zająć: ty <b>zajmij</b>, wy <b>zajmijcie</b>."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "___ drzwi, proszę.",
-   "inf": "zamknąć, ty",
-   "a": "zamknij",
-   "hint": "zamknąć → zamknij.",
-   "why": "Просьба одному человеку: <b>zamknij</b>."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "Nie ___ tak głośno!",
-   "inf": "mówić, ty",
-   "a": "mów",
-   "hint": "Запрет — несовершенный вид.",
-   "why": "После «nie» почти всегда несовершенный вид: nie <b>mów</b>."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "___ mi, jak się nazywasz.",
-   "inf": "powiedzieć, ty",
-   "a": "powiedz",
-   "hint": "powiedzieć → powiedz.",
-   "why": "<b>Powiedz</b> — разовая просьба, совершенный вид."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "___ do nas w sobotę!",
-   "inf": "przyjść, wy",
-   "a": "przyjdźcie",
-   "hint": "przyjść → przyjdź, przyjdźcie.",
-   "why": "wy: <b>przyjdźcie</b>."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "___ tę książkę, jest świetna!",
-   "inf": "przeczytać, ty",
-   "a": "przeczytaj",
-   "hint": "-aj для глаголов на -ać.",
-   "why": "przeczytać → <b>przeczytaj</b>."
-  },
-  {
-   "t": "g12",
-   "type": "fill",
-   "s": "Nie ___ się, wszystko będzie dobrze.",
-   "inf": "martwić się, ty",
-   "a": "martw",
-   "hint": "Запрет: nie + несовершенный вид.",
-   "why": "nie <b>martw</b> się."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Kalkulator zawsze szybko ___ wynik.",
-   "opts": [
-    "oblicza",
-    "obliczy"
-   ],
-   "a": "oblicza",
-   "why": "«Zawsze» — регулярно → <b>несовершенный</b> вид.",
-   "trap": 1
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Jutro na pewno ___ ci tę książkę.",
-   "opts": [
-    "oddaję",
-    "oddam"
-   ],
-   "a": "oddam",
-   "why": "Разовое действие в будущем с результатом → <b>совершенный</b>: oddam."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Codziennie ___ kawę o siódmej.",
-   "opts": [
-    "piję",
-    "wypiję"
-   ],
-   "a": "piję",
-   "why": "«Codziennie» — привычка → несовершенный вид."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Kiedy ___ ten list, od razu go wyślę.",
-   "opts": [
-    "będę pisać",
-    "napiszę"
-   ],
-   "a": "napiszę",
-   "why": "Сначала закончу, потом отправлю → результат → <b>napiszę</b>."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Wczoraj cały wieczór ___ film.",
-   "opts": [
-    "oglądałam",
-    "obejrzałam"
-   ],
-   "a": "oglądałam",
-   "why": "«Cały wieczór» — процесс → несовершенный."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Wczoraj ___ ten film do końca i bardzo mi się podobał.",
-   "opts": [
-    "oglądałam",
-    "obejrzałam"
-   ],
-   "a": "obejrzałam",
-   "why": "«До конца» — результат → <b>совершенный</b>."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "W weekendy często ___ do mamy.",
-   "opts": [
-    "dzwonię",
-    "zadzwonię"
-   ],
-   "a": "dzwonię",
-   "why": "«Często» — повторяется → несовершенный."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "___ do mnie, jak tylko dojedziesz!",
-   "opts": [
-    "Dzwoń",
-    "Zadzwoń"
-   ],
-   "a": "Zadzwoń",
-   "why": "Одна конкретная просьба → совершенный: <b>zadzwoń</b>."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Przez godzinę ___ klucze, ale ich nie znalazłam.",
-   "opts": [
-    "szukałam",
-    "poszukałam"
-   ],
-   "a": "szukałam",
-   "why": "«Przez godzinę» и без результата → процесс → szukałam."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Na szczęście ___ pracę w nowej firmie.",
-   "opts": [
-    "dostawałam",
-    "dostałam"
-   ],
-   "a": "dostałam",
-   "why": "Результат, один раз → совершенный."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Uczę się polskiego, żeby ___ egzamin.",
-   "opts": [
-    "zdawać",
-    "zdać"
-   ],
-   "a": "zdać",
-   "why": "Цель — успешно сдать (результат) → <b>zdać</b>. Zdawać — просто «сдавать», без гарантии."
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Kiedy ___ do domu, zawsze słucham muzyki.",
-   "opts": [
-    "wracam",
-    "wrócę"
-   ],
-   "a": "wracam",
-   "why": "«Zawsze» — привычка → несовершенный."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Kupiłam rower ___ sąsiada.",
-   "inf": "предлог",
-   "a": "od",
-   "hint": "У кого купить → od + родительный.",
-   "why": "kupić coś <b>od</b> kogoś. «U sąsiada» значит «в гостях у соседа»."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Wychodzę ___ sklepu z zakupami.",
-   "inf": "предлог",
-   "a": "ze",
-   "hint": "«z» перед сочетанием согласных → ze.",
-   "why": "<b>ze</b> sklepu: перед группой согласных «z» превращается в «ze»."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Bardzo tęsknię ___ rodziną.",
-   "inf": "предлог",
-   "a": "za",
-   "hint": "tęsknić за + творительный.",
-   "why": "tęsknić <b>za</b> kimś/czymś. Не «po»!",
-   "trap": 1
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Rozmawialiśmy długo ___ tym filmie.",
-   "inf": "предлог",
-   "a": "o",
-   "hint": "Говорить о чём → o + предложный.",
-   "why": "rozmawiać <b>o</b> + предложный: o filmie."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Spotkamy się ___ piątej.",
-   "inf": "предлог",
-   "a": "o",
-   "hint": "Время по часам → o.",
-   "why": "<b>o</b> piątej, o siódmej."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Mieszkam ___ Polsce od czterech lat.",
-   "inf": "предлог",
-   "a": "w",
-   "hint": "В стране → w + предложный.",
-   "why": "<b>w</b> Polsce (но na Białorusi, na Litwie, na Węgrzech — исключения)."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Po obiedzie pójdę ___ spacer.",
-   "inf": "предлог",
-   "a": "na",
-   "hint": "iść na spacer, na koncert.",
-   "why": "Мероприятия и занятия → <b>na</b>: na spacer, na kawę."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Przyjechała ___ Warszawy wczoraj wieczorem.",
-   "inf": "предлог",
-   "a": "z",
-   "hint": "Откуда → z + родительный.",
-   "why": "<b>z</b> Warszawy."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Pójdziesz ___ mną na zakupy?",
-   "inf": "предлог",
-   "a": "ze",
-   "hint": "с мной → ze mną.",
-   "why": "<b>ze</b> mną — устойчивое сочетание."
-  },
-  {
-   "t": "g14",
-   "type": "fill",
-   "s": "Po wakacjach wróciliśmy ___ pracy.",
-   "inf": "предлог",
-   "a": "do",
-   "hint": "Куда (в здание, к делу) → do.",
-   "why": "wrócić <b>do</b> pracy, do domu."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Boję się ___.",
-   "opts": [
-    "pająki",
-    "pająków",
-    "pająkami"
-   ],
-   "a": "pająków",
-   "why": "bać się + <b>родительный</b>: kogo? czego? → pająków."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Szukam ___ do pracy.",
-   "opts": [
-    "nowy samochód",
-    "nowego samochodu",
-    "nowym samochodem"
-   ],
-   "a": "nowego samochodu",
-   "why": "szukać + <b>родительный</b>."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Interesuję się ___.",
-   "opts": [
-    "historia",
-    "historii",
-    "historią"
-   ],
-   "a": "historią",
-   "why": "interesować się + <b>творительный</b>: czym? → historią."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Pomagam ___ w kuchni.",
-   "opts": [
-    "mama",
-    "mamy",
-    "mamie"
-   ],
-   "a": "mamie",
-   "why": "pomagać + <b>дательный</b>: komu? → mamie."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Potrzebuję ___.",
-   "opts": [
-    "twoja pomoc",
-    "twojej pomocy",
-    "twoją pomocą"
-   ],
-   "a": "twojej pomocy",
-   "why": "potrzebować + <b>родительный</b>."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Wczoraj poznałam ___.",
-   "opts": [
-    "nowa koleżanka",
-    "nową koleżankę",
-    "nowej koleżance"
-   ],
-   "a": "nową koleżankę",
-   "why": "poznać + <b>винительный</b>: kogo? → nową koleżankę.",
-   "trap": 1
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Dziękuję ___ za prezent.",
-   "opts": [
-    "ty",
-    "ciebie",
-    "ci"
-   ],
-   "a": "ci",
-   "why": "dziękować + <b>дательный</b>: komu? → ci."
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Zajmuję się ___.",
-   "opts": [
-    "marketing",
-    "marketingu",
-    "marketingiem"
-   ],
-   "a": "marketingiem",
-   "why": "zajmować się + <b>творительный</b>."
-  },
-  {
-   "t": "g02",
-   "type": "choice",
-   "s": "Niestety, nie mam ___.",
-   "opts": [
-    "czas",
-    "czasu",
-    "czasem"
-   ],
-   "a": "czasu",
-   "why": "После «nie ma / nie mam» — <b>родительный</b>."
-  },
-  {
-   "t": "g02",
-   "type": "choice",
-   "s": "Nie lubię ___.",
-   "opts": [
-    "zima",
-    "zimy",
-    "zimą"
-   ],
-   "a": "zimy",
-   "why": "Отрицание + lubić → родительный: nie lubię <b>zimy</b>."
-  },
-  {
-   "t": "g03",
-   "type": "choice",
-   "s": "Daję prezent ___.",
-   "opts": [
-    "siostra",
-    "siostrze",
-    "siostrę"
-   ],
-   "a": "siostrze",
-   "why": "Кому? → <b>дательный</b>: siostrze."
-  },
-  {
-   "t": "g03",
-   "type": "choice",
-   "s": "Pożyczyłam książkę ___.",
-   "opts": [
-    "kolega",
-    "koledze",
-    "kolegę"
-   ],
-   "a": "koledze",
-   "why": "Komu? → дательный: <b>koledze</b>."
-  },
-  {
-   "t": "g04",
-   "type": "choice",
-   "s": "Widzę w parku ___.",
-   "opts": [
-    "twój brat",
-    "twojego brata",
-    "twoim bratem"
-   ],
-   "a": "twojego brata",
-   "why": "Кого? Мужчина в винительном = как родительный: <b>brata</b>."
-  },
-  {
-   "t": "g04",
-   "type": "choice",
-   "s": "Rano zawsze piję ___.",
-   "opts": [
-    "czarna kawa",
-    "czarnej kawy",
-    "czarną kawę"
-   ],
-   "a": "czarną kawę",
-   "why": "Что? → <b>винительный</b>: -ą, -ę."
-  },
-  {
-   "t": "g05",
-   "type": "choice",
-   "s": "Do pracy jeżdżę ___.",
-   "opts": [
-    "tramwaj",
-    "tramwajem",
-    "tramwaju"
-   ],
-   "a": "tramwajem",
-   "why": "Чем? (транспорт) → <b>творительный</b>."
-  },
-  {
-   "t": "g05",
-   "type": "choice",
-   "s": "Wczoraj rozmawiałam z ___.",
-   "opts": [
-    "nauczyciel",
-    "nauczycielem",
-    "nauczycielowi"
-   ],
-   "a": "nauczycielem",
-   "why": "z + <b>творительный</b>: z kim? → nauczycielem."
-  },
-  {
-   "t": "g06",
-   "type": "choice",
-   "s": "Często myślę o ___.",
-   "opts": [
-    "moja praca",
-    "mojej pracy",
-    "moją pracę"
-   ],
-   "a": "mojej pracy",
-   "why": "o + <b>предложный</b>: o kim? o czym?"
-  },
-  {
-   "t": "g06",
-   "type": "choice",
-   "s": "W ___ jest dużo ludzi.",
-   "opts": [
-    "sklep",
-    "sklepie",
-    "sklepu"
-   ],
-   "a": "sklepie",
-   "why": "Где? → w + <b>предложный</b>: w sklepie."
-  },
-  {
-   "t": "g07",
-   "type": "choice",
-   "s": "___, chodź tutaj!",
-   "opts": [
-    "Anna",
-    "Anno",
-    "Annę"
-   ],
-   "a": "Anno",
-   "why": "Обращение → <b>звательный</b>: Anno, Kasiu, Pawle."
-  },
-  {
-   "t": "g01",
-   "type": "choice",
-   "s": "To jest ___ samochód.",
-   "opts": [
-    "mój",
-    "mojego",
-    "moim"
-   ],
-   "a": "mój",
-   "why": "«To jest…» → <b>именительный</b>."
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ dałaś ten prezent? — Mamie.",
-   "opts": [
-    "Co",
-    "Komu",
-    "Kogo"
-   ],
-   "a": "Komu",
-   "why": "Ответ «Mamie» — дательный → вопрос <b>Komu?</b>",
-   "trap": 1
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "Po ___ przyjechałaś? — Po siostrę.",
-   "opts": [
-    "kogo",
-    "co",
-    "kim"
-   ],
-   "a": "kogo",
-   "why": "po + винительный (за кем-то): po <b>kogo?</b> — po siostrę.",
-   "trap": 1
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ rozmawiałeś? — Z szefem.",
-   "opts": [
-    "Z kim",
-    "O kim",
-    "Kogo"
-   ],
-   "a": "Z kim",
-   "why": "Ответ «z szefem» → вопрос <b>Z kim?</b>"
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ myślisz? — O wakacjach.",
-   "opts": [
-    "O czym",
-    "Czego",
-    "Co"
-   ],
-   "a": "O czym",
-   "why": "Ответ «o wakacjach» → <b>O czym?</b>"
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ się boisz? — Psów.",
-   "opts": [
-    "Czego",
-    "Co",
-    "Czym"
-   ],
-   "a": "Czego",
-   "why": "bać się + родительный → <b>Czego?</b>"
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ się interesujesz? — Sportem.",
-   "opts": [
-    "Czym",
-    "Co",
-    "Czego"
-   ],
-   "a": "Czym",
-   "why": "interesować się + творительный → <b>Czym?</b>"
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Oni ___ zdać ten egzamin.",
-   "inf": "musieć",
-   "a": "muszą",
-   "hint": "Они → -ą на конце.",
-   "why": "Окончание <b>-ą</b>, а не «-om»: muszą.",
-   "trap": 1
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Oni ___, że to dobry pomysł.",
-   "inf": "sądzić",
-   "a": "sądzą",
-   "hint": "Носовое ą внутри и на конце.",
-   "why": "s<b>ą</b>dz<b>ą</b> — оба «он» пишутся как ą.",
-   "trap": 1
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "My zawsze ___ jakieś rozwiązanie.",
-   "inf": "znajdować",
-   "a": "znajdujemy",
-   "hint": "-ować → -uję, -ujemy.",
-   "why": "znajdować → znaj<b>du</b>jemy: суффикс -ować меняется на -uj-."
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Ja ___ kawę bez cukru.",
-   "inf": "pić",
-   "a": "piję",
-   "hint": "Я → -ę.",
-   "why": "ja pij<b>ę</b>: на конце носовое ę."
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "One ___ po polsku bardzo dobrze.",
-   "inf": "mówić",
-   "a": "mówią",
-   "hint": "Они → -ą.",
-   "why": "mówi<b>ą</b>."
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Przepraszam, nie ___ tego słowa.",
-   "inf": "rozumieć, ja",
-   "a": "rozumiem",
-   "hint": "-eć → -em.",
-   "why": "rozumieć → ja rozumi<b>em</b>."
-  },
-  {
-   "t": "g10",
-   "type": "fill",
-   "s": "Jutro ___ do Krakowa.",
-   "inf": "jechać, my",
-   "a": [
-    "jedziemy",
-    "pojedziemy"
-   ],
-   "hint": "«Jutro» — будущее. Можно настоящей формой.",
-   "why": "О ближайшем будущем часто говорят настоящим: <b>jedziemy</b> (или pojedziemy). Не прошедшее!",
-   "trap": 1
-  },
-  {
-   "t": "g10",
-   "type": "fill",
-   "s": "W przyszłym roku ___ egzamin B1.",
-   "inf": "zdawać, ja (женщина)",
-   "a": [
-    "będę zdawać",
-    "będę zdawała"
-   ],
-   "hint": "Несовершенный вид в будущем: będę + …",
-   "why": "Несовершенный вид: <b>będę zdawać</b> или będę zdawała.",
-   "inf_m": "zdawać, ja (мужчина)",
-   "a_m": [
-    "będę zdawać",
-    "będę zdawał"
-   ],
-   "why_m": "Несовершенный вид: <b>będę zdawać</b> или będę zdawał."
-  },
-  {
-   "t": "g10",
-   "type": "fill",
-   "s": "Jutro ___ ci tę książkę.",
-   "inf": "oddać, ja",
-   "a": "oddam",
-   "hint": "Совершенный вид: просто личная форма.",
-   "why": "Совершенный вид в настоящей форме = будущее: <b>oddam</b>."
-  },
-  {
-   "t": "g10",
-   "type": "fill",
-   "s": "___ do mnie wieczorem?",
-   "inf": "zadzwonić, ty",
-   "a": "zadzwonisz",
-   "hint": "Совершенный вид → будущее.",
-   "why": "<b>Zadzwonisz</b> — «позвонишь»."
-  },
-  {
-   "t": "g10",
-   "type": "fill",
-   "s": "Za tydzień ___ wakacje.",
-   "inf": "zacząć się",
-   "a": [
-    "zaczną się"
-   ],
-   "hint": "wakacje — мн. число.",
-   "why": "Wakacje — множественное число: <b>zaczną się</b>."
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Uczę się polskiego, ___ zdać egzamin.",
-   "opts": [
-    "żeby",
-    "bo",
-    "ale"
-   ],
-   "a": "żeby",
-   "why": "Цель («чтобы») → <b>żeby</b>."
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Zostałam w domu, ___ padał deszcz.",
-   "opts": [
-    "bo",
-    "żeby",
-    "chociaż"
-   ],
-   "a": "bo",
-   "why": "Причина → <b>bo</b> / ponieważ."
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Poszłam do pracy, ___ byłam chora.",
-   "opts": [
-    "chociaż",
-    "bo",
-    "więc"
-   ],
-   "a": "chociaż",
-   "why": "«Хотя» → <b>chociaż</b>."
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Był zmęczony, ___ wcześnie poszedł spać.",
-   "opts": [
-    "więc",
-    "chociaż",
-    "żeby"
-   ],
-   "a": "więc",
-   "why": "Следствие («поэтому») → <b>więc</b>."
-  },
-  {
-   "t": "g17",
-   "type": "fill",
-   "s": "Ten film jest ___ niż tamten.",
-   "inf": "dobry",
-   "a": "lepszy",
-   "hint": "Неправильная форма.",
-   "why": "dobry → <b>lepszy</b> → najlepszy."
-  },
-  {
-   "t": "g17",
-   "type": "fill",
-   "s": "To jest ___ restauracja w mieście.",
-   "inf": "dobry, самый",
-   "a": "najlepsza",
-   "hint": "naj- + сравнительная.",
-   "why": "<b>najlepsza</b> (restauracja — женский род)."
-  },
-  {
-   "t": "g17",
-   "type": "fill",
-   "s": "Moja siostra jest ___ ode mnie.",
-   "inf": "młody",
-   "a": "młodsza",
-   "hint": "-sza для женского рода.",
-   "why": "młody → <b>młodsza</b>."
-  },
-  {
-   "t": "g17",
-   "type": "fill",
-   "s": "Dziś jest ___ niż wczoraj.",
-   "inf": "zimno",
-   "a": "zimniej",
-   "hint": "Наречие: -iej.",
-   "why": "zimno → <b>zimniej</b>."
-  },
-  {
-   "t": "g17",
-   "type": "fill",
-   "s": "Ten egzamin był ___, niż myślałam.",
-   "inf": "łatwy",
-   "a": "łatwiejszy",
-   "hint": "-iejszy.",
-   "why": "łatwy → <b>łatwiejszy</b>."
-  },
-  {
-   "t": "g01",
-   "type": "fill",
-   "s": "To jest mój ___ . Ma na imię Adam.",
-   "inf": "brat",
-   "a": [
-    "brat"
-   ],
-   "hint": "Кто? что? — именительный, словарная форма.",
-   "why": "После «to jest» — <b>именительный</b>: brat.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g01",
-   "type": "choice",
-   "s": "Ta ___ jest bardzo ładna.",
-   "opts": [
-    "sukienka",
-    "sukienkę",
-    "sukienki"
-   ],
-   "a": "sukienka",
-   "why": "Подлежащее — в <b>именительном</b>: ta sukienka.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Ja ___ w Warszawie.",
-   "inf": "mieszkać",
-   "a": [
-    "mieszkam"
-   ],
-   "hint": "Я + -am (спряжение -m, -sz).",
-   "why": "mieszkać → ja mieszk<b>am</b>, ty mieszkasz.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Ty ___ po polsku?",
-   "inf": "mówić",
-   "a": [
-    "mówisz"
-   ],
-   "hint": "Ты + -isz.",
-   "why": "mówić → ty mów<b>isz</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "My ___ kawę z mlekiem.",
-   "inf": "pić",
-   "a": [
-    "pijemy"
-   ],
-   "hint": "pić — piję, pijesz… мы: -emy.",
-   "why": "pić → my pij<b>emy</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g09",
-   "type": "fill",
-   "s": "Oni ___ dwoje dzieci.",
-   "inf": "mieć",
-   "a": [
-    "mają"
-   ],
-   "hint": "mieć: mam, masz, ma, mamy, macie, mają.",
-   "why": "они — <b>mają</b>, с носовым -ą на конце.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g09",
-   "type": "choice",
-   "s": "Gdzie ___ dworzec?",
-   "opts": [
-    "jest",
-    "są",
-    "jestem"
-   ],
-   "a": "jest",
-   "why": "Один вокзал → <b>jest</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g09",
-   "type": "choice",
-   "s": "Czy pani ___ dzieci?",
-   "opts": [
-    "ma",
-    "masz",
-    "mam"
-   ],
-   "a": "ma",
-   "why": "«Pani» — вежливое «вы», глагол в 3-м лице: pani <b>ma</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g04",
-   "type": "fill",
-   "s": "Lubię ___ i herbatę.",
-   "inf": "kawa",
-   "a": [
-    "kawę"
-   ],
-   "hint": "Lubić + кого? что? — винительный: -a → -ę.",
-   "why": "lubić + <b>винительный</b>: kawa → kaw<b>ę</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g04",
-   "type": "fill",
-   "s": "Mam nowy ___ .",
-   "inf": "telefon",
-   "a": [
-    "telefon"
-   ],
-   "hint": "Неодушевлённый мужской род в винительном = именительный.",
-   "why": "telefon — неодушевлённый: в винительном <b>не меняется</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g04",
-   "type": "choice",
-   "s": "Znasz ___ ?",
-   "opts": [
-    "Marka",
-    "Marek",
-    "Markowi"
-   ],
-   "a": "Marka",
-   "why": "znać kogo? — <b>Marka</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g02",
-   "type": "fill",
-   "s": "Nie mam ___ .",
-   "inf": "czas",
-   "a": [
-    "czasu"
-   ],
-   "hint": "После «nie mam» — родительный.",
-   "why": "Отрицание + <b>родительный</b>: czas → czas<b>u</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g02",
-   "type": "choice",
-   "s": "Poproszę butelkę ___ .",
-   "opts": [
-    "woda",
-    "wody",
-    "wodę"
-   ],
-   "a": "wody",
-   "why": "Мера и количество + <b>родительный</b>: butelka wody.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g06",
-   "type": "fill",
-   "s": "Mieszkam w dużym ___ .",
-   "inf": "miasto",
-   "a": [
-    "mieście"
-   ],
-   "hint": "W + где? — предложный, -sto → -ście.",
-   "why": "w + <b>предложный</b>: miasto → mie<b>ście</b> (чередование).",
-   "lvl": "A1"
-  },
-  {
-   "t": "g06",
-   "type": "choice",
-   "s": "Książka leży na ___ .",
-   "opts": [
-    "stół",
-    "stole",
-    "stołu"
-   ],
-   "a": "stole",
-   "why": "na + <b>предложный</b>: stół → stol<b>e</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g05",
-   "type": "fill",
-   "s": "Jestem ___ .",
-   "inf": "nauczycielka",
-   "a": [
-    "nauczycielką"
-   ],
-   "hint": "Być + кем? — творительный.",
-   "why": "Профессия после «być» — <b>творительный</b>: nauczycielk<b>ą</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g05",
-   "type": "choice",
-   "s": "Idę do kina z ___ .",
-   "opts": [
-    "kolega",
-    "kolegą",
-    "kolegi"
-   ],
-   "a": "kolegą",
-   "why": "z + <b>творительный</b>: z koleg<b>ą</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ masz lat? — Trzydzieści.",
-   "opts": [
-    "Ile",
-    "Ilu",
-    "Jaki"
-   ],
-   "a": "Ile",
-   "why": "<b>Ile</b> masz lat? — сколько тебе лет.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g18",
-   "type": "choice",
-   "s": "___ jest twój ulubiony kolor?",
-   "opts": [
-    "Jaki",
-    "Gdzie",
-    "Kto"
-   ],
-   "a": "Jaki",
-   "why": "<b>Jaki</b> — какой (о качестве).",
-   "lvl": "A1"
-  },
-  {
-   "t": "g14",
-   "type": "choice",
-   "s": "Jadę ___ Krakowa.",
-   "opts": [
-    "do",
-    "w",
-    "na"
-   ],
-   "a": "do",
-   "why": "Город как цель: <b>do</b> Krakowa.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g14",
-   "type": "choice",
-   "s": "Idę ___ pocztę.",
-   "opts": [
-    "na",
-    "do",
-    "w"
-   ],
-   "a": "na",
-   "why": "Na pocztę, na dworzec — устойчиво с <b>na</b>.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g08",
-   "type": "fill",
-   "s": "Wczoraj on ___ w domu.",
-   "inf": "być",
-   "a": [
-    "był"
-   ],
-   "hint": "On + -ł.",
-   "why": "Прошедшее: on <b>był</b>, ona była.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Lubię kawę, ___ nie lubię herbaty.",
-   "opts": [
-    "ale",
-    "i",
-    "bo"
-   ],
-   "a": "ale",
-   "why": "<b>ale</b> — «но».",
-   "lvl": "A1"
-  },
-  {
-   "t": "g17",
-   "type": "choice",
-   "s": "Mój brat jest ___ niż ja.",
-   "opts": [
-    "wyższy",
-    "wysoki",
-    "najwyższy"
-   ],
-   "a": "wyższy",
-   "why": "wysoki → <b>wyższy</b> niż… → najwyższy.",
-   "lvl": "A1"
-  },
-  {
-   "t": "g19",
-   "type": "choice",
-   "s": "Most ___ w zeszłym roku.",
-   "opts": [
-    "został zbudowany",
-    "był budował",
-    "zbudował się"
-   ],
-   "a": "został zbudowany",
-   "why": "Страдательный залог с результатом: <b>został zbudowany</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g19",
-   "type": "choice",
-   "s": "Ta książka ___ przez młodego autora.",
-   "opts": [
-    "została napisana",
-    "napisała",
-    "była pisząca"
-   ],
-   "a": "została napisana",
-   "why": "Кем? — przez + винительный; <b>została napisana</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g19",
-   "type": "fill",
-   "s": "Wyniki ___ jutro rano.",
-   "inf": "ogłosić · будут объявлены",
-   "a": [
-    "zostaną ogłoszone"
-   ],
-   "hint": "Будущее страдательное: zostaną + причастие мн. ч. (не мужско-личное).",
-   "why": "wyniki — не мужско-личные: <b>zostaną ogłoszone</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g19",
-   "type": "choice",
-   "s": "Decyzja ___ już od tygodnia, ale nikt jej nie przekazał.",
-   "opts": [
-    "jest podjęta",
-    "została podjęta",
-    "podjęła"
-   ],
-   "a": "jest podjęta",
-   "why": "Состояние, а не событие: <b>jest podjęta</b>. Событие — została podjęta.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g19",
-   "type": "fill",
-   "s": "W tej restauracji ___ tylko gotówką.",
-   "inf": "płacić · безлично",
-   "a": [
-    "płaci się"
-   ],
-   "hint": "Безличная форма с się: 3 лицо ед. ч. + się.",
-   "why": "Безличное «здесь платят»: <b>płaci się</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g19",
-   "type": "choice",
-   "s": "___ , że ceny wzrosną.",
-   "opts": [
-    "Mówi się",
-    "Mówią się",
-    "Mówiło"
-   ],
-   "a": "Mówi się",
-   "why": "<b>Mówi się</b>, że… — «говорят, что…».",
-   "lvl": "B2"
-  },
-  {
-   "t": "g20",
-   "type": "choice",
-   "s": "___ do domu, spotkałam sąsiadkę.",
-   "opts": [
-    "Wracając",
-    "Wróciwszy",
-    "Wracająca"
-   ],
-   "a": "Wracając",
-   "why": "<b>Wracając</b> — «возвращаясь» (одновременно).",
-   "lvl": "B2"
-  },
-  {
-   "t": "g20",
-   "type": "choice",
-   "s": "___ list, wyszedł z domu.",
-   "opts": [
-    "Napisawszy",
-    "Pisząc",
-    "Napisany"
-   ],
-   "a": "Napisawszy",
-   "why": "<b>Napisawszy</b> — «написав» (раньше главного действия).",
-   "lvl": "B2"
-  },
-  {
-   "t": "g20",
-   "type": "choice",
-   "s": "Kobieta ___ obok mnie, to moja szefowa.",
-   "opts": [
-    "siedząca",
-    "siedziana",
-    "siedząc"
-   ],
-   "a": "siedząca",
-   "why": "Kobieta (какая?) <b>siedząca</b> — сидящая.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g20",
-   "type": "fill",
-   "s": "To jest ___ samochód, ale w dobrym stanie.",
-   "inf": "używać · подержанный",
-   "a": [
-    "używany"
-   ],
-   "hint": "Причастие страдательное -any/-ony.",
-   "why": "używać → <b>używany</b> — «подержанный, используемый».",
-   "lvl": "B2"
-  },
-  {
-   "t": "g20",
-   "type": "choice",
-   "s": "Przeczytałam ___ przez ciebie artykuł.",
-   "opts": [
-    "polecony",
-    "polecający",
-    "polecając"
-   ],
-   "a": "polecony",
-   "why": "<b>polecony</b> przez ciebie — «рекомендованный тобой».",
-   "lvl": "B2"
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Kiedy ___ obiad, zadzwonił telefon.",
-   "opts": [
-    "jadłam",
-    "zjadłam",
-    "zjem"
-   ],
-   "a": "jadłam",
-   "why": "Процесс «ела» прервал звонок → <b>jadłam</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Nareszcie ___ ten raport! Mogę iść do domu.",
-   "opts": [
-    "pisałem",
-    "napisałem",
-    "piszę"
-   ],
-   "a": "napisałem",
-   "why": "«Наконец написал» — результат → <b>napisałem</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g11",
-   "type": "choice",
-   "s": "Lekarz kazał mi ___ te tabletki codziennie.",
-   "opts": [
-    "brać",
-    "wziąć",
-    "wezmę"
-   ],
-   "a": "brać",
-   "why": "Codziennie → <b>brać</b>; один раз — wziąć.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g13",
-   "type": "choice",
-   "s": "Gdybym wcześniej o tym ___ , pomogłabym ci.",
-   "opts": [
-    "wiedziała",
-    "wiem",
-    "wiedzieć"
-   ],
-   "a": "wiedziała",
-   "why": "Gdyby<b>m</b> wiedział<b>a</b> — лицо уже в «gdybym».",
-   "lvl": "B2"
-  },
-  {
-   "t": "g13",
-   "type": "choice",
-   "s": "Chciałabym, ___ przyszedł na moje urodziny.",
-   "opts": [
-    "żebyś",
-    "że",
-    "żeby ty"
-   ],
-   "a": "żebyś",
-   "why": "<b>żebyś</b> przyszedł — окончание лица присоединяется к żeby.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g13",
-   "type": "choice",
-   "s": "Szef poprosił, ___ wszyscy byli punktualni.",
-   "opts": [
-    "żeby",
-    "że",
-    "bo"
-   ],
-   "a": "żeby",
-   "why": "Prosić, <b>żeby</b>… byli.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "___ padał deszcz, poszliśmy na spacer.",
-   "opts": [
-    "Mimo że",
-    "Ponieważ",
-    "Żeby"
-   ],
-   "a": "Mimo że",
-   "why": "<b>Mimo że</b> — несмотря на то что.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Nie wyjdę, ___ nie skończę pracy.",
-   "opts": [
-    "dopóki",
-    "zanim",
-    "skoro"
-   ],
-   "a": "dopóki",
-   "why": "<b>dopóki nie</b> skończę — пока не закончу.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "___ już tu jesteś, pomóż mi.",
-   "opts": [
-    "Skoro",
-    "Chociaż",
-    "Zanim"
-   ],
-   "a": "Skoro",
-   "why": "<b>Skoro</b> — раз уж, коль скоро.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g16",
-   "type": "choice",
-   "s": "Umyj ręce, ___ usiądziesz do stołu.",
-   "opts": [
-    "zanim",
-    "dopóki",
-    "skoro"
-   ],
-   "a": "zanim",
-   "why": "<b>zanim</b> — прежде чем.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Ta decyzja zależy ___ dyrektora.",
-   "opts": [
-    "od",
-    "z",
-    "do"
-   ],
-   "a": "od",
-   "why": "<b>zależeć od</b> kogo? czego?",
-   "lvl": "B2"
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Wszyscy zgodzili się ___ tym planem.",
-   "opts": [
-    "z",
-    "na",
-    "o"
-   ],
-   "a": "z",
-   "why": "<b>zgodzić się z</b> planem — согласиться с планом.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g15",
-   "type": "choice",
-   "s": "Nie rezygnuj ___ marzeń!",
-   "opts": [
-    "z",
-    "od",
-    "na"
-   ],
-   "a": "z",
-   "why": "<b>rezygnować z</b> czego? — z marzeń.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g17",
-   "type": "choice",
-   "s": "To był ___ film, jaki w życiu widziałam.",
-   "opts": [
-    "najgorszy",
-    "gorszy",
-    "najzłej"
-   ],
-   "a": "najgorszy",
-   "why": "zły → gorszy → <b>najgorszy</b>.",
-   "lvl": "B2"
-  },
-  {
-   "t": "g17",
-   "type": "choice",
-   "s": "Im więcej czytasz, ___ lepiej piszesz.",
-   "opts": [
-    "tym",
-    "to",
-    "jak"
-   ],
-   "a": "tym",
-   "why": "<b>Im</b> więcej…, <b>tym</b> lepiej…",
-   "lvl": "B2"
-  }
+  {"t": "g08", "type": "fill", "s": "Ja wczoraj ___ ten film w kinie.", "inf": "widzieć", "who": "Говорите вы (женщина)", "a": "widziałam", "hint": "Я + женщина: окончание -łam.", "why": "«Ja» и говорит женщина: widział + <b>-am</b> → widziałam. Мужчина сказал бы widziałem.", "trap": 1, "a_m": "widziałem", "who_m": "Говорите вы (мужчина)", "hint_m": "Я + мужчина: окончание -łem.", "why_m": "«Ja» и говорит мужчина: widział + <b>-em</b> → widziałem. Женщина сказала бы widziałam."},
+  {"t": "g08", "type": "fill", "s": "Ty, Kasiu, ___ na imprezie u Marka?", "inf": "być", "who": "Обращение к девушке", "a": "byłaś", "hint": "Ты + женщина: -łaś.", "why": "Kasia — девушка: był + <b>-aś</b> → byłaś. Парню сказали бы byłeś.", "trap": 1},
+  {"t": "g08", "type": "fill", "s": "On ___ kawę i szybko wyszedł.", "inf": "wypić", "a": "wypił", "hint": "Он: просто -ł.", "why": "On: <b>-ł</b> без окончания → wypił."},
+  {"t": "g08", "type": "fill", "s": "My (z siostrą) wczoraj ___ nowy aparat.", "inf": "kupić", "who": "Вы и сестра — только женщины", "a": "kupiłyśmy", "hint": "Мы без мужчин: -łyśmy.", "why": "Вы с сестрой — мужчин нет, значит <b>-łyśmy</b>. Окончание -liśmy — только если в группе есть хотя бы один мужчина.", "trap": 1},
+  {"t": "g08", "type": "fill", "s": "One ___ obiad dla całej rodziny.", "inf": "zrobić", "who": "Только женщины", "a": "zrobiły", "hint": "Они (не мужчины): -ły.", "why": "One — не мужско-личная форма: zrobi + <b>-ły</b>.", "trap": 1},
+  {"t": "g08", "type": "fill", "s": "Oni ___ do Krakowa pociągiem.", "inf": "jechać", "who": "В группе есть мужчина", "a": "jechali", "hint": "Они с мужчинами: -li.", "why": "Oni — есть мужчина: «ł» меняется на «l», окончание <b>-li</b>."},
+  {"t": "g08", "type": "fill", "s": "Ja (Ola) ___ list do urzędu.", "inf": "napisać", "who": "Говорите вы (женщина)", "a": "napisałam", "hint": "Я + женщина: -łam.", "why": "Ola — женщина: napisał + <b>-am</b>.", "trap": 1, "only": "f"},
+  {"t": "g08", "type": "fill", "s": "Wy (Anna i Marta) ___ już ten raport?", "inf": "przeczytać", "who": "Две женщины", "a": "przeczytałyście", "hint": "Вы (только женщины): -łyście.", "why": "Женщины → <b>-łyście</b>. С мужчиной было бы przeczytaliście.", "trap": 1},
+  {"t": "g08", "type": "fill", "s": "Ona ___ wszystko sama.", "inf": "zorganizować", "a": "zorganizowała", "hint": "Она: -ła.", "why": "Ona: <b>-ła</b> → zorganizowała."},
+  {"t": "g08", "type": "fill", "s": "My (ja i Tomek) ___ razem nad projektem.", "inf": "pracować", "who": "В группе есть мужчина", "a": "pracowaliśmy", "hint": "Мы с мужчиной: -liśmy.", "why": "Tomek — мужчина, поэтому <b>-liśmy</b>."},
+  {"t": "g08", "type": "fill", "s": "Dzieci ___ w parku cały dzień.", "inf": "bawić się", "a": ["bawiły się"], "hint": "Dzieci — не мужско-личная форма.", "why": "Dzieci — как «one»: <b>-ły</b> → bawiły się."},
+  {"t": "g08", "type": "fill", "s": "Wy (Piotr i Ewa) ___ już obiad?", "inf": "jeść", "who": "В группе есть мужчина", "a": "jedliście", "hint": "Вы с мужчиной: -liście. Основа меняется: jadł → jedli.", "why": "jeść: jadł, jadła, <b>jedli</b>, jedliście."},
+  {"t": "g08", "type": "fill", "s": "Ja (Marek) nie ___ na to pytanie.", "inf": "odpowiedzieć", "who": "Говорит мужчина", "a": "odpowiedziałem", "hint": "Я + мужчина: -łem.", "why": "Мужчина: odpowiedział + <b>-em</b>.", "only": "m"},
+  {"t": "g08", "type": "fill", "s": "Koty ___ całą noc.", "inf": "spać", "a": "spały", "hint": "Животные — не мужско-личная форма.", "why": "Koty — как «one»: <b>-ły</b> → spały."},
+  {"t": "g08", "type": "fill", "s": "Ty, Pawle, ___ wczoraj do pracy?", "inf": "pójść", "who": "Обращение к мужчине", "a": "poszedłeś", "hint": "pójść: poszedł, poszła.", "why": "pójść → poszedł + <b>-eś</b> → poszedłeś. Женщине: poszłaś."},
+  {"t": "g08", "type": "fill", "s": "My (ja i koleżanka) ___ się w kawiarni.", "inf": "spotkać", "who": "Только женщины", "a": ["spotkałyśmy"], "hint": "Мы без мужчин: -łyśmy.", "why": "Вы с подругой — <b>-łyśmy</b>: spotkałyśmy się.", "trap": 1},
+  {"t": "g08", "type": "fill", "s": "Ona ___ do domu późno w nocy.", "inf": "wrócić", "a": "wróciła", "hint": "Она: -ła.", "why": "Ona: wróci + <b>-ła</b>."},
+  {"t": "g08", "type": "fill", "s": "Ja (kobieta) ___ wziąć parasol.", "inf": "zapomnieć", "who": "Говорите вы (женщина)", "a": "zapomniałam", "hint": "zapomnieć → zapomniał-.", "why": "zapomniał + <b>-am</b> → zapomniałam.", "trap": 1, "s_m": "Ja (mężczyzna) ___ wziąć parasol.", "a_m": "zapomniałem", "who_m": "Говорите вы (мужчина)", "why_m": "zapomniał + <b>-em</b> → zapomniałem."},
+  {"t": "g13", "type": "fill", "s": "Gdybym miała więcej czasu, ___ w góry.", "inf": "pojechać", "who": "Говорите вы (женщина)", "a": "pojechałabym", "hint": "Женщина + «бы»: -łabym.", "why": "pojechała + <b>-bym</b> → pojechałabym.", "trap": 1, "s_m": "Gdybym miał więcej czasu, ___ w góry.", "a_m": "pojechałbym", "who_m": "Говорите вы (мужчина)", "hint_m": "Мужчина + «бы»: -łbym.", "why_m": "pojechał + <b>-bym</b> → pojechałbym."},
+  {"t": "g13", "type": "fill", "s": "Ja ___ zamówić pizzę niż sushi.", "inf": "woleć", "who": "Говорите вы (женщина)", "a": "wolałabym", "hint": "-łabym для женщины.", "why": "wolała + <b>-bym</b>. Без -m получается «она бы».", "trap": 1, "a_m": "wolałbym", "who_m": "Говорите вы (мужчина)", "hint_m": "-łbym для мужчины.", "why_m": "wolał + <b>-bym</b> → wolałbym."},
+  {"t": "g13", "type": "fill", "s": "One ___ tę książkę, gdyby była tańsza.", "inf": "wziąć", "a": "wzięłyby", "hint": "Они (женщины) + бы: -łyby. wziąć → wzięł-.", "why": "wziąć → wzięły + <b>-by</b> → wzięłyby."},
+  {"t": "g13", "type": "fill", "s": "My (ja i mąż) ___ kupić większe mieszkanie.", "inf": "chcieć", "who": "В группе есть мужчина", "a": "chcielibyśmy", "hint": "Мы с мужчиной + бы: -libyśmy.", "why": "chcieli + <b>-byśmy</b>."},
+  {"t": "g13", "type": "fill", "s": "Czy ___ pan mi pomóc?", "inf": "móc", "who": "Вежливо к мужчине", "a": "mógłby", "hint": "pan → форма 3-го лица: -łby.", "why": "С «pan» глагол в 3-м лице: <b>mógłby</b> pan."},
+  {"t": "g13", "type": "fill", "s": "Kasiu, ___ pójść z nami do kina?", "inf": "chcieć", "who": "Обращение к девушке", "a": "chciałabyś", "hint": "Ты + женщина + бы: -łabyś.", "why": "chciała + <b>-byś</b>."},
+  {"t": "g13", "type": "fill", "s": "On ___ więcej, gdyby nie był taki zmęczony.", "inf": "pracować", "a": "pracowałby", "hint": "Он + бы: -łby.", "why": "pracował + <b>-by</b>."},
+  {"t": "g13", "type": "fill", "s": "Dziewczyny, ___ z nami na koncert?", "inf": "pojechać", "who": "Только девушки", "a": "pojechałybyście", "hint": "Вы (женщины) + бы: -łybyście.", "why": "pojechały + <b>-byście</b>."},
+  {"t": "g12", "type": "fill", "s": "___ pizzę na kolację!", "inf": "zamówić, давайте (my)", "a": "zamówmy", "hint": "«Давайте» = 1-е лицо мн. числа: -my.", "why": "«Давайте закажем» → <b>Zamówmy</b> (совершенный вид, разовое действие).", "trap": 1},
+  {"t": "g12", "type": "fill", "s": "Dzieci, ___ miejsca!", "inf": "zająć, wy", "a": "zajmijcie", "hint": "zająć → zajmij, zajmijcie.", "why": "zająć: ty <b>zajmij</b>, wy <b>zajmijcie</b>."},
+  {"t": "g12", "type": "fill", "s": "___ drzwi, proszę.", "inf": "zamknąć, ty", "a": "zamknij", "hint": "zamknąć → zamknij.", "why": "Просьба одному человеку: <b>zamknij</b>."},
+  {"t": "g12", "type": "fill", "s": "Nie ___ tak głośno!", "inf": "mówić, ty", "a": "mów", "hint": "Запрет — несовершенный вид.", "why": "После «nie» почти всегда несовершенный вид: nie <b>mów</b>."},
+  {"t": "g12", "type": "fill", "s": "___ mi, jak się nazywasz.", "inf": "powiedzieć, ty", "a": "powiedz", "hint": "powiedzieć → powiedz.", "why": "<b>Powiedz</b> — разовая просьба, совершенный вид."},
+  {"t": "g12", "type": "fill", "s": "___ do nas w sobotę!", "inf": "przyjść, wy", "a": "przyjdźcie", "hint": "przyjść → przyjdź, przyjdźcie.", "why": "wy: <b>przyjdźcie</b>."},
+  {"t": "g12", "type": "fill", "s": "___ tę książkę, jest świetna!", "inf": "przeczytać, ty", "a": "przeczytaj", "hint": "-aj для глаголов на -ać.", "why": "przeczytać → <b>przeczytaj</b>."},
+  {"t": "g12", "type": "fill", "s": "Nie ___ się, wszystko będzie dobrze.", "inf": "martwić się, ty", "a": "martw", "hint": "Запрет: nie + несовершенный вид.", "why": "nie <b>martw</b> się."},
+  {"t": "g11", "type": "choice", "s": "Kalkulator zawsze szybko ___ wynik.", "opts": ["oblicza", "obliczy"], "a": "oblicza", "why": "«Zawsze» — регулярно → <b>несовершенный</b> вид.", "trap": 1},
+  {"t": "g11", "type": "choice", "s": "Jutro na pewno ___ ci tę książkę.", "opts": ["oddaję", "oddam"], "a": "oddam", "why": "Разовое действие в будущем с результатом → <b>совершенный</b>: oddam."},
+  {"t": "g11", "type": "choice", "s": "Codziennie ___ kawę o siódmej.", "opts": ["piję", "wypiję"], "a": "piję", "why": "«Codziennie» — привычка → несовершенный вид."},
+  {"t": "g11", "type": "choice", "s": "Kiedy ___ ten list, od razu go wyślę.", "opts": ["będę pisać", "napiszę"], "a": "napiszę", "why": "Сначала закончу, потом отправлю → результат → <b>napiszę</b>."},
+  {"t": "g11", "type": "choice", "s": "Wczoraj cały wieczór ___ film.", "opts": ["oglądałam", "obejrzałam"], "a": "oglądałam", "why": "«Cały wieczór» — процесс → несовершенный."},
+  {"t": "g11", "type": "choice", "s": "Wczoraj ___ ten film do końca i bardzo mi się podobał.", "opts": ["oglądałam", "obejrzałam"], "a": "obejrzałam", "why": "«До конца» — результат → <b>совершенный</b>."},
+  {"t": "g11", "type": "choice", "s": "W weekendy często ___ do mamy.", "opts": ["dzwonię", "zadzwonię"], "a": "dzwonię", "why": "«Często» — повторяется → несовершенный."},
+  {"t": "g11", "type": "choice", "s": "___ do mnie, jak tylko dojedziesz!", "opts": ["Dzwoń", "Zadzwoń"], "a": "Zadzwoń", "why": "Одна конкретная просьба → совершенный: <b>zadzwoń</b>."},
+  {"t": "g11", "type": "choice", "s": "Przez godzinę ___ klucze, ale ich nie znalazłam.", "opts": ["szukałam", "poszukałam"], "a": "szukałam", "why": "«Przez godzinę» и без результата → процесс → szukałam."},
+  {"t": "g11", "type": "choice", "s": "Na szczęście ___ pracę w nowej firmie.", "opts": ["dostawałam", "dostałam"], "a": "dostałam", "why": "Результат, один раз → совершенный."},
+  {"t": "g11", "type": "choice", "s": "Uczę się polskiego, żeby ___ egzamin.", "opts": ["zdawać", "zdać"], "a": "zdać", "why": "Цель — успешно сдать (результат) → <b>zdać</b>. Zdawać — просто «сдавать», без гарантии."},
+  {"t": "g11", "type": "choice", "s": "Kiedy ___ do domu, zawsze słucham muzyki.", "opts": ["wracam", "wrócę"], "a": "wracam", "why": "«Zawsze» — привычка → несовершенный."},
+  {"t": "g14", "type": "fill", "s": "Kupiłam rower ___ sąsiada.", "inf": "предлог", "a": "od", "hint": "У кого купить → od + родительный.", "why": "kupić coś <b>od</b> kogoś. «U sąsiada» значит «в гостях у соседа»."},
+  {"t": "g14", "type": "fill", "s": "Wychodzę ___ sklepu z zakupami.", "inf": "предлог", "a": "ze", "hint": "«z» перед сочетанием согласных → ze.", "why": "<b>ze</b> sklepu: перед группой согласных «z» превращается в «ze»."},
+  {"t": "g14", "type": "fill", "s": "Bardzo tęsknię ___ rodziną.", "inf": "предлог", "a": "za", "hint": "tęsknić за + творительный.", "why": "tęsknić <b>za</b> kimś/czymś. Не «po»!", "trap": 1},
+  {"t": "g14", "type": "fill", "s": "Rozmawialiśmy długo ___ tym filmie.", "inf": "предлог", "a": "o", "hint": "Говорить о чём → o + предложный.", "why": "rozmawiać <b>o</b> + предложный: o filmie."},
+  {"t": "g14", "type": "fill", "s": "Spotkamy się ___ piątej.", "inf": "предлог", "a": "o", "hint": "Время по часам → o.", "why": "<b>o</b> piątej, o siódmej."},
+  {"t": "g14", "type": "fill", "s": "Mieszkam ___ Polsce od czterech lat.", "inf": "предлог", "a": "w", "hint": "В стране → w + предложный.", "why": "<b>w</b> Polsce (но na Białorusi, na Litwie, na Węgrzech — исключения)."},
+  {"t": "g14", "type": "fill", "s": "Po obiedzie pójdę ___ spacer.", "inf": "предлог", "a": "na", "hint": "iść na spacer, na koncert.", "why": "Мероприятия и занятия → <b>na</b>: na spacer, na kawę."},
+  {"t": "g14", "type": "fill", "s": "Przyjechała ___ Warszawy wczoraj wieczorem.", "inf": "предлог", "a": "z", "hint": "Откуда → z + родительный.", "why": "<b>z</b> Warszawy."},
+  {"t": "g14", "type": "fill", "s": "Pójdziesz ___ mną na zakupy?", "inf": "предлог", "a": "ze", "hint": "с мной → ze mną.", "why": "<b>ze</b> mną — устойчивое сочетание."},
+  {"t": "g14", "type": "fill", "s": "Po wakacjach wróciliśmy ___ pracy.", "inf": "предлог", "a": "do", "hint": "Куда (в здание, к делу) → do.", "why": "wrócić <b>do</b> pracy, do domu."},
+  {"t": "g15", "type": "choice", "s": "Boję się ___.", "opts": ["pająki", "pająków", "pająkami"], "a": "pająków", "why": "bać się + <b>родительный</b>: kogo? czego? → pająków."},
+  {"t": "g15", "type": "choice", "s": "Szukam ___ do pracy.", "opts": ["nowy samochód", "nowego samochodu", "nowym samochodem"], "a": "nowego samochodu", "why": "szukać + <b>родительный</b>."},
+  {"t": "g15", "type": "choice", "s": "Interesuję się ___.", "opts": ["historia", "historii", "historią"], "a": "historią", "why": "interesować się + <b>творительный</b>: czym? → historią."},
+  {"t": "g15", "type": "choice", "s": "Pomagam ___ w kuchni.", "opts": ["mama", "mamy", "mamie"], "a": "mamie", "why": "pomagać + <b>дательный</b>: komu? → mamie."},
+  {"t": "g15", "type": "choice", "s": "Potrzebuję ___.", "opts": ["twoja pomoc", "twojej pomocy", "twoją pomocą"], "a": "twojej pomocy", "why": "potrzebować + <b>родительный</b>."},
+  {"t": "g15", "type": "choice", "s": "Wczoraj poznałam ___.", "opts": ["nowa koleżanka", "nową koleżankę", "nowej koleżance"], "a": "nową koleżankę", "why": "poznać + <b>винительный</b>: kogo? → nową koleżankę.", "trap": 1},
+  {"t": "g15", "type": "choice", "s": "Dziękuję ___ za prezent.", "opts": ["ty", "ciebie", "ci"], "a": "ci", "why": "dziękować + <b>дательный</b>: komu? → ci."},
+  {"t": "g15", "type": "choice", "s": "Zajmuję się ___.", "opts": ["marketing", "marketingu", "marketingiem"], "a": "marketingiem", "why": "zajmować się + <b>творительный</b>."},
+  {"t": "g02", "type": "choice", "s": "Niestety, nie mam ___.", "opts": ["czas", "czasu", "czasem"], "a": "czasu", "why": "После «nie ma / nie mam» — <b>родительный</b>."},
+  {"t": "g02", "type": "choice", "s": "Nie lubię ___.", "opts": ["zima", "zimy", "zimą"], "a": "zimy", "why": "Отрицание + lubić → родительный: nie lubię <b>zimy</b>."},
+  {"t": "g03", "type": "choice", "s": "Daję prezent ___.", "opts": ["siostra", "siostrze", "siostrę"], "a": "siostrze", "why": "Кому? → <b>дательный</b>: siostrze."},
+  {"t": "g03", "type": "choice", "s": "Pożyczyłam książkę ___.", "opts": ["kolega", "koledze", "kolegę"], "a": "koledze", "why": "Komu? → дательный: <b>koledze</b>."},
+  {"t": "g04", "type": "choice", "s": "Widzę w parku ___.", "opts": ["twój brat", "twojego brata", "twoim bratem"], "a": "twojego brata", "why": "Кого? Мужчина в винительном = как родительный: <b>brata</b>."},
+  {"t": "g04", "type": "choice", "s": "Rano zawsze piję ___.", "opts": ["czarna kawa", "czarnej kawy", "czarną kawę"], "a": "czarną kawę", "why": "Что? → <b>винительный</b>: -ą, -ę."},
+  {"t": "g05", "type": "choice", "s": "Do pracy jeżdżę ___.", "opts": ["tramwaj", "tramwajem", "tramwaju"], "a": "tramwajem", "why": "Чем? (транспорт) → <b>творительный</b>."},
+  {"t": "g05", "type": "choice", "s": "Wczoraj rozmawiałam z ___.", "opts": ["nauczyciel", "nauczycielem", "nauczycielowi"], "a": "nauczycielem", "why": "z + <b>творительный</b>: z kim? → nauczycielem."},
+  {"t": "g06", "type": "choice", "s": "Często myślę o ___.", "opts": ["moja praca", "mojej pracy", "moją pracę"], "a": "mojej pracy", "why": "o + <b>предложный</b>: o kim? o czym?"},
+  {"t": "g06", "type": "choice", "s": "W ___ jest dużo ludzi.", "opts": ["sklep", "sklepie", "sklepu"], "a": "sklepie", "why": "Где? → w + <b>предложный</b>: w sklepie."},
+  {"t": "g07", "type": "choice", "s": "___, chodź tutaj!", "opts": ["Anna", "Anno", "Annę"], "a": "Anno", "why": "Обращение → <b>звательный</b>: Anno, Kasiu, Pawle."},
+  {"t": "g01", "type": "choice", "s": "To jest ___ samochód.", "opts": ["mój", "mojego", "moim"], "a": "mój", "why": "«To jest…» → <b>именительный</b>."},
+  {"t": "g18", "type": "choice", "s": "___ dałaś ten prezent? — Mamie.", "opts": ["Co", "Komu", "Kogo"], "a": "Komu", "why": "Ответ «Mamie» — дательный → вопрос <b>Komu?</b>", "trap": 1},
+  {"t": "g18", "type": "choice", "s": "Po ___ przyjechałaś? — Po siostrę.", "opts": ["kogo", "co", "kim"], "a": "kogo", "why": "po + винительный (за кем-то): po <b>kogo?</b> — po siostrę.", "trap": 1},
+  {"t": "g18", "type": "choice", "s": "___ rozmawiałeś? — Z szefem.", "opts": ["Z kim", "O kim", "Kogo"], "a": "Z kim", "why": "Ответ «z szefem» → вопрос <b>Z kim?</b>"},
+  {"t": "g18", "type": "choice", "s": "___ myślisz? — O wakacjach.", "opts": ["O czym", "Czego", "Co"], "a": "O czym", "why": "Ответ «o wakacjach» → <b>O czym?</b>"},
+  {"t": "g18", "type": "choice", "s": "___ się boisz? — Psów.", "opts": ["Czego", "Co", "Czym"], "a": "Czego", "why": "bać się + родительный → <b>Czego?</b>"},
+  {"t": "g18", "type": "choice", "s": "___ się interesujesz? — Sportem.", "opts": ["Czym", "Co", "Czego"], "a": "Czym", "why": "interesować się + творительный → <b>Czym?</b>"},
+  {"t": "g09", "type": "fill", "s": "Oni ___ zdać ten egzamin.", "inf": "musieć", "a": "muszą", "hint": "Они → -ą на конце.", "why": "Окончание <b>-ą</b>, а не «-om»: muszą.", "trap": 1},
+  {"t": "g09", "type": "fill", "s": "Oni ___, że to dobry pomysł.", "inf": "sądzić", "a": "sądzą", "hint": "Носовое ą внутри и на конце.", "why": "s<b>ą</b>dz<b>ą</b> — оба «он» пишутся как ą.", "trap": 1},
+  {"t": "g09", "type": "fill", "s": "My zawsze ___ jakieś rozwiązanie.", "inf": "znajdować", "a": "znajdujemy", "hint": "-ować → -uję, -ujemy.", "why": "znajdować → znaj<b>du</b>jemy: суффикс -ować меняется на -uj-."},
+  {"t": "g09", "type": "fill", "s": "Ja ___ kawę bez cukru.", "inf": "pić", "a": "piję", "hint": "Я → -ę.", "why": "ja pij<b>ę</b>: на конце носовое ę."},
+  {"t": "g09", "type": "fill", "s": "One ___ po polsku bardzo dobrze.", "inf": "mówić", "a": "mówią", "hint": "Они → -ą.", "why": "mówi<b>ą</b>."},
+  {"t": "g09", "type": "fill", "s": "Przepraszam, nie ___ tego słowa.", "inf": "rozumieć, ja", "a": "rozumiem", "hint": "-eć → -em.", "why": "rozumieć → ja rozumi<b>em</b>."},
+  {"t": "g10", "type": "fill", "s": "Jutro ___ do Krakowa.", "inf": "jechać, my", "a": ["jedziemy", "pojedziemy"], "hint": "«Jutro» — будущее. Можно настоящей формой.", "why": "О ближайшем будущем часто говорят настоящим: <b>jedziemy</b> (или pojedziemy). Не прошедшее!", "trap": 1},
+  {"t": "g10", "type": "fill", "s": "W przyszłym roku ___ egzamin B1.", "inf": "zdawać, ja (женщина)", "a": ["będę zdawać", "będę zdawała"], "hint": "Несовершенный вид в будущем: będę + …", "why": "Несовершенный вид: <b>będę zdawać</b> или będę zdawała.", "inf_m": "zdawać, ja (мужчина)", "a_m": ["będę zdawać", "będę zdawał"], "why_m": "Несовершенный вид: <b>będę zdawać</b> или będę zdawał."},
+  {"t": "g10", "type": "fill", "s": "Jutro ___ ci tę książkę.", "inf": "oddać, ja", "a": "oddam", "hint": "Совершенный вид: просто личная форма.", "why": "Совершенный вид в настоящей форме = будущее: <b>oddam</b>."},
+  {"t": "g10", "type": "fill", "s": "___ do mnie wieczorem?", "inf": "zadzwonić, ty", "a": "zadzwonisz", "hint": "Совершенный вид → будущее.", "why": "<b>Zadzwonisz</b> — «позвонишь»."},
+  {"t": "g10", "type": "fill", "s": "Za tydzień ___ wakacje.", "inf": "zacząć się", "a": ["zaczną się"], "hint": "wakacje — мн. число.", "why": "Wakacje — множественное число: <b>zaczną się</b>."},
+  {"t": "g16", "type": "choice", "s": "Uczę się polskiego, ___ zdać egzamin.", "opts": ["żeby", "bo", "ale"], "a": "żeby", "why": "Цель («чтобы») → <b>żeby</b>."},
+  {"t": "g16", "type": "choice", "s": "Zostałam w domu, ___ padał deszcz.", "opts": ["bo", "żeby", "chociaż"], "a": "bo", "why": "Причина → <b>bo</b> / ponieważ."},
+  {"t": "g16", "type": "choice", "s": "Poszłam do pracy, ___ byłam chora.", "opts": ["chociaż", "bo", "więc"], "a": "chociaż", "why": "«Хотя» → <b>chociaż</b>."},
+  {"t": "g16", "type": "choice", "s": "Był zmęczony, ___ wcześnie poszedł spać.", "opts": ["więc", "chociaż", "żeby"], "a": "więc", "why": "Следствие («поэтому») → <b>więc</b>."},
+  {"t": "g17", "type": "fill", "s": "Ten film jest ___ niż tamten.", "inf": "dobry", "a": "lepszy", "hint": "Неправильная форма.", "why": "dobry → <b>lepszy</b> → najlepszy."},
+  {"t": "g17", "type": "fill", "s": "To jest ___ restauracja w mieście.", "inf": "dobry, самый", "a": "najlepsza", "hint": "naj- + сравнительная.", "why": "<b>najlepsza</b> (restauracja — женский род)."},
+  {"t": "g17", "type": "fill", "s": "Moja siostra jest ___ ode mnie.", "inf": "młody", "a": "młodsza", "hint": "-sza для женского рода.", "why": "młody → <b>młodsza</b>."},
+  {"t": "g17", "type": "fill", "s": "Dziś jest ___ niż wczoraj.", "inf": "zimno", "a": "zimniej", "hint": "Наречие: -iej.", "why": "zimno → <b>zimniej</b>."},
+  {"t": "g17", "type": "fill", "s": "Ten egzamin był ___, niż myślałam.", "inf": "łatwy", "a": "łatwiejszy", "hint": "-iejszy.", "why": "łatwy → <b>łatwiejszy</b>."},
+  {"t": "g01", "type": "fill", "s": "To jest mój ___ . Ma na imię Adam.", "inf": "brat", "a": ["brat"], "hint": "Кто? что? — именительный, словарная форма.", "why": "После «to jest» — <b>именительный</b>: brat.", "lvl": "A1"},
+  {"t": "g01", "type": "choice", "s": "Ta ___ jest bardzo ładna.", "opts": ["sukienka", "sukienkę", "sukienki"], "a": "sukienka", "why": "Подлежащее — в <b>именительном</b>: ta sukienka.", "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "Ja ___ w Warszawie.", "inf": "mieszkać", "a": ["mieszkam"], "hint": "Я + -am (спряжение -m, -sz).", "why": "mieszkać → ja mieszk<b>am</b>, ty mieszkasz.", "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "Ty ___ po polsku?", "inf": "mówić", "a": ["mówisz"], "hint": "Ты + -isz.", "why": "mówić → ty mów<b>isz</b>.", "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "My ___ kawę z mlekiem.", "inf": "pić", "a": ["pijemy"], "hint": "pić — piję, pijesz… мы: -emy.", "why": "pić → my pij<b>emy</b>.", "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "Oni ___ dwoje dzieci.", "inf": "mieć", "a": ["mają"], "hint": "mieć: mam, masz, ma, mamy, macie, mają.", "why": "они — <b>mają</b>, с носовым -ą на конце.", "lvl": "A1"},
+  {"t": "g09", "type": "choice", "s": "Gdzie ___ dworzec?", "opts": ["jest", "są", "jestem"], "a": "jest", "why": "Один вокзал → <b>jest</b>.", "lvl": "A1"},
+  {"t": "g09", "type": "choice", "s": "Czy pani ___ dzieci?", "opts": ["ma", "masz", "mam"], "a": "ma", "why": "«Pani» — вежливое «вы», глагол в 3-м лице: pani <b>ma</b>.", "lvl": "A1"},
+  {"t": "g04", "type": "fill", "s": "Lubię ___ i herbatę.", "inf": "kawa", "a": ["kawę"], "hint": "Lubić + кого? что? — винительный: -a → -ę.", "why": "lubić + <b>винительный</b>: kawa → kaw<b>ę</b>.", "lvl": "A1"},
+  {"t": "g04", "type": "fill", "s": "Mam nowy ___ .", "inf": "telefon", "a": ["telefon"], "hint": "Неодушевлённый мужской род в винительном = именительный.", "why": "telefon — неодушевлённый: в винительном <b>не меняется</b>.", "lvl": "A1"},
+  {"t": "g04", "type": "choice", "s": "Znasz ___ ?", "opts": ["Marka", "Marek", "Markowi"], "a": "Marka", "why": "znać kogo? — <b>Marka</b>.", "lvl": "A1"},
+  {"t": "g02", "type": "fill", "s": "Nie mam ___ .", "inf": "czas", "a": ["czasu"], "hint": "После «nie mam» — родительный.", "why": "Отрицание + <b>родительный</b>: czas → czas<b>u</b>.", "lvl": "A1"},
+  {"t": "g02", "type": "choice", "s": "Poproszę butelkę ___ .", "opts": ["woda", "wody", "wodę"], "a": "wody", "why": "Мера и количество + <b>родительный</b>: butelka wody.", "lvl": "A1"},
+  {"t": "g06", "type": "fill", "s": "Mieszkam w dużym ___ .", "inf": "miasto", "a": ["mieście"], "hint": "W + где? — предложный, -sto → -ście.", "why": "w + <b>предложный</b>: miasto → mie<b>ście</b> (чередование).", "lvl": "A1"},
+  {"t": "g06", "type": "choice", "s": "Książka leży na ___ .", "opts": ["stół", "stole", "stołu"], "a": "stole", "why": "na + <b>предложный</b>: stół → stol<b>e</b>.", "lvl": "A1"},
+  {"t": "g05", "type": "fill", "s": "Jestem ___ .", "inf": "nauczycielka", "a": ["nauczycielką"], "hint": "Być + кем? — творительный.", "why": "Профессия после «być» — <b>творительный</b>: nauczycielk<b>ą</b>.", "lvl": "A1"},
+  {"t": "g05", "type": "choice", "s": "Idę do kina z ___ .", "opts": ["kolega", "kolegą", "kolegi"], "a": "kolegą", "why": "z + <b>творительный</b>: z koleg<b>ą</b>.", "lvl": "A1"},
+  {"t": "g18", "type": "choice", "s": "___ masz lat? — Trzydzieści.", "opts": ["Ile", "Ilu", "Jaki"], "a": "Ile", "why": "<b>Ile</b> masz lat? — сколько тебе лет.", "lvl": "A1"},
+  {"t": "g18", "type": "choice", "s": "___ jest twój ulubiony kolor?", "opts": ["Jaki", "Gdzie", "Kto"], "a": "Jaki", "why": "<b>Jaki</b> — какой (о качестве).", "lvl": "A1"},
+  {"t": "g14", "type": "choice", "s": "Jadę ___ Krakowa.", "opts": ["do", "w", "na"], "a": "do", "why": "Город как цель: <b>do</b> Krakowa.", "lvl": "A1"},
+  {"t": "g14", "type": "choice", "s": "Idę ___ pocztę.", "opts": ["na", "do", "w"], "a": "na", "why": "Na pocztę, na dworzec — устойчиво с <b>na</b>.", "lvl": "A1"},
+  {"t": "g08", "type": "fill", "s": "Wczoraj on ___ w domu.", "inf": "być", "a": ["był"], "hint": "On + -ł.", "why": "Прошедшее: on <b>był</b>, ona była.", "lvl": "A1"},
+  {"t": "g16", "type": "choice", "s": "Lubię kawę, ___ nie lubię herbaty.", "opts": ["ale", "i", "bo"], "a": "ale", "why": "<b>ale</b> — «но».", "lvl": "A1"},
+  {"t": "g17", "type": "choice", "s": "Mój brat jest ___ niż ja.", "opts": ["wyższy", "wysoki", "najwyższy"], "a": "wyższy", "why": "wysoki → <b>wyższy</b> niż… → najwyższy.", "lvl": "A1"},
+  {"t": "g19", "type": "choice", "s": "Most ___ w zeszłym roku.", "opts": ["został zbudowany", "był budował", "zbudował się"], "a": "został zbudowany", "why": "Страдательный залог с результатом: <b>został zbudowany</b>.", "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "Ta książka ___ przez młodego autora.", "opts": ["została napisana", "napisała", "była pisząca"], "a": "została napisana", "why": "Кем? — przez + винительный; <b>została napisana</b>.", "lvl": "B2"},
+  {"t": "g19", "type": "fill", "s": "Wyniki ___ jutro rano.", "inf": "ogłosić · будут объявлены", "a": ["zostaną ogłoszone"], "hint": "Будущее страдательное: zostaną + причастие мн. ч. (не мужско-личное).", "why": "wyniki — не мужско-личные: <b>zostaną ogłoszone</b>.", "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "Decyzja ___ już od tygodnia, ale nikt jej nie przekazał.", "opts": ["jest podjęta", "została podjęta", "podjęła"], "a": "jest podjęta", "why": "Состояние, а не событие: <b>jest podjęta</b>. Событие — została podjęta.", "lvl": "B2"},
+  {"t": "g19", "type": "fill", "s": "W tej restauracji ___ tylko gotówką.", "inf": "płacić · безлично", "a": ["płaci się"], "hint": "Безличная форма с się: 3 лицо ед. ч. + się.", "why": "Безличное «здесь платят»: <b>płaci się</b>.", "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "___ , że ceny wzrosną.", "opts": ["Mówi się", "Mówią się", "Mówiło"], "a": "Mówi się", "why": "<b>Mówi się</b>, że… — «говорят, что…».", "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "___ do domu, spotkałam sąsiadkę.", "opts": ["Wracając", "Wróciwszy", "Wracająca"], "a": "Wracając", "why": "<b>Wracając</b> — «возвращаясь» (одновременно).", "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "___ list, wyszedł z domu.", "opts": ["Napisawszy", "Pisząc", "Napisany"], "a": "Napisawszy", "why": "<b>Napisawszy</b> — «написав» (раньше главного действия).", "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "Kobieta ___ obok mnie, to moja szefowa.", "opts": ["siedząca", "siedziana", "siedząc"], "a": "siedząca", "why": "Kobieta (какая?) <b>siedząca</b> — сидящая.", "lvl": "B2"},
+  {"t": "g20", "type": "fill", "s": "To jest ___ samochód, ale w dobrym stanie.", "inf": "używać · подержанный", "a": ["używany"], "hint": "Причастие страдательное -any/-ony.", "why": "używać → <b>używany</b> — «подержанный, используемый».", "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "Przeczytałam ___ przez ciebie artykuł.", "opts": ["polecony", "polecający", "polecając"], "a": "polecony", "why": "<b>polecony</b> przez ciebie — «рекомендованный тобой».", "lvl": "B2"},
+  {"t": "g11", "type": "choice", "s": "Kiedy ___ obiad, zadzwonił telefon.", "opts": ["jadłam", "zjadłam", "zjem"], "a": "jadłam", "why": "Процесс «ела» прервал звонок → <b>jadłam</b>.", "lvl": "B2"},
+  {"t": "g11", "type": "choice", "s": "Nareszcie ___ ten raport! Mogę iść do domu.", "opts": ["pisałem", "napisałem", "piszę"], "a": "napisałem", "why": "«Наконец написал» — результат → <b>napisałem</b>.", "lvl": "B2"},
+  {"t": "g11", "type": "choice", "s": "Lekarz kazał mi ___ te tabletki codziennie.", "opts": ["brać", "wziąć", "wezmę"], "a": "brać", "why": "Codziennie → <b>brać</b>; один раз — wziąć.", "lvl": "B2"},
+  {"t": "g13", "type": "choice", "s": "Gdybym wcześniej o tym ___ , pomogłabym ci.", "opts": ["wiedziała", "wiem", "wiedzieć"], "a": "wiedziała", "why": "Gdyby<b>m</b> wiedział<b>a</b> — лицо уже в «gdybym».", "lvl": "B2"},
+  {"t": "g13", "type": "choice", "s": "Chciałabym, ___ przyszedł na moje urodziny.", "opts": ["żebyś", "że", "żeby ty"], "a": "żebyś", "why": "<b>żebyś</b> przyszedł — окончание лица присоединяется к żeby.", "lvl": "B2"},
+  {"t": "g13", "type": "choice", "s": "Szef poprosił, ___ wszyscy byli punktualni.", "opts": ["żeby", "że", "bo"], "a": "żeby", "why": "Prosić, <b>żeby</b>… byli.", "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "___ padał deszcz, poszliśmy na spacer.", "opts": ["Mimo że", "Ponieważ", "Żeby"], "a": "Mimo że", "why": "<b>Mimo że</b> — несмотря на то что.", "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Nie wyjdę, ___ nie skończę pracy.", "opts": ["dopóki", "zanim", "skoro"], "a": "dopóki", "why": "<b>dopóki nie</b> skończę — пока не закончу.", "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "___ już tu jesteś, pomóż mi.", "opts": ["Skoro", "Chociaż", "Zanim"], "a": "Skoro", "why": "<b>Skoro</b> — раз уж, коль скоро.", "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Umyj ręce, ___ usiądziesz do stołu.", "opts": ["zanim", "dopóki", "skoro"], "a": "zanim", "why": "<b>zanim</b> — прежде чем.", "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Ta decyzja zależy ___ dyrektora.", "opts": ["od", "z", "do"], "a": "od", "why": "<b>zależeć od</b> kogo? czego?", "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Wszyscy zgodzili się ___ tym planem.", "opts": ["z", "na", "o"], "a": "z", "why": "<b>zgodzić się z</b> planem — согласиться с планом.", "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Nie rezygnuj ___ marzeń!", "opts": ["z", "od", "na"], "a": "z", "why": "<b>rezygnować z</b> czego? — z marzeń.", "lvl": "B2"},
+  {"t": "g17", "type": "choice", "s": "To był ___ film, jaki w życiu widziałam.", "opts": ["najgorszy", "gorszy", "najzłej"], "a": "najgorszy", "why": "zły → gorszy → <b>najgorszy</b>.", "lvl": "B2"},
+  {"t": "g17", "type": "choice", "s": "Im więcej czytasz, ___ lepiej piszesz.", "opts": ["tym", "to", "jak"], "a": "tym", "why": "<b>Im</b> więcej…, <b>tym</b> lepiej…", "lvl": "B2"},
+  {"t": "g01", "type": "choice", "s": "Mój ___ ma na imię Piotr.", "opts": ["brat", "brata", "bratem"], "a": "brat", "why": "Подлежащее отвечает на вопрос «кто?» — <b>именительный</b>: mój brat.", "d": 1, "lvl": "A1"},
+  {"t": "g01", "type": "fill", "s": "Te ___ są bardzo tanie.", "inf": "jabłko", "a": "jabłka", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Мн. ч. среднего рода: jabłk<b>o</b> → jabłk<b>a</b>.", "d": 1},
+  {"t": "g01", "type": "fill", "s": "W naszej grupie są sami ___ z Hiszpanii.", "inf": "student", "a": "studenci", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Мужско-личная форма мн. ч.: student → studen<b>ci</b> (t → c).", "d": 2},
+  {"t": "g01", "type": "fill", "s": "Wszyscy ___ narzekają na korki w centrum.", "inf": "kierowca", "a": "kierowcy", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Kierowca — мужчина, но на -a; мн. ч. мужско-личное: kierowc<b>y</b>.", "d": 2},
+  {"t": "g01", "type": "fill", "s": "___ słyną z gościnności, ale też z narzekania.", "inf": "Polak", "a": "Polacy", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Мужско-личное мн. ч.: Polak → Pola<b>cy</b> (k → c).", "d": 2},
+  {"t": "g01", "type": "choice", "s": "Moi ___ mieszkają na wsi pod Lublinem.", "opts": ["dziadkowie", "dziadki", "dziadków"], "a": "dziadkowie", "why": "Дедушка и бабушка вместе — <b>dziadkowie</b> (мужско-личное мн. ч.).", "d": 2},
+  {"t": "g01", "type": "fill", "s": "Nowi ___, którzy zaczęli pracę w poniedziałek, jeszcze nie znają procedur.", "inf": "pracownik", "a": "pracownicy", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Мужско-личное мн. ч.: pracownik → pracowni<b>cy</b>.", "d": 3},
+  {"t": "g05", "type": "choice", "s": "Najważniejszym ___ tej podróży było spotkanie z rodziną, której nie widziałam od lat.", "opts": ["przeżycie", "przeżyciem", "przeżycia"], "a": "przeżyciem", "why": "Сказуемое при «być» с существительным — <b>творительный</b>: było przeżyciem. Именительный здесь — «spotkanie».", "d": 3, "lvl": "B2", "only": "f"},
+  {"t": "g01", "type": "fill", "s": "To nie ___ są winni, tylko źle zaprojektowany system.", "inf": "lekarz", "a": "lekarze", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Мн. ч. на -arz: lekarz → lekarz<b>e</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g01", "type": "fill", "s": "Ci dwaj ___ to moi najlepsi przyjaciele.", "inf": "chłopak", "a": "chłopcy", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Chłopak → chłop<b>cy</b>, мужско-личная форма.", "d": 2},
+  {"t": "g01", "type": "choice", "s": "Na stole stał stary, ręcznie rzeźbiony ___ z ciemnego dębu.", "opts": ["kufer", "kufra", "kufrem"], "a": "kufer", "why": "«Stał» — что? — <b>kufer</b>, подлежащее в именительном; «z dębu» — материал.", "d": 3},
+  {"t": "g01", "type": "fill", "s": "W konkursie wzięli udział najlepsi ___ z całego województwa.", "inf": "uczeń", "a": "uczniowie", "hint": "Кто? что? — подлежащее и сказуемое после «to jest».", "why": "Uczeń → ucz<b>niowie</b>: особая мужско-личная форма.", "d": 3, "lvl": "B2"},
+  {"t": "g01", "type": "choice", "s": "Ci ___ naukowcy opublikowali przełomowe badania.", "opts": ["młodzi", "młode", "młodych"], "a": "młodzi", "why": "Мужско-личное прилагательное мн. ч.: młod<b>zi</b> (d → dz).", "d": 2, "lvl": "B2"},
+  {"t": "g02", "type": "fill", "s": "Nie mam ___ na kino.", "inf": "pieniądze", "a": "pieniędzy", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "После «nie mam» — <b>родительный</b>: pieniędzy.", "d": 1, "lvl": "A1"},
+  {"t": "g02", "type": "choice", "s": "Kupiłam kilogram ___ .", "opts": ["jabłka", "jabłek", "jabłkami"], "a": "jabłek", "why": "Мера (kilogram) + родительный мн. ч.: jabłek.", "d": 1, "lvl": "A1", "only": "f"},
+  {"t": "g02", "type": "fill", "s": "Szukam ___ do pracy w ogrodzie.", "inf": "pomocnik", "a": "pomocnika", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Szukać» требует <b>родительного</b>: pomocnika.", "d": 1},
+  {"t": "g02", "type": "fill", "s": "Nie znam tego ___ , który stoi przy oknie.", "inf": "mężczyzna", "a": "mężczyzny", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "Отрицание + родительный; mężczyzna склоняется как женский: mężczyzn<b>y</b>.", "d": 2},
+  {"t": "g02", "type": "choice", "s": "W lodówce nie ma już ani ___ , ani sera.", "opts": ["mleka", "mleko", "mlekiem"], "a": "mleka", "why": "«Nie ma» + <b>родительный</b>: mleka.", "d": 2},
+  {"t": "g02", "type": "fill", "s": "Boję się ___ , zwłaszcza gdy jestem sama w domu.", "inf": "burza", "a": "burzy", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Bać się» + <b>родительный</b>: burzy.", "d": 2},
+  {"t": "g02", "type": "fill", "s": "Potrzebuję twojej ___ , bo sama sobie nie poradzę.", "inf": "pomoc", "a": "pomocy", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Potrzebować» + родительный: pomoc → pomoc<b>y</b>.", "d": 2},
+  {"t": "g02", "type": "choice", "s": "Dużo ___ przyszło na otwarcie wystawy.", "opts": ["ludzi", "ludzie", "ludźmi"], "a": "ludzi", "why": "После «dużo» — <b>родительный</b> мн. ч.: ludzi.", "d": 2},
+  {"t": "g02", "type": "fill", "s": "Mimo zmęczenia nie zrezygnowała z ___ , o którym marzyła od dzieciństwa.", "inf": "wyjazd", "a": "wyjazdu", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Rezygnować z» + родительный: wyjazd<b>u</b>.", "d": 3},
+  {"t": "g02", "type": "choice", "s": "Dyrektor wymaga od ___ punktualności i pełnego zaangażowania.", "opts": ["pracowników", "pracownikom", "pracownicy"], "a": "pracowników", "why": "«Wymagać od» + родительный: od pracowników; и сам объект «czego?» — punktualności.", "d": 3},
+  {"t": "g02", "type": "fill", "s": "Z powodu braku ___ projekt został zawieszony na czas nieokreślony.", "inf": "fundusze", "a": "funduszy", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Brak» + <b>родительный</b>: funduszy.", "d": 3, "lvl": "B2"},
+  {"t": "g02", "type": "choice", "s": "Uniknęliśmy ___ tylko dzięki szybkiej reakcji kierowcy.", "opts": ["wypadku", "wypadek", "wypadkiem"], "a": "wypadku", "why": "«Unikać / uniknąć» + родительный: wypadku.", "d": 3, "lvl": "B2"},
+  {"t": "g02", "type": "fill", "s": "Nie sposób przecenić ___ , jaką odegrała w tej sprawie prasa.", "inf": "rola", "a": "roli", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "Отрицание при «przecenić» → <b>родительный</b>: roli.", "d": 3, "lvl": "B2"},
+  {"t": "g02", "type": "choice", "s": "Ile kosztuje bilet do ___ ?", "opts": ["Gdańska", "Gdańsk", "Gdańsku"], "a": "Gdańska", "why": "«Do» + <b>родительный</b>: do Gdańska.", "d": 1},
+  {"t": "g02", "type": "fill", "s": "Używam tego ___ codziennie od pięciu lat.", "inf": "słownik", "a": "słownika", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Używać» + <b>родительный</b>: słownika.", "d": 2},
+  {"t": "g02", "type": "fill", "s": "Doświadczyła wielu ___ , zanim znalazła swoje miejsce.", "inf": "rozczarowanie", "a": "rozczarowań", "hint": "Кого? чего? — после отрицания, количества, «do, z, bez, od».", "why": "«Doświadczyć» + родительный мн. ч.: rozczarowa<b>ń</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g03", "type": "choice", "s": "Dałam ___ prezent na urodziny.", "opts": ["mamie", "mamę", "mamy"], "a": "mamie", "why": "Кому? — <b>дательный</b>: mamie.", "d": 1, "only": "f"},
+  {"t": "g03", "type": "fill", "s": "Pomagam ___ w nauce.", "inf": "brat", "a": "bratu", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "«Pomagać» + дательный: brat<b>u</b>.", "d": 1},
+  {"t": "g03", "type": "fill", "s": "Kupiłem ___ nową lalkę.", "inf": "córka", "a": "córce", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "Дательный: córka → cór<b>ce</b> (k → c).", "d": 2},
+  {"t": "g03", "type": "choice", "s": "Jest ___ zimno, zamknij okno.", "opts": ["mi", "mnie", "mną"], "a": "mi", "why": "«Мне холодно» — дательный: <b>mi</b>.", "d": 1},
+  {"t": "g03", "type": "fill", "s": "Dziękuję ___ za pomoc przy przeprowadzce.", "inf": "wy", "a": "wam", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "«Dziękować» + <b>дательный</b>: wam.", "d": 2},
+  {"t": "g03", "type": "fill", "s": "Przyglądam się ___ , bo wydaje mi się znajomy.", "inf": "ten mężczyzna", "a": "temu mężczyźnie", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "«Przyglądać się» + дательный: temu mężczyźnie (zn → źn).", "d": 2},
+  {"t": "g03", "type": "choice", "s": "Nie ufam ___ , którzy obiecują za dużo.", "opts": ["politykom", "polityków", "politycy"], "a": "politykom", "why": "«Ufać» + <b>дательный</b>: politykom.", "d": 2},
+  {"t": "g03", "type": "fill", "s": "Lekarz zalecił ___ odpoczynek i ograniczenie kawy.", "inf": "pacjentka", "a": "pacjentce", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "Кому? — дательный: pacjentka → pacjent<b>ce</b>.", "d": 3},
+  {"t": "g03", "type": "choice", "s": "Wbrew ___ zdecydował się rzucić stabilną pracę i wyjechać.", "opts": ["rodzicom", "rodziców", "rodzicach"], "a": "rodzicom", "why": "«Wbrew» + <b>дательный</b>: wbrew rodzicom.", "d": 3},
+  {"t": "g03", "type": "fill", "s": "Dzięki ___ , która zgodziła się poprowadzić warsztaty, frekwencja była rekordowa.", "inf": "nasza sąsiadka", "a": "naszej sąsiadce", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "«Dzięki» + дательный: naszej sąsiadce.", "d": 3, "lvl": "B2"},
+  {"t": "g03", "type": "choice", "s": "Trudno zaprzeczyć ___ , że klimat zmienia się coraz szybciej.", "opts": ["faktowi", "fakt", "faktu"], "a": "faktowi", "why": "«Zaprzeczać / zaprzeczyć» + <b>дательный</b>: faktowi.", "d": 3, "lvl": "B2"},
+  {"t": "g03", "type": "fill", "s": "Przeciwstawił się ___ , mimo że groziło mu zwolnienie.", "inf": "szef", "a": "szefowi", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "«Przeciwstawić się» + дательный: szef<b>owi</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g03", "type": "choice", "s": "Ta sukienka bardzo ___ pasuje.", "opts": ["ci", "cię", "tobą"], "a": "ci", "why": "«Pasować» + дательный: <b>ci</b> pasuje.", "d": 2},
+  {"t": "g03", "type": "fill", "s": "Należy się ___ szacunek za lata pracy.", "inf": "ona", "a": "jej", "hint": "Кому? чему? — адресат действия, «pomagać, dziękować».", "why": "«Należeć się» + дательный: <b>jej</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g04", "type": "choice", "s": "Mam ___ psa.", "opts": ["małego", "mały", "małym"], "a": "małego", "why": "Винительный одушевлённого м. р. = родительный: małego psa.", "d": 1, "lvl": "A1"},
+  {"t": "g04", "type": "fill", "s": "Oglądam ciekawy ___ .", "inf": "film", "a": "film", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Неодушевлённый м. р. в винительном не меняется: film.", "d": 1},
+  {"t": "g04", "type": "fill", "s": "Czytam ___ o Polsce.", "inf": "książka", "a": "książkę", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Винительный ж. р.: -a → <b>-ę</b>.", "d": 1},
+  {"t": "g04", "type": "choice", "s": "Odwiedziłam wczoraj ___ w szpitalu.", "opts": ["babcię", "babcia", "babci"], "a": "babcię", "why": "Кого? — <b>винительный</b>: babcię.", "d": 2, "only": "f"},
+  {"t": "g04", "type": "fill", "s": "Poznałam ___ na kursie językowym.", "inf": "mój mąż", "a": "mojego męża", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Одушевлённый м. р.: винительный = родительный: mojego męża.", "d": 2, "only": "f"},
+  {"t": "g04", "type": "fill", "s": "Zaprosiliśmy na wesele ___ z pracy.", "inf": "wszyscy koledzy", "a": "wszystkich kolegów", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Мужско-личное мн. ч.: винительный = родительный: wszystkich kolegów.", "d": 2},
+  {"t": "g04", "type": "choice", "s": "Przeczytałam ___ , które mi poleciłeś.", "opts": ["książki", "książek", "książkami"], "a": "książki", "why": "Не мужско-личное мн. ч.: винительный = именительный: książki.", "d": 2, "only": "f"},
+  {"t": "g04", "type": "fill", "s": "Sąsiedzi wynajęli ___ z widokiem na rzekę i przestronnym tarasem.", "inf": "duże mieszkanie", "a": "duże mieszkanie", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Средний род в винительном = именительный: duże mieszkanie.", "d": 3},
+  {"t": "g04", "type": "choice", "s": "Na urodziny dostała ręcznie wykonaną ___ z wiśniowego drewna.", "opts": ["szkatułkę", "szkatułka", "szkatułki"], "a": "szkatułkę", "why": "Что? — <b>винительный</b>: szkatułkę; «z drewna» — из чего.", "d": 3},
+  {"t": "g04", "type": "fill", "s": "Komisja uznała ___ za najlepszy spośród nadesłanych.", "inf": "jego projekt", "a": "jego projekt", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Неодушевлённый м. р.: винительный = именительный.", "d": 3, "lvl": "B2"},
+  {"t": "g04", "type": "choice", "s": "Policja zatrzymała ___ , którzy włamali się do sklepu.", "opts": ["dwóch mężczyzn", "dwaj mężczyźni", "dwóm mężczyznom"], "a": "dwóch mężczyzn", "why": "Мужско-личные числительные в винительном: <b>dwóch mężczyzn</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g04", "type": "fill", "s": "Pierwszy raz zobaczyłam ___ podczas koncertu w filharmonii.", "inf": "ten słynny dyrygent", "a": "tego słynnego dyrygenta", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Одушевлённый м. р.: винительный = родительный.", "d": 3, "lvl": "B2", "only": "f"},
+  {"t": "g04", "type": "choice", "s": "Proszę ___ kawę.", "opts": ["jedną", "jedna", "jednej"], "a": "jedną", "why": "Ж. р. в винительном: jedn<b>ą</b> kawę.", "d": 1},
+  {"t": "g04", "type": "fill", "s": "Lubię ___ z mlekiem i cynamonem.", "inf": "herbata", "a": "herbatę", "hint": "Кого? что? — прямое дополнение, «mam, lubię, widzę».", "why": "Lubić + винительный: herbat<b>ę</b>.", "d": 2},
+  {"t": "g05", "type": "fill", "s": "Jeżdżę do pracy ___ .", "inf": "tramwaj", "a": "tramwajem", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "Чем едешь? — творительный: tramwaj<b>em</b>.", "d": 1},
+  {"t": "g05", "type": "fill", "s": "Rozmawiałam wczoraj z ___ .", "inf": "moja siostra", "a": "moją siostrą", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "«Z» + <b>творительный</b>: z moją siostrą.", "d": 2, "only": "f"},
+  {"t": "g05", "type": "choice", "s": "Interesuję się ___ .", "opts": ["historią", "historii", "historię"], "a": "historią", "why": "«Interesować się» + творительный: historią.", "d": 2},
+  {"t": "g05", "type": "fill", "s": "Tęsknię za ___ i przyjaciółmi z domu.", "inf": "rodzina", "a": "rodziną", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "«Tęsknić za» + <b>творительный</b>.", "d": 2},
+  {"t": "g05", "type": "fill", "s": "Mój brat zajmuje się ___ starych mebli.", "inf": "renowacja", "a": "renowacją", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "«Zajmować się» + творительный: renowacją.", "d": 2},
+  {"t": "g05", "type": "choice", "s": "Między ___ a pracą prawie nie mam czasu dla siebie.", "opts": ["domem", "dom", "domu"], "a": "domem", "why": "«Między» (где?) + <b>творительный</b>.", "d": 2},
+  {"t": "g05", "type": "fill", "s": "Pokój był urządzony z ___ : antyczne lustro, perski dywan i dębowe krzesła.", "inf": "wielki smak", "a": "wielkim smakiem", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "«Z» + творительный: z wielkim smakiem.", "d": 3},
+  {"t": "g05", "type": "choice", "s": "Zachwyciła się ___ , który wznosił się nad starym miastem.", "opts": ["zamkiem", "zamek", "zamku"], "a": "zamkiem", "why": "«Zachwycić się» + творительный: zamkiem.", "d": 3},
+  {"t": "g05", "type": "fill", "s": "Po latach został ___ firmy, którą założył jego dziadek.", "inf": "prezes", "a": "prezesem", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "«Zostać» + <b>творительный</b>: prezesem.", "d": 3, "lvl": "B2"},
+  {"t": "g05", "type": "choice", "s": "Kieruje ___ od dwudziestu lat i nigdy nie miał poważnego wypadku.", "opts": ["ciężarówką", "ciężarówkę", "ciężarówki"], "a": "ciężarówką", "why": "«Kierować» (управлять) + творительный.", "d": 3, "lvl": "B2"},
+  {"t": "g05", "type": "fill", "s": "Stół nakryty był lnianym obrusem, a ściany obite ___ w kolorze butelkowej zieleni.", "inf": "aksamit", "a": "aksamitem", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "Чем обиты? — творительный: aksamit<b>em</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g05", "type": "choice", "s": "Ta decyzja okazała się ___ .", "opts": ["błędem", "błąd", "błędu"], "a": "błędem", "why": "«Okazać się» + <b>творительный</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g05", "type": "fill", "s": "Nie martw się ___ , wszystko się ułoży.", "inf": "to", "a": "tym", "hint": "Кем? чем? — профессия после «jestem», «z kim», орудие.", "why": "«Martwić się» + творительный: tym.", "d": 2},
+  {"t": "g06", "type": "choice", "s": "Mieszkam w ___ .", "opts": ["Krakowie", "Kraków", "Krakowa"], "a": "Krakowie", "why": "«W» (где?) + <b>предложный</b>: w Krakowie.", "d": 1, "lvl": "A1"},
+  {"t": "g06", "type": "fill", "s": "Myślę o ___ .", "inf": "ty", "a": "tobie", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "«Myśleć o» + предложный: o tobie.", "d": 1},
+  {"t": "g06", "type": "fill", "s": "Książki leżą na ___ przy oknie.", "inf": "półka", "a": "półce", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "Предложный: półka → pół<b>ce</b> (k → c).", "d": 2},
+  {"t": "g06", "type": "choice", "s": "Rozmawialiśmy długo o ___ .", "opts": ["wakacjach", "wakacje", "wakacjami"], "a": "wakacjach", "why": "«O» (о чём?) + предложный мн. ч.: -ach.", "d": 2},
+  {"t": "g06", "type": "fill", "s": "Pracuję w ___ na drugim piętrze.", "inf": "biuro", "a": "biurze", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "Предложный: biuro → biur<b>ze</b> (r → rz).", "d": 2},
+  {"t": "g06", "type": "fill", "s": "Po ___ poszliśmy na spacer nad rzekę.", "inf": "obiad", "a": "obiedzie", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "«Po» (после) + предложный: obiad → obie<b>dzie</b>.", "d": 2},
+  {"t": "g06", "type": "choice", "s": "Zatrzymaliśmy się w małym hotelu przy ___ .", "opts": ["plaży", "plaża", "plażę"], "a": "plaży", "why": "«Przy» + <b>предложный</b>: przy plaży.", "d": 2},
+  {"t": "g06", "type": "fill", "s": "W starym ___ , w którym spędziłam dzieciństwo, mieszkają teraz obcy ludzie.", "inf": "dom", "a": "domu", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "Предложный: w domu (исключение без чередования).", "d": 3, "only": "f"},
+  {"t": "g06", "type": "choice", "s": "Na ___ ołtarzu, rzeźbionym w lipowym drewnie, widać sceny z życia świętych.", "opts": ["bocznym", "boczny", "bocznego"], "a": "bocznym", "why": "«Na» (где?) + предложный: na bocznym ołtarzu.", "d": 3},
+  {"t": "g06", "type": "fill", "s": "W ___ , którą przedstawił minister, zabrakło konkretnych liczb.", "inf": "strategia", "a": "strategii", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "Предложный ж. р. на -ia: strategi<b>i</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g06", "type": "choice", "s": "Przy ___ budżetu nie uwzględniono kosztów remontu.", "opts": ["planowaniu", "planowanie", "planowania"], "a": "planowaniu", "why": "«Przy» + предложный отглагольного сущ.: planowaniu.", "d": 3, "lvl": "B2"},
+  {"t": "g06", "type": "fill", "s": "O ___ tego zjawiska napisano już dziesiątki prac naukowych.", "inf": "przyczyny", "a": "przyczynach", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "«O» + предложный мн. ч.: przyczyn<b>ach</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g06", "type": "choice", "s": "Spotkajmy się na ___ o piątej.", "opts": ["dworcu", "dworzec", "dworca"], "a": "dworcu", "why": "«Na» (где?) + предложный: na dworcu.", "d": 1},
+  {"t": "g06", "type": "fill", "s": "Byliśmy w ___ na koncercie muzyki klasycznej.", "inf": "filharmonia", "a": "filharmonii", "hint": "О ком? о чём? где? — после «o, w, na, przy, po».", "why": "Предложный: filharmoni<b>i</b>.", "d": 2},
+  {"t": "g07", "type": "choice", "s": "Dzień dobry, pani ___ !", "opts": ["Anno", "Anna", "Annę"], "a": "Anno", "why": "Обращение — <b>звательный</b>: Anna → Ann<b>o</b>.", "d": 1},
+  {"t": "g07", "type": "fill", "s": "Cześć, ___ ! Co słychać?", "inf": "Marek", "a": "Marku", "hint": "Обращение: Pani Anno! Panie Marku!", "why": "Звательный: Marek → Mark<b>u</b>.", "d": 1},
+  {"t": "g07", "type": "choice", "s": "Panie ___ , czy może pan chwilę poczekać?", "opts": ["doktorze", "doktor", "doktora"], "a": "doktorze", "why": "Звательный: doktor → dokto<b>rze</b>.", "d": 2},
+  {"t": "g07", "type": "fill", "s": "Szanowny Panie ___ , zwracam się z uprzejmą prośbą…", "inf": "profesor", "a": ["Profesorze", "profesorze"], "hint": "Обращение: Pani Anno! Panie Marku!", "why": "В письме — звательный: Profesor<b>ze</b>.", "d": 2},
+  {"t": "g07", "type": "fill", "s": "Kochana ___ , dziękuję za list!", "inf": "babcia", "a": "babciu", "hint": "Обращение: Pani Anno! Panie Marku!", "why": "Звательный уменьшительных на -cia: babci<b>u</b>.", "d": 2},
+  {"t": "g07", "type": "choice", "s": "Droga ___ , mam nadzieję, że u ciebie wszystko dobrze.", "opts": ["Kasiu", "Kasia", "Kasię"], "a": "Kasiu", "why": "Звательный: Kasia → Kas<b>iu</b>.", "d": 2},
+  {"t": "g07", "type": "fill", "s": "___ , pomóż mi z tymi zakupami!", "inf": "Tomek", "a": "Tomku", "hint": "Обращение: Pani Anno! Panie Marku!", "why": "Звательный: Tomek → Tom<b>ku</b>.", "d": 2},
+  {"t": "g07", "type": "choice", "s": "Szanowna Pani ___ , w nawiązaniu do naszej rozmowy przesyłam dokumenty.", "opts": ["Dyrektor", "Dyrektorze", "Dyrektorko"], "a": "Dyrektor", "why": "Женщину-директора называют <b>Pani Dyrektor</b> — само слово не склоняется.", "d": 3, "lvl": "B2", "only": "f"},
+  {"t": "g07", "type": "fill", "s": "Panie ___ , proszę o głos!", "inf": "przewodniczący", "a": "przewodniczący", "hint": "Обращение: Pani Anno! Panie Marku!", "why": "Субстантивированные прилагательные в звательном = именительный: przewodniczący.", "d": 2, "lvl": "B2"},
+  {"t": "g07", "type": "choice", "s": "Mamo, ___ , chodźcie na obiad!", "opts": ["tato", "tata", "tatę"], "a": "tato", "why": "Звательный: tata → tat<b>o</b>.", "d": 2},
+  {"t": "g07", "type": "fill", "s": "Dobranoc, ___ !", "inf": "synek", "a": "synku", "hint": "Обращение: Pani Anno! Panie Marku!", "why": "Звательный: synek → syn<b>ku</b>.", "d": 2},
+  {"t": "g07", "type": "choice", "s": "Drodzy ___ , witam Państwa na dorocznym zjeździe absolwentów!", "opts": ["Państwo", "Państwa", "Państwu"], "a": "Państwo", "why": "Обращение к группе: <b>Drodzy Państwo</b> (звательный = именительный).", "d": 3, "lvl": "B2"},
+  {"t": "g08", "type": "fill", "s": "Wczoraj Ania ___ cały dzień w domu.", "inf": "siedzieć", "a": "siedziała", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Она: siedział + <b>-a</b>.", "d": 1},
+  {"t": "g08", "type": "fill", "s": "Oni ___ do kina w sobotę.", "inf": "pójść", "a": "poszli", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Oni (мужчины или смешанная группа): <b>poszli</b>.", "d": 1},
+  {"t": "g08", "type": "fill", "s": "Dziewczyny ___ pizzę na kolację.", "inf": "zamówić", "a": "zamówiły", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Только женщины → <b>-ły</b>: zamówiły.", "d": 1},
+  {"t": "g08", "type": "choice", "s": "Wczoraj my z siostrą ___ do babci.", "opts": ["pojechałyśmy", "pojechaliśmy", "pojechały"], "a": "pojechałyśmy", "why": "Две женщины, «мы» → <b>-łyśmy</b>.", "d": 2, "only": "f"},
+  {"t": "g08", "type": "fill", "s": "Kasiu, gdzie ___ wczoraj wieczorem?", "inf": "być", "a": "byłaś", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Ты + девушка: był + <b>-aś</b>.", "d": 2},
+  {"t": "g08", "type": "fill", "s": "Tomku, czy ___ już ten raport?", "inf": "skończyć", "a": "skończyłeś", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Ты + мужчина: skończył + <b>-eś</b>.", "d": 2},
+  {"t": "g08", "type": "fill", "s": "Moi rodzice ___ się w Gdańsku w latach osiemdziesiątych.", "inf": "poznać", "a": "poznali", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Родители (мужчина + женщина) → мужско-личное: <b>poznali</b>.", "d": 2},
+  {"t": "g08", "type": "choice", "s": "Dzieci ___ się w ogrodzie do zmroku.", "opts": ["bawiły", "bawili", "bawiło"], "a": "bawiły", "why": "Dzieci — не мужско-личная группа: <b>bawiły</b>.", "d": 2},
+  {"t": "g08", "type": "fill", "s": "Pies ___ całą noc, bo usłyszał burzę.", "inf": "szczekać", "a": "szczekał", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Pies (он) → szczekał.", "d": 2},
+  {"t": "g08", "type": "fill", "s": "Wczoraj ___ dwie godziny na autobus. (on)", "inf": "czekać", "a": "czekał", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "On: czekał.", "d": 2},
+  {"t": "g08", "type": "choice", "s": "Kiedy wróciliśmy, okazało się, że ktoś ___ drzwi i zabrał laptopa.", "opts": ["wyważył", "wyważyli", "wyważyła"], "a": "wyważył", "why": "«Ktoś» согласуется как он: <b>wyważył</b>.", "d": 3},
+  {"t": "g08", "type": "fill", "s": "Zanim zamieszkali w Polsce, ___ kilka lat w Niemczech.", "inf": "spędzić", "a": "spędzili", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Oni (смешанная группа) → <b>spędzili</b>.", "d": 3},
+  {"t": "g08", "type": "fill", "s": "Ona nigdy nie ___ tego filmu.", "inf": "widzieć", "a": "widziała", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Она: widziała (e → a в прошедшем).", "d": 2},
+  {"t": "g08", "type": "fill", "s": "Studenci ___ pracę przed terminem.", "inf": "oddać", "a": "oddali", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Мужско-личное мн. ч.: <b>oddali</b>.", "d": 2},
+  {"t": "g08", "type": "choice", "s": "Wszystkie koleżanki ___ na moje urodziny.", "opts": ["przyszły", "przyszli", "przyszło"], "a": "przyszły", "why": "Только женщины → <b>przyszły</b>.", "d": 2},
+  {"t": "g08", "type": "fill", "s": "Gdy dotarliśmy na miejsce, okazało się, że muzeum ___ godzinę wcześniej.", "inf": "zamknąć", "a": "zamknięto", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Безличная форма прошедшего на <b>-no/-to</b>: zamknięto («закрыли»).", "d": 3, "lvl": "B2"},
+  {"t": "g08", "type": "choice", "s": "W XIX wieku w tym pałacu ___ bale, na które zjeżdżała cała okoliczna szlachta.", "opts": ["wydawano", "wydawali", "wydawało"], "a": "wydawano", "why": "Безличное прошедшее: <b>wydawano</b> — «давали (балы)».", "d": 3, "lvl": "B2"},
+  {"t": "g08", "type": "fill", "s": "Badacze ___ , że dieta ma większy wpływ na sen, niż sądzono.", "inf": "wykazać", "a": "wykazali", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Badacze — мужско-личное: <b>wykazali</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g08", "type": "choice", "s": "Ani ja, ani moja siostra nie ___ o tym spotkaniu.", "opts": ["wiedziałyśmy", "wiedzieliśmy", "wiedziały"], "a": "wiedziałyśmy", "why": "«Я и сестра» (две женщины) → <b>wiedziałyśmy</b>.", "d": 3, "lvl": "B2", "only": "f"},
+  {"t": "g08", "type": "fill", "s": "Rano ona ___ kawę.", "inf": "pić", "a": "piła", "hint": "Основа + -ł/-ła/-ło, мн. ч. -li (мужчины) или -ły.", "why": "Она: pi + <b>-ła</b>.", "d": 1, "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "Codziennie ___ do pracy autobusem. (ja)", "inf": "jeździć", "a": "jeżdżę", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Ja: jeździć → <b>jeżdżę</b> (чередование).", "d": 1, "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "Co ty ___ w weekend?", "inf": "robić", "a": "robisz", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Ty: robi<b>sz</b>.", "d": 1, "lvl": "A1"},
+  {"t": "g09", "type": "choice", "s": "My ___ w Warszawie.", "opts": ["mieszkamy", "mieszkają", "mieszkacie"], "a": "mieszkamy", "why": "My → <b>-my</b>: mieszkamy.", "d": 1, "lvl": "A1"},
+  {"t": "g09", "type": "fill", "s": "Oni ___ po polsku bardzo dobrze.", "inf": "mówić", "a": "mówią", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Oni: mówi<b>ą</b> (носовое ą).", "d": 1},
+  {"t": "g09", "type": "fill", "s": "Czy wy ___ , o której jest pociąg?", "inf": "wiedzieć", "a": "wiecie", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Wiedzieć: wiem, wiesz, wie, wiemy, <b>wiecie</b>, wiedzą.", "d": 2},
+  {"t": "g09", "type": "fill", "s": "Moja siostra ___ w szpitalu jako pielęgniarka.", "inf": "pracować", "a": "pracuje", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "-ować → <b>-uje</b>: pracuje.", "d": 2},
+  {"t": "g09", "type": "choice", "s": "Dzieci ___ się w parku.", "opts": ["bawią", "bawi", "bawimy"], "a": "bawią", "why": "Dzieci → они: <b>bawią się</b>.", "d": 2},
+  {"t": "g09", "type": "fill", "s": "Nie ___ , dlaczego on się tak zachowuje. (ja)", "inf": "rozumieć", "a": "rozumiem", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Rozumieć → ja <b>rozumiem</b>.", "d": 2},
+  {"t": "g09", "type": "fill", "s": "Ona zawsze ___ , zanim podejmie decyzję.", "inf": "wahać się", "a": "waha się", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Wahać się → ona <b>waha się</b>.", "d": 2},
+  {"t": "g09", "type": "fill", "s": "Ceny mieszkań ciągle ___ .", "inf": "rosnąć", "a": "rosną", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Rosnąć → one <b>rosną</b>.", "d": 2},
+  {"t": "g09", "type": "choice", "s": "Kto ___ dziś zmywanie?", "opts": ["bierze", "brać", "bierzesz"], "a": "bierze", "why": "Brać: biorę, bierzesz, <b>bierze</b>.", "d": 2},
+  {"t": "g09", "type": "fill", "s": "Moi sąsiedzi od lat ___ stary dom, który odziedziczyli po dziadkach.", "inf": "remontować", "a": "remontują", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "-ować → oni <b>remontują</b>.", "d": 3},
+  {"t": "g09", "type": "fill", "s": "Jeśli dobrze ___ , w tym budynku mieściła się kiedyś szkoła. (ja)", "inf": "pamiętać", "a": "pamiętam", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "Ja: pamięta<b>m</b>.", "d": 3},
+  {"t": "g09", "type": "choice", "s": "Autorzy raportu ___ , że problem dotyczy przede wszystkim małych miast.", "opts": ["podkreślają", "podkreśla", "podkreślamy"], "a": "podkreślają", "why": "Autorzy → oni: <b>podkreślają</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g09", "type": "fill", "s": "Ta firma od lat ___ się w produkcji mebli z litego drewna.", "inf": "specjalizować", "a": "specjalizuje", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "-ować → <b>-uje</b>: specjalizuje się.", "d": 3, "lvl": "B2"},
+  {"t": "g09", "type": "fill", "s": "Coraz więcej osób ___ z samochodu na rzecz roweru.", "inf": "rezygnować", "a": "rezygnuje", "hint": "Смотрите на лицо и спряжение: -ę/-esz, -am/-asz, -ę/-isz.", "why": "«Więcej osób» → глагол в ед. ч.: <b>rezygnuje</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g09", "type": "choice", "s": "Większość mieszkańców ___ się przeciwko budowie nowej drogi.", "opts": ["opowiada", "opowiadają", "opowiadamy"], "a": "opowiada", "why": "«Większość» требует ед. ч.: <b>opowiada się</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g10", "type": "fill", "s": "Jutro ___ do lekarza. (ja)", "inf": "iść", "a": "pójdę", "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "Будущее совершенного: <b>pójdę</b>.", "d": 1},
+  {"t": "g10", "type": "choice", "s": "W przyszłym roku ___ do Hiszpanii.", "opts": ["pojedziemy", "jedziemy", "jechaliśmy"], "a": "pojedziemy", "why": "Будущее от совершенного: <b>pojedziemy</b>.", "d": 1},
+  {"t": "g10", "type": "fill", "s": "Wieczorem ___ film, a potem pójdę spać. (ja)", "inf": "obejrzeć", "a": "obejrzę", "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "Совершенный вид в настоящей форме = будущее: <b>obejrzę</b>.", "d": 2},
+  {"t": "g10", "type": "fill", "s": "Jutro cały dzień ___ się do egzaminu. (ja, ona)", "inf": "uczyć", "a": ["będę się uczyć", "będę się uczyła", "będę się uczył"], "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "Длительное будущее: <b>będę + инфинитив</b> или будę uczyła.", "d": 2},
+  {"t": "g10", "type": "choice", "s": "Za rok o tej porze ___ już w nowym mieszkaniu.", "opts": ["będziemy mieszkać", "zamieszkamy", "mieszkamy"], "a": "będziemy mieszkać", "why": "Состояние в будущем (процесс) → <b>będziemy mieszkać</b>.", "d": 2},
+  {"t": "g10", "type": "fill", "s": "Jeśli zdążę, ___ do ciebie wieczorem.", "inf": "zadzwonić", "a": "zadzwonię", "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "Разовое действие с результатом: <b>zadzwonię</b>.", "d": 2},
+  {"t": "g10", "type": "fill", "s": "Kiedy ___ studia, chciałabym przez rok podróżować po Azji.", "inf": "skończyć", "a": "skończę", "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "В придаточном «kiedy» о будущем — тоже будущее: <b>skończę</b>.", "d": 3, "only": "f"},
+  {"t": "g10", "type": "choice", "s": "Obiecuję, że od jutra ___ codziennie przynajmniej pół godziny.", "opts": ["będę ćwiczyć", "poćwiczę", "ćwiczyłam"], "a": "będę ćwiczyć", "why": "Регулярно, «codziennie» → несовершенное будущее: <b>będę ćwiczyć</b>.", "d": 3, "only": "f"},
+  {"t": "g10", "type": "fill", "s": "Zanim przyjedziecie, ___ już wszystkie dokumenty. (my)", "inf": "przygotować", "a": "przygotujemy", "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "Результат к моменту в будущем — совершенный: <b>przygotujemy</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g10", "type": "choice", "s": "Eksperci przewidują, że do 2030 roku ceny energii ___ o połowę.", "opts": ["wzrosną", "będą rosły", "rosną"], "a": "wzrosną", "why": "Результат к сроку → совершенный: <b>wzrosną</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g10", "type": "fill", "s": "Nowa linia metra ___ oddana do użytku dopiero za trzy lata.", "inf": "zostać", "a": "zostanie", "hint": "Совершенный вид — простое будущее; несовершенный — będę + инфинитив.", "why": "Страдательное будущее: <b>zostanie</b> oddana.", "d": 3, "lvl": "B2"},
+  {"t": "g10", "type": "choice", "s": "Nie martw się, jakoś ___ .", "opts": ["sobie poradzimy", "sobie radzimy", "sobie radziliśmy"], "a": "sobie poradzimy", "why": "Будущее с результатом: <b>poradzimy sobie</b>.", "d": 2},
+  {"t": "g11", "type": "choice", "s": "Codziennie ___ obiad o trzeciej.", "opts": ["jem", "zjem"], "a": "jem", "why": "Регулярное действие → <b>несовершенный</b>.", "d": 1},
+  {"t": "g11", "type": "choice", "s": "Poczekaj, zaraz ___ i wychodzimy.", "opts": ["ubieram się", "ubiorę się"], "a": "ubiorę się", "why": "«Сейчас сделаю» — результат → <b>совершенный</b>.", "d": 1},
+  {"t": "g11", "type": "choice", "s": "Wczoraj cały wieczór ___ list do babci.", "opts": ["pisałam", "napisałam"], "a": "pisałam", "why": "«Весь вечер» — процесс → несовершенный.", "d": 2, "only": "f"},
+  {"t": "g11", "type": "choice", "s": "W końcu ___ ten list i wysłałam go.", "opts": ["pisałam", "napisałam"], "a": "napisałam", "why": "Готовый результат → совершенный.", "d": 2, "only": "f"},
+  {"t": "g11", "type": "choice", "s": "Kiedy ___ z pracy, zawsze kupuję chleb.", "opts": ["wracam", "wrócę"], "a": "wracam", "why": "«Zawsze» → повтор → несовершенный.", "d": 2},
+  {"t": "g11", "type": "choice", "s": "Jak tylko ___ z pracy, zadzwonię do ciebie.", "opts": ["wracam", "wrócę"], "a": "wrócę", "why": "Однократно, после этого — совершенный.", "d": 2},
+  {"t": "g11", "type": "choice", "s": "Przez godzinę ___ kluczy, aż w końcu je ___ .", "opts": ["szukałam… znalazłam", "znalazłam… szukałam", "szukałam… szukałam"], "a": "szukałam… znalazłam", "why": "Процесс (szukać) → результат (znaleźć).", "d": 2, "only": "f"},
+  {"t": "g11", "type": "choice", "s": "Nie ___ , proszę, tego okna, jest zimno.", "opts": ["otwieraj", "otwórz"], "a": "otwieraj", "why": "Запрет — обычно <b>несовершенный</b>: nie otwieraj.", "d": 2},
+  {"t": "g11", "type": "choice", "s": "___ okno, proszę, jest duszno.", "opts": ["Otwórz", "Otwieraj"], "a": "Otwórz", "why": "Просьба сделать один раз — совершенный: <b>otwórz</b>.", "d": 2},
+  {"t": "g11", "type": "choice", "s": "Gdy ___ przez park, zauważyłam, że ktoś za mną idzie.", "opts": ["szłam", "poszłam"], "a": "szłam", "why": "Фон — длительное действие → несовершенный: szłam.", "d": 3, "only": "f"},
+  {"t": "g11", "type": "choice", "s": "Zawsze, gdy ktoś ją ___ , rumieniła się jak dziecko.", "opts": ["chwalił", "pochwalił"], "a": "chwalił", "why": "Повторение в прошлом («zawsze, gdy») → несовершенный.", "d": 3},
+  {"t": "g11", "type": "choice", "s": "Komisja ___ wnioski przez trzy miesiące, ale ostatecznie żaden nie został przyjęty.", "opts": ["rozpatrywała", "rozpatrzyła"], "a": "rozpatrywała", "why": "«Przez trzy miesiące» — длительность → несовершенный.", "d": 3, "lvl": "B2"},
+  {"t": "g11", "type": "choice", "s": "Gdyby nie korki, ___ na czas i nie musiałabym przepraszać.", "opts": ["dojechałabym", "dojeżdżałabym"], "a": "dojechałabym", "why": "Однократный результат → совершенный.", "d": 3, "lvl": "B2", "only": "f"},
+  {"t": "g11", "type": "choice", "s": "Przez lata ___ pieniądze, żeby w końcu ___ dom nad jeziorem.", "opts": ["odkładali… kupić", "odłożyli… kupować", "odkładali… kupować"], "a": "odkładali… kupić", "why": "Долгий процесс (odkładać) → цель-результат (kupić).", "d": 3, "lvl": "B2"},
+  {"t": "g11", "type": "choice", "s": "Lekarz zabronił mu ___ alkoholu.", "opts": ["pić", "wypić"], "a": "pić", "why": "Запрет вообще, в целом → несовершенный: pić.", "d": 2, "lvl": "B2"},
+  {"t": "g11", "type": "choice", "s": "Czy możesz mi ___ sól?", "opts": ["podać", "podawać"], "a": "podać", "why": "Однократная просьба → совершенный.", "d": 2},
+  {"t": "g12", "type": "fill", "s": "___ mi, proszę, wodę. (ty)", "inf": "dać", "a": "daj", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "Повелительное: dać → <b>daj</b>.", "d": 1},
+  {"t": "g12", "type": "fill", "s": "___ do nas w sobotę! (wy)", "inf": "przyjść", "a": "przyjdźcie", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "Wy: przyjdź + <b>-cie</b>.", "d": 1},
+  {"t": "g12", "type": "choice", "s": "Proszę ___ miejsce starszej pani.", "opts": ["ustąpić", "ustąp", "ustępuj"], "a": "ustąpić", "why": "«Proszę» + <b>инфинитив</b> — вежливая просьба.", "d": 2},
+  {"t": "g12", "type": "fill", "s": "Nie ___ się, wszystko będzie dobrze. (ty)", "inf": "martwić", "a": "martw", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "Повелительное: martwić → <b>martw</b> się.", "d": 2},
+  {"t": "g12", "type": "fill", "s": "___ do kina! (my, давайте)", "inf": "pójść", "a": ["chodźmy", "pójdźmy"], "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "«Давайте» — 1-е лицо мн. ч.: <b>chodźmy</b> (разг.) или pójdźmy.", "d": 2},
+  {"t": "g12", "type": "choice", "s": "Niech pani ___ , proszę.", "opts": ["siada", "usiądzie", "usiądź"], "a": "usiądzie", "why": "«Niech pani» + 3-е лицо будущего: <b>usiądzie</b>.", "d": 2},
+  {"t": "g12", "type": "fill", "s": "___ cicho, dziecko śpi! (wy)", "inf": "być", "a": "bądźcie", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "Być → <b>bądź</b>, bądźcie.", "d": 2},
+  {"t": "g12", "type": "choice", "s": "___ uwagę na schody, są bardzo śliskie po deszczu.", "opts": ["Uważaj", "Uważ", "Uważasz"], "a": "Uważaj", "why": "Uważać → <b>uważaj</b> (na schody).", "d": 3},
+  {"t": "g12", "type": "fill", "s": "Nie ___ tego, to za drogie. (ty)", "inf": "kupować", "a": "kupuj", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "Запрет — несовершенный: <b>nie kupuj</b>.", "d": 2},
+  {"t": "g12", "type": "fill", "s": "Niech państwo ___ się, proszę, częstują się ciastem.", "inf": "nie krępować", "a": "nie krępują", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "«Niech państwo» + 3-е лицо мн. ч.: <b>nie krępują się</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g12", "type": "choice", "s": "___ sobie, że od jutra wszystko zależy od ciebie.", "opts": ["Wyobraź", "Wyobrażaj", "Wyobrazić"], "a": "Wyobraź", "why": "Wyobrazić → <b>wyobraź</b> sobie.", "d": 3, "lvl": "B2"},
+  {"t": "g12", "type": "fill", "s": "___ ręce przed jedzeniem! (wy)", "inf": "umyć", "a": "umyjcie", "hint": "Повелительное: основа 3-го лица без окончания (+ -cie, -my).", "why": "Umyć → umyj → <b>umyjcie</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g12", "type": "choice", "s": "___ , proszę, drzwi.", "opts": ["Zamknij", "Zamknąć", "Zamykasz"], "a": "Zamknij", "why": "Zamknąć → <b>zamknij</b>.", "d": 1},
+  {"t": "g13", "type": "choice", "s": "___ kawę, proszę.", "opts": ["Chciałabym", "Chcę by", "Chciałam"], "a": "Chciałabym", "why": "Вежливая просьба — условное: <b>chciałabym</b>.", "d": 1, "only": "f"},
+  {"t": "g13", "type": "fill", "s": "Gdybym miała czas, ___ z tobą. (ja, ona)", "inf": "pojechać", "a": "pojechałabym", "hint": "Форма на -ł + by + личное окончание: zrobiłabym, zrobiłbyś.", "why": "Условное: pojechała + <b>bym</b>.", "d": 2, "only": "f"},
+  {"t": "g13", "type": "fill", "s": "Czy ___ mi pomóc? (ty, мужчина)", "inf": "móc", "a": "mógłbyś", "hint": "Форма на -ł + by + личное окончание: zrobiłabym, zrobiłbyś.", "why": "Вежливо: <b>mógłbyś</b> (мужчина), mogłabyś (женщина).", "d": 2},
+  {"t": "g13", "type": "choice", "s": "Na twoim miejscu ___ do lekarza.", "opts": ["poszłabym", "poszłam", "pójdę"], "a": "poszłabym", "why": "Совет — условное: <b>poszłabym</b>.", "d": 2, "only": "f"},
+  {"t": "g13", "type": "fill", "s": "Oni ___ więcej podróżować, ale nie mają pieniędzy.", "inf": "chcieć", "a": "chcieliby", "hint": "Форма на -ł + by + личное окончание: zrobiłabym, zrobiłbyś.", "why": "Oni: chcieli + <b>by</b>.", "d": 2},
+  {"t": "g13", "type": "choice", "s": "Gdyby nie padało, ___ na spacer nad morze.", "opts": ["poszlibyśmy", "poszliśmy", "pójdziemy"], "a": "poszlibyśmy", "why": "Gdyby → условное в главной части: <b>poszlibyśmy</b>.", "d": 3},
+  {"t": "g13", "type": "fill", "s": "Byłoby świetnie, ___ przyjechali do nas na święta.", "inf": "gdybyście", "a": "gdybyście", "hint": "Форма на -ł + by + личное окончание: zrobiłabym, zrobiłbyś.", "why": "Лицо присоединяется к gdyby: <b>gdybyście</b> przyjechali.", "d": 3},
+  {"t": "g13", "type": "choice", "s": "Gdyby rząd wcześniej zareagował, kryzys ___ się uniknąć.", "opts": ["dałoby", "dało", "da"], "a": "dałoby", "why": "Нереальное условие: <b>dałoby się</b> uniknąć.", "d": 3, "lvl": "B2"},
+  {"t": "g13", "type": "fill", "s": "Zależy mi na tym, ___ wszyscy dowiedzieli się o tym jak najszybciej.", "inf": "żeby", "a": "żeby", "hint": "Форма на -ł + by + личное окончание: zrobiłabym, zrobiłbyś.", "why": "Цель/желание → <b>żeby</b> + форма на -ł.", "d": 3, "lvl": "B2"},
+  {"t": "g13", "type": "choice", "s": "Zachowywał się tak, ___ nic się nie stało.", "opts": ["jakby", "jak", "żeby"], "a": "jakby", "why": "«Как будто» → <b>jakby</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g13", "type": "fill", "s": "Wolałabym, ___ nie mówiła o tym nikomu. (ty)", "inf": "żeby", "a": "żebyś", "hint": "Форма на -ł + by + личное окончание: zrobiłabym, zrobiłbyś.", "why": "Желание о другом: <b>żebyś</b> nie mówiła.", "d": 2, "lvl": "B2", "only": "f"},
+  {"t": "g13", "type": "choice", "s": "Co ___ zrobił na moim miejscu?", "opts": ["byś", "by", "bym"], "a": "byś", "why": "Ty: zrobił<b>byś</b> — частица с лицом.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Mieszkam ___ Mińsku.", "opts": ["w", "na", "do"], "a": "w", "why": "Город: <b>w</b> Mińsku (где?).", "d": 1, "lvl": "A1"},
+  {"t": "g14", "type": "choice", "s": "Jutro jadę ___ Krakowa.", "opts": ["do", "na", "w"], "a": "do", "why": "Куда (город)? — <b>do</b> + родительный: do Krakowa.", "d": 1, "lvl": "A1"},
+  {"t": "g14", "type": "choice", "s": "Idę ___ pocztę, a potem ___ banku.", "opts": ["na… do", "do… na", "w… w"], "a": "na… do", "why": "<b>na</b> pocztę (устойчиво), но <b>do</b> banku.", "d": 1},
+  {"t": "g14", "type": "choice", "s": "Spotkajmy się ___ dworcu o piątej.", "opts": ["na", "w", "przy"], "a": "na", "why": "Вокзал, станция, остановка — <b>na</b>: na dworcu.", "d": 1},
+  {"t": "g14", "type": "choice", "s": "Kot schował się ___ szafą.", "opts": ["pod", "na", "do"], "a": "pod", "why": "«Под» где? — <b>pod</b> + творительный: pod szafą.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Wakacje spędzimy ___ morzem.", "opts": ["nad", "na", "przy"], "a": "nad", "why": "У воды — <b>nad</b> morzem, nad jeziorem.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Wieczorem jedziemy ___ góry.", "opts": ["w", "na", "do"], "a": "w", "why": "<b>w góry</b> (куда), <b>w górach</b> (где).", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Po pracy wpadnę ___ ciebie na chwilę.", "opts": ["do", "u", "na"], "a": "do", "why": "К человеку (куда) — <b>do</b> ciebie; у человека (где) — u ciebie.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Wczoraj byłam ___ lekarza, a dziś idę ___ dentysty.", "opts": ["u… do", "do… u", "u… u"], "a": "u… do", "why": "Где? — <b>u</b> lekarza. Куда? — <b>do</b> dentysty.", "d": 2, "only": "f"},
+  {"t": "g14", "type": "choice", "s": "___ deszczu mecz został przełożony.", "opts": ["Z powodu", "Dzięki", "Mimo"], "a": "Z powodu", "why": "Причина (нейтр./плохая) — <b>z powodu</b> + родительный.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "___ twojej pomocy zdałam egzamin.", "opts": ["Dzięki", "Z powodu", "Przez"], "a": "Dzięki", "why": "Хорошая причина — <b>dzięki</b> + дательный: dzięki pomocy.", "d": 2, "only": "f"},
+  {"t": "g14", "type": "choice", "s": "___ ciebie spóźniliśmy się na pociąg!", "opts": ["Przez", "Dzięki", "Dla"], "a": "Przez", "why": "«Из-за» с упрёком — <b>przez</b> + винительный.", "d": 3},
+  {"t": "g14", "type": "choice", "s": "___ złej pogody poszliśmy na długi spacer po lesie.", "opts": ["Mimo", "Z powodu", "Dzięki"], "a": "Mimo", "why": "«Несмотря на» — <b>mimo</b> + родительный.", "d": 3},
+  {"t": "g14", "type": "choice", "s": "Muszę oddać tę pracę ___ piątku.", "opts": ["do", "na", "przez"], "a": "do", "why": "Срок «до» — <b>do</b> piątku.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Wyjeżdżamy ___ tydzień, wracamy w niedzielę.", "opts": ["na", "przez", "za"], "a": "na", "why": "Планируемый срок — <b>na</b> tydzień.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "Pociąg odjeżdża ___ dziesięć minut.", "opts": ["za", "po", "przez"], "a": "za", "why": "«Через» (через время) — <b>za</b> dziesięć minut.", "d": 2},
+  {"t": "g14", "type": "choice", "s": "___ trzy lata uczyłam się hiszpańskiego.", "opts": ["Przez", "Na", "Za"], "a": "Przez", "why": "Длительность «в течение» — <b>przez</b>.", "d": 2, "only": "f"},
+  {"t": "g14", "type": "choice", "s": "___ ustawą każdy obywatel ma prawo do bezpłatnej pomocy prawnej.", "opts": ["Zgodnie z", "Według", "Wobec"], "a": "Zgodnie z", "why": "«В соответствии с» — <b>zgodnie z</b> + творительный.", "d": 3, "lvl": "B2"},
+  {"t": "g14", "type": "choice", "s": "___ ekspertów sytuacja na rynku pracy poprawi się w ciągu roku.", "opts": ["Według", "Zgodnie z", "Dzięki"], "a": "Według", "why": "«По мнению» — <b>według</b> + родительный.", "d": 3, "lvl": "B2"},
+  {"t": "g14", "type": "choice", "s": "Nie wolno być obojętnym ___ cierpienia innych.", "opts": ["wobec", "dla", "przed"], "a": "wobec", "why": "«По отношению к» — <b>wobec</b> + родительный.", "d": 3, "lvl": "B2"},
+  {"t": "g14", "type": "choice", "s": "___ wzrostu cen wiele rodzin ogranicza wydatki na kulturę.", "opts": ["W związku ze", "Pomimo", "Dzięki"], "a": "W związku ze", "why": "«В связи с» — <b>w związku z(e)</b> + творительный.", "d": 3, "lvl": "B2"},
+  {"t": "g14", "type": "choice", "s": "Dom stoi ___ sosnowym lasem a łąką pełną dzikich kwiatów.", "opts": ["między", "pośród", "wśród"], "a": "między", "why": "Между двумя объектами — <b>między</b> + творительный.", "d": 3, "lvl": "B2"},
+  {"t": "g14", "type": "choice", "s": "___ uczestników konferencji było wielu znanych naukowców.", "opts": ["Wśród", "Między", "Pomiędzy"], "a": "Wśród", "why": "«Среди» множества — <b>wśród</b> + родительный.", "d": 2, "lvl": "B2"},
+  {"t": "g14", "type": "choice", "s": "Szafa została wykonana ___ dębowego drewna, pochodzącego z pobliskiego tartaku.", "opts": ["z", "od", "ze"], "a": "z", "why": "Материал — <b>z</b> + родительный: z drewna.", "d": 3, "lvl": "B2"},
+  {"t": "g14", "type": "fill", "s": "Leżę ___ kanapie i czytam.", "inf": "na", "a": "na", "hint": "Где? куда? откуда? Предлог требует свой падеж.", "why": "На поверхности — <b>na</b> + предложный: na kanapie.", "d": 2},
+  {"t": "g14", "type": "fill", "s": "Książka jest ___ stole.", "inf": "na", "a": "na", "hint": "Где? куда? откуда? Предлог требует свой падеж.", "why": "<b>na</b> stole — на столе.", "d": 1},
+  {"t": "g14", "type": "fill", "s": "Klucze są ___ torbie.", "inf": "w", "a": "w", "hint": "Где? куда? откуда? Предлог требует свой падеж.", "why": "Внутри — <b>w</b> torbie.", "d": 1},
+  {"t": "g15", "type": "choice", "s": "Czekam ___ autobus już pół godziny.", "opts": ["na", "o", "za"], "a": "na", "why": "<b>czekać na</b> + винительный.", "d": 1},
+  {"t": "g15", "type": "choice", "s": "Często myślę ___ rodzinie.", "opts": ["o", "na", "za"], "a": "o", "why": "<b>myśleć o</b> + предложный.", "d": 1},
+  {"t": "g15", "type": "choice", "s": "Boję się ___ .", "opts": ["psów", "psy", "psami"], "a": "psów", "why": "<b>bać się</b> + родительный: psów.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Zależy mi ___ tej pracy.", "opts": ["na", "o", "od"], "a": "na", "why": "<b>zależeć komuś na</b> czymś.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Wszystko zależy ___ pogody.", "opts": ["od", "na", "z"], "a": "od", "why": "<b>zależeć od</b> + родительный.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Pomóż mi ___ .", "opts": ["z walizką", "walizkę", "walizki"], "a": "z walizką", "why": "<b>pomóc komuś z</b> czymś / w czymś.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Dziękuję ___ zaproszenie.", "opts": ["za", "na", "o"], "a": "za", "why": "<b>dziękować za</b> + винительный.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Musisz przyzwyczaić się ___ nowych warunków.", "opts": ["do", "na", "z"], "a": "do", "why": "<b>przyzwyczaić się do</b> + родительный.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Nie mogę zapomnieć ___ tym, co się stało.", "opts": ["o", "na", "od"], "a": "o", "why": "<b>zapomnieć o</b> czymś.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Uczestnicy narzekali ___ zbyt długie przemówienia i brak przerw.", "opts": ["na", "o", "z"], "a": "na", "why": "<b>narzekać na</b> + винительный.", "d": 3},
+  {"t": "g15", "type": "choice", "s": "Nie wierzę ___ jego obietnice.", "opts": ["w", "na", "do"], "a": "w", "why": "<b>wierzyć w</b> coś / komuś.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Ona długo nie mogła się zdecydować ___ przeprowadzkę.", "opts": ["na", "o", "do"], "a": "na", "why": "<b>zdecydować się na</b> coś.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Szukam ___ w tym mieście.", "opts": ["pracy", "pracę", "pracą"], "a": "pracy", "why": "<b>szukać</b> + родительный.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Używam ___ codziennie.", "opts": ["komputera", "komputer", "komputerem"], "a": "komputera", "why": "<b>używać</b> + родительный.", "d": 2},
+  {"t": "g15", "type": "choice", "s": "Kierownik nie odpowiedział jeszcze ___ moją prośbę o urlop.", "opts": ["na", "o", "do"], "a": "na", "why": "<b>odpowiedzieć na</b> pytanie/prośbę.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Projekt polega ___ stworzeniu sieci bibliotek w małych miejscowościach.", "opts": ["na", "o", "w"], "a": "na", "why": "<b>polegać na</b> + предложный.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Nie należy ulegać ___ , nawet jeśli wydaje się bardzo przekonująca.", "opts": ["presji", "presję", "presją"], "a": "presji", "why": "<b>ulegać</b> + дательный: presji.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Wielu młodych ludzi rezygnuje ___ studiów na rzecz pracy.", "opts": ["ze", "od", "na"], "a": "ze", "why": "<b>rezygnować z(e)</b> + родительный.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Autor artykułu odwołuje się ___ najnowszych badań.", "opts": ["do", "na", "o"], "a": "do", "why": "<b>odwoływać się do</b> czegoś.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Dyrektor domagał się ___ wszystkich raportów do końca tygodnia.", "opts": ["oddania", "oddanie", "oddaniem"], "a": "oddania", "why": "<b>domagać się</b> + родительный.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Firma specjalizuje się ___ renowacji zabytkowych mebli.", "opts": ["w", "na", "do"], "a": "w", "why": "<b>specjalizować się w</b> czymś.", "d": 3, "lvl": "B2"},
+  {"t": "g15", "type": "choice", "s": "Nie mieszaj się ___ nie swoje sprawy.", "opts": ["w", "do", "na"], "a": "w", "why": "<b>mieszać się w</b> coś (вмешиваться).", "d": 2, "lvl": "B2"},
+  {"t": "g15", "type": "fill", "s": "Opiekuję się ___ . (młodszy brat)", "inf": "młodszy brat", "a": "młodszym bratem", "hint": "Глагол требует свой предлог и падеж — вспомните сочетание.", "why": "<b>opiekować się</b> + творительный.", "d": 2},
+  {"t": "g15", "type": "fill", "s": "Pomagam ___ w lekcjach. (siostra)", "inf": "siostra", "a": "siostrze", "hint": "Глагол требует свой предлог и падеж — вспомните сочетание.", "why": "<b>pomagać</b> + дательный: siostrze.", "d": 2},
+  {"t": "g15", "type": "fill", "s": "Zazdroszczę ___ odwagi. (ty)", "inf": "ty", "a": ["ci", "tobie"], "hint": "Глагол требует свой предлог и падеж — вспомните сочетание.", "why": "<b>zazdrościć komuś czegoś</b>: дательный — ci/tobie.", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Nie przyszłam, ___ byłam chora.", "opts": ["bo", "ale", "że"], "a": "bo", "why": "Причина — <b>bo</b>.", "d": 1, "only": "f"},
+  {"t": "g16", "type": "choice", "s": "Wiem, ___ masz rację.", "opts": ["że", "bo", "żeby"], "a": "że", "why": "Изъяснительное «что» — <b>że</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "___ będzie ładna pogoda, pojedziemy nad jezioro.", "opts": ["Jeśli", "Gdyby", "Chociaż"], "a": "Jeśli", "why": "Реальное условие — <b>jeśli</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "___ był zmęczony, pracował do późna.", "opts": ["Chociaż", "Ponieważ", "Jeśli"], "a": "Chociaż", "why": "Уступка «хотя» — <b>chociaż</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "Nie wiem, ___ on przyjdzie.", "opts": ["czy", "że", "jeśli"], "a": "czy", "why": "Косвенный вопрос «ли» — <b>czy</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "Zostaliśmy w domu, ___ padało.", "opts": ["ponieważ", "chociaż", "żeby"], "a": "ponieważ", "why": "Причина — <b>ponieważ</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "Prosiła, ___ nikomu o tym nie mówić, ___ to tajemnica.", "opts": ["żeby… bo", "że… żeby", "bo… że"], "a": "żeby… bo", "why": "Просьба → <b>żeby</b>; причина → <b>bo</b>.", "d": 3},
+  {"t": "g16", "type": "choice", "s": "Zadzwonię, ___ tylko wrócę do domu.", "opts": ["jak", "że", "czy"], "a": "jak", "why": "«Как только» — <b>jak tylko</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "Mieszkanie jest wprawdzie małe, ___ ma piękny widok na Wisłę.", "opts": ["ale", "więc", "bo"], "a": "ale", "why": "<b>wprawdzie…, ale…</b> — «правда…, но…».", "d": 3},
+  {"t": "g16", "type": "choice", "s": "Było późno, ___ wzięliśmy taksówkę.", "opts": ["więc", "bo", "chociaż"], "a": "więc", "why": "Следствие — <b>więc</b>.", "d": 2},
+  {"t": "g16", "type": "choice", "s": "Nie tylko zna pięć języków, ___ także świetnie gra na fortepianie.", "opts": ["lecz", "i", "a"], "a": "lecz", "why": "<b>nie tylko…, lecz (ale) także…</b>", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "___ lepiej się przygotujesz, tym spokojniej przystąpisz do egzaminu.", "opts": ["Im", "Czym", "Tym"], "a": "Im", "why": "<b>im…, tym…</b> — «чем…, тем…».", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Zachowywał się, ___ nic się nie stało.", "opts": ["jak gdyby", "jak", "że"], "a": "jak gdyby", "why": "«Как будто» — <b>jak gdyby</b> / jakby.", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Wyjechał wcześnie, ___ zdążyć na otwarcie wystawy.", "opts": ["aby", "że", "bo"], "a": "aby", "why": "Цель, книжно — <b>aby</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Projekt został odrzucony, ___ większość mieszkańców go popierała.", "opts": ["mimo że", "ponieważ", "więc"], "a": "mimo że", "why": "«Несмотря на то что» — <b>mimo że</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Raport był niepełny, ___ musieliśmy go poprawić.", "opts": ["toteż", "chociaż", "jeżeli"], "a": "toteż", "why": "Книжное следствие — <b>toteż</b> («поэтому»).", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "___ zgodzisz się na te warunki, umowa zostanie podpisana jutro.", "opts": ["O ile", "Mimo że", "Chyba że"], "a": "O ile", "why": "«При условии, что / если» — <b>o ile</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "choice", "s": "Przyjdę na pewno, ___ zachoruję.", "opts": ["chyba że", "o ile", "jeśli"], "a": "chyba że", "why": "«Разве что / если только не» — <b>chyba że</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g16", "type": "fill", "s": "Mam brata ___ siostrę.", "inf": "i", "a": "i", "hint": "Подумайте, какая связь: причина, цель, условие, уступка.", "why": "Перечисление — <b>i</b>.", "d": 1},
+  {"t": "g16", "type": "choice", "s": "Chcesz herbatę ___ kawę?", "opts": ["czy", "i", "ale"], "a": "czy", "why": "Выбор в вопросе — <b>czy</b>.", "d": 1},
+  {"t": "g16", "type": "choice", "s": "To jest dom, ___ się urodziłam.", "opts": ["w którym", "który", "którym"], "a": "w którym", "why": "Предлог + <b>który</b>: w którym.", "d": 2, "only": "f"},
+  {"t": "g16", "type": "choice", "s": "Pani, ___ wczoraj rozmawiałam, jest moją nową szefową.", "opts": ["z którą", "którą", "która"], "a": "z którą", "why": "rozmawiać <b>z kim</b> → z którą.", "d": 3, "only": "f"},
+  {"t": "g17", "type": "fill", "s": "Mój brat jest ___ ode mnie. (wysoki)", "inf": "wysoki", "a": "wyższy", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "wysoki → <b>wyższy</b>.", "d": 1},
+  {"t": "g17", "type": "fill", "s": "Ten pokój jest ___ niż tamten. (duży)", "inf": "duży", "a": "większy", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "Неправильная форма: duży → <b>większy</b>.", "d": 1},
+  {"t": "g17", "type": "fill", "s": "Dzisiaj jest ___ niż wczoraj. (zimno)", "inf": "zimno", "a": "zimniej", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "Наречие: zimno → <b>zimniej</b>.", "d": 2},
+  {"t": "g17", "type": "fill", "s": "Mów ___ , proszę. (wolno)", "inf": "wolno", "a": "wolniej", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "wolno → <b>wolniej</b>.", "d": 2},
+  {"t": "g17", "type": "choice", "s": "Ta książka jest ___ ciekawa niż film.", "opts": ["bardziej", "więcej", "najbardziej"], "a": "bardziej", "why": "Длинные прилагательные — <b>bardziej</b> + прил.", "d": 2},
+  {"t": "g17", "type": "choice", "s": "Kraków jest mniejszy ___ Warszawa.", "opts": ["niż", "jak", "od"], "a": "niż", "why": "Сравнение с именительным — <b>niż</b> Warszawa.", "d": 2},
+  {"t": "g17", "type": "choice", "s": "Kraków jest mniejszy ___ Warszawy.", "opts": ["od", "niż", "jak"], "a": "od", "why": "<b>od</b> + родительный: od Warszawy.", "d": 2},
+  {"t": "g17", "type": "fill", "s": "To był ___ dzień w moim życiu. (szczęśliwy)", "inf": "szczęśliwy", "a": "najszczęśliwszy", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "szczęśliwy → szczęśliwszy → <b>najszczęśliwszy</b>.", "d": 2},
+  {"t": "g17", "type": "choice", "s": "Mieszkanie w centrum jest dużo ___ , ale za to dojazd do pracy jest krótszy.", "opts": ["droższe", "bardziej drogie", "najdroższe"], "a": "droższe", "why": "drogi → <b>droższy</b> (ср. род: droższe).", "d": 3},
+  {"t": "g17", "type": "choice", "s": "Czuję się dziś ___ niż wczoraj.", "opts": ["gorzej", "gorszy", "źlej"], "a": "gorzej", "why": "źle → <b>gorzej</b>.", "d": 2},
+  {"t": "g17", "type": "choice", "s": "Jest to jedno z ___ zjawisk przyrodniczych, jakie można obserwować w tej części Europy.", "opts": ["najrzadszych", "najrzadsze", "rzadszych"], "a": "najrzadszych", "why": "«Jedno z» + родит. мн. ч.: <b>najrzadszych</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g17", "type": "choice", "s": "Sytuacja jest znacznie ___ , niż przewidywali analitycy.", "opts": ["poważniejsza", "bardziej poważniej", "poważniej"], "a": "poważniejsza", "why": "poważny → <b>poważniejszy</b> (сущ. sytuacja → ж. р.).", "d": 3, "lvl": "B2"},
+  {"t": "g17", "type": "fill", "s": "Im ___ zaczniesz, tym szybciej skończysz. (wcześnie)", "inf": "wcześnie", "a": "wcześniej", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "wcześnie → <b>wcześniej</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g17", "type": "choice", "s": "Był to ___ trudny egzamin, jaki kiedykolwiek zdawałam.", "opts": ["najbardziej", "bardziej", "najwięcej"], "a": "najbardziej", "why": "Превосх. длинного прил. — <b>najbardziej</b> + прил.", "d": 3, "lvl": "B2", "only": "f"},
+  {"t": "g17", "type": "choice", "s": "Ta wersja jest ___ udana niż poprzednia.", "opts": ["mniej", "mniejsza", "najmniej"], "a": "mniej", "why": "Меньшая степень — <b>mniej</b> + прил.", "d": 2, "lvl": "B2"},
+  {"t": "g17", "type": "choice", "s": "Nowy most jest dwa razy ___ od starego.", "opts": ["dłuższy", "długi", "najdłuższy"], "a": "dłuższy", "why": "długi → <b>dłuższy</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g17", "type": "fill", "s": "Mój samochód jest ___ niż twój. (stary)", "inf": "stary", "a": "starszy", "hint": "-szy / -ejszy, или bardziej / najbardziej; помните неправильные формы.", "why": "stary → <b>starszy</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ masz na imię?", "opts": ["Jak", "Co", "Kto"], "a": "Jak", "why": "<b>Jak</b> masz na imię? — как тебя зовут.", "d": 1, "lvl": "A1"},
+  {"t": "g18", "type": "choice", "s": "___ mieszkasz?", "opts": ["Gdzie", "Dokąd", "Skąd"], "a": "Gdzie", "why": "Место «где» — <b>gdzie</b>.", "d": 1, "lvl": "A1"},
+  {"t": "g18", "type": "choice", "s": "___ jesteś? — Z Białorusi.", "opts": ["Skąd", "Gdzie", "Dokąd"], "a": "Skąd", "why": "«Откуда» — <b>skąd</b>.", "d": 1, "lvl": "A1"},
+  {"t": "g18", "type": "choice", "s": "___ idziesz? — Do sklepu.", "opts": ["Dokąd", "Gdzie", "Skąd"], "a": "Dokąd", "why": "«Куда» — <b>dokąd</b> (разг. gdzie).", "d": 1},
+  {"t": "g18", "type": "choice", "s": "___ to jest długopis? — Ani.", "opts": ["Czyj", "Kogo", "Który"], "a": "Czyj", "why": "Принадлежность — <b>czyj</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ się spotykamy? — O szóstej.", "opts": ["O której", "Kiedy", "Ile"], "a": "O której", "why": "Точное время — <b>o której</b> (godzinie).", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ kosztuje ten bilet?", "opts": ["Ile", "Jak", "Ilu"], "a": "Ile", "why": "Цена — <b>ile</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ czekasz? — Na Tomka.", "opts": ["Na kogo", "Kogo", "Komu"], "a": "Na kogo", "why": "czekać <b>na kogo</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ rozmawiałaś? — Z szefem.", "opts": ["Z kim", "Kim", "Z kogo"], "a": "Z kim", "why": "rozmawiać <b>z kim</b> (творительный).", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ się boisz? — Pająków.", "opts": ["Czego", "Co", "Czym"], "a": "Czego", "why": "bać się + родительный: <b>czego</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ się interesujesz?", "opts": ["Czym", "Co", "Czego"], "a": "Czym", "why": "interesować się + творительный: <b>czym</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ dałaś prezent? — Mamie.", "opts": ["Komu", "Kogo", "Kim"], "a": "Komu", "why": "Дательный: <b>komu</b>.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ studentów przyszło na wykład?", "opts": ["Ilu", "Ile", "Jak wiele"], "a": "Ilu", "why": "Мужско-личное: <b>ilu</b> studentów.", "d": 2},
+  {"t": "g18", "type": "choice", "s": "___ myślisz o tej propozycji? — Że jest bardzo ciekawa.", "opts": ["Co", "O czym", "Jak"], "a": "Co", "why": "«Что думаешь о…» — <b>co</b> myślisz o czymś.", "d": 3},
+  {"t": "g18", "type": "choice", "s": "___ dotyczy ta ustawa? — Ochrony danych osobowych.", "opts": ["Czego", "Co", "Czym"], "a": "Czego", "why": "dotyczyć + родительный: <b>czego</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g18", "type": "choice", "s": "___ polega problem? — Na braku komunikacji.", "opts": ["Na czym", "O czym", "W czym"], "a": "Na czym", "why": "polegać <b>na czym</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g18", "type": "choice", "s": "___ zależy ci najbardziej w nowej pracy?", "opts": ["Na czym", "O co", "Od czego"], "a": "Na czym", "why": "zależeć komuś <b>na czym</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g18", "type": "choice", "s": "___ pochodzi to słowo?", "opts": ["Skąd", "Gdzie", "Dokąd"], "a": "Skąd", "why": "Происхождение — <b>skąd</b> pochodzi.", "d": 2, "lvl": "B2"},
+  {"t": "g18", "type": "fill", "s": "___ to jest? — To jest mój kolega Adam.", "inf": "kto/co", "a": "Kto", "hint": "Какой падеж требует глагол в ответе?", "why": "О человеке — <b>kto</b>.", "d": 1},
+  {"t": "g19", "type": "choice", "s": "Ten most ___ w XIX wieku.", "opts": ["został zbudowany", "zbudował", "był budujący"], "a": "został zbudowany", "why": "Страдательный: <b>zostać + причастие</b>.", "d": 2},
+  {"t": "g19", "type": "choice", "s": "Sklep ___ w niedziele.", "opts": ["jest zamknięty", "zostaje zamknąć", "zamknięty jest być"], "a": "jest zamknięty", "why": "Состояние — <b>być</b> + причастие.", "d": 2},
+  {"t": "g19", "type": "fill", "s": "Książka ___ przetłumaczona na dwadzieścia języków.", "inf": "zostać", "a": "została", "hint": "zostać / być + страдательное причастие, согласованное в роде и числе.", "why": "Książka (ж. р.) → <b>została</b> przetłumaczona.", "d": 2},
+  {"t": "g19", "type": "choice", "s": "Wszystkie bilety ___ sprzedane w godzinę.", "opts": ["zostały", "został", "zostali"], "a": "zostały", "why": "Bilety (не мужско-личное) → <b>zostały</b>.", "d": 2},
+  {"t": "g19", "type": "choice", "s": "Złodzieje ___ zatrzymani przez policję tuż przy granicy.", "opts": ["zostali", "zostały", "został"], "a": "zostali", "why": "Złodzieje — мужско-личное: <b>zostali</b>.", "d": 3},
+  {"t": "g19", "type": "fill", "s": "List został ___ wczoraj. (wysłać)", "inf": "wysłać", "a": "wysłany", "hint": "zostać / być + страдательное причастие, согласованное в роде и числе.", "why": "wysłać → <b>wysłany</b> (м. р.).", "d": 2},
+  {"t": "g19", "type": "fill", "s": "Decyzja zostanie ___ w przyszłym tygodniu. (podjąć)", "inf": "podjąć", "a": "podjęta", "hint": "zostać / być + страдательное причастие, согласованное в роде и числе.", "why": "podjąć → podjęty → <b>podjęta</b> (decyzja ж. р.).", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "Kościół, ___ w stylu gotyckim, był wielokrotnie przebudowywany.", "opts": ["wzniesiony", "wznoszący", "wzniósłszy"], "a": "wzniesiony", "why": "Страдательное причастие: <b>wzniesiony</b> «возведённый».", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "Okna ___ z drewna modrzewiowego, odpornego na wilgoć.", "opts": ["są wykonane", "wykonują", "są wykonując"], "a": "są wykonane", "why": "Состояние: <b>są wykonane</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "fill", "s": "Wyniki badań zostaną ___ na konferencji w maju. (przedstawić)", "inf": "przedstawić", "a": "przedstawione", "hint": "zostać / być + страдательное причастие, согласованное в роде и числе.", "why": "Wyniki (не мужско-личное) → <b>przedstawione</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "W tym roku ___ ponad tysiąc nowych mieszkań.", "opts": ["oddano", "oddało", "oddali się"], "a": "oddano", "why": "Безличное -no/-to: <b>oddano</b> («сдали»).", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "Projekt ustawy jest właśnie ___ przez sejmową komisję.", "opts": ["rozpatrywany", "rozpatrzony", "rozpatrujący"], "a": "rozpatrywany", "why": "Процесс сейчас — несов. причастие: <b>rozpatrywany</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "fill", "s": "Ten obraz został ___ przez nieznanego artystę. (namalować)", "inf": "namalować", "a": "namalowany", "hint": "zostać / być + страдательное причастие, согласованное в роде и числе.", "why": "namalować → <b>namalowany</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g19", "type": "choice", "s": "Mieszkańcy ___ o planowanej przerwie w dostawie wody.", "opts": ["zostali poinformowani", "zostały poinformowane", "poinformowali"], "a": "zostali poinformowani", "why": "Mieszkańcy — мужско-личное: <b>zostali poinformowani</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g19", "type": "fill", "s": "Obiad jest już ___ . (ugotować)", "inf": "ugotować", "a": "ugotowany", "hint": "zostać / być + страдательное причастие, согласованное в роде и числе.", "why": "ugotować → <b>ugotowany</b>.", "d": 2},
+  {"t": "g20", "type": "choice", "s": "___ do domu, spotkałam sąsiada.", "opts": ["Wracając", "Wróciwszy", "Wracany"], "a": "Wracając", "why": "Одновременное действие — <b>-ąc</b>: wracając.", "d": 2, "only": "f"},
+  {"t": "g20", "type": "choice", "s": "Śpiące dziecko — to dziecko, które ___ .", "opts": ["śpi", "spało", "będzie spać"], "a": "śpi", "why": "Причастие на -ący = «который делает сейчас».", "d": 2},
+  {"t": "g20", "type": "fill", "s": "Słuchała muzyki, ___ obiad. (gotować)", "inf": "gotować", "a": "gotując", "hint": "-ąc — одновременно; -wszy — раньше; -ący, -ny/-ty — причастия.", "why": "Деепричастие: gotują + <b>-c</b> → gotując.", "d": 2},
+  {"t": "g20", "type": "fill", "s": "Nie lubię ___ ludzi. (kłamać)", "inf": "kłamać", "a": "kłamiących", "hint": "-ąc — одновременно; -wszy — раньше; -ący, -ny/-ty — причастия.", "why": "Причастие -ący → род. мн.: <b>kłamiących</b>.", "d": 2},
+  {"t": "g20", "type": "choice", "s": "Na stole leżał list ___ przez kogoś w pośpiechu.", "opts": ["napisany", "piszący", "pisząc"], "a": "napisany", "why": "Страдательное причастие: <b>napisany</b>.", "d": 3},
+  {"t": "g20", "type": "choice", "s": "Ludzie ___ w tym bloku narzekają na hałas.", "opts": ["mieszkający", "mieszkając", "mieszkany"], "a": "mieszkający", "why": "Определение к людям: <b>mieszkający</b> «живущие».", "d": 2},
+  {"t": "g20", "type": "choice", "s": "___ wszystkie dokumenty, urzędnik wydał decyzję.", "opts": ["Przejrzawszy", "Przeglądając", "Przejrzany"], "a": "Przejrzawszy", "why": "Предшествующее действие — <b>-wszy</b>: przejrzawszy.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "Stół, ___ z czerwonego drewna i ozdobiony intarsją, stał w salonie od stu lat.", "opts": ["wykonany", "wykonujący", "wykonując"], "a": "wykonany", "why": "«Выполненный» — страдательное: <b>wykonany</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "fill", "s": "Kobieta ___ obok mnie w pociągu czytała Szymborską. (siedzieć)", "inf": "siedzieć", "a": "siedząca", "hint": "-ąc — одновременно; -wszy — раньше; -ący, -ny/-ty — причастия.", "why": "Причастие: siedzą + <b>-ca</b> → siedząca.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "Wiadomość ___ wczoraj wieczorem wywołała ogromne poruszenie.", "opts": ["opublikowana", "publikując", "publikująca"], "a": "opublikowana", "why": "Страдательное, ж. р.: <b>opublikowana</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "___ się dokładnie z regulaminem, podpisała umowę.", "opts": ["Zapoznawszy", "Zapoznając", "Zapoznana"], "a": "Zapoznawszy", "why": "Сначала ознакомилась, потом подписала → <b>-wszy</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "fill", "s": "___ na egzamin, zapomniała dowodu osobistego. (wychodzić)", "inf": "wychodzić", "a": "Wychodząc", "hint": "-ąc — одновременно; -wszy — раньше; -ący, -ny/-ty — причастия.", "why": "Деепричастие: wychodzą + <b>-c</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "Problem ___ przez ekspertów od lat wciąż pozostaje nierozwiązany.", "opts": ["omawiany", "omawiający", "omawiając"], "a": "omawiany", "why": "«Обсуждаемый» — несов. страдательное: <b>omawiany</b>.", "d": 3, "lvl": "B2"},
+  {"t": "g20", "type": "choice", "s": "Budynek ___ na sprzedaż znajduje się przy rynku.", "opts": ["wystawiony", "wystawiający", "wystawiając"], "a": "wystawiony", "why": "«Выставленный» — <b>wystawiony</b>.", "d": 2, "lvl": "B2"},
+  {"t": "g20", "type": "fill", "s": "Dzieci, ___ się w ogrodzie, nie usłyszały dzwonka. (bawić)", "inf": "bawić", "a": "bawiące", "hint": "-ąc — одновременно; -wszy — раньше; -ący, -ny/-ty — причастия.", "why": "Причастие -ący, мн. ч. не мужско-личное: <b>bawiące</b>.", "d": 3, "lvl": "B2"}
  ]
 }
