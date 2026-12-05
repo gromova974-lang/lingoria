@@ -39,7 +39,7 @@
 
   window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice};
 })();
-if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях
    (с плавным переходом), орнамент по центру и растянутую середину под ними. */
 (function(){
@@ -48,13 +48,13 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
   const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));
   function size(el){const n=el.dataset.plate;if(!DIM[n])return;const h=el.getBoundingClientRect().height;if(!h)return;const [H,s]=DIM[n],f=Math.floor(s*.45),cw=h*(s+f)/H,ins=cw*(s/(s+f))*.55;
     el.style.backgroundSize=`auto 100%,auto 100%,auto 100%,calc(100% - ${2*ins}px) 100%`;
-    const pad=Math.max(+el.dataset.pad||0,h*(SAFE[n]||.6));el.style.paddingLeft=el.style.paddingRight=pad+'px'}
-  const SAFE={'t-pill':.95,'t-plate':.62,'t-plate2':.5,'t-btn-gold':.5,'pill-red':1.0,'pill-green':.85,'plate-title':.75,'n-btn':.8,'btn-gold':.6};
+    const k=parseFloat(getComputedStyle(el).getPropertyValue('--safe'))||SAFE[n]||.6;const pad=Math.max(+el.dataset.pad||0,h*k);el.style.paddingLeft=el.style.paddingRight=pad+'px'}
+  const SAFE={'t-pill':.95,'t-plate':.62,'t-plate2':.5,'t-btn-gold':.5,'pill-red':1.0,'pill-green':.85,'plate-title':.75,'n-btn':.8,'btn-gold':.7};
   const FRAMES=['t-panel'];
-  function fix(el){if(el.dataset.plate)return;const cs=getComputedStyle(el),src=cs.borderImageSource;if(!src||src==='none')return;
+  function fix(el){if(el.dataset.plate||el.dataset.frame)return;const cs=getComputedStyle(el),src=cs.borderImageSource;if(!src||src==='none')return;
     const m=src.match(/img\/([a-z0-9-]+)\.webp/);if(!m)return;const n=m[1];
     const isP=P.includes(n)&&parseFloat(cs.borderTopWidth)===0,isF=FRAMES.includes(n);if(!isP&&!isF)return;
-    el.dataset.plate=n;const bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,bt=parseFloat(cs.borderTopWidth)||0,bb=parseFloat(cs.borderBottomWidth)||0;
+    if(isF)el.dataset.frame=n;else el.dataset.plate=n;const bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,bt=parseFloat(cs.borderTopWidth)||0,bb=parseFloat(cs.borderBottomWidth)||0;
     const st=el.style;st.borderImage='none';st.borderWidth='0';
     el.dataset.pad=parseFloat(cs.paddingLeft)+bl*.5;st.paddingLeft=(parseFloat(cs.paddingLeft)+bl)+'px';st.paddingRight=(parseFloat(cs.paddingRight)+br)+'px';
     st.paddingTop=(parseFloat(cs.paddingTop)+bt)+'px';st.paddingBottom=(parseFloat(cs.paddingBottom)+bb)+'px';

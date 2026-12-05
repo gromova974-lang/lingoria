@@ -11,3 +11,23 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:14px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 14px Lora,serif;max-width:90%;text-align:center;transition:.3s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Плашки: текст строго по центру, чёткие цифры (Lora вместо Cormorant), читаемый размер */
+[data-plate]{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.05!important;padding-top:0!important;padding-bottom:2px!important;white-space:nowrap;gap:5px}
+[data-plate="t-pill"],[data-plate="t-plate"],[data-plate="pill-red"]{font-family:Lora,Georgia,serif!important;font-weight:700!important;letter-spacing:.01em}
+[data-plate="t-plate"]{font-size:17px!important}
+[data-plate="t-pill"]{font-size:15px!important}
+[data-plate="pill-red"]{font-size:15px!important}
+[data-plate] small{font-size:12px!important;font-weight:600}
+.chips{gap:4px!important}
+.chips [data-plate]{--safe:.72;font-size:12.5px!important}
+/* Цифры: чёткий шрифт с узнаваемой «1» */
+.gold,.pc{font-family:Lora,Georgia,serif!important;font-weight:700!important;letter-spacing:-.01em}
+.head .gold{font-size:26px!important}
+.gold small,.pc small{font-size:.58em!important}
+.row .gold,.grp .gold{font-size:22px!important}
+.pt .n .gold{font-size:17px!important}
+.count .gold{font-size:34px!important}
+.pc{font-size:30px!important}
+.verdict .gold{font-size:44px!important}
+.final .gold,.pop .gold{font-size:40px!important}
+.panel .gold{font-size:26px!important}

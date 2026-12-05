@@ -88,7 +88,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
   <i class="fly" style="left:70%;top:80%;--x:-40px;--y:-30px;--d:7s;animation-delay:1s"></i>
 
   <div class="screen">
-    <div class="head"><h1>Мастерская</h1><div class="elx" id="elx">⚗ B2</div></div>
+    <div class="head"><h1>Мастерская</h1><div class="elx" id="elx">Эликсир</div></div>
 
     <div class="grid">
       <div class="card" style="--p:58%;--glow:#3FD49A" onclick="location.href='kotel.html'"><span class="seal ok">✓</span>
@@ -136,12 +136,12 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 <script>
 const ORDER=['gramatyka','czytanie','sluchanie','pisanie','mowienie'];
 const LINK={gramatyka:'kotel.html',sluchanie:'probnyj.html',pisanie:'pismo.html'};
-const pp=Store.parts();elx.textContent='⚗ B2 · '+Store.elixir()+'%';
+const pp=Store.parts();elx.textContent='Эликсир · '+Store.elixir()+'%';
 document.querySelectorAll('.grid .card').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc)pc.innerHTML=v==null?'—':v+'<small>%</small>';
  const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
  c.onclick=()=>LINK[k]?location.href=LINK[k]:UI.toast(UI.PARTS[k]+': задания скоро появятся')});
-const w=Store.weakest();wk.innerHTML=UI.PARTS[w.part]+' <span>'+(w.pct==null?'ещё не начато':w.pct+'% из 50%')+'</span>';
+const w=Store.weakest();wk.innerHTML=UI.PARTS[w.part]+' <span>'+(w.pct==null?'не начато':w.pct+'% из 50%')+'</span>';
 wkgo.onclick=()=>LINK[w.part]?location.href=LINK[w.part]:UI.toast(UI.PARTS[w.part]+': задания скоро появятся');
 </script>
 </body>
