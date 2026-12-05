@@ -56,16 +56,30 @@
   // Свой ползунок прокрутки (картинка-рейка с золотым бегунком) для полей текста и длинных блоков.
   function scroller(el){if(el._sc)return;el._sc=1;const host=el.parentNode;if(getComputedStyle(host).position==='static')host.style.position='relative';
     el.classList.add('sc-hide');const bar=document.createElement('div');bar.className='sbar';bar.hidden=true;bar.innerHTML='<i class="up" aria-label="Вверх"></i><b></b><i class="dn" aria-label="Вниз"></i>';host.appendChild(bar);
-    const th=bar.querySelector('b'),W=20,CAP=19,pad0=parseFloat(getComputedStyle(el).paddingRight)||0;
-    function upd(){const sh=el.scrollHeight,ch=el.clientHeight,show=sh>ch+2;bar.hidden=!show;el.style.paddingRight=show?Math.max(pad0,W+10)+'px':'';if(!show)return;
-      const h=Math.max(70,ch-8);bar.style.cssText=`top:${el.offsetTop+4}px;left:${el.offsetLeft+el.offsetWidth-W-6}px;height:${h}px`;
-      const tr=h-2*CAP,t=Math.max(30,tr*ch/sh);th.style.height=t+'px';th.style.top=(CAP+(tr-t)*el.scrollTop/Math.max(1,sh-ch))+'px'}
+    const th=bar.querySelector('b'),pad0=parseFloat(getComputedStyle(el).paddingRight)||0;let W=20,T0=19,T1=19;
+    function upd(){const sh=el.scrollHeight,ch=el.clientHeight,show=sh>ch+2;bar.hidden=!show;
+      // длинная полоса (от 220 px) — резной ползунок с камнями, короткая — простой
+      const h=Math.max(70,ch-8),long=h>=220;bar.classList.toggle('long',long);W=long?32:20;T0=long?30:19;T1=long?24:19;
+      el.style.paddingRight=show?Math.max(pad0,W+10)+'px':'';if(!show)return;
+      bar.style.cssText=`top:${el.offsetTop+4}px;left:${el.offsetLeft+el.offsetWidth-W-6}px;height:${h}px`;
+      const tr=h-T0-T1,t=Math.max(30,tr*ch/sh);th.style.height=t+'px';th.style.top=(T0+(tr-t)*el.scrollTop/Math.max(1,sh-ch))+'px'}
     el.addEventListener('scroll',upd);el.addEventListener('input',upd);new ResizeObserver(upd).observe(el);
     bar.querySelector('.up').onclick=()=>el.scrollBy({top:-48,behavior:'smooth'});bar.querySelector('.dn').onclick=()=>el.scrollBy({top:48,behavior:'smooth'});
-    th.onpointerdown=e=>{e.preventDefault();th.setPointerCapture(e.pointerId);const y0=e.clientY,s0=el.scrollTop,tr=bar.clientHeight-2*CAP-th.offsetHeight,k=(el.scrollHeight-el.clientHeight)/Math.max(1,tr);
+    th.onpointerdown=e=>{e.preventDefault();th.setPointerCapture(e.pointerId);const y0=e.clientY,s0=el.scrollTop,tr=bar.clientHeight-T0-T1-th.offsetHeight,k=(el.scrollHeight-el.clientHeight)/Math.max(1,tr);
       th.onpointermove=m=>{el.scrollTop=s0+(m.clientY-y0)*k};th.onpointerup=()=>{th.onpointermove=th.onpointerup=null}};upd()}
   const scInit=()=>document.querySelectorAll('textarea,[data-scroll]').forEach(scroller);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',scInit):scInit();
-  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick,scroller};
+  // Ряды чипов листаются вбок: пальцем, мышью (перетаскиванием) и колёсиком; у края — затухание, если там есть ещё
+  function hscroll(el){if(el._hs)return;el._hs=1;
+    const upd=()=>{const m=el.scrollWidth-el.clientWidth;el.classList.toggle('more-r',el.scrollLeft<m-2);el.classList.toggle('more-l',el.scrollLeft>2)};
+    el.addEventListener('scroll',upd,{passive:true});new ResizeObserver(upd).observe(el);new MutationObserver(ms=>{if(ms.every(m=>m.target===el))return;upd();const on=el.querySelector('.on');on&&on.scrollIntoView({inline:'nearest',block:'nearest'})}).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    el.addEventListener('wheel',e=>{if(el.scrollWidth<=el.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();el.scrollLeft+=e.deltaY},{passive:false});
+    let x0=null,s0=0,moved=false;
+    el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=el.scrollLeft;moved=false});
+    addEventListener('pointermove',e=>{if(x0==null)return;const d=e.clientX-x0;if(Math.abs(d)>4)moved=true;el.scrollLeft=s0-d});
+    addEventListener('pointerup',()=>{x0=null});
+    el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);upd()}
+  const hsInit=()=>document.querySelectorAll('.chips2').forEach(hscroll);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',hsInit):hsInit();
+  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick,scroller,hscroll};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях

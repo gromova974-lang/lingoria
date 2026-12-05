@@ -55,9 +55,9 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
   display:grid!important;place-items:center;font:700 13px Lora,serif!important;font-style:normal!important;color:#5a3a12!important}
 .opt.on{background:none!important;color:#3b2414!important;filter:drop-shadow(0 0 10px #ffcf6a66)}
 .opt{isolation:isolate}
-.opt.on::before{content:"";position:absolute;left:-24px;right:-24px;top:-15%;bottom:-10%;z-index:-1;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
+.opt.on::before{content:"";position:absolute;left:-6px;right:-6px;top:-9%;bottom:-6%;z-index:-1;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
 .opt>*{position:relative;z-index:1}
-.opt.on i{opacity:0}
+.opt.on i{opacity:1;background:radial-gradient(circle at 35% 30%,#fff7d6,#f3d28b 60%,#c9973f)!important;box-shadow:0 0 0 1.5px #7a4f1a,0 1px 3px #0006!important;color:#3b2414!important}
 .opts,.choices{gap:4px!important}
 /* Кнопка воспроизведения — деревянная с лозой */
 .play{background:url(../img/play.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:drop-shadow(0 3px 6px #000b)}
@@ -91,7 +91,7 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .sbar i{position:absolute;left:0;right:0;height:19px;cursor:pointer}
 .sbar .up{top:0;background:url(../img/sb-top.webp) center top/100% 100% no-repeat}
 .sbar .dn{bottom:0;background:url(../img/sb-bot.webp) center bottom/100% 100% no-repeat}
-.sbar b{position:absolute;left:2.5px;right:2.5px;background:url(../img/sb-thumb.webp) center/100% 100% no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
+.sbar:not(.long) b{position:absolute;left:2.5px;right:2.5px;background:url(../img/sb-thumb.webp) center/100% 100% no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
 
 /* Меню: только значки, без подписей (текст остаётся для экранных чтецов) */
 .nav a{font-size:0!important;gap:0!important}
@@ -99,3 +99,10 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 /* Кнопка словаря: та же монета, что у шестерёнки, со значком книги */
 .gear.dict{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3D28B' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/%3E%3Cpath d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/%3E%3Cpath d='M9 7h7M9 10.5h5'/%3E%3C/svg%3E") center/54% no-repeat,radial-gradient(circle at 35% 30%,#5a3a1e,#2a170c 70%)}
 .gear.dict:active{transform:scale(.92)}
+/* Длинный ползунок: камни и лоза сверху и снизу не тянутся, тянется только фиолетовая полоса */
+.sbar.long{width:32px;border-radius:0;background:none}
+.sbar.long::before{content:"";position:absolute;left:0;right:0;top:40px;bottom:40px;z-index:0;background:url(../img/sb2-mid.webp) center top/100% auto repeat-y}
+.sbar.long::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../img/sb2-top.webp) center top/100% auto no-repeat,url(../img/sb2-bot.webp) center bottom/100% auto no-repeat}
+.sbar.long .up{height:30px;background:none;z-index:3}
+.sbar.long .dn{height:26px;background:none;z-index:3}
+.sbar.long b{position:absolute;z-index:2;left:9.5px;width:13px;border:solid 0;border-width:12px 0;border-image:url(../img/sb2-thumb.webp) 60 0 fill / 12px 0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
