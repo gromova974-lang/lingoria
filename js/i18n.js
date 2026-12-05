@@ -266,7 +266,7 @@
   // рецепт дня и «что дальше»
   '← Все экраны':'← Wszystkie ekrany','Грамматика: всё вперемешку':'Gramatyka: wszystko razem','Аудирование: диалоги':'Słuchanie: dialogi','Чтение: текст с вопросами':'Czytanie: tekst z pytaniami',
   'Письмо: жанр экзамена':'Pisanie: forma egzaminacyjna','Говорение: монолог':'Mówienie: monolog','Слова: карточки':'Słowa: fiszki','Орфография: ó/u, rz/ż':'Ortografia: ó/u, rz/ż','Перейти':'Przejdź',
-  'Эликсир на сегодня сварен ✦':'Eliksir na dziś uwarzony ✦','Рецепт дня ·':'Przepis dnia ·','Дальше:':'Dalej:','Итог дня':'Podsumowanie dnia','Тренировки':'Trening','Сегодня':'Dziś','в рецепте':'w przepisie','задание':'zadanie','задания':'zadania','заданий':'zadań',
+  'Эликсир на сегодня сварен ✦':'Eliksir na dziś uwarzony ✦','Рецепт дня ·':'Przepis dnia ·','Дальше:':'Dalej:','Итог дня':'Podsumowanie dnia','Тренировки':'Trening','Сегодня':'Dziś','Писать текст':'Pisz tekst','Продолжить текст':'Kontynuuj tekst','Черновик:':'Szkic:','шаг':'krok','шага':'kroki','шагов':'kroków','Фраза добавлена в текст':'Zwrot dodany do tekstu','Нажмите на фразу — она встанет в текст':'Naciśnij zwrot — wstawi się do tekstu','Задание':'Zadanie','в рецепте':'w przepisie','задание':'zadanie','задания':'zadania','заданий':'zadań',
   'Повторение ошибок':'Powtórka błędów','Диктант по аудио':'Dyktando ze słuchu','Грамматика:':'Gramatyka:',
   'Это не файл прогресса Lingoria':'To nie jest plik postępów Lingorii',
   // проверка текста (pisz.js)
