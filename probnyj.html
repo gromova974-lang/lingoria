@@ -73,7 +73,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
-<body>
+<body class="lib">
 <script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
 <div class="note">Пробный экзамен, часть 1 — аудирование. Нажмите золотую кнопку: диалог прочитает голос браузера по-польски (если его нет — запись имитируется). Каждую запись можно слушать 2 раза, как на настоящем экзамене.</div>
 <div class="phone">
@@ -89,7 +89,7 @@
       <div><img src="img/art-5.webp" alt="">речь</div>
     </div>
 
-    <div class="card cm-bot">
+    <div class="card fr2">
       <div class="eyebrow" id="ey"></div>
       <h2>Диалоги</h2>
       <div class="player" id="pl"><button class="play" id="pb" aria-label="Слушать"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button><div class="wave" id="wv"></div></div>
@@ -119,7 +119,7 @@ wv.innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join(''
 const bars=[...wv.children],q_=document.getElementById('q'),h2=document.querySelector('.card h2');
 UI.data('audio').then(d=>{d.sluchanie.filter(p=>p.part<=2).forEach(p=>p.items.forEach(it=>Q.push(Object.assign({part:p.part,title:p.title},it))));ans=Array(Q.length).fill(null);load()});
 function load(){const q=Q[n];plays=0;busy=false;
- ey.textContent=`Аудирование · задание ${q.part} · запись ${n+1} из ${Q.length}`;h2.textContent=q.title;q_.textContent=q.q;
+ ey.textContent=`Задание ${q.part} · запись ${n+1} из ${Q.length}`;h2.textContent=q.title;q_.textContent=q.q;
  opts.innerHTML=q.opts.map((o,i)=>`<div class="opt${ans[n]===i?' on':''}" data-i="${i}"><i>${'ABC'[i]}</i>${o}</div>`).join('');
  opts.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{ans[n]=+o.dataset.i;opts.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));nx.disabled=false});
  nx.disabled=ans[n]===null;nx.textContent=n<Q.length-1?'Дальше':'Завершить часть';lt.textContent='0:00';lc.textContent='прослушивание 0 из 2';pb.disabled=false;bars.forEach(b=>b.classList.remove('on'))}

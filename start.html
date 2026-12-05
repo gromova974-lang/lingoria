@@ -10,7 +10,7 @@
 .phone{background:url(img/bg-lake.webp) center bottom/cover}
 .phone::before{background:linear-gradient(#000b,#0006 35%,#0005 70%,#000c)}
 .screen{padding:10px 18px 24px;justify-content:center}
-.wrap{display:flex;flex-direction:column;gap:12px;margin:auto 0}
+.wrap{display:flex;flex-direction:column;gap:12px;margin:auto 0;container-type:inline-size}
 .logo{width:120px;height:120px;border-radius:26px;margin:0 auto;box-shadow:0 10px 30px #000,0 0 30px #ffcf6a44}
 .hero{text-align:center}
 .hero h1{font-size:44px;margin-top:10px}
@@ -73,7 +73,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
-<body>
+<body class="lib">
 <script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
 <div class="phone">
   <a class="back sback" id="sback" href="#" aria-label="Назад" hidden></a>
@@ -86,7 +86,7 @@ const STEPS=['hello','name','gender','goal','date','minutes','intro'];
 const v=document.getElementById('v');
 const dots=()=>`<div class="dots">${STEPS.slice(1,6).map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>`;
 function choose(title,sub,opts,key,next){
-  v.innerHTML=`${dots()}<div class="card"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<div class="optw"><button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}</span></button>${o[1]?`<small class="cap">${o[1]}</small>`:''}</div>`).join('')}</div></div>`;
+  v.innerHTML=`${dots()}<div class="card fr2"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<div class="optw"><button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}</span></button>${o[1]?`<small class="cap">${o[1]}</small>`:''}</div>`).join('')}</div></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('on');P[key]=opts[+b.dataset.i][2];setTimeout(next,220)})}
 function back(show){sback.hidden=!show}
 sback.onclick=e=>{e.preventDefault();e.stopPropagation();if(inTest){UI.stop();if(k>0){k--;showQ()}else{inTest=false;step=STEPS.indexOf('intro');go()}}else if(step>0){step--;if(STEPS[step]==='date'&&P.goal==='free')step--;go()}};
@@ -95,15 +95,15 @@ function go(){const s=STEPS[step];back(step>0);
   if(s==='hello'){v.innerHTML=`<div class="splash" id="spl"><div class="art" id="art"><img src="img/splash.webp" alt="Lingoria — мир польского языка в формате игры"><button class="hit" id="n" aria-label="Начать"></button></div></div>`;
     const fit=()=>{const W=spl.clientWidth,H=spl.clientHeight,k=W/H>999/1575?H/1575:Math.max(W/999,H/1575);art.style.width=999*k+'px';art.style.height=1575*k+'px'};fit();addEventListener('resize',fit);
     n.onclick=()=>{removeEventListener('resize',fit);step++;go()}}
-  else if(s==='name'){v.innerHTML=`${dots()}<p class="lead">Сначала познакомимся и узнаем ваш уровень — это займёт около 10 минут.</p><div class="card"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;
+  else if(s==='name'){v.innerHTML=`${dots()}<p class="lead">Сначала познакомимся и узнаем ваш уровень — это займёт около 10 минут.</p><div class="card fr2"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;
     nm.onkeydown=e=>{if(e.key==='Enter')n.click()};n.onclick=()=>{P.name=nm.value.trim();step++;go()}}
   else if(s==='gender')choose('Как о вас говорить?','В польском прошедшее время зависит от рода: «zrobiłam» — так говорит женщина, «zrobiłem» — мужчина. Задания будут под вас.',[['Я — женщина','zrobiłam, byłam, poszłam','f'],['Я — мужчина','zrobiłem, byłem, poszedłem','m']],'gender',()=>{step++;go()});
   else if(s==='goal')choose('Ваша цель','От неё зависит, к какому эликсиру мы идём.',[['Сдать экзамен B1','гражданство, ПМЖ, работа','B1'],['Сдать экзамен B2','учёба, работа с более высокими требованиями','B2'],['Просто подтянуть польский','без экзамена','free']],'goal',()=>{step++;go()});
   else if(s==='date'){if(P.goal==='free'){P.date=null;step++;go();return}
-    v.innerHTML=`${dots()}<div class="card"><h2>Когда экзамен?</h2><div class="sub">Выберите месяц и год, число — если уже знаете. Дату можно будет поменять в настройках.</div><div id="dp"></div><button class="later" id="lt">Пока не знаю</button></div><button class="go" id="n">Дальше</button>`;
+    v.innerHTML=`${dots()}<div class="card fr2"><h2>Когда экзамен?</h2><div class="sub">Выберите месяц и год, число — если уже знаете. Дату можно будет поменять в настройках.</div><div id="dp"></div><button class="later" id="lt">Пока не знаю</button></div><button class="go" id="n">Дальше</button>`;
     const get=UI.datePick(dp,P.date);n.onclick=()=>{P.date=get();step++;go()};lt.onclick=()=>{P.date=null;step++;go()}}
   else if(s==='minutes')choose('Сколько времени в день?','Рецепт дня будет рассчитан на это время.',[['15 минут','лёгкий темп',15],['30 минут','хороший темп',30],['60 минут','интенсив, быстрее всего',60]],'minutes',()=>{step++;go()});
-  else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — около 25 вопросов от простых к сложным.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
+  else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card fr2"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — около 25 вопросов от простых к сложным.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
 
 /* ---------- тест ---------- */
 let Q=[],k=0,ans=[],inTest=false;
@@ -116,7 +116,7 @@ async function startTest(){inTest=true;if(Q.length){k=0;showQ();return}const [t,
 const SEC={g:'Грамматика',r:'Чтение',l:'Аудирование'};
 function showQ(){const q=Q[k];let sel=null;back(true);
   v.innerHTML=`<div class="ttop"><span>${SEC[q.kind]}</span><span>${k+1} из ${Q.length}</span></div><div class="prog"><i style="--p:${k/Q.length*100}%"></i></div>
-   <div class="card">${q.kind==='r'?`<div class="txt">${q.text}</div>`:''}${q.kind==='l'?`<div class="sec">Нажмите и послушайте</div><button class="play" id="pl"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button>`:''}
+   <div class="card fr2">${q.kind==='r'?`<div class="txt">${q.text}</div>`:''}${q.kind==='l'?`<div class="sec">Нажмите и послушайте</div><button class="play" id="pl"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button>`:''}
    <div class="q">${q.kind==='g'?q.s.replace('___','<span class="gap">&nbsp;</span>'):q.s}</div>
    <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('')}</div></div>
    <div class="row2"><button class="idk" id="idk">Не знаю</button><button class="go" id="nx" disabled>Дальше</button></div>`;
@@ -140,7 +140,7 @@ function finish(){inTest=false;back(false);const LV=['A1','A2','B1','B2'],by={};
   const DESC={A0:'Начнём с основ: простые фразы и формы.',A1:'Знаете основы. Дальше — прошедшее время и падежи.',A2:'Уверенная база. Главная задача — формы глаголов и падежи на уровне B1.',B1:'Уровень экзамена B1 близко. Шлифуем слабые темы и тренируем формат.',B2:'Сильный уровень. Готовимся к B2: сложные конструкции и письмо.'};
   const weakT=Object.entries(topics).filter(e=>e[1]<1).sort((a,b)=>a[1]-b[1]).slice(0,3).map(e=>UI.TOPICS[e[0]].toLowerCase());
   const gp=Store.partPct('gramatyka');
-  v.innerHTML=`<div class="card"><div class="lvl"><div class="sec">${name} уровень сейчас</div><span class="gold">${shown}</span><b>${DESC[level]}</b></div>
+  v.innerHTML=`<div class="card fr2"><div class="lvl"><div class="sec">${name} уровень сейчас</div><span class="gold">${shown}</span><b>${DESC[level]}</b></div>
     <div class="bars">${[['Грамматика',gp,'#3FD49A'],['Чтение',Math.round(parts.czytanie*100),'#FFB547'],['Аудирование',Math.round(parts.sluchanie*100),'#B79BFF']].map(b=>`<div class="bar2"><div class="n">${b[0]}<b>${b[1]}%</b></div><div class="t"><i style="--p:${b[1]}%;--c:${b[2]}"></i></div></div>`).join('')}</div>
     ${weakT.length?`<div class="weak">Начнём с тем: <b>${weakT.join(', ')}</b>. Ошибки из теста уже в «Повторении».</div>`:''}</div>
     <button class="go" id="n">К занятиям</button>`;
