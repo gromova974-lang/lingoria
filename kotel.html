@@ -7,7 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/night.css">
 <style>
-.pot{position:relative;width:180px;height:170px;margin:4px auto 6px}
+.pot{height:calc(35dvh - 110px);min-height:120px}
+.phone{background:#0b0a12 url(img/bg-tree.webp) center top/cover!important}
 .pot img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #000)}
 .pot::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(#3fd49a50,#0000 65%);animation:glow 3s ease-in-out infinite}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -38,7 +39,7 @@
 
   <div class="screen">
     <div class="head cm-top"><a class="back" href="masterskaya.html" aria-label="Назад"></a><h1>Грамматика</h1><span class="gold" id="gp"></span></div>
-    <div class="pot"><img src="img/art-1.webp" alt=""></div>
+    <div class="pot" aria-hidden="true"></div>
     <div class="groups cm-bot" id="groups"></div>
 
     <nav class="nav">
