@@ -43,7 +43,7 @@
       <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
     </nav>
   </div>
-  <div class="sheet" id="sh" role="dialog" aria-label="Текст крупно"><button class="exp" id="shx" aria-label="Закрыть"></button><h3 id="sht"></h3><div class="src" id="shs"></div><div class="txt" id="shtx" data-scroll></div></div>
+  <div class="sheet" id="sh" role="dialog" aria-label="Текст крупно"><button class="exp" id="shx" aria-label="Закрыть"></button><h3 id="sht"></h3><div class="src" id="shs"></div><div class="txt" id="shtx"></div></div>
   <div class="pop" id="pop"><h3>Текст прочитан</h3><div class="big" id="pr"></div><p id="pp"></p>
     <p style="font-size:14px;color:#cfc4ea">Добавьте новые слова в свой словарь:</p><div class="words" id="wd"></div>
     <button class="go" id="more">Следующий текст</button><button class="ghost" id="tolist">К списку</button></div>
@@ -82,7 +82,7 @@ $('tolist').onclick=()=>{closePop();list()};
 $('more').onclick=()=>{closePop();const dn=done();const nx=D.texts.find(t=>!dn.includes(t.id))||D.texts[(D.texts.indexOf(T)+1)%D.texts.length];open(nx.id)};
 $('cl').onclick=list;
 // крупный пергамент: тот же текст, шрифт 20 px
-$('ex').onclick=()=>{$('sht').textContent=T.title;$('shs').textContent=$('sr').textContent;$('shtx').innerHTML=$('tx').innerHTML;$('shtx').scrollTop=0;document.querySelector('.phone').classList.add('dim');$('sh').classList.add('on');setTimeout(()=>$('shtx').dispatchEvent(new Event('scroll')),50)};
+$('ex').onclick=()=>{$('sht').textContent=T.title;$('shs').textContent=$('sr').textContent;$('shtx').innerHTML=$('tx').innerHTML;$('shtx').scrollTop=0;document.querySelector('.phone').classList.add('dim');$('sh').classList.add('on')};
 $('shx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('sh').classList.remove('on')};
 UI.data('czytanie').then(d=>{D=d;const id=new URLSearchParams(location.search).get('id');id?open(id):list()});
 </script>
