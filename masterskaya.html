@@ -80,16 +80,17 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .grid{gap:16px 12px}
 /* слабое звено: подпись Lora 13, название 24/1.2, статус отдельной строкой Lora 14; отступ от рамки 4–8 px */
 .weak{padding:4px 4px 4px 8px!important;gap:12px!important}
-.weak .t{display:flex;flex-direction:column;gap:4px}
-.weak small{font:700 13px/18px Lora,serif!important;letter-spacing:0}
-.weak b{display:flex!important;flex-direction:column;gap:4px;font:700 24px/24px "Cormorant Garamond",serif!important;margin:0!important}
-.weak b span{display:block;font:600 14px/18px Lora,serif!important;margin:0!important;color:#7a5530}
+.weak .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.weak small{font:600 14px/20px Lora,serif!important;color:#8a4a2a!important;letter-spacing:0}
+.weak small i{font-style:normal;color:#a3301f}
+.weak b{font:700 30px/32px "Cormorant Garamond",serif!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.words .bar::after{display:none}
+/* шесть карточек должны помещаться на экран без прокрутки */
+.grid{gap:12px!important}
+.art{height:80px!important;width:92px!important}
+.pc{font-size:34px!important;bottom:-6px!important}
+.weak{border-width:18px!important;padding:2px 2px 2px 8px!important}
 .weak .go{height:44px;font-size:18px;flex-shrink:0}
-/* слова и словарь — отдельной полосой под частями экзамена */
-.extra{display:flex;gap:8px}
-.extra a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;text-decoration:none;font:700 15px Lora,serif;color:#fff3d6;
- background:linear-gradient(#1d1633e6,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f77,0 3px 8px #0007}
-.extra img{width:28px;height:28px;object-fit:contain}
 /* лист со всеми тренажёрами части */
 .shade{position:absolute;inset:0;z-index:20;background:#05030ccc;opacity:0;visibility:hidden;transition:.3s}
 .shade.on{opacity:1;visibility:visible}
@@ -116,7 +117,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
 <body>
-<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script><script src="js/vocab.js"></script>
 <div class="note">Экран «Тренировки»: 5 частей экзамена, тап по части — все её тренажёры. Картинка окрашивается снизу вверх по прогрессу, золотая засечка на шкале — порог 50%, нужный для B1.</div>
 
 <div class="phone">
@@ -149,21 +150,22 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
         <div class="name">Письмо</div>
         <div class="bar"><i></i></div>
       </div>
-      <div class="card wide" data-soon style="--p:0%;--glow:#6EC8FF"><span class="seal none">?</span>
-        <div class="art"><img class="g" src="img/art-5.webp" alt=""><img class="c" src="img/art-5.webp" alt=""></div>
-        <div class="info" style="padding-left:6px">
-          <div class="name">Говорение</div>
-          <div class="bar"><i></i></div>
-        </div>
+      <div class="card" data-soon style="--p:0%;--glow:#6EC8FF"><span class="seal none">?</span>
+        <div class="art"><img class="g" src="img/art-5.webp" alt=""><img class="c" src="img/art-5.webp" alt=""><span class="pc"></span></div>
+        <div class="name">Говорение</div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="card words" id="wcard" style="--p:0%;--glow:#F3D28B">
+        <div class="art"><img class="g" src="img/t-book.webp" alt=""><img class="c" src="img/t-book.webp" alt=""><span class="pc" id="wpc"></span></div>
+        <div class="name">Слова</div>
+        <div class="bar"><i></i></div>
       </div>
     </div>
 
     <div class="weak">
-      <div class="t"><small>Слабое звено</small><b id="wk"></b></div>
+      <div class="t"><small id="wks"></small><b id="wk"></b></div>
       <button class="go" id="wkgo">Заняться</button>
     </div>
-
-    <div class="extra"><a href="slowa.html"><img src="img/ico-repeat.webp" alt="">Слова</a><a href="slownik.html"><img src="img/ico-book.webp" alt="">Словарь</a><a href="teoria.html"><img src="img/ico-text.webp" alt="">Правила</a></div>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
@@ -178,25 +180,28 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 <script>
 const ORDER=['gramatyka','czytanie','sluchanie','pisanie','mowienie'];
 const LINK={gramatyka:'kotel.html',czytanie:'czytanie.html',sluchanie:'sluchanie.html',pisanie:'gatunki.html',mowienie:'mowienie.html'};
-const pp=Store.parts();elx.textContent='Эликсир · '+Store.elixir()+'%';
+const pp=Store.parts();
+const WS=Vocab.stats(null),WTOT=2320;wpc.textContent=WS.total||'0';wcard.style.setProperty('--p',Math.min(100,Math.round(WS.total/WTOT*100))+'%');
+elx.textContent='Эликсир · '+Store.elixir()+'%';
 // все тренажёры части; пункт из сегодняшнего рецепта подсвечен
 const TR={gramatyka:[['kotel.html','Темы грамматики','падежи, времена, вид глагола, условное наклонение'],['zadanie.html?t=mix','Смешанная тренировка','все темы вперемешку, как на экзамене'],['tekst.html','Грамматика в тексте','текст с пропусками, перефраз, словообразование'],['ortografia.html','Орфография','ó/u, rz/ż, ch/h, слитно и раздельно'],['povtorenie.html','Повторение ошибок','ошибки возвращаются по кривой забывания'],['teoria.html','Правила','короткие объяснения с примерами']],
  czytanie:[['czytanie.html','Тексты с вопросами','объявления, письма, статьи; правда/ложь и выбор ответа']],
  sluchanie:[['sluchanie.html','Аудирование','5 заданий экзамена: диалоги, сообщения, интервью'],['diktant.html','Диктант','слушаете фразу и пишете её']],
  pisanie:[['gatunki.html','Жанры экзамена','письмо, объявление, жалоба, эссе, статья — с образцами'],['pismo.html','Короткий текст','свободный текст с проверкой']],
+ slowa:[['slowa.html','Карточки слов','новые слова и повторение по кривой забывания'+(WS.due?' · к повторению '+WS.due:'')],['slownik.html','Словарь','2300 слов по темам экзамена и свои слова']],
  mowienie:[['mowienie.html','Задания на говорение','описание картинки, монолог, ситуация, мнение'],['wymowa.html','Произношение','звуки, которые путают русскоговорящие']]};
-const ART={gramatyka:'art-1',czytanie:'art-2',sluchanie:'art-3',pisanie:'art-4',mowienie:'art-5'};
+const ART={slowa:'t-book',gramatyka:'art-1',czytanie:'art-2',sluchanie:'art-3',pisanie:'art-4',mowienie:'art-5'};
 const REC=Recipe.kinds().filter(x=>!x.done).map(x=>x.href.split('?')[0]);
-function openPart(k){const v=pp[k];tsi.src='img/'+ART[k]+'.webp';tsh.textContent=UI.PARTS[k];tss.textContent=v==null?'ещё нет данных · порог 50%':'готовность '+v+'% · порог 50%';
+function openPart(k){const v=pp[k];tsi.src='img/'+ART[k]+'.webp';tsh.textContent=k==='slowa'?'Слова':UI.PARTS[k];tss.textContent=k==='slowa'?'выучено '+WS.total+' '+UI.plural(WS.total,'слово','слова','слов')+' из '+WTOT:v==null?'ещё нет данных · порог 50%':'готовность '+v+'% · порог 50%';
  tsl.innerHTML=TR[k].map(([h,b,d])=>`<a href="${h}"${REC.includes(h.split('?')[0])?' class="rec"':''}>${REC.includes(h.split('?')[0])?'<em>в рецепте</em>':''}<b>${b}</b><span>${d}</span></a>`).join('');
  shade.classList.add('on');ts.classList.add('on')}
 const closeSheet=()=>{shade.classList.remove('on');ts.classList.remove('on')};shade.onclick=closeSheet;tsx.onclick=closeSheet;
-document.querySelectorAll('.grid .card').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
+document.querySelectorAll('.grid .card:not(#wcard)').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc)pc.innerHTML=v==null?'—':v+'<small>%</small>';
  const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
  c.onclick=()=>openPart(k)});
-const w=Store.weakest();wk.innerHTML=UI.PARTS[w.part]+' <span>'+(w.pct==null?'не начато':w.pct+'% из 50%')+'</span>';
-wkgo.onclick=()=>openPart(w.part);
+const w=Store.weakest();wk.textContent=UI.PARTS[w.part];wks.innerHTML='<i>Слабое звено</i>'+(w.pct==null?'':' · '+w.pct+'% из 50%');
+wkgo.onclick=()=>openPart(w.part);wcard.onclick=()=>openPart('slowa');
 </script>
 </body>
 </html>
