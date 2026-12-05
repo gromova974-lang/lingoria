@@ -162,8 +162,10 @@ function finish(){inTest=false;back(false);const LV=['A1','A2','B1','B2'],by={};
   v.innerHTML=`<div class="card fr2"><div class="lvl"><div class="sec">${name} уровень сейчас</div><span class="gold">${shown}</span><b>${DESC[level]}</b></div>
     <div class="bars">${[['Грамматика',gp,'#3FD49A'],['Чтение',Math.round(parts.czytanie*100),'#FFB547'],['Аудирование',Math.round(parts.sluchanie*100),'#B79BFF']].map(b=>`<div class="bar2"><div class="n">${b[0]}<b>${b[1]}%</b></div><div class="t"><i style="--p:${b[1]}%;--c:${b[2]}"></i></div></div>`).join('')}</div>
     ${weakT.length?`<div class="weak">Начнём с тем: <b>${weakT.join(', ')}</b>. Ошибки из теста уже в «Повторении».</div>`:''}</div>
-    <button class="go" id="n">К занятиям</button>`;
-  n.onclick=()=>location.replace('index.html')}
+    <button class="go" id="n">Дальше</button>`;
+  n.onclick=track}
+// направление: профессиональная лексика и задания вплетаются в общий курс, их доля растёт с уровнем
+function track(){back(false);choose('Ваше направление','Слова и задания по вашей сфере будут постепенно вплетаться в занятия: на A2 немного, к B1–B2 всё больше. Поменять можно в настройках.',[['Без направления','общий польский для экзамена','none'],['Медиа и SMM','съёмка, мобилография, монтаж, контент, работа в агентстве','media'],['Стройка и IT','микроцемент, ремонт, приложение для стройки, продажи и звонки клиентам','bud']],'track',()=>{Store.setProfile({track:P.track});location.replace('index.html')})}
 go();
 }
 </script>

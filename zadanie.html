@@ -190,12 +190,17 @@ UI.data('zadania').then(d=>{EX=d.examples;
   // уровень заданий: A1 — для начинающих (A0–A2), B2 — когда цель B2 или уровень уже B1+
   {const PR=Store.profile()||{},L=PR.level||'A2',hi=PR.goal==='B2'||L==='B1'||L==='B2',lo=L==='A0'||L==='A1'||L==='A2';
    d.items=d.items.filter(x=>!x.lvl||(x.lvl==='A1'?lo:x.lvl==='B2'?hi||x.t===T:true))}
+  // направление (медиа / стройка и IT): чужие задания убираем, свои вплетаем — доля растёт с уровнем
+  const PRF=Store.profile()||{},TRK=PRF.track&&PRF.track!=='none'?PRF.track:null,SHARE=TRK?({A2:.2,B1:.35,B2:.5}[PRF.level]||0):0;
+  d.items=d.items.filter(x=>!x.tr||x.tr===TRK);
   // Подбор по силе темы: слабая тема — короткие простые предложения (d1), средняя — d2,
   // сильная — длинные сложные (d3). Задания, которые вы видели за последние 7 дней, уходят в конец очереди.
   const SEEN=Store.setting('seen')||{},NOW=Date.now(),WEEK=7*864e5;
   const dif=x=>x.d||(x.lvl==='A1'?1:x.s.length<45?1:x.s.length<80?2:3);
   const pick=(k,n)=>{const p=Store.topicPct(k)??30,tg=p<35?1:p<65?2:3;
-    return d.items.filter(x=>x.t===k).map(x=>[x,Math.abs(dif(x)-tg)+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0])};
+    const rank=L=>L.map(x=>[x,Math.abs(dif(x)-tg)+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+    const all=d.items.filter(x=>x.t===k),pro=rank(all.filter(x=>x.tr)).slice(0,Math.round(n*SHARE)),gen=rank(all.filter(x=>!x.tr));
+    const out=pro.concat(gen.slice(0,n-pro.length));return out.length<n?out.concat(rank(all.filter(x=>x.tr&&!pro.includes(x))).slice(0,n-out.length)):out};
   let mine=pick(T,10);
   if(mine.length<10){const others=Object.keys(d.topics).filter(k=>k!==T&&!['g19','g20'].includes(k)).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
     for(const k of others){if(mine.length>=10)break;mine=mine.concat(pick(k,10-mine.length))}}

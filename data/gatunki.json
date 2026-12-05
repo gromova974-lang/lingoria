@@ -1,47 +1,494 @@
 {
  "_info": "Жанры письма из экзамена PKPJ (certyfikatpolski.pl): B1 — list prywatny, zaproszenie, ogłoszenie, e-mail; B2 — krótka forma (gratulacje, zaproszenie) и дłuższa (list formalny, reklamacja, artykuł, rozprawka). Длина — ориентир для тренировки. check — что приложение ищет в тексте (обращение, прощание, ключевые элементы).",
  "genres": [
-  {"id": "prywatny", "lvl": "B1", "name": "List prywatny", "ru": "Личное письмо", "ico": "img/ico-text.webp", "len": [80, 120],
+  {
+   "id": "prywatny",
+   "lvl": "B1",
+   "name": "List prywatny",
+   "ru": "Личное письмо",
+   "ico": "img/ico-text.webp",
+   "len": [
+    80,
+    120
+   ],
    "task": "Napisz list do koleżanki z Polski. Opisz, jak spędziłaś / spędziłeś ostatnie wakacje, co ci się najbardziej podobało i zaproś ją do siebie.",
-   "parts": ["Zwrot: Droga Aniu! / Cześć, Tomku!", "Wstęp: dlaczego piszesz, pytanie o zdrowie", "Rozwinięcie: 2–3 akapity po jednej myśli", "Zakończenie: prośba o odpowiedź, pozdrowienia", "Podpis"],
-   "phrases": ["Dziękuję za Twój ostatni list.", "Przepraszam, że tak długo nie pisałam.", "Chciałam Ci opowiedzieć o…", "Najbardziej podobało mi się…", "Napisz, co u Ciebie słychać!", "Ściskam / Pozdrawiam serdecznie"],
-   "check": [["Обращение", "^(drog[aiy]|kochan[aiy]|cześć|hej|witaj)"], ["Вопрос к адресату", "\\?"], ["Прощание", "(pozdrawiam|ściskam|całuję|do zobaczenia|trzymaj się)"], ["Приглашение", "(zaprasz|przyjedź|odwiedź)"]],
-   "sample": "Droga Aniu!\n\nDziękuję za Twój ostatni list. Przepraszam, że odpisuję dopiero teraz, ale w sierpniu byłam na wakacjach nad morzem.\n\nPojechałam z siostrą do Sopotu. Codziennie chodziłyśmy na plażę, a wieczorem spacerowałyśmy po molo. Najbardziej podobała mi się wycieczka statkiem na Hel.\n\nMoże przyjedziesz do mnie w październiku? Pokażę Ci moje miasto. Napisz, co u Ciebie słychać!\n\nŚciskam,\nOla"},
-  {"id": "zaproszenie", "lvl": "B1", "name": "Zaproszenie", "ru": "Приглашение", "ico": "img/b-scroll.webp", "len": [40, 70],
+   "parts": [
+    "Zwrot: Droga Aniu! / Cześć, Tomku!",
+    "Wstęp: dlaczego piszesz, pytanie o zdrowie",
+    "Rozwinięcie: 2–3 akapity po jednej myśli",
+    "Zakończenie: prośba o odpowiedź, pozdrowienia",
+    "Podpis"
+   ],
+   "phrases": [
+    "Dziękuję za Twój ostatni list.",
+    "Przepraszam, że tak długo nie pisałam.",
+    "Chciałam Ci opowiedzieć o…",
+    "Najbardziej podobało mi się…",
+    "Napisz, co u Ciebie słychać!",
+    "Ściskam / Pozdrawiam serdecznie"
+   ],
+   "check": [
+    [
+     "Обращение",
+     "^(drog[aiy]|kochan[aiy]|cześć|hej|witaj)"
+    ],
+    [
+     "Вопрос к адресату",
+     "\\?"
+    ],
+    [
+     "Прощание",
+     "(pozdrawiam|ściskam|całuję|do zobaczenia|trzymaj się)"
+    ],
+    [
+     "Приглашение",
+     "(zaprasz|przyjedź|odwiedź)"
+    ]
+   ],
+   "sample": "Droga Aniu!\n\nDziękuję za Twój ostatni list. Przepraszam, że odpisuję dopiero teraz, ale w sierpniu byłam na wakacjach nad morzem.\n\nPojechałam z siostrą do Sopotu. Codziennie chodziłyśmy na plażę, a wieczorem spacerowałyśmy po molo. Najbardziej podobała mi się wycieczka statkiem na Hel.\n\nMoże przyjedziesz do mnie w październiku? Pokażę Ci moje miasto. Napisz, co u Ciebie słychać!\n\nŚciskam,\nOla"
+  },
+  {
+   "id": "zaproszenie",
+   "lvl": "B1",
+   "name": "Zaproszenie",
+   "ru": "Приглашение",
+   "ico": "img/b-scroll.webp",
+   "len": [
+    40,
+    70
+   ],
    "task": "Zaproś kolegów z kursu na pożegnalną kolację. Napisz, gdzie i kiedy będzie, co trzeba przynieść i do kiedy potwierdzić udział.",
-   "parts": ["Kto zaprasza i na co", "Kiedy i gdzie (data, godzina, adres)", "Szczegóły: co przynieść, strój", "Prośba o potwierdzenie do…"],
-   "phrases": ["Serdecznie zapraszam na…", "Spotykamy się w sobotę, 14 czerwca, o 19:00.", "Adres: ul. Długa 5/12.", "Proszę przynieść…", "Proszę o potwierdzenie do piątku."],
-   "check": [["Слово «zapraszam»", "zaprasz"], ["Дата или день", "(poniedział|wtor|środ|czwart|piąt|sobot|niedziel|\\d{1,2}\\.\\d{1,2}|stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paździer|listopad|grud)"], ["Время", "(\\d{1,2}[:.]\\d{2}|godzin)"], ["Просьба подтвердить", "(potwierd|daj(cie)? znać|odpowiedz)"]],
-   "sample": "Kochani!\n\nSerdecznie zapraszam Was na pożegnalną kolację z okazji końca kursu. Spotykamy się w sobotę, 14 czerwca, o 19:00 u mnie w domu, ul. Długa 5/12. Każdy przynosi jedną potrawę ze swojego kraju.\n\nProszę o potwierdzenie do czwartku.\n\nDo zobaczenia!\nOla"},
-  {"id": "ogloszenie", "lvl": "B1", "name": "Ogłoszenie", "ru": "Объявление", "ico": "img/ico-book.webp", "len": [30, 60],
+   "parts": [
+    "Kto zaprasza i na co",
+    "Kiedy i gdzie (data, godzina, adres)",
+    "Szczegóły: co przynieść, strój",
+    "Prośba o potwierdzenie do…"
+   ],
+   "phrases": [
+    "Serdecznie zapraszam na…",
+    "Spotykamy się w sobotę, 14 czerwca, o 19:00.",
+    "Adres: ul. Długa 5/12.",
+    "Proszę przynieść…",
+    "Proszę o potwierdzenie do piątku."
+   ],
+   "check": [
+    [
+     "Слово «zapraszam»",
+     "zaprasz"
+    ],
+    [
+     "Дата или день",
+     "(poniedział|wtor|środ|czwart|piąt|sobot|niedziel|\\d{1,2}\\.\\d{1,2}|stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paździer|listopad|grud)"
+    ],
+    [
+     "Время",
+     "(\\d{1,2}[:.]\\d{2}|godzin)"
+    ],
+    [
+     "Просьба подтвердить",
+     "(potwierd|daj(cie)? znać|odpowiedz)"
+    ]
+   ],
+   "sample": "Kochani!\n\nSerdecznie zapraszam Was na pożegnalną kolację z okazji końca kursu. Spotykamy się w sobotę, 14 czerwca, o 19:00 u mnie w domu, ul. Długa 5/12. Każdy przynosi jedną potrawę ze swojego kraju.\n\nProszę o potwierdzenie do czwartku.\n\nDo zobaczenia!\nOla"
+  },
+  {
+   "id": "ogloszenie",
+   "lvl": "B1",
+   "name": "Ogłoszenie",
+   "ru": "Объявление",
+   "ico": "img/ico-book.webp",
+   "len": [
+    30,
+    60
+   ],
    "task": "Zgubiłaś / zgubiłeś plecak w autobusie. Napisz ogłoszenie: opisz plecak, gdzie i kiedy go zgubiłaś / zgubiłeś, co było w środku i jak się z tobą skontaktować.",
-   "parts": ["Nagłówek: ZGUBIONO / SPRZEDAM / SZUKAM", "Opis rzeczy: kolor, wielkość, znaki szczególne", "Kiedy i gdzie", "Kontakt i ewentualna nagroda"],
-   "phrases": ["Zgubiłam czarny plecak…", "W środku były dokumenty i…", "Dla znalazcy nagroda!", "Proszę o kontakt pod numerem…"],
-   "check": [["Заголовок", "^(zgubion|sprzeda|szuka|kupi|wynajm|oddam|znalezion)"], ["Описание цвета", "(czarn|biał|czerwon|niebiesk|zielon|szar|brązow|żółt|granatow)"], ["Контакт", "(tel|telefon|numer|kontakt|e-?mail|@)"]],
-   "sample": "ZGUBIONO PLECAK\n\nW poniedziałek, 3 marca, około 8:00 zgubiłam w autobusie linii 175 granatowy plecak z czerwonym breloczkiem. W środku były dokumenty, laptop i książki do polskiego.\n\nDla znalazcy nagroda! Proszę o kontakt: tel. 600 123 456."},
-  {"id": "gratulacje", "lvl": "B2", "name": "Gratulacje", "ru": "Поздравление", "ico": "img/b-stone.webp", "len": [40, 70],
+   "parts": [
+    "Nagłówek: ZGUBIONO / SPRZEDAM / SZUKAM",
+    "Opis rzeczy: kolor, wielkość, znaki szczególne",
+    "Kiedy i gdzie",
+    "Kontakt i ewentualna nagroda"
+   ],
+   "phrases": [
+    "Zgubiłam czarny plecak…",
+    "W środku były dokumenty i…",
+    "Dla znalazcy nagroda!",
+    "Proszę o kontakt pod numerem…"
+   ],
+   "check": [
+    [
+     "Заголовок",
+     "^(zgubion|sprzeda|szuka|kupi|wynajm|oddam|znalezion)"
+    ],
+    [
+     "Описание цвета",
+     "(czarn|biał|czerwon|niebiesk|zielon|szar|brązow|żółt|granatow)"
+    ],
+    [
+     "Контакт",
+     "(tel|telefon|numer|kontakt|e-?mail|@)"
+    ]
+   ],
+   "sample": "ZGUBIONO PLECAK\n\nW poniedziałek, 3 marca, około 8:00 zgubiłam w autobusie linii 175 granatowy plecak z czerwonym breloczkiem. W środku były dokumenty, laptop i książki do polskiego.\n\nDla znalazcy nagroda! Proszę o kontakt: tel. 600 123 456."
+  },
+  {
+   "id": "gratulacje",
+   "lvl": "B2",
+   "name": "Gratulacje",
+   "ru": "Поздравление",
+   "ico": "img/b-stone.webp",
+   "len": [
+    40,
+    70
+   ],
    "task": "Twoja koleżanka z pracy dostała awans. Napisz krótką wiadomość z gratulacjami i życzeniami.",
-   "parts": ["Zwrot do osoby", "Z jakiej okazji gratulujesz", "Życzenia na przyszłość", "Podpis"],
-   "phrases": ["Z całego serca gratuluję…", "To zasłużony sukces!", "Życzę Ci dalszych sukcesów i…", "Jestem pewna, że świetnie sobie poradzisz."],
-   "check": [["Поздравление", "gratul"], ["Пожелание", "życz"], ["Обращение", "^(drog|kochan|szanown|cześć|hej)"]],
-   "sample": "Droga Kasiu!\n\nZ całego serca gratuluję Ci awansu! To zasłużony sukces, bo od lat pracujesz z ogromnym zaangażowaniem. Życzę Ci wielu ciekawych projektów i satysfakcji z nowego stanowiska.\n\nŚciskam,\nOla"},
-  {"id": "formalny", "lvl": "B2", "name": "List formalny", "ru": "Официальное письмо", "ico": "img/b-book.webp", "len": [150, 200],
+   "parts": [
+    "Zwrot do osoby",
+    "Z jakiej okazji gratulujesz",
+    "Życzenia na przyszłość",
+    "Podpis"
+   ],
+   "phrases": [
+    "Z całego serca gratuluję…",
+    "To zasłużony sukces!",
+    "Życzę Ci dalszych sukcesów i…",
+    "Jestem pewna, że świetnie sobie poradzisz."
+   ],
+   "check": [
+    [
+     "Поздравление",
+     "gratul"
+    ],
+    [
+     "Пожелание",
+     "życz"
+    ],
+    [
+     "Обращение",
+     "^(drog|kochan|szanown|cześć|hej)"
+    ]
+   ],
+   "sample": "Droga Kasiu!\n\nZ całego serca gratuluję Ci awansu! To zasłużony sukces, bo od lat pracujesz z ogromnym zaangażowaniem. Życzę Ci wielu ciekawych projektów i satysfakcji z nowego stanowiska.\n\nŚciskam,\nOla"
+  },
+  {
+   "id": "formalny",
+   "lvl": "B2",
+   "name": "List formalny",
+   "ru": "Официальное письмо",
+   "ico": "img/b-book.webp",
+   "len": [
+    150,
+    200
+   ],
    "task": "Napisz list do dyrektora szkoły językowej z prośbą o zmianę grupy na wieczorną. Wyjaśnij przyczynę i zaproponuj rozwiązanie.",
-   "parts": ["Miejscowość i data (w prawym górnym rogu)", "Zwrot: Szanowna Pani Dyrektor / Szanowny Panie", "Cel listu w pierwszym zdaniu", "Uzasadnienie", "Prośba i propozycja", "Formuła końcowa: Z poważaniem"],
-   "phrases": ["Zwracam się z uprzejmą prośbą o…", "Uprzejmie informuję, że…", "Wynika to z faktu, że…", "Będę wdzięczna za pozytywne rozpatrzenie mojej prośby.", "Z poważaniem"],
-   "check": [["Официальное обращение", "szanown"], ["Просьба", "(zwracam się|uprzejm|prośb|proszę)"], ["Формула в конце", "(z poważaniem|z wyrazami szacunku|łączę wyrazy)"]],
-   "sample": "Warszawa, 10 października 2027 r.\n\nSzanowna Pani Dyrektor,\n\nzwracam się z uprzejmą prośbą o przeniesienie mnie z grupy porannej B2 do grupy wieczornej. Od listopada zmieniają się moje godziny pracy i nie będę mogła uczestniczyć w zajęciach o 9:00.\n\nZależy mi na kontynuowaniu nauki, ponieważ w listopadzie przystępuję do egzaminu certyfikatowego. Jeśli w grupie wieczornej nie ma wolnych miejsc, chętnie skorzystam z zajęć w soboty.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby.\n\nZ poważaniem\nOlga Kowalewska"},
-  {"id": "reklamacja", "lvl": "B2", "name": "Reklamacja", "ru": "Жалоба, рекламация", "ico": "img/b-puzzle.webp", "len": [150, 200],
+   "parts": [
+    "Miejscowość i data (w prawym górnym rogu)",
+    "Zwrot: Szanowna Pani Dyrektor / Szanowny Panie",
+    "Cel listu w pierwszym zdaniu",
+    "Uzasadnienie",
+    "Prośba i propozycja",
+    "Formuła końcowa: Z poważaniem"
+   ],
+   "phrases": [
+    "Zwracam się z uprzejmą prośbą o…",
+    "Uprzejmie informuję, że…",
+    "Wynika to z faktu, że…",
+    "Będę wdzięczna za pozytywne rozpatrzenie mojej prośby.",
+    "Z poważaniem"
+   ],
+   "check": [
+    [
+     "Официальное обращение",
+     "szanown"
+    ],
+    [
+     "Просьба",
+     "(zwracam się|uprzejm|prośb|proszę)"
+    ],
+    [
+     "Формула в конце",
+     "(z poważaniem|z wyrazami szacunku|łączę wyrazy)"
+    ]
+   ],
+   "sample": "Warszawa, 10 października 2027 r.\n\nSzanowna Pani Dyrektor,\n\nzwracam się z uprzejmą prośbą o przeniesienie mnie z grupy porannej B2 do grupy wieczornej. Od listopada zmieniają się moje godziny pracy i nie będę mogła uczestniczyć w zajęciach o 9:00.\n\nZależy mi na kontynuowaniu nauki, ponieważ w listopadzie przystępuję do egzaminu certyfikatowego. Jeśli w grupie wieczornej nie ma wolnych miejsc, chętnie skorzystam z zajęć w soboty.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby.\n\nZ poważaniem\nOlga Kowalewska"
+  },
+  {
+   "id": "reklamacja",
+   "lvl": "B2",
+   "name": "Reklamacja",
+   "ru": "Жалоба, рекламация",
+   "ico": "img/b-puzzle.webp",
+   "len": [
+    150,
+    200
+   ],
    "task": "Kupiłaś / kupiłeś przez internet ekspres do kawy, który po tygodniu przestał działać. Napisz reklamację do sklepu.",
-   "parts": ["Dane i data", "Zwrot oficjalny", "Co, kiedy i gdzie kupiono (numer zamówienia)", "Opis wady", "Żądanie: naprawa, wymiana, zwrot", "Termin odpowiedzi i formuła końcowa"],
-   "phrases": ["Składam reklamację dotyczącą…", "Produkt został zakupiony dnia…", "Po tygodniu użytkowania urządzenie przestało…", "Na podstawie przepisów o rękojmi żądam…", "Oczekuję odpowiedzi w ciągu 14 dni."],
-   "check": [["Слово «reklamacj»", "reklamacj"], ["Дата покупки", "(zakup|kupi)"], ["Требование", "(żąda|oczekuj|proszę o (zwrot|wymian|napraw))"], ["Формула в конце", "(z poważaniem|z wyrazami szacunku)"]],
-   "sample": "Kraków, 5 marca 2027 r.\n\nSzanowni Państwo,\n\nskładam reklamację dotyczącą ekspresu do kawy, zamówienie nr 45812, zakupionego w Państwa sklepie internetowym 20 lutego.\n\nPo tygodniu użytkowania urządzenie przestało podgrzewać wodę, a na wyświetlaczu pojawia się komunikat o błędzie. Ekspres był używany zgodnie z instrukcją.\n\nNa podstawie przepisów o rękojmi żądam wymiany produktu na nowy, a jeśli to niemożliwe — zwrotu pieniędzy. Oczekuję odpowiedzi w ciągu 14 dni.\n\nZ poważaniem\nOlga Kowalewska"},
-  {"id": "rozprawka", "lvl": "B2", "name": "Rozprawka", "ru": "Эссе-рассуждение", "ico": "img/b-flask.webp", "len": [180, 230],
+   "parts": [
+    "Dane i data",
+    "Zwrot oficjalny",
+    "Co, kiedy i gdzie kupiono (numer zamówienia)",
+    "Opis wady",
+    "Żądanie: naprawa, wymiana, zwrot",
+    "Termin odpowiedzi i formuła końcowa"
+   ],
+   "phrases": [
+    "Składam reklamację dotyczącą…",
+    "Produkt został zakupiony dnia…",
+    "Po tygodniu użytkowania urządzenie przestało…",
+    "Na podstawie przepisów o rękojmi żądam…",
+    "Oczekuję odpowiedzi w ciągu 14 dni."
+   ],
+   "check": [
+    [
+     "Слово «reklamacj»",
+     "reklamacj"
+    ],
+    [
+     "Дата покупки",
+     "(zakup|kupi)"
+    ],
+    [
+     "Требование",
+     "(żąda|oczekuj|proszę o (zwrot|wymian|napraw))"
+    ],
+    [
+     "Формула в конце",
+     "(z poważaniem|z wyrazami szacunku)"
+    ]
+   ],
+   "sample": "Kraków, 5 marca 2027 r.\n\nSzanowni Państwo,\n\nskładam reklamację dotyczącą ekspresu do kawy, zamówienie nr 45812, zakupionego w Państwa sklepie internetowym 20 lutego.\n\nPo tygodniu użytkowania urządzenie przestało podgrzewać wodę, a na wyświetlaczu pojawia się komunikat o błędzie. Ekspres był używany zgodnie z instrukcją.\n\nNa podstawie przepisów o rękojmi żądam wymiany produktu na nowy, a jeśli to niemożliwe — zwrotu pieniędzy. Oczekuję odpowiedzi w ciągu 14 dni.\n\nZ poważaniem\nOlga Kowalewska"
+  },
+  {
+   "id": "rozprawka",
+   "lvl": "B2",
+   "name": "Rozprawka",
+   "ru": "Эссе-рассуждение",
+   "ico": "img/b-flask.webp",
+   "len": [
+    180,
+    230
+   ],
    "task": "Czy media społecznościowe bardziej łączą, czy dzielą ludzi? Napisz rozprawkę i przedstaw swoje zdanie.",
-   "parts": ["Wstęp: teza (Twoje zdanie)", "Argument 1 + przykład", "Argument 2 + przykład", "Kontrargument i odpowiedź na niego", "Zakończenie: potwierdzenie tezy"],
-   "phrases": ["Wiele osób zastanawia się, czy…", "Moim zdaniem…", "Po pierwsze… Przykładem może być…", "Ponadto… / Co więcej…", "Przeciwnicy twierdzą, że… Trudno jednak zgodzić się z tym, ponieważ…", "Podsumowując, uważam, że…"],
-   "check": [["Тезис", "(moim zdaniem|uważam|jestem zdania|sądzę)"], ["Порядок аргументов", "(po pierwsze|przede wszystkim)"], ["Связки", "(ponadto|co więcej|poza tym|również)"], ["Контраргумент", "(jednak|z drugiej strony|przeciwnicy|chociaż|choć)"], ["Вывод", "(podsumowując|reasumując|w związku z tym|dlatego)"]],
-   "sample": "Wiele osób zastanawia się, czy media społecznościowe zbliżają ludzi, czy raczej ich od siebie oddalają. Moim zdaniem bardziej łączą, pod warunkiem że korzystamy z nich rozsądnie.\n\nPo pierwsze, pozwalają utrzymywać kontakt z rodziną i przyjaciółmi, którzy mieszkają daleko. Przykładem mogą być osoby pracujące za granicą, które codziennie rozmawiają z bliskimi.\n\nPonadto dzięki grupom tematycznym łatwo znaleźć ludzi o podobnych zainteresowaniach.\n\nPrzeciwnicy twierdzą, że portale zastępują prawdziwe spotkania. Trudno jednak zgodzić się z tym całkowicie, ponieważ wiele znajomości zaczyna się w internecie, a kontynuuje w realnym świecie.\n\nPodsumowując, uważam, że media społecznościowe są narzędziem, które łączy ludzi, jeśli nie zastępują one bezpośrednich relacji."}
+   "parts": [
+    "Wstęp: teza (Twoje zdanie)",
+    "Argument 1 + przykład",
+    "Argument 2 + przykład",
+    "Kontrargument i odpowiedź na niego",
+    "Zakończenie: potwierdzenie tezy"
+   ],
+   "phrases": [
+    "Wiele osób zastanawia się, czy…",
+    "Moim zdaniem…",
+    "Po pierwsze… Przykładem może być…",
+    "Ponadto… / Co więcej…",
+    "Przeciwnicy twierdzą, że… Trudno jednak zgodzić się z tym, ponieważ…",
+    "Podsumowując, uważam, że…"
+   ],
+   "check": [
+    [
+     "Тезис",
+     "(moim zdaniem|uważam|jestem zdania|sądzę)"
+    ],
+    [
+     "Порядок аргументов",
+     "(po pierwsze|przede wszystkim)"
+    ],
+    [
+     "Связки",
+     "(ponadto|co więcej|poza tym|również)"
+    ],
+    [
+     "Контраргумент",
+     "(jednak|z drugiej strony|przeciwnicy|chociaż|choć)"
+    ],
+    [
+     "Вывод",
+     "(podsumowując|reasumując|w związku z tym|dlatego)"
+    ]
+   ],
+   "sample": "Wiele osób zastanawia się, czy media społecznościowe zbliżają ludzi, czy raczej ich od siebie oddalają. Moim zdaniem bardziej łączą, pod warunkiem że korzystamy z nich rozsądnie.\n\nPo pierwsze, pozwalają utrzymywać kontakt z rodziną i przyjaciółmi, którzy mieszkają daleko. Przykładem mogą być osoby pracujące za granicą, które codziennie rozmawiają z bliskimi.\n\nPonadto dzięki grupom tematycznym łatwo znaleźć ludzi o podobnych zainteresowaniach.\n\nPrzeciwnicy twierdzą, że portale zastępują prawdziwe spotkania. Trudno jednak zgodzić się z tym całkowicie, ponieważ wiele znajomości zaczyna się w internecie, a kontynuuje w realnym świecie.\n\nPodsumowując, uważam, że media społecznościowe są narzędziem, które łączy ludzi, jeśli nie zastępują one bezpośrednich relacji."
+  },
+  {
+   "id": "tg_oferta_m",
+   "tr": "media",
+   "lvl": "B1",
+   "name": "Oferta dla klienta",
+   "ru": "Коммерческое предложение (медиа)",
+   "ico": "img/ico-text.webp",
+   "len": [
+    100,
+    150
+   ],
+   "task": "Napisz e-mail do właścicielki restauracji, która pytała o przygotowanie filmów na Instagram. Zaproponuj pakiet, podaj cenę i termin, zaproś na krótkie spotkanie.",
+   "parts": [
+    "Zwrot: Szanowna Pani / Dzień dobry",
+    "Podziękowanie za zapytanie",
+    "Co proponujesz: liczba filmów, styl, terminy",
+    "Cena i co obejmuje",
+    "Zaproszenie na spotkanie, pozdrowienia"
+   ],
+   "phrases": [
+    "Dziękuję za zainteresowanie naszą ofertą.",
+    "Proponujemy pakiet obejmujący…",
+    "Cena pakietu wynosi…",
+    "Nagranie możemy zrealizować w ciągu…",
+    "Chętnie spotkam się, żeby omówić szczegóły.",
+    "Z poważaniem"
+   ],
+   "check": [
+    [
+     "Обращение",
+     "^(szanown|dzień dobry|witam)"
+    ],
+    [
+     "Цена",
+     "(zł|cena|koszt)"
+    ],
+    [
+     "Срок",
+     "(termin|dni|tygod)"
+    ],
+    [
+     "Прощание",
+     "(z poważaniem|pozdrawiam)"
+    ]
+   ],
+   "sample": "Dzień dobry,\n\ndziękuję za zainteresowanie naszą ofertą. Proponujemy pakiet czterech krótkich filmów w formacie pionowym, które pokażą atmosferę restauracji i Państwa najpopularniejsze dania.\n\nNagranie zajmie jedno przedpołudnie, a gotowe filmy prześlemy w ciągu pięciu dni roboczych. W cenie są dwie rundy poprawek oraz napisy. Cena pakietu wynosi 1800 zł netto.\n\nChętnie spotkam się w przyszłym tygodniu, żeby omówić szczegóły.\n\nZ poważaniem,\nOla"
+  },
+  {
+   "id": "tg_post",
+   "tr": "media",
+   "lvl": "B1",
+   "name": "Opis posta",
+   "ru": "Текст поста для соцсетей",
+   "ico": "img/ico-text.webp",
+   "len": [
+    60,
+    100
+   ],
+   "task": "Napisz opis posta na profil kwiaciarni, która od soboty wprowadza nową usługę: dostawę kwiatów w ciągu dwóch godzin. Zachęć do zamówienia.",
+   "parts": [
+    "Haczyk: pierwsze zdanie przyciąga uwagę",
+    "Co nowego i dla kogo",
+    "Szczegóły: od kiedy, gdzie, ile kosztuje",
+    "Wezwanie do działania",
+    "2–4 hasztagi"
+   ],
+   "phrases": [
+    "Zapomniałeś o urodzinach?",
+    "Od soboty…",
+    "Wystarczy, że…",
+    "Zamów już dziś!",
+    "Link w opisie profilu."
+   ],
+   "check": [
+    [
+     "Вопрос или восклицание в начале",
+     "^[^.]*[?!]"
+    ],
+    [
+     "Призыв",
+     "(zamów|sprawdź|napisz|zadzwoń|kliknij)"
+    ],
+    [
+     "Хэштег",
+     "#"
+    ]
+   ],
+   "sample": "Zapomniałeś o rocznicy? Spokojnie, zdążymy! 🌷\n\nOd soboty dostarczamy kwiaty w ciągu dwóch godzin na terenie całego Wrocławia. Wystarczy wybrać bukiet na naszej stronie i podać adres.\n\nDostawa kosztuje 15 zł, a przy zamówieniu powyżej 150 zł jest gratis.\n\nZamów już dziś — link w opisie profilu!\n\n#kwiaty #wrocław #dostawakwiatów"
+  },
+  {
+   "id": "tg_oferta_b",
+   "tr": "bud",
+   "lvl": "B1",
+   "name": "Oferta na mikrocement",
+   "ru": "Предложение клиенту (стройка)",
+   "ico": "img/ico-text.webp",
+   "len": [
+    100,
+    150
+   ],
+   "task": "Klient pytał o mikrocement w łazience o powierzchni 18 m². Napisz e-mail z ofertą: zakres prac, cena, czas realizacji, warunki płatności. Zaproponuj termin pomiaru.",
+   "parts": [
+    "Zwrot i podziękowanie za zapytanie",
+    "Zakres prac: przygotowanie podłoża, warstwy, lakier",
+    "Cena i co obejmuje",
+    "Czas realizacji i zaliczka",
+    "Propozycja pomiaru, pozdrowienia"
+   ],
+   "phrases": [
+    "Dziękuję za zapytanie dotyczące…",
+    "Zakres prac obejmuje…",
+    "Łączny koszt wyniesie…",
+    "Prace potrwają około…",
+    "Przed rozpoczęciem prosimy o zaliczkę w wysokości…",
+    "Proponuję pomiar w…"
+   ],
+   "check": [
+    [
+     "Обращение",
+     "^(szanown|dzień dobry|witam)"
+    ],
+    [
+     "Цена",
+     "(zł|koszt|cena)"
+    ],
+    [
+     "Срок",
+     "(dni|tydz|tygod|termin)"
+    ],
+    [
+     "Прощание",
+     "(z poważaniem|pozdrawiam)"
+    ]
+   ],
+   "sample": "Dzień dobry,\n\ndziękuję za zapytanie dotyczące wykonania mikrocementu w łazience.\n\nZakres prac obejmuje przygotowanie i zagruntowanie podłoża, położenie siatki, dwie warstwy mikrocementu oraz zabezpieczenie powierzchni lakierem poliuretanowym. Przy 18 m² łączny koszt wyniesie około 7200 zł brutto razem z materiałem.\n\nPrace potrwają siedem dni roboczych. Przed rozpoczęciem prosimy o zaliczkę w wysokości 30%.\n\nProponuję pomiar w czwartek o 10:00 lub w piątek po południu.\n\nZ poważaniem,\nAndrzej"
+  },
+  {
+   "id": "tg_followup",
+   "tr": "bud",
+   "lvl": "B2",
+   "name": "E-mail po prezentacji",
+   "ru": "Письмо после презентации (продажи)",
+   "ico": "img/ico-text.webp",
+   "len": [
+    100,
+    160
+   ],
+   "task": "Wczoraj pokazałeś aplikację do zarządzania ekipami właścicielowi firmy budowlanej. Napisz e-mail: podziękuj, przypomnij 2–3 najważniejsze korzyści, odpowiedz na jego obawę dotyczącą ceny i zaproponuj bezpłatny okres próbny.",
+   "parts": [
+    "Podziękowanie za spotkanie",
+    "Przypomnienie korzyści",
+    "Odpowiedź na obiekcję",
+    "Propozycja: okres próbny, następny krok",
+    "Formalne zakończenie"
+   ],
+   "phrases": [
+    "Dziękuję za wczorajsze spotkanie i poświęcony czas.",
+    "Jak wspominałem, aplikacja pozwala…",
+    "Rozumiem Pana obawy dotyczące ceny, jednak…",
+    "W praktyce oszczędność czasu przekłada się na…",
+    "Proponuję czternastodniowy okres próbny.",
+    "Pozostaję do dyspozycji."
+   ],
+   "check": [
+    [
+     "Благодарность",
+     "dziękuj"
+    ],
+    [
+     "Выгода",
+     "(oszczędn|pozwala|korzy)"
+    ],
+    [
+     "Пробный период",
+     "(próbn|bezpłatn|za darmo)"
+    ],
+    [
+     "Прощание",
+     "(z poważaniem|pozdrawiam)"
+    ]
+   ],
+   "sample": "Szanowny Panie,\n\ndziękuję za wczorajsze spotkanie i poświęcony czas.\n\nJak wspominałem, aplikacja pozwala zobaczyć wszystkie zlecenia i ekipy w jednym kalendarzu, a klienci dostają automatyczne zdjęcia postępu prac. Dzięki temu znika większość telefonów typu „kiedy przyjedziecie?”.\n\nRozumiem Pana obawy dotyczące ceny. W praktyce jednak już jedna zaoszczędzona godzina tygodniowo na każdą ekipę pokrywa koszt abonamentu.\n\nDlatego proponuję czternastodniowy bezpłatny okres próbny. Mogę skonfigurować konto razem z Panem w piętnaście minut.\n\nPozostaję do dyspozycji.\n\nZ poważaniem,\nAndrzej"
+  }
  ]
 }

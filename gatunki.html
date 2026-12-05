@@ -71,7 +71,7 @@ const drafts=()=>Store.setting('drafts')||{};
 const words=t=>(t.trim().match(/[\p{L}\-]+/gu)||[]).length;
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','bk','ks','ck'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
 function list(){mode(false);const dr=drafts(),dn=Store.setting('writeDone')||[];
- $('ls').innerHTML=D.genres.map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':dr[g.id]?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
+ const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.genres.filter(g=>g.tr===TR).concat(D.genres.filter(g=>!g.tr)).map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.tr?'✦ ':''}${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':dr[g.id]?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
   '<a class="li" href="pismo.html"><img src="img/t-quill.webp" alt=""><div class="m"><b>Задание с разбором</b><small>Письмо подруге: проверка окончаний и пунктов задания</small></div><span class="ar">›</span></a>';
  $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 function open(id){G=D.genres.find(g=>g.id===id);mode(true);

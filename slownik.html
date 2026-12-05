@@ -55,9 +55,12 @@
 const $=id=>document.getElementById(id);
 let D=null,TAB='mine',deck=[],LV='';
 $('lvf').querySelectorAll('button').forEach(b=>b.onclick=()=>{LV=b.dataset.l;$('lvf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
-const all=()=>D.topics.flatMap(t=>t.words.map(([pl,ru,lv])=>({pl,ru,lv,top:t.name})));
+// темы выбранного направления — первыми, чужого направления — скрыты
+const TR=(Store.profile()||{}).track||'none';
+const TOPS=()=>D.topics.filter(t=>t.track===TR).concat(D.topics.filter(t=>!t.track));
+const all=()=>TOPS().flatMap(t=>t.words.map(([pl,ru,lv])=>({pl,ru,lv,top:t.name})));
 function tabs(){const n=Store.words().length;
- $('tb').innerHTML=`<button data-t="mine" class="${TAB==='mine'?'on':''}">Мои слова · ${n}</button>`+D.topics.map(t=>`<button data-t="${t.id}" class="${TAB===t.id?'on':''}">${t.name}</button>`).join('');
+ $('tb').innerHTML=`<button data-t="mine" class="${TAB==='mine'?'on':''}">Мои слова · ${n}</button>`+TOPS().map(t=>`<button data-t="${t.id}" class="${TAB===t.id?'on':''}">${t.track?'✦ ':''}${t.name}</button>`).join('');
  $('tb').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;$('q').value='';tabs();render()});const on=$('tb').querySelector('.on');if(on)$('tb').scrollLeft=on.offsetLeft-($('tb').clientWidth-on.offsetWidth)/2}
 function row(w){const mine=Store.hasWord(w.pl);return`<div class="w"><div class="m"><b>${w.pl}</b><small>${w.ru}${w.lv?' · '+w.lv:''}</small></div><button class="say" data-pl="${w.pl}" aria-label="Произнести"></button><button class="add ${mine?'on':''}" data-pl="${w.pl}" data-ru="${w.ru}" aria-label="${mine?'Убрать из моих слов':'Добавить в мои слова'}">${mine?'✓':'+'}</button></div>`}
 function render(){$('fc').hidden=true;const q=$('q').value.trim().toLowerCase();let L;
@@ -76,7 +79,7 @@ function card(){if(!deck.length){$('fc').hidden=true;UI.toast('Все карто
  const w=deck[0];$('fc').hidden=false;$('fn').textContent='осталось '+deck.length;$('fpl').textContent=w.pl;$('fru').textContent='';$('show').hidden=false;$('frow').hidden=true;UI.play('w-none',[['K',w.pl]],.9)}
 $('show').onclick=()=>{$('fru').textContent=deck[0].ru;$('show').hidden=true;$('frow').hidden=false};
 $('again').onclick=()=>{deck.push(deck.shift());card()};$('know').onclick=()=>{deck.shift();card()};
-UI.data('slownik').then(d=>{D=d;if(!Store.words().length)TAB=D.topics[0].id;tabs();render()});
+UI.data('slownik').then(d=>{D=d;if(!Store.words().length)TAB=TOPS()[0].id;tabs();render()});
 </script>
 <script src="js/nav.js"></script>
 </body>

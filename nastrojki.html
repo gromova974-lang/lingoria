@@ -53,6 +53,7 @@
       <label class="fld"><span>Имя</span><input class="inp" id="fName" maxlength="30" placeholder="Имя"></label>
       <div class="fld"><span>Как о вас говорить</span><div class="seg" id="fGender"><button data-v="f">Женщина</button><button data-v="m">Мужчина</button></div></div>
       <div class="fld"><span>Цель: экзамен или без него</span><div class="seg" id="fGoal"><button data-v="B1">B1</button><button data-v="B2">B2</button><button data-v="free">Без экзамена</button></div></div>
+      <div class="fld"><span>Направление</span><div class="seg" id="fTrack"><button data-v="none">Общее</button><button data-v="media">Медиа·SMM</button><button data-v="bud">Стройка·IT</button></div></div>
       <div class="fld"><span>Дата экзамена</span><div id="fDate"></div></div>
       <div class="fld"><span>Время в день</span><div class="seg" id="fMin"><button data-v="15">15 мин</button><button data-v="30">30 мин</button><button data-v="60">60 мин</button></div></div>
     </div>
@@ -97,6 +98,7 @@ function seg(el,val,on){el.querySelectorAll('button').forEach(b=>{b.classList.to
 fName.value=P.name||'';fName.onchange=()=>{Store.setProfile({name:fName.value.trim()});saved()};
 seg(fGender,P.gender||'f',v=>{Store.setProfile({gender:v});saved()});
 seg(fGoal,P.goal||'B1',v=>{Store.setProfile({goal:v});saved()});
+seg(fTrack,P.track||'none',v=>{Store.setProfile({track:v});saved()});
 seg(fMin,P.minutes||60,v=>{Store.setProfile({minutes:+v});saved()});
 UI.datePick(fDate,P.date,v=>{Store.setProfile({date:v});saved()});
 seg(fLang,Store.setting('lang')||'ru',v=>{Store.setting('lang',v);location.reload()});

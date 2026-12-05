@@ -13,38 +13,427 @@
   "Говорила без долгих пауз 1–2 минуты"
  ],
  "tasks": [
-  {"id": "m1", "kind": "opis", "lvl": "B1", "img": "img/bg-library.webp", "title": "Biblioteka",
-   "plan": ["Co widzisz na pierwszym planie, a co w tle?", "Jaka jest atmosfera tego miejsca?", "Kto mógłby tu przychodzić i po co?", "Czy lubisz takie miejsca? Dlaczego?"],
-   "phrases": ["Na pierwszym planie widzę…", "W tle znajduje się…", "Po lewej / po prawej stronie jest…", "Wydaje mi się, że…", "To miejsce kojarzy mi się z…"]},
-  {"id": "m2", "kind": "opis", "lvl": "B1", "img": "img/bg-forest.webp", "title": "Las",
-   "plan": ["Opisz, co widać na ilustracji.", "Jaka jest pora roku i pogoda? Po czym to poznajesz?", "Co można robić w takim miejscu?", "Wolisz odpoczywać w lesie czy w mieście?"],
-   "phrases": ["Na ilustracji widać…", "Prawdopodobnie jest…, bo…", "Można tu…", "Wolę…, ponieważ…"]},
-  {"id": "m3", "kind": "monolog", "lvl": "B1", "title": "Moja praca albo nauka",
-   "plan": ["Czym się zajmujesz?", "Jak wygląda twój zwykły dzień?", "Co lubisz w swojej pracy, a czego nie?", "Jakie masz plany zawodowe?"],
-   "phrases": ["Pracuję jako… / Uczę się…", "Zazwyczaj zaczynam o…", "Najbardziej lubię…, bo…", "Nie podoba mi się to, że…", "W przyszłości chciałabym / chciałbym…"]},
-  {"id": "m4", "kind": "monolog", "lvl": "B1", "title": "Mój wolny czas",
-   "plan": ["Jak najczęściej spędzasz wolny czas?", "Od kiedy masz to hobby?", "Z kim spędzasz weekendy?", "Co chciałabyś / chciałbyś spróbować?"],
-   "phrases": ["W wolnym czasie najczęściej…", "Interesuję się… od…", "W weekendy zwykle…", "Marzę o tym, żeby…"]},
-  {"id": "m5", "kind": "monolog", "lvl": "B1", "title": "Zdrowy styl życia",
-   "plan": ["Co według ciebie znaczy żyć zdrowo?", "Co robisz dla swojego zdrowia?", "Co jest najtrudniejsze?", "Jaką radę dałabyś / dałbyś znajomym?"],
-   "phrases": ["Moim zdaniem zdrowy styl życia to…", "Staram się…", "Najtrudniej jest mi…", "Radziłabym / radziłbym…"]},
-  {"id": "m6", "kind": "sytuacja", "lvl": "B1", "title": "U lekarza",
+  {
+   "id": "m1",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/bg-library.webp",
+   "title": "Biblioteka",
+   "plan": [
+    "Co widzisz na pierwszym planie, a co w tle?",
+    "Jaka jest atmosfera tego miejsca?",
+    "Kto mógłby tu przychodzić i po co?",
+    "Czy lubisz takie miejsca? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Wydaje mi się, że…",
+    "To miejsce kojarzy mi się z…"
+   ]
+  },
+  {
+   "id": "m2",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/bg-forest.webp",
+   "title": "Las",
+   "plan": [
+    "Opisz, co widać na ilustracji.",
+    "Jaka jest pora roku i pogoda? Po czym to poznajesz?",
+    "Co można robić w takim miejscu?",
+    "Wolisz odpoczywać w lesie czy w mieście?"
+   ],
+   "phrases": [
+    "Na ilustracji widać…",
+    "Prawdopodobnie jest…, bo…",
+    "Można tu…",
+    "Wolę…, ponieważ…"
+   ]
+  },
+  {
+   "id": "m3",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Moja praca albo nauka",
+   "plan": [
+    "Czym się zajmujesz?",
+    "Jak wygląda twój zwykły dzień?",
+    "Co lubisz w swojej pracy, a czego nie?",
+    "Jakie masz plany zawodowe?"
+   ],
+   "phrases": [
+    "Pracuję jako… / Uczę się…",
+    "Zazwyczaj zaczynam o…",
+    "Najbardziej lubię…, bo…",
+    "Nie podoba mi się to, że…",
+    "W przyszłości chciałabym / chciałbym…"
+   ]
+  },
+  {
+   "id": "m4",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Mój wolny czas",
+   "plan": [
+    "Jak najczęściej spędzasz wolny czas?",
+    "Od kiedy masz to hobby?",
+    "Z kim spędzasz weekendy?",
+    "Co chciałabyś / chciałbyś spróbować?"
+   ],
+   "phrases": [
+    "W wolnym czasie najczęściej…",
+    "Interesuję się… od…",
+    "W weekendy zwykle…",
+    "Marzę o tym, żeby…"
+   ]
+  },
+  {
+   "id": "m5",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Zdrowy styl życia",
+   "plan": [
+    "Co według ciebie znaczy żyć zdrowo?",
+    "Co robisz dla swojego zdrowia?",
+    "Co jest najtrudniejsze?",
+    "Jaką radę dałabyś / dałbyś znajomym?"
+   ],
+   "phrases": [
+    "Moim zdaniem zdrowy styl życia to…",
+    "Staram się…",
+    "Najtrudniej jest mi…",
+    "Radziłabym / radziłbym…"
+   ]
+  },
+  {
+   "id": "m6",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "U lekarza",
    "role": "Jesteś u lekarza rodzinnego. Od trzech dni źle się czujesz.",
-   "plan": ["Przywitaj się i powiedz, co ci dolega.", "Powiedz, od kiedy masz objawy.", "Zapytaj, jakie leki brać i jak często.", "Poproś o zwolnienie z pracy."],
-   "phrases": ["Dzień dobry, od trzech dni boli mnie…", "Mam gorączkę / katar / kaszel.", "Jak często mam brać ten lek?", "Czy mogę prosić o zwolnienie lekarskie?"]},
-  {"id": "m7", "kind": "sytuacja", "lvl": "B1", "title": "Reklamacja w sklepie",
+   "plan": [
+    "Przywitaj się i powiedz, co ci dolega.",
+    "Powiedz, od kiedy masz objawy.",
+    "Zapytaj, jakie leki brać i jak często.",
+    "Poproś o zwolnienie z pracy."
+   ],
+   "phrases": [
+    "Dzień dobry, od trzech dni boli mnie…",
+    "Mam gorączkę / katar / kaszel.",
+    "Jak często mam brać ten lek?",
+    "Czy mogę prosić o zwolnienie lekarskie?"
+   ]
+  },
+  {
+   "id": "m7",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Reklamacja w sklepie",
    "role": "Tydzień temu kupiłaś / kupiłeś buty. Już się zepsuły. Rozmawiasz ze sprzedawcą.",
-   "plan": ["Powiedz, co i kiedy kupiłaś / kupiłeś.", "Wyjaśnij, co się stało.", "Powiedz, czego oczekujesz: zwrot pieniędzy czy wymiana.", "Zareaguj na propozycję sprzedawcy."],
-   "phrases": ["Chciałabym / chciałbym złożyć reklamację.", "Kupiłam / kupiłem je tydzień temu, mam paragon.", "Odkleiła się podeszwa.", "Proszę o zwrot pieniędzy / wymianę na nowe."]},
-  {"id": "m8", "kind": "sytuacja", "lvl": "B1", "title": "Wynajem mieszkania",
+   "plan": [
+    "Powiedz, co i kiedy kupiłaś / kupiłeś.",
+    "Wyjaśnij, co się stało.",
+    "Powiedz, czego oczekujesz: zwrot pieniędzy czy wymiana.",
+    "Zareaguj na propozycję sprzedawcy."
+   ],
+   "phrases": [
+    "Chciałabym / chciałbym złożyć reklamację.",
+    "Kupiłam / kupiłem je tydzień temu, mam paragon.",
+    "Odkleiła się podeszwa.",
+    "Proszę o zwrot pieniędzy / wymianę na nowe."
+   ]
+  },
+  {
+   "id": "m8",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Wynajem mieszkania",
    "role": "Dzwonisz w sprawie ogłoszenia o mieszkaniu do wynajęcia.",
-   "plan": ["Przedstaw się i powiedz, w jakiej sprawie dzwonisz.", "Zapytaj o cenę i opłaty.", "Zapytaj, czy można mieć zwierzę.", "Umów się na oglądanie mieszkania."],
-   "phrases": ["Dzwonię w sprawie ogłoszenia…", "Ile wynosi czynsz? Czy media są w cenie?", "Czy mogę zamieszkać z kotem?", "Kiedy mogłabym / mógłbym obejrzeć mieszkanie?"]},
-  {"id": "m9", "kind": "opinia", "lvl": "B2", "title": "Praca zdalna — za i przeciw",
-   "plan": ["Przedstaw swoje stanowisko.", "Podaj co najmniej dwa argumenty.", "Odnieś się do argumentu przeciwnego.", "Podsumuj."],
-   "phrases": ["Jestem zdania, że…", "Po pierwsze…, po drugie…", "Z jednej strony…, z drugiej strony…", "Trudno się nie zgodzić, że…, jednak…", "Podsumowując…"]},
-  {"id": "m10", "kind": "opinia", "lvl": "B2", "title": "Miasto czy wieś?",
-   "plan": ["Gdzie lepiej wychowywać dzieci?", "Podaj argumenty dotyczące pracy, edukacji i zdrowia.", "Odnieś się do przeciwnego zdania.", "Podsumuj."],
-   "phrases": ["Uważam, że zdecydowanie lepiej…", "Nie bez znaczenia jest też to, że…", "Zwolennicy… twierdzą, że…, ale…", "Biorąc wszystko pod uwagę…"]}
+   "plan": [
+    "Przedstaw się i powiedz, w jakiej sprawie dzwonisz.",
+    "Zapytaj o cenę i opłaty.",
+    "Zapytaj, czy można mieć zwierzę.",
+    "Umów się na oglądanie mieszkania."
+   ],
+   "phrases": [
+    "Dzwonię w sprawie ogłoszenia…",
+    "Ile wynosi czynsz? Czy media są w cenie?",
+    "Czy mogę zamieszkać z kotem?",
+    "Kiedy mogłabym / mógłbym obejrzeć mieszkanie?"
+   ]
+  },
+  {
+   "id": "m9",
+   "kind": "opinia",
+   "lvl": "B2",
+   "title": "Praca zdalna — za i przeciw",
+   "plan": [
+    "Przedstaw swoje stanowisko.",
+    "Podaj co najmniej dwa argumenty.",
+    "Odnieś się do argumentu przeciwnego.",
+    "Podsumuj."
+   ],
+   "phrases": [
+    "Jestem zdania, że…",
+    "Po pierwsze…, po drugie…",
+    "Z jednej strony…, z drugiej strony…",
+    "Trudno się nie zgodzić, że…, jednak…",
+    "Podsumowując…"
+   ]
+  },
+  {
+   "id": "m10",
+   "kind": "opinia",
+   "lvl": "B2",
+   "title": "Miasto czy wieś?",
+   "plan": [
+    "Gdzie lepiej wychowywać dzieci?",
+    "Podaj argumenty dotyczące pracy, edukacji i zdrowia.",
+    "Odnieś się do przeciwnego zdania.",
+    "Podsumuj."
+   ],
+   "phrases": [
+    "Uważam, że zdecydowanie lepiej…",
+    "Nie bez znaczenia jest też to, że…",
+    "Zwolennicy… twierdzą, że…, ale…",
+    "Biorąc wszystko pod uwagę…"
+   ]
+  },
+  {
+   "id": "tm1",
+   "tr": "media",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Moja praca w mediach",
+   "plan": [
+    "Czym się zajmujesz: zdjęcia, montaż, social media?",
+    "Jak wygląda twój typowy dzień pracy?",
+    "Co lubisz w tej pracy, a co jest trudne?",
+    "Jakie masz plany zawodowe?"
+   ],
+   "phrases": [
+    "Zajmuję się tworzeniem treści wideo dla…",
+    "Na co dzień nagrywam i montuję…",
+    "Najbardziej lubię…, ale trudne bywa…",
+    "W przyszłości chciałabym / chciałbym…"
+   ]
+  },
+  {
+   "id": "tm2",
+   "tr": "media",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Rozmowa z klientem o rolce",
+   "role": "Kawiarnia chce krótki film na Instagram. Rozmawiasz z właścicielką przez telefon.",
+   "plan": [
+    "Przedstaw się i zapytaj o cel filmu.",
+    "Zapytaj o grupę docelową i styl.",
+    "Zaproponuj termin nagrania i długość filmu.",
+    "Powiedz, kiedy wyślesz wycenę."
+   ],
+   "phrases": [
+    "Dzień dobry, dzwonię z agencji…",
+    "Do kogo ma trafić ten film?",
+    "Proponuję nagranie we wtorek rano, kiedy jest dobre światło.",
+    "Wycenę prześlę dziś do końca dnia."
+   ]
+  },
+  {
+   "id": "tm3",
+   "tr": "media",
+   "kind": "sytuacja",
+   "lvl": "B2",
+   "title": "Klient chce trzecich poprawek",
+   "role": "Klient prosi o kolejne poprawki, które nie były w briefie. Musisz uprzejmie, ale stanowczo ustalić warunki.",
+   "plan": [
+    "Podziękuj za uwagi i podsumuj, czego dotyczą.",
+    "Wyjaśnij, co obejmowała umowa.",
+    "Zaproponuj rozwiązanie: dodatkowa opłata albo zmiana terminu.",
+    "Zakończ, ustalając następny krok."
+   ],
+   "phrases": [
+    "Dziękuję za szczegółowe uwagi.",
+    "Zgodnie z briefem przewidzieliśmy dwie rundy poprawek.",
+    "Możemy to zrobić, ale będzie to wiązało się z dodatkowym kosztem.",
+    "Proponuję, żebyśmy…"
+   ]
+  },
+  {
+   "id": "tm4",
+   "tr": "media",
+   "kind": "opinia",
+   "lvl": "B2",
+   "title": "Czy krótkie filmy szkodzą uwadze?",
+   "plan": [
+    "Przedstaw swoje zdanie.",
+    "Podaj argumenty z perspektywy twórcy treści.",
+    "Odnieś się do przeciwnego zdania.",
+    "Podsumuj."
+   ],
+   "phrases": [
+    "Z perspektywy osoby, która tworzy treści…",
+    "Nie da się ukryć, że…",
+    "Krytycy twierdzą, że…, jednak…",
+    "Reasumując…"
+   ]
+  },
+  {
+   "id": "tm5",
+   "tr": "media",
+   "kind": "monolog",
+   "lvl": "B2",
+   "title": "Prezentacja wyników kampanii",
+   "plan": [
+    "Przedstaw cel kampanii.",
+    "Podaj najważniejsze liczby: zasięg, zaangażowanie, sprzedaż.",
+    "Powiedz, co zadziałało, a co nie.",
+    "Zaproponuj zmiany na kolejny miesiąc."
+   ],
+   "phrases": [
+    "Celem kampanii było…",
+    "Zasięg wzrósł o… procent.",
+    "Najlepiej sprawdziły się…",
+    "W przyszłym miesiącu proponujemy…"
+   ]
+  },
+  {
+   "id": "tm6",
+   "tr": "media",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Rozmowa kwalifikacyjna w agencji",
+   "role": "Starasz się o pracę mobilografa w agencji marketingowej.",
+   "plan": [
+    "Opowiedz o swoim doświadczeniu.",
+    "Pokaż, czym się wyróżniasz.",
+    "Zapytaj o zakres obowiązków i sprzęt.",
+    "Zapytaj o następny etap rekrutacji."
+   ],
+   "phrases": [
+    "Od dwóch lat nagrywam i montuję…",
+    "W moim portfolio są projekty dla…",
+    "Jak wygląda współpraca z działem graficznym?",
+    "Kiedy mogę spodziewać się odpowiedzi?"
+   ]
+  },
+  {
+   "id": "tb1",
+   "tr": "bud",
+   "kind": "monolog",
+   "lvl": "B1",
+   "title": "Czym jest mikrocement?",
+   "plan": [
+    "Wyjaśnij, czym jest mikrocement.",
+    "Gdzie można go stosować?",
+    "Jakie ma zalety i wady?",
+    "Ile trwają prace?"
+   ],
+   "phrases": [
+    "Mikrocement to cienka warstwa…",
+    "Można go kłaść na ściany, podłogi, a nawet na stare płytki.",
+    "Największą zaletą jest brak fug.",
+    "Cała łazienka zajmuje zwykle około tygodnia."
+   ]
+  },
+  {
+   "id": "tb2",
+   "tr": "bud",
+   "kind": "sytuacja",
+   "lvl": "B1",
+   "title": "Telefon od klienta w sprawie łazienki",
+   "role": "Klientka dzwoni, bo chce mikrocement w łazience. Prowadzisz rozmowę jako wykonawca.",
+   "plan": [
+    "Przywitaj się i zapytaj o powierzchnię i stan ścian.",
+    "Wyjaśnij krótko, jak wyglądają prace.",
+    "Podaj orientacyjną cenę za metr.",
+    "Umów się na pomiar."
+   ],
+   "phrases": [
+    "Ile metrów kwadratowych ma łazienka?",
+    "Czy na ścianach są teraz płytki?",
+    "Cena zależy od podłoża, orientacyjnie to… zł za metr.",
+    "Kiedy mogę przyjechać na pomiar?"
+   ]
+  },
+  {
+   "id": "tb3",
+   "tr": "bud",
+   "kind": "sytuacja",
+   "lvl": "B2",
+   "title": "Zimny telefon: aplikacja dla firmy budowlanej",
+   "role": "Dzwonisz do właściciela firmy budowlanej, żeby zaproponować swoją aplikację do zarządzania ekipami.",
+   "plan": [
+    "Przedstaw się i zapytaj, czy to dobry moment.",
+    "Zapytaj, jak dziś planują pracę ekip.",
+    "Pokaż korzyść: oszczędność czasu i mniej telefonów.",
+    "Odpowiedz na obiekcję „nie mamy czasu” i umów prezentację."
+   ],
+   "phrases": [
+    "Dzień dobry, czy mogę zająć dwie minuty?",
+    "Jak państwo teraz planują pracę ekip?",
+    "Nasza aplikacja pozwala zobaczyć wszystkie zlecenia w jednym miejscu.",
+    "Rozumiem. Właśnie dlatego proponuję krótką, piętnastominutową prezentację."
+   ]
+  },
+  {
+   "id": "tb4",
+   "tr": "bud",
+   "kind": "sytuacja",
+   "lvl": "B2",
+   "title": "Reklamacja: pęknięcie na posadzce",
+   "role": "Klient dzwoni z pretensjami: na posadzce z mikrocementu pojawiła się rysa.",
+   "plan": [
+    "Wysłuchaj i zadaj pytania o miejsce i wielkość rysy.",
+    "Wyjaśnij możliwe przyczyny bez obwiniania klienta.",
+    "Zaproponuj oględziny i termin.",
+    "Wyjaśnij, co obejmuje gwarancja."
+   ],
+   "phrases": [
+    "Bardzo mi przykro, proszę opowiedzieć, gdzie dokładnie…",
+    "Takie rysy mogą wynikać z pracy podłoża.",
+    "Proponuję, żebym przyjechał na oględziny w czwartek.",
+    "Zgodnie z umową gwarancja obejmuje…"
+   ]
+  },
+  {
+   "id": "tb5",
+   "tr": "bud",
+   "kind": "opinia",
+   "lvl": "B2",
+   "title": "Czy branża budowlana potrzebuje cyfryzacji?",
+   "plan": [
+    "Przedstaw swoje zdanie.",
+    "Podaj argumenty: czas, koszty, komunikacja.",
+    "Odnieś się do obaw starszych fachowców.",
+    "Podsumuj."
+   ],
+   "phrases": [
+    "Jestem przekonany, że…",
+    "Z mojego doświadczenia wynika, że…",
+    "Wiele osób obawia się, że…, ale…",
+    "Biorąc wszystko pod uwagę…"
+   ]
+  },
+  {
+   "id": "tb6",
+   "tr": "bud",
+   "kind": "monolog",
+   "lvl": "B2",
+   "title": "Prezentacja aplikacji inwestorowi",
+   "plan": [
+    "Jaki problem rozwiązuje aplikacja?",
+    "Dla kogo jest przeznaczona?",
+    "Jak zarabia i ile kosztuje?",
+    "Jakie są plany rozwoju?"
+   ],
+   "phrases": [
+    "Firmy budowlane tracą mnóstwo czasu na…",
+    "Aplikacja jest skierowana do…",
+    "Model biznesowy opiera się na miesięcznym abonamencie.",
+    "W ciągu roku planujemy…"
+   ]
+  }
  ]
 }

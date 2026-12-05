@@ -9,7 +9,18 @@
 <style>
 .phone{background:url(img/bg-night.webp) center/cover}
 .card{display:flex;flex-direction:column;gap:12px}
-.pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px #c9973f88,0 6px 14px #000a}
+.picw{position:relative}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px #c9973f88,0 6px 14px #000a;cursor:zoom-in}
+.picw .exp{top:8px;right:8px}
+/* просмотр иллюстрации крупно: вся картинка без обрезки, двойное касание — увеличить вдвое, дальше можно листать */
+.zoom{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 64px) 10px 24px;opacity:0;visibility:hidden;transition:.3s}
+.zoom.on{opacity:1;visibility:visible}
+.zoom .zv{overflow:auto;max-height:100%;border-radius:14px;box-shadow:0 0 0 2px #c9973f,0 20px 30px #000;scrollbar-width:none}
+.zoom .zv::-webkit-scrollbar{display:none}
+.zoom img{display:block;width:100%;height:auto;transition:width .25s}
+.zoom.big img{width:200%}
+.zoom .exp{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3D28B' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#5a3a1e,#2a170c 70%)}
+.zoom .zh{margin-top:12px;text-align:center;font:500 14px Lora;color:#cfc4ea}
 .role{font:600 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
 .plan{margin:0;padding-left:22px;font:500 15px/1.5 Lora;color:#eee6ff}
 .plan li+li{margin-top:4px}
@@ -52,7 +63,7 @@ audio{width:100%;height:44px}
     <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку заданий"></button><div class="count" id="cnt"></div></div>
     <div class="card" id="cd" hidden>
       <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
-      <img class="pic" id="pic" alt="Иллюстрация к заданию" hidden>
+      <div class="picw" id="pw" hidden><img class="pic" id="pic" alt="Иллюстрация к заданию"><button class="exp" id="px" aria-label="Смотреть крупно"></button></div>
       <div class="role" id="role" hidden></div>
       <ol class="plan" id="plan"></ol>
       <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details>
@@ -74,6 +85,7 @@ audio{width:100%;height:44px}
       <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
     </nav>
   </div>
+  <div class="zoom" id="zm" role="dialog" aria-label="Иллюстрация крупно"><button class="exp" id="zx" aria-label="Закрыть"></button><div class="zv" id="zv"><img id="zi" alt="Иллюстрация крупно"></div><div class="zh">Двойное касание — увеличить</div></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -81,14 +93,19 @@ let D=null,T=null,K='',rec=null,chunks=[],sr=null,heard='',left=60,tick=null,pha
 const doneM=()=>Store.setting('speakDone')||[];
 function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);['tp','cd','rc'].forEach(i=>$(i).hidden=!on);['au','said','cr','sv'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
 function list(){stopAll();mode(false);const dn=doneM();
- $('ls').innerHTML=D.tasks.filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
+ const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.tasks.filter(t=>t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
- $('pic').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
+ $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
  $('plan').innerHTML=T.plan.map(p=>`<li>${p}</li>`).join('');$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
  $('mic').classList.remove('on');$('st').textContent='Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты';
  left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);$('st').textContent='Время подготовки вышло. Нажмите микрофон'}},1000)}
+// крупный просмотр картинки
+const zoomOpen=()=>{$('zi').src=T.img;$('zm').classList.remove('big');document.querySelector('.phone').classList.add('dim');$('zm').classList.add('on')};
+$('px').onclick=zoomOpen;$('pic').onclick=zoomOpen;
+$('zx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('zm').classList.remove('on')};
+$('zi').ondblclick=e=>{const z=$('zm'),v=$('zv'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.classList.toggle('big');setTimeout(()=>{v.scrollLeft=fx*v.scrollWidth-v.clientWidth/2;v.scrollTop=fy*v.scrollHeight-v.clientHeight/2},260)};
 const show=()=>$('tm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
 async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];heard='';
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);
