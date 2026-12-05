@@ -22,6 +22,7 @@
 .row.open+.more{display:block;background:#120e22d9;border-radius:0 0 16px 16px;box-shadow:inset 0 0 0 1px #f3d28b99;margin-top:-1px}
 .more p{font-size:13.5px;line-height:1.45;color:#eee6ff;margin:6px 0 10px}
 .row{text-decoration:none;color:inherit}.row:active{transform:scale(.98)}
+.rb{flex-shrink:0;padding:4px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px #c9973f88;font:700 12.5px Lora;color:#F3D28B}
 .chev{font:400 28px/1 Lora;font-style:normal;color:#c9973f;margin-left:-4px}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -59,7 +60,7 @@ function show(){const id=location.hash.slice(1)||'padezhi';const g=GRAM.find(x=>
  const it=[...g.items].sort((a,b)=>a[4]-b[4]);
  list.innerHTML=it.map(d=>`<a class="row${d[4]<40?' weak':''}${d[4]>=80?' done':''}" href="zadanie.html?t=${d.id}">
    <div class="ring">${ringSVG(d[4])}<img src="${d[0]}" alt=""></div>
-   <div class="t"><b>${d[1]}</b><span>${d[2]} · ${d[3]}</span></div><span class="gold">${d[4]}<small>%</small></span><i class="chev">›</i></a>`).join('')}
+   <div class="t"><b>${d[1]}</b><span>${d[2]} · ${d[3]}</span></div><span class="rb" onclick="event.preventDefault();event.stopPropagation();location.href='teoria.html?t=${d.id}'">Правило</span><span class="gold">${d[4]}<small>%</small></span><i class="chev">›</i></a>`).join('')}
 function toast(e){if(e&&e.preventDefault)e.preventDefault();let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent='Этот экран ещё в работе';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',toast));

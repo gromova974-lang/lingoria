@@ -36,7 +36,12 @@
 .sent input.bad{color:#a3301f;border-color:#e0533f;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .inf{font:600 18px Lora;color:#7a5a3a;margin-top:6px}
-.who{font:600 13px Lora;color:#8a6a48;font-style:italic}
+.who{font:600 13px Lora;color:#8a6a48;font-style:italic;display:flex;align-items:center;gap:8px}
+.rulep{margin-left:auto;flex-shrink:0;padding:3px 10px;border-radius:99px;border:1px solid #c9973f;background:#fff4d633;font:700 12.5px Lora;font-style:normal;color:#7a4f1a;cursor:pointer}
+.rl{display:block;margin:10px auto 0;padding:0;border:0;background:none;font:600 14px Lora;color:#c9973f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tov{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;background:#0b0a12}
+.tov.on{display:flex}.tov iframe{flex:1;border:0;width:100%}
+.tov .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #c9973f;background:#1b1530;color:#F3D28B;font:400 24px/1 Lora;cursor:pointer}
 .kbd{margin-top:14px;border:solid;border-width:18px 22px;border-image:url(img/t-panel.webp) 70 90 fill / 18px 22px;padding:0 2px}
 .kbd small{display:block;font:600 14px Lora;color:#e6dcff;margin:-6px 0 6px 4px}
 .keys{display:flex;justify-content:space-between;gap:4px}
@@ -173,10 +178,11 @@
   </div>
 
   <div class="sheet" id="sheet"></div>
+  <div class="tov" id="tov"><button class="x" aria-label="Закрыть" onclick="tov.classList.remove('on')">×</button><iframe id="tif" title="Правило"></iframe></div>
 </div>
 
 <script>
-const GROUP={g01:'padezhi',g02:'padezhi',g03:'padezhi',g04:'padezhi',g05:'padezhi',g06:'padezhi',g07:'padezhi',g08:'vremya',g09:'vremya',g10:'vremya',g11:'glagol',g12:'glagol',g13:'glagol',g14:'svyazki',g15:'svyazki',g16:'svyazki',g17:'svyazki',g18:'svyazki'};
+const GROUP={g01:'padezhi',g02:'padezhi',g03:'padezhi',g04:'padezhi',g05:'padezhi',g06:'padezhi',g07:'padezhi',g08:'vremya',g09:'vremya',g10:'vremya',g11:'glagol',g12:'glagol',g13:'glagol',g14:'svyazki',g15:'svyazki',g16:'svyazki',g17:'svyazki',g18:'svyazki',g19:'glagol',g20:'glagol',g21:'padezhi',g22:'padezhi',g23:'glagol',g24:'svyazki',g25:'svyazki'};
 const qs=new URLSearchParams(location.search),T=qs.get('t')||Store.weakestTopic(),MIX=T==='mix';
 document.querySelector('.close').href=MIX?'kotel.html':'gruppa.html#'+GROUP[T];
 const PL='ąćęłńóśźż'.split('');let Q=[],n=0,score=0,right=0,hinted=false,checked=false;const res={};
@@ -217,11 +223,14 @@ UI.data('zadania').then(d=>{EX=d.examples;
   // отметить показанные; старше 30 дней — забыть
   for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
   load()});
+// шпаргалки: открываются поверх задания, прогресс не теряется
+let TH={};fetch('data/teoria.json').then(r=>r.json()).then(d=>{TH=d.topics;const q=Q[n];if(q&&TH[q.t]&&!who.querySelector('.rulep'))who.insertAdjacentHTML('beforeend','<button class="rulep" onclick="rule()">Правило</button>')}).catch(()=>{});
+function rule(){const t=Q[n].t;if(tif.dataset.t!==t){tif.src='teoria.html?embed=1&t='+t;tif.dataset.t=t}tov.classList.add('on')}
 const answers=q=>[].concat(q.a).map(UI.norm);
 function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
  document.querySelector('.instr').innerHTML=EX[q.type]||'';
- who.textContent=q.who||UI.TOPICS[q.t];inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.hint||'';
+ who.innerHTML='<span>'+(q.who||UI.TOPICS[q.t])+'</span>'+(TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.hint||'';
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
   sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
@@ -246,7 +255,7 @@ function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='ch
   :`<div class="shead"><h3>Почти получилось</h3>${q.trap?'<span class="tag">ловушка</span>':''}</div>
    <div class="cmp"><small>ваш ответ</small><s>${raw}</s><small>верно</small><b>${corr}</b></div>
    <div class="expl">${q.why}</div>
-   <div class="sbtns"><button class="nb" id="nx">Дальше</button></div>
+   <div class="sbtns"><button class="nb" id="nx">Дальше</button></div>${TH[q.t]?'<button class="rl" onclick="rule()">Открыть правило</button>':''}
    <div class="again">Задание вернётся в «Повторение ошибок»</div>`;
  document.querySelector('.phone').classList.toggle('dim',!ok);
  document.getElementById('nx').onclick=next}

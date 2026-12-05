@@ -1,0 +1,507 @@
+{
+ "_info": "Шпаргалки по грамматике: коротко, с таблицами окончаний. Темы и объём — по стандартам PKPJ для A2–B2.",
+ "topics": {
+  "g01": {
+   "title": "Именительный падеж",
+   "pl": "Mianownik · kto? co?",
+   "blocks": [
+    [
+     "Когда нужен",
+     "Подлежащее и слово после <b>to jest / to są</b>. Это словарная форма.<ul class=\"ex\"><li><b>Mój brat</b> mieszka w Gdańsku.</li><li>To jest <b>nowa szkoła</b>.</li></ul>"
+    ],
+    [
+     "Множественное число",
+     "<table><tr><th>Род</th><th>Ед. ч.</th><th>Мн. ч.</th></tr><tr><td>м. р., люди</td><td>student, Polak</td><td>student<b>ci</b>, Pola<b>cy</b></td></tr><tr><td>м. р., не люди</td><td>stół, kot</td><td>sto<b>ły</b>, ko<b>ty</b></td></tr><tr><td>ж. р.</td><td>kobieta, ulica</td><td>kobie<b>ty</b>, uli<b>ce</b></td></tr><tr><td>ср. р.</td><td>okno, morze</td><td>ok<b>na</b>, mo<b>rza</b></td></tr></table><div class=\"warn\">Мужчины во мн. ч. — особая «мужско-личная» форма с чередованием: Polak → Pola<b>cy</b>, student → studen<b>ci</b>, nauczyciel → nauczyciel<b>e</b>.</div>"
+    ],
+    [
+     "Прилагательные",
+     "<table><tr><th></th><th>м. р.</th><th>ж. р.</th><th>ср. р.</th></tr><tr><td>ед. ч.</td><td>nowy</td><td>nowa</td><td>nowe</td></tr><tr><td>мн. ч. (мужчины)</td><td>nowi</td><td>—</td><td>—</td></tr><tr><td>мн. ч. (остальные)</td><td>nowe</td><td>nowe</td><td>nowe</td></tr></table><ul class=\"ex\"><li>nowi studenci, ale: nowe stoły, nowe koleżanki</li></ul>"
+    ]
+   ]
+  },
+  "g02": {
+   "title": "Родительный падеж",
+   "pl": "Dopełniacz · kogo? czego?",
+   "blocks": [
+    [
+     "Когда нужен",
+     "<b>Отрицание</b> (nie mam czasu), <b>количество</b> (dużo, mało, kilka, 5+), <b>принадлежность</b> (samochód brata), после <b>bez, do, od, z, dla, u, obok, koło, według, podczas</b>, после глаголов <b>szukać, potrzebować, używać, bać się, słuchać, uczyć się</b>."
+    ],
+    [
+     "Окончания ед. ч.",
+     "<table><tr><th>Род</th><th>Окончание</th><th>Пример</th></tr><tr><td>м. р. одушевл.</td><td>-a</td><td>brat → brat<b>a</b></td></tr><tr><td>м. р. неодушевл.</td><td>-u (чаще) / -a</td><td>sklep → sklep<b>u</b>, chleb → chleb<b>a</b></td></tr><tr><td>ж. р.</td><td>-y / -i</td><td>kawa → kaw<b>y</b>, noga → nog<b>i</b></td></tr><tr><td>ср. р.</td><td>-a</td><td>okno → okn<b>a</b></td></tr></table><div class=\"tip\">На <b>-a</b> у неодушевлённых: месяцы, инструменты, многие бытовые вещи: stycznia, noża, chleba, sera. Остальное обычно <b>-u</b>: czasu, domu, cukru.</div>"
+    ],
+    [
+     "Окончания мн. ч.",
+     "<table><tr><th>Род</th><th>Окончание</th><th>Пример</th></tr><tr><td>м. р.</td><td>-ów / -i / -y</td><td>studentów, nauczycieli, pokoi</td></tr><tr><td>ж. р.</td><td>нулевое / -i</td><td>kobiet, ulic, lekcji</td></tr><tr><td>ср. р.</td><td>нулевое</td><td>okien, miejsc</td></tr></table><ul class=\"ex\"><li>Nie mam <b>pieniędzy</b>.</li><li>Pięć <b>minut</b>, dziesięć <b>lat</b>.</li></ul>"
+    ],
+    [
+     "Прилагательные",
+     "<table><tr><th></th><th>м. р. / ср. р.</th><th>ж. р.</th><th>мн. ч.</th></tr><tr><td></td><td>nowego</td><td>nowej</td><td>nowych</td></tr></table>"
+    ]
+   ]
+  },
+  "g03": {
+   "title": "Дательный падеж",
+   "pl": "Celownik · komu? czemu?",
+   "blocks": [
+    [
+     "Когда нужен",
+     "Адресат действия: <b>dać, pomagać, dziękować, wierzyć, ufać, przyglądać się, zazdrościć</b> komuś. После <b>dzięki, wbrew, przeciwko, ku</b>. Безличные: <b>Jest mi zimno. Podoba mi się.</b>"
+    ],
+    [
+     "Окончания",
+     "<table><tr><th>Род</th><th>Ед. ч.</th><th>Мн. ч.</th></tr><tr><td>м. р.</td><td>-owi (brat<b>owi</b>), реже -u (kot<b>u</b>, ojc<b>u</b>, pan<b>u</b>)</td><td>-om</td></tr><tr><td>ж. р.</td><td>-e / -i / -y (как предложный): mam<b>ie</b>, Ani</td><td>-om</td></tr><tr><td>ср. р.</td><td>-u: dzieck<b>u</b></td><td>-om</td></tr></table><div class=\"tip\">Мн. ч. у всех родов одно: <b>-om</b>: studentom, kobietom, dzieciom.</div>"
+    ],
+    [
+     "Прилагательные и местоимения",
+     "<table><tr><th></th><th>м. р. / ср. р.</th><th>ж. р.</th><th>мн. ч.</th></tr><tr><td>прил.</td><td>nowemu</td><td>nowej</td><td>nowym</td></tr><tr><td>местоим.</td><td>mu / jemu</td><td>jej</td><td>im</td></tr></table><ul class=\"ex\"><li>Pomagam <b>młodszemu bratu</b>.</li><li>Dziękuję <b>pani</b>.</li></ul>"
+    ],
+    [
+     "Ловушка для русскоязычных",
+     "<div class=\"warn\">dziękować <b>komu za co</b>, но pytać <b>kogo o co</b>, prosić <b>kogo o co</b>: Proszę <b>panią</b> (вин.) o pomoc.</div>"
+    ]
+   ]
+  },
+  "g04": {
+   "title": "Винительный падеж",
+   "pl": "Biernik · kogo? co?",
+   "blocks": [
+    [
+     "Когда нужен",
+     "Прямое дополнение: <b>mam, lubię, widzę, kupuję, znam, czytam</b>. После <b>na, w</b> при движении «куда»: idę na pocztę, jadę w góry. После <b>przez, za</b> (o czasie): za tydzień, przez rok."
+    ],
+    [
+     "Окончания ед. ч.",
+     "<table><tr><th>Род</th><th>Правило</th><th>Пример</th></tr><tr><td>м. р. одушевл.</td><td>= родительный</td><td>widzę brat<b>a</b>, psa</td></tr><tr><td>м. р. неодушевл.</td><td>= именительный</td><td>mam samochód, dom</td></tr><tr><td>ж. р. на -a</td><td>-ę</td><td>kaw<b>ę</b>, książk<b>ę</b></td></tr><tr><td>ж. р. на согл.</td><td>без изменений</td><td>noc, miłość</td></tr><tr><td>ср. р.</td><td>= именительный</td><td>okno, morze</td></tr></table>"
+    ],
+    [
+     "Мн. ч.",
+     "<table><tr><th>Группа</th><th>Правило</th><th>Пример</th></tr><tr><td>мужчины</td><td>= родительный</td><td>znam tych student<b>ów</b></td></tr><tr><td>все остальные</td><td>= именительный</td><td>lubię koty, kobiety, okna</td></tr></table><div class=\"warn\">Прилагательные ж. р.: <b>-ą</b> (nową książkę). Мужчины мн. ч.: <b>-ych</b> (nowych studentów).</div>"
+    ],
+    [
+     "Отрицание",
+     "<div class=\"tip\">При отрицании винительный меняется на <b>родительный</b>: Mam czas → Nie mam <b>czasu</b>. Lubię kawę → Nie lubię <b>kawy</b>.</div>"
+    ]
+   ]
+  },
+  "g05": {
+   "title": "Творительный падеж",
+   "pl": "Narzędnik · kim? czym?",
+   "blocks": [
+    [
+     "Когда нужен",
+     "Профессия, роль после <b>być, zostać, stać się</b>: Jestem <b>lekarką</b>. Орудие: piszę <b>długopisem</b>, jadę <b>autobusem</b>. После <b>z</b> (с кем), <b>przed, za, nad, pod, między</b> (где). Глаголы: <b>interesować się, zajmować się, opiekować się, kierować, rządzić</b>."
+    ],
+    [
+     "Окончания",
+     "<table><tr><th>Род</th><th>Ед. ч.</th><th>Мн. ч.</th></tr><tr><td>м. р.</td><td>-em: brat<b>em</b>, dom<b>em</b></td><td>-ami</td></tr><tr><td>ж. р.</td><td>-ą: mam<b>ą</b>, kaw<b>ą</b></td><td>-ami</td></tr><tr><td>ср. р.</td><td>-em: okn<b>em</b></td><td>-ami</td></tr></table><div class=\"tip\">Мн. ч. почти всегда <b>-ami</b>. Исключения: ludźmi, dziećmi, pieniędzmi, przyjaciółmi.</div>"
+    ],
+    [
+     "Прилагательные",
+     "<table><tr><th></th><th>м. р. / ср. р.</th><th>ж. р.</th><th>мн. ч.</th></tr><tr><td></td><td>nowym</td><td>nową</td><td>nowymi</td></tr></table><ul class=\"ex\"><li>Jestem <b>dobrym kierowcą</b>.</li><li>Rozmawiałam z <b>nowymi sąsiadami</b>.</li></ul>"
+    ],
+    [
+     "Ловушка",
+     "<div class=\"warn\"><b>to jest</b> + именительный (To jest lekarz), но <b>być</b> + творительный (On jest lekarzem). И: tęsknić <b>za kim</b>: tęsknię za mamą.</div>"
+    ]
+   ]
+  },
+  "g06": {
+   "title": "Предложный падеж",
+   "pl": "Miejscownik · o kim? o czym? gdzie?",
+   "blocks": [
+    [
+     "Когда нужен",
+     "Только с предлогами: <b>o</b> (о чём), <b>w, na</b> (где), <b>przy, po</b> (po południu, po lekcji)."
+    ],
+    [
+     "Окончания ед. ч.",
+     "<table><tr><th>Основа</th><th>Окончание</th><th>Пример</th></tr><tr><td>твёрдая (м., ср.)</td><td>-e с чередованием</td><td>stół → na stol<b>e</b>, miasto → w mieśc<b>ie</b></td></tr><tr><td>k, g, ch, мягкие (м., ср.)</td><td>-u</td><td>w parku, w domu, na morzu</td></tr><tr><td>ж. р. твёрдая</td><td>-e с чередованием</td><td>szkoła → w szkol<b>e</b>, Polska → w Polsc<b>e</b></td></tr><tr><td>ж. р. мягкая</td><td>-i / -y</td><td>w kuchni, na ulicy</td></tr></table><div class=\"tip\">Чередования: t→ci, d→dzi, r→rz, ł→l, k→c, g→dz, s→si, n→ni: kot → o kocie, woda → w wodzie, noga → na nodze.</div>"
+    ],
+    [
+     "Мн. ч. и прилагательные",
+     "Мн. ч. у всех: <b>-ach</b> (w sklepach, o dzieciach).<table><tr><th></th><th>м. р. / ср. р.</th><th>ж. р.</th><th>мн. ч.</th></tr><tr><td>прил.</td><td>nowym</td><td>nowej</td><td>nowych</td></tr></table>"
+    ],
+    [
+     "w или na?",
+     "<ul class=\"ex\"><li><b>w</b>: w domu, w szkole, w Polsce, w mieście, w pracy</li><li><b>na</b>: na poczcie, na uczelni, na dworcu, na Białorusi, na Mazurach, na koncercie</li></ul>"
+    ]
+   ]
+  },
+  "g07": {
+   "title": "Звательный падеж",
+   "pl": "Wołacz · обращение",
+   "blocks": [
+    [
+     "Когда нужен",
+     "Обращение к человеку: в разговоре, в письме, по телефону. В официальном общении обязателен."
+    ],
+    [
+     "Окончания",
+     "<table><tr><th>Слово</th><th>Звательный</th></tr><tr><td>Anna, Kasia</td><td>Anno! Kasiu!</td></tr><tr><td>mama, babcia</td><td>Mamo! Babciu!</td></tr><tr><td>Tomek, Marek</td><td>Tomku! Marku!</td></tr><tr><td>Piotr, pan</td><td>Piotrze! Panie!</td></tr><tr><td>pani</td><td>Pani (без изменений)</td></tr></table><div class=\"tip\">Ж. р. на <b>-a</b> → <b>-o</b>; уменьшительные на <b>-ia</b> → <b>-iu</b>. М. р.: <b>-e</b> (с чередованием) или <b>-u</b> после k, g, ch и мягких.</div>"
+    ],
+    [
+     "Вежливые формулы",
+     "<ul class=\"ex\"><li><b>Pani Anno</b>, czy mogę zapytać…</li><li><b>Panie Marku</b>, dziękuję!</li><li><b>Szanowna Pani! / Szanowny Panie!</b> — в письме</li><li><b>Panie doktorze, pani profesor</b></li></ul><div class=\"warn\">В официальном письме нельзя: «Pani Anna!». Нужно: <b>Pani Anno!</b></div>"
+    ]
+   ]
+  },
+  "g08": {
+   "title": "Прошедшее время",
+   "pl": "Czas przeszły",
+   "blocks": [
+    [
+     "Как образуется",
+     "Основа инфинитива + <b>-ł / -ła / -ło</b> + личное окончание. czytać → czyta- → czytał."
+    ],
+    [
+     "Окончания",
+     "<table><tr><th>Лицо</th><th>Он</th><th>Она</th></tr><tr><td>ja</td><td>czytał<b>em</b></td><td>czytał<b>am</b></td></tr><tr><td>ty</td><td>czytał<b>eś</b></td><td>czytał<b>aś</b></td></tr><tr><td>on / ona / ono</td><td>czytał</td><td>czytała / czytało</td></tr><tr><td>my</td><td>czytali<b>śmy</b></td><td>czytały<b>śmy</b></td></tr><tr><td>wy</td><td>czytali<b>ście</b></td><td>czytały<b>ście</b></td></tr><tr><td>oni / one</td><td>czytali</td><td>czytały</td></tr></table><div class=\"warn\"><b>-li</b> — если в группе есть хотя бы один мужчина. <b>-ły</b> — женщины, дети, животные, предметы: dzieci bawiły się, koty spały.</div>"
+    ],
+    [
+     "Чередования",
+     "<table><tr><th>Инфинитив</th><th>он</th><th>она</th><th>они (м.)</th></tr><tr><td>być</td><td>był</td><td>była</td><td>byli</td></tr><tr><td>mieć</td><td>miał</td><td>miała</td><td>mieli</td></tr><tr><td>chcieć</td><td>chciał</td><td>chciała</td><td>chcieli</td></tr><tr><td>iść</td><td>szedł</td><td>szła</td><td>szli</td></tr><tr><td>móc</td><td>mógł</td><td>mogła</td><td>mogli</td></tr><tr><td>jeść</td><td>jadł</td><td>jadła</td><td>jedli</td></tr><tr><td>wziąć</td><td>wziął</td><td>wzięła</td><td>wzięli</td></tr></table><div class=\"tip\">-e- перед -l у «мужчин»: mia<b>ł</b> → mie<b>li</b>, wiedział → wiedzieli.</div>"
+    ],
+    [
+     "Безличное (B2)",
+     "<b>-no / -to</b>: zrobiono, zamknięto, mówiono — «сделали, закрыли, говорили» без указания кто."
+    ]
+   ]
+  },
+  "g09": {
+   "title": "Настоящее время",
+   "pl": "Czas teraźniejszy",
+   "blocks": [
+    [
+     "Три типа спряжения",
+     "<table><tr><th></th><th>-m, -sz (czytać)</th><th>-ę, -isz (robić)</th><th>-ę, -esz (pisać)</th></tr><tr><td>ja</td><td>czytam</td><td>robię</td><td>piszę</td></tr><tr><td>ty</td><td>czytasz</td><td>robisz</td><td>piszesz</td></tr><tr><td>on</td><td>czyta</td><td>robi</td><td>pisze</td></tr><tr><td>my</td><td>czytamy</td><td>robimy</td><td>piszemy</td></tr><tr><td>wy</td><td>czytacie</td><td>robicie</td><td>piszecie</td></tr><tr><td>oni</td><td>czytają</td><td>robią</td><td>piszą</td></tr></table>"
+    ],
+    [
+     "Важные модели",
+     "<ul class=\"ex\"><li><b>-ować → -uję</b>: pracować → pracuję, pracujesz, pracują</li><li><b>-ywać/-iwać → -uję</b>: obiecywać → obiecuję</li><li><b>-awać → -aję</b>: dawać → daję, wstawać → wstaję</li></ul>"
+    ],
+    [
+     "Неправильные",
+     "<table><tr><th></th><th>być</th><th>mieć</th><th>iść</th><th>jeść</th><th>chcieć</th><th>móc</th></tr><tr><td>ja</td><td>jestem</td><td>mam</td><td>idę</td><td>jem</td><td>chcę</td><td>mogę</td></tr><tr><td>ty</td><td>jesteś</td><td>masz</td><td>idziesz</td><td>jesz</td><td>chcesz</td><td>możesz</td></tr><tr><td>on</td><td>jest</td><td>ma</td><td>idzie</td><td>je</td><td>chce</td><td>może</td></tr><tr><td>oni</td><td>są</td><td>mają</td><td>idą</td><td>jedzą</td><td>chcą</td><td>mogą</td></tr></table><div class=\"warn\">На конце 3-го л. мн. ч. пишется <b>-ą</b>: robią, mogą, muszą — не «-om».</div>"
+    ]
+   ]
+  },
+  "g10": {
+   "title": "Будущее время",
+   "pl": "Czas przyszły",
+   "blocks": [
+    [
+     "Совершенный вид — простое будущее",
+     "Форма совершенного вида в «настоящем» = будущее: <b>zrobię, kupię, napiszę, pójdę</b>. Результат, однократное действие."
+    ],
+    [
+     "Несовершенный — сложное будущее",
+     "<b>będę + инфинитив</b> или <b>będę + форма на -ł</b>: Będę pracować / będę pracowała. Процесс, регулярность.<table><tr><th></th><th>быть</th></tr><tr><td>ja</td><td>będę</td></tr><tr><td>ty</td><td>będziesz</td></tr><tr><td>on</td><td>będzie</td></tr><tr><td>my</td><td>będziemy</td></tr><tr><td>wy</td><td>będziecie</td></tr><tr><td>oni</td><td>będą</td></tr></table>"
+    ],
+    [
+     "Выбор",
+     "<ul class=\"ex\"><li>Jutro <b>napiszę</b> list. (готовый результат)</li><li>Jutro cały dzień <b>będę pisać</b>. (процесс)</li><li>Od jutra <b>będę ćwiczyć</b> codziennie. (регулярно)</li></ul><div class=\"warn\">С «będę» нельзя совершенный вид: не «będę napisać».</div>"
+    ]
+   ]
+  },
+  "g11": {
+   "title": "Вид глагола",
+   "pl": "Aspekt: niedokonany / dokonany",
+   "blocks": [
+    [
+     "Главное правило",
+     "<b>Несовершенный</b> — процесс, повтор, привычка, «вообще». <b>Совершенный</b> — результат, однократное завершённое действие."
+    ],
+    [
+     "Сигналы",
+     "<table><tr><th>Несовершенный</th><th>Совершенный</th></tr><tr><td>zawsze, często, codziennie</td><td>już, w końcu, nagle</td></tr><tr><td>cały dzień, przez godzinę</td><td>w godzinę, do piątku</td></tr><tr><td>kiedy (фон)</td><td>jak tylko, zanim</td></tr><tr><td>nie + запрет: nie otwieraj</td><td>просьба: otwórz</td></tr></table>"
+    ],
+    [
+     "Как образуются пары",
+     "<ul class=\"ex\"><li>приставка: robić → <b>z</b>robić, pisać → <b>na</b>pisać, czytać → <b>prze</b>czytać</li><li>суффикс: kupować → kupić, otwierać → otworzyć, zapominać → zapomnieć</li><li>разные слова: brać → wziąć, mówić → powiedzieć, oglądać → obejrzeć</li></ul><div class=\"tip\">Совершенный вид не имеет настоящего времени: «kupię» — это уже будущее.</div>"
+    ]
+   ]
+  },
+  "g12": {
+   "title": "Повелительное наклонение",
+   "pl": "Tryb rozkazujący",
+   "blocks": [
+    [
+     "Как образуется",
+     "Берём 3-е лицо ед. ч. и отбрасываем окончание: czyta → <b>czytaj</b>, robi → <b>rób</b>, pisze → <b>pisz</b>.<table><tr><th></th><th>ты</th><th>мы (давайте)</th><th>вы</th></tr><tr><td>czytać</td><td>czytaj</td><td>czytajmy</td><td>czytajcie</td></tr><tr><td>robić</td><td>rób</td><td>róbmy</td><td>róbcie</td></tr><tr><td>pisać</td><td>pisz</td><td>piszmy</td><td>piszcie</td></tr><tr><td>iść</td><td>idź</td><td>idźmy / chodźmy</td><td>idźcie</td></tr><tr><td>być</td><td>bądź</td><td>bądźmy</td><td>bądźcie</td></tr><tr><td>dać</td><td>daj</td><td>dajmy</td><td>dajcie</td></tr></table>"
+    ],
+    [
+     "Вежливо",
+     "<ul class=\"ex\"><li><b>Proszę + инфинитив</b>: Proszę usiąść.</li><li><b>Niech pan / pani + 3-е лицо</b>: Niech pani wejdzie.</li><li><b>Może pan…?</b> — мягче</li></ul>"
+    ],
+    [
+     "Вид",
+     "<div class=\"tip\">Просьба сделать — обычно <b>совершенный</b>: zamknij okno. Запрет — <b>несовершенный</b>: nie zamykaj okna.</div>"
+    ]
+   ]
+  },
+  "g13": {
+   "title": "Условное наклонение",
+   "pl": "Tryb przypuszczający",
+   "blocks": [
+    [
+     "Как образуется",
+     "Форма на <b>-ł</b> + <b>by</b> + личное окончание.<table><tr><th>Лицо</th><th>Он</th><th>Она</th></tr><tr><td>ja</td><td>zrobiłbym</td><td>zrobiłabym</td></tr><tr><td>ty</td><td>zrobiłbyś</td><td>zrobiłabyś</td></tr><tr><td>on / ona</td><td>zrobiłby</td><td>zrobiłaby</td></tr><tr><td>my</td><td>zrobilibyśmy</td><td>zrobiłybyśmy</td></tr><tr><td>wy</td><td>zrobilibyście</td><td>zrobiłybyście</td></tr><tr><td>oni / one</td><td>zrobiliby</td><td>zrobiłyby</td></tr></table>"
+    ],
+    [
+     "Где используется",
+     "<ul class=\"ex\"><li>Вежливость: <b>Chciałabym</b> kawę. <b>Mógłbyś</b> mi pomóc?</li><li>Совет: Na twoim miejscu <b>poszłabym</b> do lekarza.</li><li>Нереальное условие: <b>Gdybym</b> miała czas, <b>pojechałabym</b>.</li></ul>"
+    ],
+    [
+     "by прыгает",
+     "<div class=\"tip\">Частица <b>-by-</b> с окончанием приклеивается к союзам: <b>gdyby</b>m, <b>żeby</b>ś, <b>aby</b>śmy: Gdybyś wiedział… Chcę, żebyś przyszedł.</div>"
+    ]
+   ]
+  },
+  "g14": {
+   "title": "Предлоги",
+   "pl": "Przyimki",
+   "blocks": [
+    [
+     "Предлог → падеж",
+     "<table><tr><th>Падеж</th><th>Предлоги</th></tr><tr><td>родительный</td><td>bez, do, od, z (откуда), dla, u, obok, koło, według, podczas, z powodu, mimo, wśród</td></tr><tr><td>дательный</td><td>dzięki, wbrew, przeciwko, ku</td></tr><tr><td>винительный</td><td>przez, na / w (куда), za (через время), o (просить о)</td></tr><tr><td>творительный</td><td>z (с кем), przed, za, nad, pod, między (где)</td></tr><tr><td>предложный</td><td>o (о чём), w / na (где), przy, po</td></tr></table>"
+    ],
+    [
+     "Где? Куда? Откуда?",
+     "<table><tr><th>Где?</th><th>Куда?</th><th>Откуда?</th></tr><tr><td>w szkole</td><td>do szkoły</td><td>ze szkoły</td></tr><tr><td>na poczcie</td><td>na pocztę</td><td>z poczty</td></tr><tr><td>u lekarza</td><td>do lekarza</td><td>od lekarza</td></tr><tr><td>nad morzem</td><td>nad morze</td><td>znad morza</td></tr></table><div class=\"tip\">К человеку — <b>do</b> (idę do mamy), у человека — <b>u</b> (jestem u mamy), от человека — <b>od</b>.</div>"
+    ],
+    [
+     "Время",
+     "<ul class=\"ex\"><li><b>za</b> godzinę — через час</li><li><b>przez</b> godzinę — в течение часа</li><li><b>na</b> tydzień — на неделю (план)</li><li><b>od</b> poniedziałku <b>do</b> piątku</li><li><b>po</b> pracy, <b>przed</b> obiadem</li><li><b>o</b> piątej, <b>w</b> poniedziałek, <b>w</b> maju</li></ul><div class=\"warn\">Перед группой согласных: <b>ze</b> szkoły, <b>we</b> wtorek, <b>ze</b> mną, <b>we</b> Wrocławiu.</div>"
+    ]
+   ]
+  },
+  "g15": {
+   "title": "Управление глаголов",
+   "pl": "Rząd czasownika",
+   "blocks": [
+    [
+     "Отличается от русского",
+     "<table><tr><th>Польский</th><th>Русский</th></tr><tr><td>czekać <b>na</b> kogoś</td><td>ждать кого-то</td></tr><tr><td>dziękować komuś <b>za</b> coś</td><td>благодарить кого-то за</td></tr><tr><td>grać <b>w</b> piłkę / <b>na</b> gitarze</td><td>играть в мяч / на гитаре</td></tr><tr><td>pytać kogoś <b>o</b> coś</td><td>спрашивать кого-то о</td></tr><tr><td>tęsknić <b>za</b> kimś</td><td>скучать по кому-то</td></tr><tr><td>zależeć <b>od</b> / komuś <b>na</b></td><td>зависеть от / быть важным</td></tr><tr><td>bać się <b>czegoś</b></td><td>бояться чего-то</td></tr><tr><td>uczyć się <b>czegoś</b></td><td>учить что-то</td></tr><tr><td>pomagać <b>komuś</b></td><td>помогать кому-то</td></tr><tr><td>słuchać <b>kogoś/czegoś</b></td><td>слушать кого-то (родит.)</td></tr></table>"
+    ],
+    [
+     "С родительным",
+     "szukać, potrzebować, używać, unikać, słuchać, uczyć się, życzyć, bać się, wymagać, dotyczyć, domagać się<ul class=\"ex\"><li>Szukam <b>pracy</b>.</li><li>Życzę ci <b>zdrowia</b>.</li></ul>"
+    ],
+    [
+     "С творительным",
+     "interesować się, zajmować się, opiekować się, kierować, zarządzać, cieszyć się (из-за), martwić się<ul class=\"ex\"><li>Interesuję się <b>historią</b>.</li></ul>"
+    ],
+    [
+     "С предлогом (B2)",
+     "<ul class=\"ex\"><li>polegać <b>na</b> czymś</li><li>rezygnować <b>z</b> czegoś</li><li>odwoływać się <b>do</b> czegoś</li><li>specjalizować się <b>w</b> czymś</li><li>przyczyniać się <b>do</b> czegoś</li></ul>"
+    ]
+   ]
+  },
+  "g16": {
+   "title": "Союзы",
+   "pl": "Spójniki",
+   "blocks": [
+    [
+     "По смыслу",
+     "<table><tr><th>Смысл</th><th>Союзы</th></tr><tr><td>и / или</td><td>i, a, oraz, albo, lub, czy (в вопросе)</td></tr><tr><td>но</td><td>ale, lecz, jednak, natomiast</td></tr><tr><td>причина</td><td>bo, ponieważ, gdyż, dlatego że</td></tr><tr><td>следствие</td><td>więc, dlatego, zatem, toteż</td></tr><tr><td>цель</td><td>żeby, aby, by</td></tr><tr><td>условие</td><td>jeśli, jeżeli, gdyby, o ile</td></tr><tr><td>уступка</td><td>chociaż, choć, mimo że, pomimo że</td></tr><tr><td>время</td><td>kiedy, gdy, zanim, odkąd, dopóki, jak tylko</td></tr></table>"
+    ],
+    [
+     "Пары",
+     "<ul class=\"ex\"><li><b>nie tylko…, ale (lecz) także</b></li><li><b>zarówno…, jak i</b></li><li><b>im…, tym</b> (чем…, тем)</li><li><b>ani…, ani</b></li><li><b>z jednej strony…, z drugiej strony</b></li></ul>"
+    ],
+    [
+     "Который",
+     "<table><tr><th>Падеж</th><th>м. р.</th><th>ж. р.</th><th>мн. ч.</th></tr><tr><td>им.</td><td>który</td><td>która</td><td>którzy / które</td></tr><tr><td>род.</td><td>którego</td><td>której</td><td>których</td></tr><tr><td>дат.</td><td>któremu</td><td>której</td><td>którym</td></tr><tr><td>вин.</td><td>którego / który</td><td>którą</td><td>których / które</td></tr><tr><td>твор.</td><td>którym</td><td>którą</td><td>którymi</td></tr><tr><td>предл.</td><td>którym</td><td>której</td><td>których</td></tr></table><div class=\"tip\">Предлог идёт перед «który»: dom, <b>w którym</b> mieszkam; kobieta, <b>z którą</b> rozmawiałam.</div>"
+    ]
+   ]
+  },
+  "g17": {
+   "title": "Степени сравнения",
+   "pl": "Stopniowanie",
+   "blocks": [
+    [
+     "Как образуются",
+     "<ul class=\"ex\"><li><b>-szy</b>: młody → młod<b>szy</b> → <b>naj</b>młodszy</li><li><b>-ejszy</b>: ładny → ładni<b>ejszy</b>, trudny → trudni<b>ejszy</b></li><li><b>bardziej / najbardziej</b> — длинные и причастия: bardziej interesujący</li><li><b>mniej / najmniej</b> — меньшая степень</li></ul>"
+    ],
+    [
+     "Неправильные",
+     "<table><tr><th>Прил.</th><th>Сравн.</th><th>Превосх.</th></tr><tr><td>dobry</td><td>lepszy</td><td>najlepszy</td></tr><tr><td>zły</td><td>gorszy</td><td>najgorszy</td></tr><tr><td>duży</td><td>większy</td><td>największy</td></tr><tr><td>mały</td><td>mniejszy</td><td>najmniejszy</td></tr><tr><td>wysoki</td><td>wyższy</td><td>najwyższy</td></tr><tr><td>daleki</td><td>dalszy</td><td>najdalszy</td></tr></table>"
+    ],
+    [
+     "Наречия и сравнение",
+     "<ul class=\"ex\"><li>dobrze → lepiej, źle → gorzej, dużo → więcej, mało → mniej</li><li>szybko → szybciej, łatwo → łatwiej</li><li>On jest wyższy <b>niż</b> ja / <b>ode</b> mnie (od + родит.)</li><li><b>jeden z najlepszych</b> — один из лучших (родит. мн. ч.)</li></ul>"
+    ]
+   ]
+  },
+  "g18": {
+   "title": "Вопросительные слова",
+   "pl": "Zaimki pytające",
+   "blocks": [
+    [
+     "Кто и что по падежам",
+     "<table><tr><th>Падеж</th><th>кто</th><th>что</th></tr><tr><td>им.</td><td>kto</td><td>co</td></tr><tr><td>род.</td><td>kogo</td><td>czego</td></tr><tr><td>дат.</td><td>komu</td><td>czemu</td></tr><tr><td>вин.</td><td>kogo</td><td>co</td></tr><tr><td>твор.</td><td>kim</td><td>czym</td></tr><tr><td>предл.</td><td>o kim</td><td>o czym</td></tr></table><div class=\"tip\">Вопрос ставится в тот падеж, который требует глагол: czekasz <b>na kogo</b>? interesujesz się <b>czym</b>? boisz się <b>czego</b>?</div>"
+    ],
+    [
+     "Остальные",
+     "<ul class=\"ex\"><li><b>gdzie</b> — где, <b>dokąd</b> — куда, <b>skąd</b> — откуда</li><li><b>kiedy</b>, <b>o której</b> (godzinie)</li><li><b>ile</b> (ile kosztuje), <b>ilu</b> (мужчины: ilu studentów)</li><li><b>czyj, czyja, czyje</b> — чей</li><li><b>jaki</b> — какой (качество), <b>który</b> — который (выбор)</li><li><b>dlaczego, czemu, po co</b></li></ul>"
+    ],
+    [
+     "Вопрос «да / нет»",
+     "Начинается с <b>czy</b>: <b>Czy</b> masz czas? В разговоре можно интонацией."
+    ]
+   ]
+  },
+  "g19": {
+   "title": "Страдательный залог",
+   "pl": "Strona bierna · B2",
+   "blocks": [
+    [
+     "Две конструкции",
+     "<ul class=\"ex\"><li><b>zostać + причастие</b> — действие, событие: Most <b>został zbudowany</b> w 1900 roku.</li><li><b>być + причастие</b> — состояние: Sklep <b>jest zamknięty</b>.</li></ul>"
+    ],
+    [
+     "Согласование",
+     "<table><tr><th></th><th>zostać (прош.)</th><th>причастие</th></tr><tr><td>он</td><td>został</td><td>zbudowany</td></tr><tr><td>она</td><td>została</td><td>zbudowana</td></tr><tr><td>оно</td><td>zostało</td><td>zbudowane</td></tr><tr><td>мужчины</td><td>zostali</td><td>zatrzymani</td></tr><tr><td>остальные мн. ч.</td><td>zostały</td><td>sprzedane</td></tr></table><div class=\"tip\">Кем выполнено: <b>przez</b> + винительный: przez architekta.</div>"
+    ],
+    [
+     "Безличные формы",
+     "<b>-no / -to</b>: zbudowano, zamknięto — «построили, закрыли». <b>się</b>: Mówi się, że… Tu się nie pali."
+    ]
+   ]
+  },
+  "g20": {
+   "title": "Причастия и деепричастия",
+   "pl": "Imiesłowy · B2",
+   "blocks": [
+    [
+     "Четыре формы",
+     "<table><tr><th>Форма</th><th>Образование</th><th>Пример</th></tr><tr><td>действит. причастие</td><td>3-е л. мн. ч. + -cy</td><td>czytają → czyta<b>jący</b> (читающий)</td></tr><tr><td>страдат. причастие</td><td>-ny / -ty / -ony</td><td>przeczytany, zamknięty, zrobiony</td></tr><tr><td>деепричастие одновр.</td><td>3-е л. мн. ч. + -c</td><td>czytają → czyta<b>jąc</b> (читая)</td></tr><tr><td>деепричастие предш.</td><td>-wszy / -łszy</td><td>przeczyta<b>wszy</b>, zjadłszy (прочитав)</td></tr></table>"
+    ],
+    [
+     "Когда что",
+     "<ul class=\"ex\"><li><b>Wracając</b> do domu, spotkałam sąsiada. — одновременно</li><li><b>Przeczytawszy</b> list, odpisała. — сначала одно, потом другое (книжно)</li><li>Stół <b>wykonany</b> z dębu — «выполненный»</li><li>Ludzie <b>mieszkający</b> w centrum — «живущие»</li></ul><div class=\"warn\">Деепричастие — только если подлежащее одно: не «Idąc do szkoły, padał deszcz».</div>"
+    ]
+   ]
+  },
+  "g21": {
+   "title": "Числительные",
+   "pl": "Liczebniki",
+   "blocks": [
+    [
+     "Главное правило",
+     "<table><tr><th>Число</th><th>Существительное</th><th>Пример</th></tr><tr><td>1</td><td>им. ед. ч.</td><td>jeden kot, jedna książka</td></tr><tr><td>2, 3, 4 (22, 33…)</td><td>им. мн. ч.</td><td>dwa koty, trzy książki, dwadzieścia dwa lata</td></tr><tr><td>5–21, 25–31…</td><td>род. мн. ч.</td><td>pięć kotów, dwanaście książek, dwadzieścia pięć lat</td></tr></table><div class=\"tip\">Глагол при 5+ — в ед. ч. ср. р. прош.: <b>Przyszło</b> pięć osób. Pięć książek <b>leżało</b>.</div>"
+    ],
+    [
+     "dwa / dwie / dwoje",
+     "<table><tr><th>Форма</th><th>С чем</th><th>Пример</th></tr><tr><td>dwa</td><td>м. р. (не люди), ср. р.</td><td>dwa stoły, dwa okna</td></tr><tr><td>dwie</td><td>ж. р.</td><td>dwie kobiety, dwie godziny</td></tr><tr><td>dwóch / dwaj</td><td>мужчины</td><td>dwóch studentów (przyszło) / dwaj studenci (przyszli)</td></tr><tr><td>dwoje</td><td>дети, пары, смешанные</td><td>dwoje dzieci, dwoje drzwi</td></tr></table>"
+    ],
+    [
+     "Мужчины",
+     "<div class=\"warn\">С мужчинами числительное в родительном: <b>pięciu</b> kolegów, <b>dwudziestu</b> studentów, <b>kilku</b> lekarzy, <b>wielu</b> ludzi. Не «pięć kolegów».</div>"
+    ],
+    [
+     "Падежи числительных",
+     "<table><tr><th>Падеж</th><th>2</th><th>3</th><th>5</th></tr><tr><td>род.</td><td>dwóch</td><td>trzech</td><td>pięciu</td></tr><tr><td>дат.</td><td>dwóm</td><td>trzem</td><td>pięciu</td></tr><tr><td>твор.</td><td>dwoma / dwiema (ж.)</td><td>trzema</td><td>pięcioma</td></tr></table><ul class=\"ex\"><li>z <b>dwoma</b> klientami, z <b>dwiema</b> koleżankami</li><li>bez <b>pięciu</b> złotych</li></ul>"
+    ],
+    [
+     "Даты и время",
+     "<ul class=\"ex\"><li><b>piątego</b> maja — дата в родительном порядкового</li><li>o <b>piętnastej</b>, o <b>wpół do</b> szóstej</li><li>na <b>trzecim</b> piętrze</li><li>w <b>dwa tysiące dwudziestym siódmym</b> roku</li></ul>"
+    ]
+   ]
+  },
+  "g22": {
+   "title": "Местоимения",
+   "pl": "Zaimki osobowe",
+   "blocks": [
+    [
+     "Три формы",
+     "<div class=\"tip\"><b>Краткая</b> — без ударения, после глагола: widzę <b>go</b>, daj <b>mu</b>. <b>Полная</b> — с ударением или в начале: <b>Jego</b> widzę, nie ją. <b>На n-</b> — после предлога: do <b>niego</b>, z <b>nim</b>.</div>"
+    ],
+    [
+     "Он / она / они",
+     "<table><tr><th>Падеж</th><th>on</th><th>ona</th><th>oni / one</th></tr><tr><td>род.</td><td>go / jego / niego</td><td>jej / niej</td><td>ich / nich</td></tr><tr><td>дат.</td><td>mu / jemu / niemu</td><td>jej / niej</td><td>im / nim</td></tr><tr><td>вин.</td><td>go / jego / niego</td><td>ją / nią</td><td>ich / nie (м. / ж.)</td></tr><tr><td>твор.</td><td>nim</td><td>nią</td><td>nimi</td></tr><tr><td>предл.</td><td>o nim</td><td>o niej</td><td>o nich</td></tr></table>"
+    ],
+    [
+     "Я / ты / мы / вы",
+     "<table><tr><th>Падеж</th><th>ja</th><th>ty</th><th>my</th><th>wy</th></tr><tr><td>род.</td><td>mnie</td><td>cię / ciebie</td><td>nas</td><td>was</td></tr><tr><td>дат.</td><td>mi / mnie</td><td>ci / tobie</td><td>nam</td><td>wam</td></tr><tr><td>вин.</td><td>mnie</td><td>cię / ciebie</td><td>nas</td><td>was</td></tr><tr><td>твор.</td><td>mną</td><td>tobą</td><td>nami</td><td>wami</td></tr></table>"
+    ],
+    [
+     "swój или jego?",
+     "<ul class=\"ex\"><li>Anna widzi <b>swoją</b> mamę. — свою (маму Анны)</li><li>Anna widzi <b>jej</b> mamę. — её (маму другой женщины)</li></ul><div class=\"warn\">Как в русском «свой»: если принадлежит подлежащему — <b>swój</b>.</div>"
+    ],
+    [
+     "Вежливые",
+     "<ul class=\"ex\"><li><b>pan / pani / państwo</b> + 3-е лицо: Czy pan wie…?</li><li>с паном: z <b>panem</b>, z <b>panią</b>, z <b>państwem</b></li></ul>"
+    ]
+   ]
+  },
+  "g23": {
+   "title": "Глаголы движения",
+   "pl": "Czasowniki ruchu",
+   "blocks": [
+    [
+     "Пары",
+     "<table><tr><th>Сейчас, в одну сторону</th><th>Регулярно, туда-сюда, вообще</th></tr><tr><td>iść — идти</td><td>chodzić — ходить</td></tr><tr><td>jechać — ехать</td><td>jeździć — ездить</td></tr><tr><td>lecieć — лететь</td><td>latać — летать</td></tr><tr><td>płynąć — плыть</td><td>pływać — плавать</td></tr><tr><td>biec — бежать</td><td>biegać — бегать</td></tr><tr><td>nieść / wieźć — нести / везти</td><td>nosić / wozić — носить / возить</td></tr></table><div class=\"tip\">Пешком — <b>iść/chodzić</b>, на транспорте — <b>jechać/jeździć</b>. «Иду в школу» на автобусе — <b>jadę</b>.</div>"
+    ],
+    [
+     "Приставки",
+     "<table><tr><th>Приставка</th><th>Смысл</th><th>Пример</th></tr><tr><td>przy-</td><td>прийти</td><td>przyjść, przyjechać</td></tr><tr><td>wy-</td><td>выйти, уехать</td><td>wyjść, wyjechać za granicę</td></tr><tr><td>w-</td><td>войти</td><td>wejść, wjechać</td></tr><tr><td>do-</td><td>дойти, доехать</td><td>dojść, dojechać na miejsce</td></tr><tr><td>od-</td><td>отойти, отъехать</td><td>odejść, odjechać</td></tr><tr><td>prze-</td><td>перейти, переехать</td><td>przejść przez ulicę, przeprowadzić się</td></tr><tr><td>z-</td><td>сойти; собраться</td><td>zejść ze schodów, zjechać</td></tr><tr><td>po-</td><td>начать идти; совершенный</td><td>pójść, pojechać</td></tr></table>"
+    ],
+    [
+     "Формы",
+     "<table><tr><th></th><th>iść</th><th>jechać</th><th>pójść (буд.)</th></tr><tr><td>ja</td><td>idę</td><td>jadę</td><td>pójdę</td></tr><tr><td>ty</td><td>idziesz</td><td>jedziesz</td><td>pójdziesz</td></tr><tr><td>oni</td><td>idą</td><td>jadą</td><td>pójdą</td></tr><tr><td>прош. он/она</td><td>szedł / szła</td><td>jechał / jechała</td><td>poszedł / poszła</td></tr></table>"
+    ],
+    [
+     "Переносные (B2)",
+     "<ul class=\"ex\"><li><b>przejść na emeryturę</b> — уйти на пенсию</li><li><b>dojść do porozumienia</b> — прийти к согласию</li><li><b>wchodzić w grę</b> — рассматриваться</li><li><b>wynikać</b> — следовать (из чего-то)</li></ul>"
+    ]
+   ]
+  },
+  "g24": {
+   "title": "Порядок слов",
+   "pl": "Szyk wyrazów",
+   "blocks": [
+    [
+     "Свободный, но не совсем",
+     "Порядок слов, как в русском, гибкий. Новое и важное — в конце. Но короткие безударные слова (<b>się, mi, ci, go, mu, ją, by, -m, -ś</b>) стоят строго."
+    ],
+    [
+     "Правило клитик",
+     "<div class=\"tip\">Ставьте <b>się, mi, go</b> как можно раньше — <b>после первого ударного слова</b>, но не в самое начало и не в конец, если можно иначе.</div><ul class=\"ex\"><li><b>Jak się</b> masz? — не «Jak masz się?»</li><li><b>Wczoraj go</b> spotkałam. — не «Wczoraj spotkałam go» (это тоже можно, но звучит тяжелее)</li><li><b>Bardzo mi się</b> podoba.</li><li>Musisz <b>się</b> bardziej starać.</li></ul>"
+    ],
+    [
+     "Порядок нескольких",
+     "<ul class=\"ex\"><li>дательный → się / винительный: <b>mi się</b> podoba, wyślę <b>ci to</b>, <b>im się</b> spodoba</li><li>«-bym, -byś» — к gdy-/że-/aby-: <b>gdybym</b> wiedziała, <b>żebyś</b> przyszedł</li></ul>"
+    ],
+    [
+     "Подлежащее-местоимение",
+     "<div class=\"tip\">Обычно опускается: <b>Idę</b> do domu. «Ja idę» — только с ударением: <b>Ja</b> idę, a ty zostań.</div>"
+    ]
+   ]
+  },
+  "g25": {
+   "title": "Косвенная речь",
+   "pl": "Mowa zależna",
+   "blocks": [
+    [
+     "Главное",
+     "<div class=\"tip\">Время <b>не сдвигается</b>, как и в русском: «Jestem zmęczony» → Powiedział, że <b>jest</b> zmęczony. Меняются только <b>лицо</b> и <b>местоимения</b>.</div>"
+    ],
+    [
+     "Союз по типу фразы",
+     "<table><tr><th>Прямая речь</th><th>Союз</th><th>Пример</th></tr><tr><td>утверждение</td><td>że</td><td>Powiedziała, że przyjdzie.</td></tr><tr><td>вопрос «да / нет»</td><td>czy</td><td>Zapytał, czy mam czas.</td></tr><tr><td>вопрос со словом</td><td>gdzie, kiedy, dlaczego…</td><td>Zapytała, gdzie mieszkam.</td></tr><tr><td>просьба, приказ</td><td>żeby + форма на -ł</td><td>Poprosił, żebym zadzwoniła.</td></tr><tr><td>слух, сомнение (B2)</td><td>jakoby</td><td>Mówi się, jakoby firma zbankrutowała.</td></tr></table>"
+    ],
+    [
+     "Что меняется",
+     "<ul class=\"ex\"><li>ja → on/ona: «Jestem chora» → Powiedziała, że <b>jest</b> chora.</li><li>ty → ja: «Czy pójdziesz?» → Zapytał, czy <b>pójdę</b>.</li><li>mój → jego / swój: «Mój kot» → Powiedział, że <b>jego</b> kot…</li><li>tutaj → tam, jutro → następnego dnia (если день уже другой)</li></ul>"
+    ],
+    [
+     "Глаголы-вводы",
+     "<ul class=\"ex\"><li>powiedzieć, stwierdzić, dodać, wyjaśnić, zapytać, poprosić, zaproponować, poinformować, przyznać, zaprzeczyć, zapowiedzieć</li></ul>"
+    ]
+   ]
+  }
+ }
+}

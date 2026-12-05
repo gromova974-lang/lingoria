@@ -6,7 +6,7 @@
 (function(){
   const KEY='eliksir.v1', DAY=864e5;
   const PARTS=['sluchanie','czytanie','gramatyka','pisanie','mowienie'];
-  const B1_TOPICS=['g01','g02','g03','g04','g05','g06','g07','g08','g09','g10','g11','g12','g13','g14','g15','g16','g17','g18'];
+  const B1_TOPICS=['g01','g02','g03','g04','g05','g06','g07','g08','g09','g10','g11','g12','g13','g14','g15','g16','g17','g18','g21','g22','g23','g24','g25'];
   // стартовые значения — по диагностике 30.11.2026
   const SEED_TOPICS={g01:.9,g02:.6,g03:.5,g04:.7,g05:.45,g06:.55,g07:.3,g08:.4,g09:.75,g10:.55,g11:.2,g12:.3,g13:.35,g14:.6,g15:.25,g16:.8,g17:.7,g18:.45};
   const SEED_PARTS={sluchanie:.73,czytanie:.87,pisanie:null,mowienie:null};
@@ -34,6 +34,8 @@
   let S;
   try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!S||S.v!==1)S=fresh();
+  // новые темы (числительные, местоимения, глаголы движения, порядок слов, косвенная речь) — стартуют с уровня ученика
+  for(const k of ['g21','g22','g23','g24','g25'])if(!S.topics[k]){const L=S.profile&&S.profile.level,b={A0:.08,A1:.15,A2:.3,B1:.5,B2:.7}[L]||.3;S.topics[k]={p:b*.8,last:Date.now(),half:3,n:0}}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   save();
 
