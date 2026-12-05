@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Задание</title>
+<title>Задание · Lingoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/night.css">
 <style>
@@ -186,8 +186,11 @@ const ch=document.createElement('div');ch.className='choices';document.querySele
 let EX={};
 UI.data('zadania').then(d=>{EX=d.examples;
   const G=Store.gender();d.items=d.items.filter(x=>!x.only||x.only===G).map(x=>{if(G!=='m')return x;const y=Object.assign({},x);for(const k of ['s','a','who','inf','hint','why'])if(x[k+'_m']!=null)y[k]=x[k+'_m'];return y});
+  // уровень заданий: A1 — для начинающих (A0–A2), B2 — когда цель B2 или уровень уже B1+
+  {const PR=Store.profile()||{},L=PR.level||'A2',hi=PR.goal==='B2'||L==='B1'||L==='B2',lo=L==='A0'||L==='A1'||L==='A2';
+   d.items=d.items.filter(x=>!x.lvl||(x.lvl==='A1'?lo:x.lvl==='B2'?hi||x.t===T:true))}
   let mine=UI.shuffle(d.items.filter(x=>x.t===T));
-  if(mine.length<8){const others=Object.keys(d.topics).filter(k=>k!==T).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
+  if(mine.length<8){const others=Object.keys(d.topics).filter(k=>k!==T&&!['g19','g20'].includes(k)).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
     for(const k of others){if(mine.length>=10)break;mine=mine.concat(UI.shuffle(d.items.filter(x=>x.t===k)).slice(0,10-mine.length))}}
   Q=mine.slice(0,10);load()});
 const answers=q=>[].concat(q.a).map(UI.norm);

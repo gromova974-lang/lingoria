@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Мастерская · лес</title>
+<title>Мастерская · Lingoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#F3D28B;--ink:#3B2414;--cream:#FFF3D6;--ok:#5BE39B;--mid:#FFC35A;--bad:#FF6B6B}
@@ -150,7 +150,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 </div>
 <script>
 const ORDER=['gramatyka','czytanie','sluchanie','pisanie','mowienie'];
-const LINK={gramatyka:'kotel.html',sluchanie:'probnyj.html',pisanie:'pismo.html'};
+const LINK={gramatyka:'kotel.html',czytanie:'czytanie.html',sluchanie:'sluchanie.html',pisanie:'gatunki.html',mowienie:'mowienie.html'};
 const pp=Store.parts();elx.textContent='Эликсир · '+Store.elixir()+'%';
 document.querySelectorAll('.grid .card').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc)pc.innerHTML=v==null?'—':v+'<small>%</small>';

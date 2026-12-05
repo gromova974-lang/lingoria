@@ -1,6 +1,6 @@
 {
-  "name": "Эликсир — польский до B2",
-  "short_name": "Эликсир",
+  "name": "Lingoria — польский до B2",
+  "short_name": "Lingoria",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

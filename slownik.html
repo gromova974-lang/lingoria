@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Словарь · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.wl{display:flex;flex-direction:column;gap:8px}
+.w{display:flex;align-items:center;gap:8px;min-height:60px;padding:6px 8px 6px 14px;border-radius:14px;background:linear-gradient(90deg,#1d1633e6,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f44}
+.w .m{flex:1;min-width:0}
+.w b{display:block;font:700 16px/1.3 Lora;color:#fff3d6}
+.w small{display:block;font:500 14px/1.4 Lora;color:#cfc4ea}
+.w .lv{font:700 13px Lora;color:#b8a9e6;flex-shrink:0}
+.w button{width:44px;height:44px;border:0;border-radius:50%;flex-shrink:0;cursor:pointer;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:700 18px Lora;color:var(--gold)}
+.w button.say{background:url(img/play.webp) center/36px no-repeat;box-shadow:none}
+.w button.on{background:linear-gradient(#ffe7a0,#d9a441);color:#3b2414;box-shadow:none}
+.empty{font:500 15px/1.5 Lora;color:#cfc4ea;text-align:center;padding:16px}
+.fc{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.fc .pl{font:700 32px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
+.fc .ru{font:600 18px/1.4 Lora;color:#fff3d6;min-height:26px}
+.fc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.fc .row button{margin:0}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body class="lib">
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Словарь</h1></div>
+    <input class="inp" id="q" type="search" placeholder="Найти слово по-польски или по-русски" autocomplete="off">
+    <div class="chips2" id="tb"></div>
+    <div class="card fc" id="fc" hidden><div class="eyebrow" id="fn"></div><div class="pl" id="fpl"></div><div class="ru" id="fru"></div>
+      <button class="ghost" id="show">Показать перевод</button><div class="row" id="frow" hidden><button class="ghost" id="again">Ещё раз</button><button class="go" id="know">Знаю</button></div></div>
+    <button class="go" id="drill" hidden>Учить карточками</button>
+    <div class="wl" id="wl"></div>
+
+    <nav class="nav">
+      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let D=null,TAB='mine',deck=[];
+const all=()=>D.topics.flatMap(t=>t.words.map(([pl,ru,lv])=>({pl,ru,lv,top:t.name})));
+function tabs(){const n=Store.words().length;
+ $('tb').innerHTML=`<button data-t="mine" class="${TAB==='mine'?'on':''}">Мои слова · ${n}</button>`+D.topics.map(t=>`<button data-t="${t.id}" class="${TAB===t.id?'on':''}">${t.name}</button>`).join('');
+ $('tb').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;$('q').value='';tabs();render()})}
+function row(w){const mine=Store.hasWord(w.pl);return`<div class="w"><div class="m"><b>${w.pl}</b><small>${w.ru}${w.lv?' · '+w.lv:''}</small></div><button class="say" data-pl="${w.pl}" aria-label="Произнести"></button><button class="add ${mine?'on':''}" data-pl="${w.pl}" data-ru="${w.ru}" aria-label="${mine?'Убрать из моих слов':'Добавить в мои слова'}">${mine?'✓':'+'}</button></div>`}
+function render(){$('fc').hidden=true;const q=$('q').value.trim().toLowerCase();let L;
+ if(q)L=all().concat(Store.words().filter(w=>!all().some(a=>a.pl===w.pl))).filter(w=>w.pl.toLowerCase().includes(q)||w.ru.toLowerCase().includes(q));
+ else if(TAB==='mine')L=Store.words();else L=all().filter(w=>w.top===D.topics.find(t=>t.id===TAB).name);
+ $('drill').hidden=!(TAB==='mine'&&!q&&Store.words().length>=3);
+ $('wl').innerHTML=L.length?L.map(row).join(''):`<div class="empty">${q?'Ничего не нашлось':'Здесь будут ваши слова. Добавляйте их кнопкой «+» из тем ниже или после чтения текстов.'}</div>`;
+ $('wl').querySelectorAll('.say').forEach(b=>b.onclick=()=>UI.play('w-none',[['K',b.dataset.pl]],.9));
+ $('wl').querySelectorAll('.add').forEach(b=>b.onclick=()=>{const pl=b.dataset.pl;if(Store.hasWord(pl))Store.removeWord(pl);else Store.addWord(pl,b.dataset.ru,'словарь');tabs();render()})}
+$('q').oninput=render;
+// карточки: «Ещё раз» — в конец колоды, «Знаю» — убрать из колоды на сегодня
+$('drill').onclick=()=>{deck=UI.shuffle(Store.words().slice());$('drill').hidden=true;$('wl').innerHTML='';card()};
+function card(){if(!deck.length){$('fc').hidden=true;UI.toast('Все карточки пройдены ✦');Store.log('words',1,1);render();return}
+ const w=deck[0];$('fc').hidden=false;$('fn').textContent='осталось '+deck.length;$('fpl').textContent=w.pl;$('fru').textContent='';$('show').hidden=false;$('frow').hidden=true;UI.play('w-none',[['K',w.pl]],.9)}
+$('show').onclick=()=>{$('fru').textContent=deck[0].ru;$('show').hidden=true;$('frow').hidden=false};
+$('again').onclick=()=>{deck.push(deck.shift());card()};$('know').onclick=()=>{deck.shift();card()};
+UI.data('slownik').then(d=>{D=d;if(!Store.words().length)TAB=D.topics[0].id;tabs();render()});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

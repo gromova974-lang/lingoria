@@ -1,0 +1,101 @@
+{
+ "_info": "Тексты для тренировки чтения. Формат вопросов — как в части «Rozumienie tekstów pisanych» государственного экзамена (certyfikatpolski.pl): выбор ответа из трёх (choice) и «prawda / fałsz» (tf). lvl — уровень по CEFR. words — словарик к тексту (можно добавить в «Мой словарь»).",
+ "texts": [
+  {
+   "id": "c1", "lvl": "A2", "kind": "Ogłoszenie", "title": "Pokój do wynajęcia",
+   "src": "Ogłoszenie z portalu internetowego",
+   "text": [
+    "Wynajmę jasny pokój w trzypokojowym mieszkaniu na Mokotowie, 10 minut pieszo od stacji metra. Pokój ma 14 metrów, jest umeblowany: łóżko, biurko, szafa i duże okno na park.",
+    "W mieszkaniu mieszkają dwie studentki. Kuchnia i łazienka są wspólne. Cena: 1600 zł miesięcznie, w tym internet i media. Kaucja — jedna miesięczna opłata.",
+    "Szukamy osoby niepalącej, spokojnej i lubiącej porządek. Niestety, nie akceptujemy zwierząt. Pokój jest wolny od 1 marca. Proszę dzwonić po 17:00 albo pisać SMS-a."
+   ],
+   "qs": [
+    {"type": "choice", "q": "Gdzie jest mieszkanie?", "opts": ["w centrum, obok parku", "niedaleko metra", "za miastem"], "a": 1, "why": "«10 minut pieszo od stacji metra» — недалеко от метро."},
+    {"type": "tf", "q": "W cenie pokoju jest internet.", "a": true, "why": "«w tym internet i media» — w tym = «включая»."},
+    {"type": "tf", "q": "Można zamieszkać z kotem.", "a": false, "why": "«nie akceptujemy zwierząt» — животных не принимают."},
+    {"type": "choice", "q": "Kiedy najlepiej zadzwonić?", "opts": ["rano", "w południe", "wieczorem"], "a": 2, "why": "«po 17:00» — после пяти, то есть вечером."}
+   ],
+   "words": [["wynająć", "сдать / снять (жильё)"], ["umeblowany", "меблированный"], ["wspólny", "общий"], ["kaucja", "залог"], ["niepalący", "некурящий"]]
+  },
+  {
+   "id": "c2", "lvl": "A2", "kind": "E-mail", "title": "Wiadomość od Marty",
+   "src": "Prywatny e-mail",
+   "text": [
+    "Cześć Kasiu! Dziękuję za zaproszenie na urodziny, ale niestety w sobotę nie mogę przyjść. Mój brat bierze ślub w Gdańsku i cała rodzina jedzie tam już w piątek.",
+    "Może spotkamy się w przyszłym tygodniu? We wtorek kończę pracę o czwartej, więc mogłybyśmy pójść na kawę do tej nowej kawiarni przy rynku. Mam dla ciebie mały prezent!",
+    "Napisz, czy wtorek ci pasuje. Baw się dobrze w sobotę! Ściskam, Marta"
+   ],
+   "qs": [
+    {"type": "choice", "q": "Dlaczego Marta nie przyjdzie na urodziny?", "opts": ["jest chora", "jedzie na ślub brata", "musi pracować"], "a": 1, "why": "«Mój brat bierze ślub w Gdańsku» — свадьба брата."},
+    {"type": "tf", "q": "Marta jedzie do Gdańska w sobotę rano.", "a": false, "why": "«cała rodzina jedzie tam już w piątek» — едут уже в пятницу."},
+    {"type": "choice", "q": "Co Marta proponuje?", "opts": ["kawę we wtorek", "kolację w sobotę", "kino w piątek"], "a": 0, "why": "«We wtorek… mogłybyśmy pójść na kawę»."},
+    {"type": "tf", "q": "Marta ma prezent dla Kasi.", "a": true, "why": "«Mam dla ciebie mały prezent!»"}
+   ],
+   "words": [["brać ślub", "жениться / выходить замуж"], ["pasować", "подходить (о времени)"], ["ściskam", "обнимаю (в конце письма)"], ["rynek", "рыночная площадь"]]
+  },
+  {
+   "id": "c3", "lvl": "B1", "kind": "Artykuł", "title": "Polacy i grzybobranie",
+   "src": "Artykuł z magazynu o stylu życia",
+   "text": [
+    "Kiedy we wrześniu w lasach robi się mokro i chłodno, tysiące Polaków wstają o świcie, biorą koszyk i nóż i jadą na grzyby. Grzybobranie to dla wielu rodzin tradycja, która łączy pokolenia: dziadkowie uczą wnuków, które grzyby można zbierać, a których trzeba unikać.",
+    "Najbardziej cenionym grzybem jest borowik, nazywany też prawdziwkiem. Popularne są również kurki i podgrzybki. Zebrane grzyby suszy się, marynuje albo od razu przygotowuje z nich zupę czy sos.",
+    "Lekarze co roku przypominają jednak, że grzybobranie może być niebezpieczne. Niektóre trujące grzyby są bardzo podobne do jadalnych. Jeśli nie mamy pewności, lepiej pokazać zbiory w stacji sanitarno-epidemiologicznej, gdzie specjaliści sprawdzą je za darmo."
+   ],
+   "qs": [
+    {"type": "choice", "q": "Według tekstu grzybobranie to przede wszystkim…", "opts": ["sposób na zarabianie pieniędzy", "rodzinna tradycja", "nowa moda wśród młodych"], "a": 1, "why": "«dla wielu rodzin tradycja, która łączy pokolenia»."},
+    {"type": "tf", "q": "Prawdziwek to inna nazwa borowika.", "a": true, "why": "«borowik, nazywany też prawdziwkiem»."},
+    {"type": "tf", "q": "Grzyby można tylko suszyć.", "a": false, "why": "Их также маринуют и сразу готовят суп или соус."},
+    {"type": "choice", "q": "Co radzą lekarze, gdy nie jesteśmy pewni grzybów?", "opts": ["wyrzucić wszystkie", "zapytać sąsiada", "pokazać je specjalistom"], "a": 2, "why": "«pokazać zbiory w stacji sanitarno-epidemiologicznej»."}
+   ],
+   "words": [["o świcie", "на рассвете"], ["unikać", "избегать"], ["cenić", "ценить"], ["trujący", "ядовитый"], ["jadalny", "съедобный"], ["zbiory", "собранное, урожай"]]
+  },
+  {
+   "id": "c4", "lvl": "B1", "kind": "Informacja", "title": "Muzeum nocą",
+   "src": "Strona internetowa miasta",
+   "text": [
+    "Już w najbliższą sobotę w naszym mieście odbędzie się Noc Muzeów. Od 19:00 do 1:00 w nocy ponad trzydzieści muzeów i galerii otworzy swoje drzwi dla zwiedzających. Wstęp do wszystkich miejsc jest bezpłatny.",
+    "W tym roku przygotowano wiele atrakcji dla rodzin z dziećmi: warsztaty plastyczne, gry miejskie i nocne zwiedzanie z latarkami w Muzeum Historii. Na zajęcia warsztatowe obowiązują zapisy przez internet, liczba miejsc jest ograniczona.",
+    "Między muzeami będą kursować specjalne autobusy. Organizatorzy radzą, żeby zaplanować trasę wcześniej, ponieważ do najpopularniejszych miejsc ustawiają się długie kolejki."
+   ],
+   "qs": [
+    {"type": "tf", "q": "Za wejście do muzeów trzeba zapłacić.", "a": false, "why": "«Wstęp… jest bezpłatny» — вход бесплатный."},
+    {"type": "choice", "q": "Na co trzeba zapisać się wcześniej?", "opts": ["na warsztaty", "na autobus", "na zwiedzanie galerii"], "a": 0, "why": "«Na zajęcia warsztatowe obowiązują zapisy przez internet»."},
+    {"type": "tf", "q": "Muzea będą otwarte do pierwszej w nocy.", "a": true, "why": "«Od 19:00 do 1:00 w nocy»."},
+    {"type": "choice", "q": "Dlaczego warto zaplanować trasę?", "opts": ["bo autobusy nie kursują", "bo przed popularnymi muzeami są kolejki", "bo muzea zamykają się wcześniej"], "a": 1, "why": "«ustawiają się długie kolejki»."}
+   ],
+   "words": [["odbyć się", "состояться"], ["zwiedzający", "посетитель"], ["wstęp", "вход"], ["zapisy", "запись (регистрация)"], ["kursować", "курсировать"], ["kolejka", "очередь"]]
+  },
+  {
+   "id": "c5", "lvl": "B2", "kind": "Felieton", "title": "Biuro w kuchni",
+   "src": "Felieton z tygodnika opinii",
+   "text": [
+    "Jeszcze kilka lat temu praca zdalna była przywilejem nielicznych. Dziś dla milionów pracowników biurowych stała się codziennością, a pracodawcy, którzy jej odmawiają, coraz częściej mają trudności ze znalezieniem kandydatów.",
+    "Zwolennicy pracy z domu podkreślają, że oszczędzają czas i pieniądze, które dawniej wydawali na dojazdy. Mogą też lepiej pogodzić obowiązki zawodowe z rodzinnymi. Przeciwnicy zwracają uwagę na to, że granica między pracą a życiem prywatnym się zaciera: laptop leży na kuchennym stole, a służbowe wiadomości przychodzą do późnego wieczora.",
+    "Psycholodzy pracy zauważają ponadto, że brak codziennego kontaktu z zespołem sprzyja poczuciu osamotnienia. Dlatego coraz więcej firm wybiera model hybrydowy: dwa lub trzy dni w biurze, pozostałe w domu. Wygląda na to, że właśnie ten kompromis ma największe szanse, by przetrwać."
+   ],
+   "qs": [
+    {"type": "choice", "q": "Jak zmieniła się praca zdalna według autora?", "opts": ["była powszechna, a teraz jest rzadka", "z przywileju stała się codziennością", "zawsze była popularna"], "a": 1, "why": "«była przywilejem nielicznych… stała się codziennością»."},
+    {"type": "tf", "q": "Firmy bez pracy zdalnej łatwiej znajdują pracowników.", "a": false, "why": "Наоборот: «mają trudności ze znalezieniem kandydatów»."},
+    {"type": "choice", "q": "Co oznacza, że „granica się zaciera”?", "opts": ["praca i życie prywatne mieszają się", "ludzie częściej podróżują", "biura są coraz mniejsze"], "a": 0, "why": "zacierać się — стираться: работа смешивается с личной жизнью."},
+    {"type": "choice", "q": "Jaki wniosek formułuje autor?", "opts": ["praca zdalna zniknie", "wszyscy wrócą do biur", "model hybrydowy ma największe szanse"], "a": 2, "why": "«ten kompromis ma największe szanse, by przetrwać»."}
+   ],
+   "words": [["przywilej", "привилегия"], ["odmawiać", "отказывать"], ["zwolennik", "сторонник"], ["pogodzić", "совместить, примирить"], ["zacierać się", "стираться (о границе)"], ["sprzyjać", "способствовать"], ["przetrwać", "выжить, сохраниться"]]
+  },
+  {
+   "id": "c6", "lvl": "B2", "kind": "Reportaż", "title": "Miasto na rowerze",
+   "src": "Fragment reportażu z dziennika",
+   "text": [
+    "Gdy dziesięć lat temu władze miasta ogłosiły budowę stu kilometrów dróg rowerowych, wielu mieszkańców pukało się w czoło. Kierowcy protestowali, że zabraknie miejsc parkingowych, a sklepikarze obawiali się spadku obrotów.",
+    "Dziś trudno znaleźć kogoś, kto chciałby wrócić do dawnych czasów. Liczba rowerzystów wzrosła czterokrotnie, a powietrze w centrum jest wyraźnie czystsze. Co ciekawe, badania pokazały, że klienci przyjeżdżający rowerem odwiedzają sklepy częściej niż ci, którzy przyjeżdżają samochodem, choć jednorazowo wydają mniej.",
+    "Nie oznacza to, że wszystkie problemy zostały rozwiązane. Zimą wiele ścieżek jest odśnieżanych zbyt późno, a na niektórych skrzyżowaniach wciąż dochodzi do niebezpiecznych sytuacji. Urzędnicy zapowiadają jednak kolejne inwestycje."
+   ],
+   "qs": [
+    {"type": "choice", "q": "Jak mieszkańcy zareagowali na początku na plan budowy dróg?", "opts": ["z entuzjazmem", "sceptycznie", "obojętnie"], "a": 1, "why": "pukać się w czoło — крутить пальцем у виска: скептически."},
+    {"type": "tf", "q": "Klienci na rowerach wydają jednorazowo więcej niż kierowcy.", "a": false, "why": "«choć jednorazowo wydają mniej» — за раз тратят меньше, но приходят чаще."},
+    {"type": "tf", "q": "Liczba rowerzystów wzrosła cztery razy.", "a": true, "why": "«wzrosła czterokrotnie»."},
+    {"type": "choice", "q": "Jaki problem nadal istnieje?", "opts": ["za mało rowerzystów", "późne odśnieżanie ścieżek", "brak sklepów w centrum"], "a": 1, "why": "«Zimą wiele ścieżek jest odśnieżanych zbyt późno»."}
+   ],
+   "words": [["władze", "власти"], ["pukać się w czoło", "крутить пальцем у виска"], ["obroty", "оборот (торговый)"], ["czterokrotnie", "в четыре раза"], ["odśnieżać", "убирать снег"], ["zapowiadać", "объявлять заранее"]]
+  }
+ ]
+}

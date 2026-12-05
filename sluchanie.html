@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Аудирование · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-lake.webp) center/cover}
+.phone::before{background:linear-gradient(#000a,#0004 30%,#0005 70%,#000b)}
+.card{display:flex;flex-direction:column;gap:12px}
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.spk button{height:48px;border:0;border-radius:12px;background:#0008;box-shadow:inset 0 0 0 1px #c9973f77;font:700 20px "Cormorant Garamond",serif;color:#fff3d6;cursor:pointer}
+.spk button.on{background:linear-gradient(#ffe7a0,#d9a441);color:#3b2414;box-shadow:0 0 12px #ffcf6a88}
+.script{font:500 15px/1.6 Lora;color:#eee6ff}
+.script b{color:var(--gold)}
+.li .pn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 50%,#a8741f);font:700 20px "Cormorant Garamond",serif;color:#3b2414}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head" id="hd"><a class="back" href="masterskaya.html" aria-label="Назад"></a><h1>Аудирование</h1></div>
+    <p class="lead tight" id="ld">Пять частей, как на экзамене. В тренировке запись можно слушать сколько угодно и медленнее</p>
+    <div class="list" id="ls"></div>
+
+    <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку частей"></button><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
+    <div class="card" id="cd" hidden>
+      <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
+      <div class="spk" id="spk" hidden></div>
+      <div class="player" id="pl"><button class="pbtn" id="pb" aria-label="Слушать"></button><div class="wave" id="wv"></div></div>
+      <div class="speeds" id="sp"><button data-r=".75">0.75×</button><button data-r="1" class="on">1×</button></div>
+    </div>
+    <div class="q" id="q" hidden></div>
+    <div id="ans" hidden></div>
+    <div class="rule" id="rl" hidden></div>
+    <button class="go" id="nx" hidden disabled>Проверить</button>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+  <div class="pop" id="pop"><h3>Часть пройдена</h3><div class="big" id="pr"></div><p id="pp"></p>
+    <button class="go" id="more">Следующая часть</button><button class="ghost" id="tolist">К списку</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const H=[30,55,80,45,95,60,35,70,90,50,40,85,65,30,75,55,95,45,60,35,80,50,70,40];
+$('wv').innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join('');
+let D=null,P=null,U=[],ui=0,qi=0,ok=0,total=0,pick=null,checked=false,rate=1,spk=0;
+// одна «запись» = файл(ы) + вопросы к ним
+function units(p){
+ if(p.part===5){return[{files:p.items.map(i=>[i.file,i.lines]),qs:p.match.map(m=>({type:'choice',q:m.s,opts:['Osoba 1','Osoba 2','Osoba 3','Osoba 4'],a:m.a-1}))}]}
+ return p.items.map(it=>({files:[[it.file,it.lines]],qs:it.questions?it.questions.map(x=>Object.assign({type:'choice'},x)):it.tf?it.tf.map(x=>({type:'tf',q:x.s,a:x.a})):[{type:'choice',q:it.q,opts:it.opts,a:it.a}]}))}
+const doneP=()=>Store.setting('listenDone')||[];
+function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','q','ans','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
+function list(){UI.stop();mode(false);const dn=doneP();
+ $('ls').innerHTML=D.sluchanie.map(p=>`<a class="li" data-p="${p.part}"><span class="pn">${p.part}</span><div class="m"><b>${p.title}</b><small>${p.how.split('.')[0]}.${dn.includes(p.part)?' <span style="color:#5BE39B">✓</span>':''}</small></div><span class="ar">›</span></a>`).join('');
+ $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(+a.dataset.p))}
+function open(n){P=D.sluchanie.find(p=>p.part===n);U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
+function unit(){const u=U[ui];spk=0;$('ey').textContent=`Часть ${P.part} · запись ${ui+1} из ${U.length}`;$('ti').textContent=P.title;
+ $('spk').hidden=u.files.length<2;$('spk').innerHTML=u.files.map((_,i)=>`<button class="${i?'':'on'}" data-i="${i}">${i+1}</button>`).join('');
+ $('spk').querySelectorAll('button').forEach(b=>b.onclick=()=>{spk=+b.dataset.i;$('spk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));play()});
+ qi=0;q()}
+function play(){const [f,l]=U[ui].files[spk];$('pl').classList.add('playing');$('pb').classList.add('on');
+ UI.play(f,l,rate).then(m=>{$('pl').classList.remove('playing');$('pb').classList.remove('on');if(m==='none')UI.toast('На этом устройстве нет польского голоса. Добавьте mp3 или включите голос в настройках.',3500)})}
+$('pb').onclick=play;
+$('sp').querySelectorAll('button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;$('sp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+function q(){const Q=U[ui].qs[qi];pick=null;checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';
+ const n=U.slice(0,ui).reduce((a,u)=>a+u.qs.length,0)+qi+1;$('cnt').textContent=`вопрос ${n} из ${total}`;$('q').textContent=Q.q;
+ if(Q.type==='tf'){$('ans').innerHTML='<div class="tf"><button data-v="1">Prawda</button><button data-v="0">Fałsz</button></div>';
+  $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));$('nx').disabled=false})}
+ else{$('ans').innerHTML='<div class="opts">'+Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('')+'</div>';
+  $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=+b.dataset.i;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}}
+function script(){return U[ui].files.map(([f,l],i)=>(U[ui].files.length>1?`<b>Osoba ${i+1}:</b> `:'')+l.map(([w,t])=>(l.length>1?`<b>${w==='K'?'Ona':'On'}:</b> `:'')+t).join('<br>')).join('<br><br>')}
+$('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
+ if(!checked){checked=true;const right=pick===Q.a;if(right){ok++;$('pts').textContent=ok*10+' ✦'}
+  if(Q.type==='tf')$('ans').querySelectorAll('button').forEach(b=>{b.className=(b.dataset.v==='1')===Q.a?'ok':'no'});
+  else $('ans').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===Q.a);b.classList.toggle('no',i===pick&&!right)});
+  const last=qi===u.qs.length-1;
+  $('rl').innerHTML=(right?'<b class="good">Верно!</b>':'<b class="bad">Неверно.</b> Правильно: <b>'+(Q.type==='tf'?(Q.a?'Prawda':'Fałsz'):Q.opts[Q.a])+'</b>')+(last?'<div class="script" style="margin-top:8px"><b>Текст записи</b><br>'+script()+'</div>':'');
+  $('rl').hidden=false;$('nx').textContent=last&&ui===U.length-1?'Завершить':'Дальше';return}
+ qi++;if(qi<u.qs.length){q();return}
+ ui++;if(ui<U.length){unit();$('scr').scrollTop=0;return}finish()};
+function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part));
+ $('pr').textContent=ok+' / '+total;$('pp').textContent=ok/total>=.5?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Послушайте записи ещё раз с текстом.';
+ $('more').hidden=P.part===5;document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
+function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}
+$('tolist').onclick=()=>{closePop();list()};$('more').onclick=()=>{closePop();open(P.part+1)};$('cl').onclick=list;
+UI.data('audio').then(d=>{D=d;const p=+new URLSearchParams(location.search).get('p');p?open(p):list()});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Календарь · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-night.webp) center/cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{padding:8px 4px;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f55}
+.stats b{display:block;font:700 24px/1.2 Lora,serif;color:var(--gold)}
+.stats small{display:block;font:600 13px/1.3 Lora;color:#cfc4ea}
+.mh{display:flex;align-items:center;justify-content:space-between}
+.mh h2{margin:0!important}
+.mh button{width:44px;height:44px;border:0;border-radius:50%;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:700 20px Lora;color:var(--gold);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.grid .dw{font:600 13px Lora;color:#b8a9e6;text-align:center;padding-bottom:4px}
+.grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;font:600 16px Lora;color:#cfc4ea;cursor:pointer;position:relative}
+.grid button.out{visibility:hidden}
+.grid button.fut{color:#6f6690}
+.grid button.st{background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 50%,#a8741f);color:#3b2414;font-weight:700;box-shadow:0 0 10px #ffcf6a66}
+.grid button.td{box-shadow:inset 0 0 0 2px #f3d28b}
+.grid button.st.td{box-shadow:0 0 0 2px #fff3c4,0 0 14px #ffcf6a}
+.grid button.ex::after{content:"◆";position:absolute;right:-2px;top:-6px;font-size:14px;color:#b98bff;text-shadow:0 0 8px #b98bff}
+.grid button.sel{outline:2px solid #b98bff;outline-offset:2px}
+.legend{display:flex;justify-content:center;gap:16px;font:500 13px Lora;color:#cfc4ea;margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.dayinfo h3{font:700 20px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
+.dayinfo ul{margin:8px 0 0;padding-left:18px;font:500 15px/1.5 Lora;color:#eee6ff}
+.dayinfo p{font:500 15px/1.5 Lora;color:#cfc4ea;margin-top:8px}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen">
+    <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Календарь</h1></div>
+    <div class="stats"><div><b id="s1">0</b><small>дней подряд</small></div><div><b id="s2">0</b><small>в этом месяце</small></div><div><b id="s3">—</b><small id="s3l">до экзамена</small></div></div>
+    <div class="card">
+      <div class="mh"><button id="pv" aria-label="Прошлый месяц">‹</button><h2 id="mn"></h2><button id="nx" aria-label="Следующий месяц">›</button></div>
+      <div class="grid" id="gr"></div>
+      <div class="legend"><span><i style="background:#f3c969"></i><span id="zl">занятие</span></span><span><i style="box-shadow:inset 0 0 0 2px #f3d28b"></i>сегодня</span><span><i style="background:none;color:#b98bff;width:auto;height:auto">◆</i>экзамен</span></div>
+    </div>
+    <div class="rule dayinfo" id="di"></div>
+
+    <nav class="nav">
+      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+const LOC=Store.setting('lang')==='pl'?'pl-PL':'ru-RU';
+const $=id=>document.getElementById(id);
+const Z=Store.gender()==='m'?'занимался':'занималась',days=Store.days(),PR=Store.profile()||{},today=new Date();today.setHours(0,0,0,0);
+const key=d=>Store.dayKey(d.getTime());
+let ex=null;if(PR.date){ex=new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20)}
+let cur=new Date(today.getFullYear(),today.getMonth(),1),sel=today;
+const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов'};
+$('s1').textContent=Store.streak();
+if(ex){const n=Math.ceil((ex-today)/864e5);$('s3').textContent=n>=0?n:'✓';$('s3l').textContent=n>=0?UI.plural(n,'день','дня','дней')+' до '+(PR.goal||'B1'):'экзамен прошёл'}
+function draw(){const y=cur.getFullYear(),m=cur.getMonth();{const t=cur.toLocaleDateString(LOC,{month:'long',year:'numeric'}).replace(/\s*г\.$/,'');$('mn').textContent=t[0].toUpperCase()+t.slice(1)}
+ const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let cnt=0,h=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(LOC,{weekday:'short'}).replace('.','')).map(d=>`<div class="dw">${d}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<button class="out" tabindex="-1"></button>';
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=key(dt),st=!!days[k];if(st)cnt++;
+  const c=[st?'st':'',+dt===+today?'td':'',dt>today?'fut':'',ex&&+dt===+ex?'ex':'',+dt===+sel?'sel':''].join(' ');
+  h+=`<button class="${c}" data-d="${d}" aria-label="${dt.toLocaleDateString(LOC,{day:'numeric',month:'long'})}${st?', '+Z:''}">${d}</button>`}
+ $('gr').innerHTML=h;if(y===today.getFullYear()&&m===today.getMonth())$('s2').textContent=cnt;
+ $('gr').querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{sel=new Date(y,m,+b.dataset.d);draw();info()})}
+function info(){const k=key(sel),L=Store.dayLog(k),title=sel.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
+ let h=`<h3>${title}</h3>`;
+ if(ex&&+sel===+ex)h+='<p>◆ День экзамена '+(PR.goal||'B1')+'.</p>';
+ if(L&&L.acts.length){const g={};L.acts.forEach(([kind,ok,tot])=>{const n=kind.startsWith('g:')?'Грамматика: '+(UI.TOPICS[kind.slice(2)]||'').toLowerCase():NAMES[kind]||kind;g[n]=g[n]||[0,0];g[n][0]+=ok;g[n][1]+=tot});
+  h+='<ul>'+Object.entries(g).map(([n,[o,t]])=>`<li>${n}${t>1?` — ${o} из ${t}`:''}</li>`).join('')+'</ul><p>Собрано <b>'+L.xp+' ✦</b></p>'}
+ else if(days[k])h+='<p>В этот день вы '+(Store.gender()==='m'?'занимались':'занимались')+'.</p>';
+ else h+=sel>today?'<p>Этот день ещё впереди.</p>':'<p>В этот день занятий не было.</p>';
+ $('di').innerHTML=h}
+$('pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);draw()};$('nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);draw()};
+draw();info();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

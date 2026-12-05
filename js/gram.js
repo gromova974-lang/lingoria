@@ -24,7 +24,9 @@ const GRAM=[
   ['img/g17.webp','Степени сравнения','Stopniowanie','лучше, самый',70,'lepszy, najlepszy, bardziej.'],
   ['img/g18.webp','Вопросительные слова','Zaimki pytające','кому? с кем?',45,'Komu, po kogo, z kim: падеж в вопросе.']]},
 ];
-{const IDS=[['g01','g02','g03','g04','g05','g06','g07'],['g08','g09','g10'],['g11','g12','g13'],['g14','g15','g16','g17','g18']];
+// B2: страдательный залог и причастия появляются в группе «Глагол», когда цель — B2
+{const PR=window.Store&&Store.profile()||{};if(PR.goal==='B2'){GRAM[2].items.push(['img/g13.webp','Страдательный залог · B2','Strona bierna','został zbudowany',0,'Zostać / być + причастие, безличное «mówi się».'],['img/g11.webp','Причастия · B2','Imiesłowy','wracając, napisawszy',0,'-ąc, -wszy, -ący, -any: книжный стиль B2.'])}}
+{const IDS=[['g01','g02','g03','g04','g05','g06','g07'],['g08','g09','g10'],['g11','g12','g13','g19','g20'],['g14','g15','g16','g17','g18']];
  GRAM.forEach((g,gi)=>g.items.forEach((it,ii)=>{it.id=IDS[gi][ii];if(window.Store)it[4]=Store.topicPct(it.id)||0}))}
 const avg=g=>Math.round(g.items.reduce((s,i)=>s+i[4],0)/g.items.length);
 const ringSVG=p=>{const C=2*Math.PI*46;return `<svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="46"/><circle class="pr" cx="50" cy="50" r="46" stroke-dasharray="${C*p/100} ${C}"/></svg>`};

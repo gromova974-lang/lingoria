@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Говорение · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-night.webp) center/cover}
+.card{display:flex;flex-direction:column;gap:12px}
+.pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px #c9973f88,0 6px 14px #000a}
+.role{font:600 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
+.plan{margin:0;padding-left:22px;font:500 15px/1.5 Lora;color:#eee6ff}
+.plan li+li{margin-top:4px}
+details.ph{border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
+details.ph summary{min-height:44px;display:flex;align-items:center;font:600 15px Lora;color:var(--gold);cursor:pointer;list-style:none}
+details.ph summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
+details.ph[open] summary::after{transform:rotate(90deg)}
+details.ph ul{margin:0 0 12px;padding-left:18px;font:500 15px/1.5 Lora;color:#fff3d6}
+.rec{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mic{width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 6px #e6c27a,0 6px 14px #000,0 0 24px #ffcf6a66}
+.mic svg{width:32px;height:32px;fill:#3b2414}
+.mic.on{background:radial-gradient(circle at 35% 30%,#ffd0c8,#ff6b6b 50%,#9c2020)}
+.mic.on::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #ff8f86;animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.tm{font:700 28px "Cormorant Garamond",serif;color:var(--gold)}
+.st{font:500 14px/1.4 Lora;color:#cfc4ea;text-align:center}
+audio{width:100%;height:44px}
+.said{font:500 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006}
+.crit{display:flex;flex-direction:column;gap:8px}
+.crit label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;font:600 15px/1.4 Lora;color:#eee6ff;cursor:pointer}
+.crit input{width:22px;height:22px;accent-color:#d9a441;flex-shrink:0}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head" id="hd"><a class="back" href="masterskaya.html" aria-label="Назад"></a><h1>Говорение</h1></div>
+    <p class="lead tight" id="ld">Задания устной части экзамена: описание иллюстрации, монолог, ситуация и мнение (B2)</p>
+    <div class="chips2" id="kd"></div>
+    <div class="list" id="ls"></div>
+
+    <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку заданий"></button><div class="count" id="cnt"></div></div>
+    <div class="card" id="cd" hidden>
+      <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
+      <img class="pic" id="pic" alt="Иллюстрация к заданию" hidden>
+      <div class="role" id="role" hidden></div>
+      <ol class="plan" id="plan"></ol>
+      <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details>
+    </div>
+    <div class="rec" id="rc" hidden>
+      <div class="tm" id="tm">1:00</div>
+      <button class="mic" id="mic" aria-label="Начать запись"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></button>
+      <div class="st" id="st">Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты</div>
+    </div>
+    <audio id="au" controls hidden></audio>
+    <div class="said" id="said" hidden></div>
+    <div class="crit" id="cr" hidden></div>
+    <button class="go" id="sv" hidden>Сохранить</button>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let D=null,T=null,K='',rec=null,chunks=[],sr=null,heard='',left=60,tick=null,phase='prep';
+const doneM=()=>Store.setting('speakDone')||[];
+function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);['tp','cd','rc'].forEach(i=>$(i).hidden=!on);['au','said','cr','sv'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
+function list(){stopAll();mode(false);const dn=doneM();
+ $('ls').innerHTML=D.tasks.filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
+ $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
+function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
+ $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
+ $('pic').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
+ $('plan').innerHTML=T.plan.map(p=>`<li>${p}</li>`).join('');$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
+ $('mic').classList.remove('on');$('st').textContent='Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты';
+ left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);$('st').textContent='Время подготовки вышло. Нажмите микрофон'}},1000)}
+const show=()=>$('tm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];heard='';
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));$('au').src=url;$('au').hidden=false};rec.start()}
+ catch(e){rec=null;UI.toast('Микрофон недоступен: говорите вслух, а потом оцените себя',3500)}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(R){try{sr=new R();sr.lang='pl-PL';sr.continuous=true;sr.interimResults=false;sr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard+=e.results[i][0].transcript+' '};sr.onerror=()=>{};sr.start()}catch(e){sr=null}}
+ $('mic').classList.add('on');$('mic').setAttribute('aria-label','Остановить запись');$('st').textContent='Идёт запись. Нажмите ещё раз, когда закончите';
+ tick=setInterval(()=>{left++;show();if(left>=180)stop()},1000)}
+function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
+ $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');$('st').textContent=left<45?'Меньше 45 секунд — на экзамене этого мало. Можно записать заново':'Послушайте себя и честно отметьте, что получилось';
+ setTimeout(()=>{if(heard.trim()){$('said').innerHTML='<b style="color:var(--gold)">Телефон услышал:</b> '+heard.trim();$('said').hidden=false}},700);
+ $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');$('cr').hidden=false;$('sv').hidden=false}
+function stopAll(){clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
+$('mic').onclick=()=>phase==='rec'?stop():start();
+$('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);
+ const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');setTimeout(list,1200)};
+$('cl').onclick=list;
+UI.data('mowienie').then(d=>{D=d;$('kd').innerHTML='<button class="on" data-k="">Все</button>'+Object.entries(d.kinds).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+ $('kd').querySelectorAll('button').forEach(b=>b.onclick=()=>{K=b.dataset.k;$('kd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list()});list()});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

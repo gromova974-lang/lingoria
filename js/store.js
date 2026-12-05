@@ -1,4 +1,4 @@
-/* Эликсир: хранилище прогресса (только на этом устройстве, localStorage).
+/* Lingoria: хранилище прогресса (только на этом устройстве, localStorage).
    Забывание: у каждой темы есть «период полураспада» (half, в днях). Пока вы не повторяете тему,
    её сила падает по формуле p × (0.4 + 0.6 × 2^(−дни/half)). Успешные занятия удлиняют half
    (знание держится дольше), провальные — укорачивают. Идея взята из моделей интервального
@@ -58,8 +58,8 @@
     weakest(){const pp=Store.parts();let best=null;for(const k of PARTS){const v=pp[k];const score=v==null?-1:v;if(best==null||score<best[1])best=[k,score]}return{part:best[0],pct:pp[best[0]]}},
     weakestTopic(){let b=null;for(const k of B1_TOPICS){const v=eff(S.topics[k]);if(b==null||v<b[1])b=[k,v]}return b[0]},
     // результат занятия по теме грамматики
-    recordTopic(id,ok,total){if(!total)return;const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;S.xp+=ok*10;Store.touch();save()},
-    recordPart(part,ok,total){if(!total)return;const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);S.xp+=ok*10;Store.touch();save()},
+    recordTopic(id,ok,total){if(!total)return;Store.log('g:'+id,ok,total);const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;S.xp+=ok*10;Store.touch();save()},
+    recordPart(part,ok,total){if(!total)return;Store.log(part,ok,total);const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);S.xp+=ok*10;Store.touch();save()},
     touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;save()},
     streak(){let n=0,t=now();if(!S.days[dayKey(t)])t-=DAY;while(S.days[dayKey(t)]){n++;t-=DAY}return n},
     studiedToday:()=>!!S.days[dayKey()],
@@ -70,7 +70,16 @@
     dueCounts(){const t=now(),d=[0,0,0];S.errors.forEach(e=>{if(e.due<=t)d[0]++;else if(e.due<=t+DAY*1.5)d[1]++;else if(e.due<=t+DAY*3.5)d[2]++});return d},
     gradeError(id,g){const e=S.errors.find(x=>x.id===id);if(!e)return;const IV=[1,3,7,14,30,60];
       if(g===0){e.step=0;e.due=now()+10*60e3}else if(g===1){e.due=now()+DAY}else{e.due=now()+IV[Math.min(e.step,IV.length-1)]*DAY;e.step++}
-      if(g>0)S.xp+=5;save()},
+      if(g>0)S.xp+=5;Store.log('rev',g>0?1:0,1);save()},
+    // журнал дня: что делали, сколько верно, сколько ✦ — для итога дня и календаря
+    log(kind,ok,total){const k=dayKey(),L=S.log||(S.log={}),d=L[k]||(L[k]={xp:0,acts:[],min:0});d.acts.push([kind,ok,total,now()]);d.xp+=kind==='rev'?(ok?5:0):ok*10;save()},
+    dayLog:k=>(S.log||{})[k||dayKey()]||null,
+    days:()=>S.days,
+    // мой словарь
+    words:()=>S.words||[],
+    hasWord:pl=>(S.words||[]).some(w=>w.pl===pl),
+    addWord(pl,ru,from){S.words=S.words||[];if(S.words.some(w=>w.pl===pl))return false;S.words.unshift({pl,ru,from:from||'',added:now()});save();return true},
+    removeWord(pl){S.words=(S.words||[]).filter(w=>w.pl!==pl);save()},
     // рецепт дня
     recipeDone(i){const k=dayKey();const r=S.recipe[k]||(S.recipe[k]=[]);if(!r.includes(i))r.push(i);if(r.length===4)S.stats.recipesDone++;Store.touch();save()},
     recipeToday:()=>S.recipe[dayKey()]||[],
@@ -86,7 +95,7 @@
     setting(k,v){if(v===undefined)return S.settings[k];S.settings[k]=v;save()},
     // копия прогресса
     exportJSON:()=>JSON.stringify(S),
-    importJSON(txt){const o=JSON.parse(txt);if(!o||o.v!==1)throw new Error('Это не файл прогресса Эликсира');S=o;save()},
+    importJSON(txt){const o=JSON.parse(txt);if(!o||o.v!==1)throw new Error('Это не файл прогресса Lingoria');S=o;save()},
     reset(){S=fresh();save()},
     // профиль ученика
     profile:()=>S.profile,

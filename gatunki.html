@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Жанры письма · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.card{display:flex;flex-direction:column;gap:12px}
+.task{font:600 15px/1.5 Lora;color:#fff3d6}
+.parts{margin:0;padding-left:22px;font:500 15px/1.5 Lora;color:#eee6ff}
+.phr{display:flex;flex-wrap:wrap;gap:8px}
+.phr button{min-height:40px;padding:6px 12px;border:0;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:600 14px/1.3 Lora;color:#fff3d6;cursor:pointer;text-align:left}
+.phr button:active{background:#c9973f44}
+details.smp{border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
+details.smp summary{min-height:44px;display:flex;align-items:center;font:600 15px Lora;color:var(--gold);cursor:pointer;list-style:none}
+details.smp summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
+details.smp[open] summary::after{transform:rotate(90deg)}
+details.smp pre{white-space:pre-wrap;margin:0 0 12px;font:500 15px/1.6 Lora;color:#fff3d6}
+.sub{font:700 20px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
+.book textarea{display:block;width:100%;height:30dvh;min-height:160px;resize:none;border:0;outline:none;background:repeating-linear-gradient(#0000 0 27px,#a8835244 27px 28px);font:600 16px/28px Lora;color:#2b1a0e;padding:0 2px}
+.wc{display:flex;justify-content:space-between;font:600 13px Lora;color:#7a5a3a;margin-top:4px}
+.wc b.ok{color:#1d7a46}.wc b.no{color:#a3301f}
+.keys{display:flex;gap:4px}
+.key{flex:1;height:44px;background:url(img/t-key.webp) center/100% 100% no-repeat;border:0;font:700 18px Lora;color:#fff3d6;cursor:pointer;text-shadow:0 1px 2px #000}
+.res{display:flex;flex-direction:column;gap:4px}
+.res div{font:600 15px/1.4 Lora}
+.res .y{color:#5BE39B}.res .n{color:#ff8f86}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body class="lib">
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head" id="hd"><a class="back" href="masterskaya.html" aria-label="Назад"></a><h1>Письмо</h1></div>
+    <p class="lead tight" id="ld">Жанры из письменной части экзамена: структура, готовые фразы, образец и проверка</p>
+    <div class="list" id="ls"></div>
+
+    <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку жанров"></button><div class="count" id="cnt"></div></div>
+    <div class="card" id="cd" hidden>
+      <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
+      <div class="task" id="tk"></div>
+      <div class="sub">Структура</div><ol class="parts" id="pa"></ol>
+      <div class="sub">Фразы <span style="font:500 13px Lora;color:#cfc4ea">— нажмите, чтобы вставить</span></div><div class="phr" id="ph"></div>
+      <details class="smp"><summary>Образец текста</summary><pre id="sm"></pre></details>
+    </div>
+    <div class="book" id="bk" hidden><textarea id="tx" spellcheck="false" autocapitalize="sentences" placeholder="Pisz tutaj…"></textarea><div class="wc"><span>Ваш текст</span><b id="wc"></b></div></div>
+    <div class="keys" id="ks" hidden></div>
+    <div class="rule" id="rl" hidden></div>
+    <button class="go" id="ck" hidden>Проверить</button>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let D=null,G=null;
+const drafts=()=>Store.setting('drafts')||{};
+const words=t=>(t.trim().match(/[\p{L}\-]+/gu)||[]).length;
+function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','bk','ks','ck'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
+function list(){mode(false);const dr=drafts(),dn=Store.setting('writeDone')||[];
+ $('ls').innerHTML=D.genres.map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':dr[g.id]?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
+  '<a class="li" href="pismo.html"><img src="img/t-quill.webp" alt=""><div class="m"><b>Задание с разбором</b><small>Письмо подруге: проверка окончаний и пунктов задания</small></div><span class="ar">›</span></a>';
+ $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
+function open(id){G=D.genres.find(g=>g.id===id);mode(true);
+ $('cnt').textContent=G.name;$('ey').textContent=G.lvl+' · '+G.ru;$('ti').textContent=G.name;$('tk').textContent=G.task;
+ $('pa').innerHTML=G.parts.map(p=>`<li>${p}</li>`).join('');$('sm').textContent=G.sample;
+ $('ph').innerHTML=G.phrases.map(p=>`<button>${p}</button>`).join('');
+ $('ph').querySelectorAll('button').forEach(b=>b.onclick=()=>ins((($('tx').value&&!/\s$/.test($('tx').value))?' ':'')+b.textContent));
+ $('tx').value=drafts()[G.id]||'';upd()}
+$('tx').addEventListener('change',upd);
+function ins(s){const t=$('tx'),a=t.selectionStart??t.value.length,b=t.selectionEnd??a;t.value=t.value.slice(0,a)+s+t.value.slice(b);t.setSelectionRange(a+s.length,a+s.length);upd()}
+function upd(){const w=words($('tx').value);const [lo,hi]=G.len;$('wc').textContent=w+' / '+lo+'–'+hi+' слов';$('wc').className=w>=lo&&w<=hi?'ok':w>hi?'no':'';
+ const dr=drafts();dr[G.id]=$('tx').value;Store.setting('drafts',dr)}
+$('tx').oninput=upd;
+$('ks').innerHTML='ąćęłńóśźż'.split('').map(k=>`<button class="key">${k}</button>`).join('');
+$('ks').querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();ins(b.textContent);$('tx').focus()});
+$('ck').onclick=()=>{upd();const t=$('tx').value.trim();if(!t){$('tx').focus();return}const w=words(t),[lo,hi]=G.len;
+ const res=G.check.map(([name,re])=>[name,new RegExp(re,'imu').test(t)]);res.push(['Длина '+lo+'–'+hi+' слов (сейчас '+w+')',w>=lo*.9&&w<=hi*1.15]);
+ const n=res.filter(r=>r[1]).length;
+ $('rl').innerHTML='<div class="res">'+res.map(([a,b])=>`<div class="${b?'y':'n'}">${b?'✓':'✕'} ${a}</div>`).join('')+'</div><div style="margin-top:8px">'+(n===res.length?'<b class="good">Все элементы жанра на месте.</b> Сравните с образцом: на экзамене ещё оценивают грамматику, словарь и пунктуацию.':n===res.length-1&&!res[res.length-1][1]?'<b class="good">Элементы жанра на месте.</b> Осталось попасть в нужную длину: на экзамене за слишком короткий текст снимают баллы.':'<b class="bad">Не хватает элементов жанра.</b> Загляните в структуру и фразы выше.')+'</div>';
+ $('rl').hidden=false;Store.recordPart('pisanie',n,res.length);
+ if(n===res.length){const dn=Store.setting('writeDone')||[];if(!dn.includes(G.id))Store.setting('writeDone',dn.concat(G.id))}
+ $('rl').scrollIntoView({behavior:'smooth',block:'center'})};
+$('cl').onclick=list;
+UI.data('gatunki').then(d=>{D=d;const id=new URLSearchParams(location.search).get('g');id?open(id):list()});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Главная · лес</title>
+<title>Lingoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#F3D28B;--gold2:#C9973F;--ink:#3B2414;--cream:#FFF3D6;--em:#7CF0B8}
@@ -127,7 +127,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   <i class="fly" style="left:92%;top:55%;--x:-15px;--y:-70px;--d:9s;animation-delay:3s"></i>
 
   <div class="screen">
-    <div class="toprow"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a><div class="streak"><img src="img/flame.webp" alt="">12 дней подряд</div></div>
+    <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a><a class="gear dict" href="slownik.html" aria-label="Словарь"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt="">12 дней подряд</a></div>
 
     <div class="fr-green elix">
       <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>
@@ -182,7 +182,7 @@ function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;
  rows.forEach(r=>{r.classList.remove('next');r.querySelector('em').textContent=r.classList.contains('done')?'✓':r.dataset.t});
  const n=rows.find(r=>!r.classList.contains('done'));if(n)n.classList.add('next');
  go.textContent=d==0?'Начать':d==rows.length?'Готово!':'Продолжить';
- go.onclick=()=>{if(n)location.href=R[rows.indexOf(n)][1];else UI.toast('Рецепт на сегодня сварен! ✦')}}
+ go.onclick=()=>{if(n)location.href=R[rows.indexOf(n)][1];else location.href='itog.html'}}
 upd();
 </script>
 </body>

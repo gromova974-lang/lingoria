@@ -5,6 +5,37 @@
   if(!window.Store||Store.setting('lang')!=='pl')return;
   document.documentElement.lang='pl';
   const D={
+
+  'Короткие объявления':'Krótkie komunikaty','Диалоги':'Dialogi','Интервью':'Wywiad','Правда или неправда':'Prawda czy fałsz','Кто что сказал':'Kto co powiedział',
+  'Один голос.':'Jeden głos.','Два голоса: женский и мужской.':'Dwa głosy: kobiecy i męski.','Два голоса: журналистка (женский) и гость (мужской).':'Dwa głosy: dziennikarka i gość.','Один женский голос.':'Jeden kobiecy głos.','Четыре коротких мнения о работе из дома.':'Cztery krótkie opinie o pracy z domu.',
+  'Письмо подруге: проверка окончаний и пунктов задания':'List do koleżanki: sprawdzenie końcówek i punktów zadania',
+  'Больше всего внимания нужно части':'Najwięcej uwagi potrzebuje część','вы её ещё не начинали.':'jeszcze jej nie zaczęto.',
+  // новые экраны: чтение, аудирование, говорение, письмо, словарь, календарь, итог дня
+  'Чтение':'Czytanie','Аудирование':'Słuchanie','Говорение':'Mówienie','Письмо':'Pisanie','Словарь':'Słownik','Календарь':'Kalendarz','Итог дня':'Podsumowanie dnia',
+  'Тексты и вопросы в формате экзамена: выбор ответа и «prawda / fałsz»':'Teksty i pytania w formacie egzaminu: wybór odpowiedzi i „prawda / fałsz”',
+  'Пять частей, как на экзамене. В тренировке запись можно слушать сколько угодно и медленнее':'Pięć części jak na egzaminie. Na treningu nagrania można słuchać bez limitu i wolniej',
+  'Задания устной части экзамена: описание иллюстрации, монолог, ситуация и мнение (B2)':'Zadania z części ustnej egzaminu: opis ilustracji, monolog, sytuacja i opinia (B2)',
+  'Жанры из письменной части экзамена: структура, готовые фразы, образец и проверка':'Formy z części pisemnej egzaminu: struktura, gotowe zwroty, wzór i sprawdzenie',
+  'Все':'Wszystkie','Проверить':'Sprawdź','Дальше':'Dalej','Завершить':'Zakończ','Верно!':'Dobrze!','Неверно.':'Źle.','Правильно:':'Poprawnie:',
+  'Текст прочитан':'Tekst przeczytany','Добавьте новые слова в свой словарь:':'Dodaj nowe słowa do swojego słownika:','Следующий текст':'Następny tekst','К списку':'Do listy',
+  'прочитан':'przeczytany','Часть пройдена':'Część ukończona','Следующая часть':'Następna część','Текст записи':'Transkrypcja',
+  'Опишите иллюстрацию':'Opisz ilustrację','Монолог на тему':'Monolog na temat','Ситуация: разговор':'Sytuacja: rozmowa','Мнение с аргументами':'Opinia z argumentami',
+  'Полезные фразы':'Przydatne zwroty','Сохранить':'Zapisz','Телефон услышал:':'Telefon usłyszał:',
+  'Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты':'Minuta na przygotowanie — potem naciśnij mikrofon i mów 1–2 minuty',
+  'Идёт запись. Нажмите ещё раз, когда закончите':'Trwa nagrywanie. Naciśnij jeszcze raz, gdy skończysz',
+  'Послушайте себя и честно отметьте, что получилось':'Posłuchaj siebie i uczciwie zaznacz, co się udało',
+  'Ответила на все пункты плана':'Odpowiedziałam na wszystkie punkty planu','Говорила связно, с союзами (bo, więc, ale, dlatego)':'Mówiłam spójnie, ze spójnikami (bo, więc, ale, dlatego)',
+  'Использовала разные слова, не повторялась':'Używałam różnych słów, nie powtarzałam się','Говорила без долгих пауз 1–2 минуты':'Mówiłam bez długich przerw 1–2 minuty',
+  'Структура':'Struktura','Фразы':'Zwroty','— нажмите, чтобы вставить':'— naciśnij, aby wstawić','Образец текста':'Wzór tekstu','Ваш текст':'Twój tekst',
+  'Задание с разбором':'Zadanie z omówieniem','Личное письмо':'List prywatny','Приглашение':'Zaproszenie','Объявление':'Ogłoszenie','Поздравление':'Gratulacje','Официальное письмо':'List formalny','Жалоба, рекламация':'Reklamacja','Эссе-рассуждение':'Rozprawka',
+  'Все элементы жанра на месте.':'Wszystkie elementy formy są na miejscu.','Не хватает элементов жанра.':'Brakuje elementów formy.','черновик':'szkic',
+  'Мои слова':'Moje słowa','Учить карточками':'Ucz się z fiszkami','Показать перевод':'Pokaż tłumaczenie','Ещё раз':'Jeszcze raz','Знаю':'Znam','Ничего не нашлось':'Nic nie znaleziono',
+  'Найти слово по-польски или по-русски':'Szukaj słowa po polsku lub po rosyjsku',
+  'Дом и жильё':'Dom i mieszkanie','Работа':'Praca','Здоровье':'Zdrowie','Покупки и услуги':'Zakupy i usługi','Путешествия и транспорт':'Podróże i transport','Учреждения и документы':'Urzędy i dokumenty','Свободное время':'Czas wolny','Погода и природа':'Pogoda i przyroda','Человек и чувства':'Człowiek i uczucia','Мнение и аргументы (B2)':'Opinia i argumenty (B2)',
+  'дней подряд':'dni z rzędu','в этом месяце':'w tym miesiącu','до экзамена':'do egzaminu','занятие':'nauka','сегодня':'dziś','экзамен':'egzamin',
+  'В этот день занятий не было.':'Tego dnia nie było nauki.','Этот день ещё впереди.':'Ten dzień jest jeszcze przed tobą.','Собрано':'Zebrano',
+  'заданий':'zadań','верных ответов':'poprawnych odpowiedzi','Что сделано':'Co zrobiono','На главную':'Na start','Завтра.':'Jutro.','Пока пусто':'Na razie pusto',
+  'Страдательный залог':'Strona bierna','Причастия и деепричастия':'Imiesłowy',
   // меню и общие
   'Главная':'Start','Прогресс':'Postępy','Экзамен':'Egzamin','Награды':'Nagrody','Настройки':'Ustawienia','Назад':'Wstecz','Закрыть':'Zamknij',
   'Мастерская':'Pracownia','Эликсир':'Eliksir','Эликсир B2':'Eliksir B2','Рецепт дня':'Przepis dnia','Начать':'Zacznij','Продолжить':'Kontynuuj','Готово!':'Gotowe!','Готово':'Gotowe',
