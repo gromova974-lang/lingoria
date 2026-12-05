@@ -93,6 +93,8 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
 @keyframes bob{50%{transform:translateY(-2px)}}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
 .tube{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
+.toprow{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:2px}
+.toprow .streak{align-self:auto;margin-top:0}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -117,7 +119,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   <i class="fly" style="left:92%;top:55%;--x:-15px;--y:-70px;--d:9s;animation-delay:3s"></i>
 
   <div class="screen">
-    <div class="streak"><img src="img/flame.webp" alt="">12 дней подряд</div>
+    <div class="toprow"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a><div class="streak"><img src="img/flame.webp" alt="">12 дней подряд</div></div>
 
     <div class="fr-green elix">
       <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>

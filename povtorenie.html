@@ -17,8 +17,17 @@
 .chip{height:30px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 18px;border-image:url(img/t-pill.webp) 0 100 fill / 0 18px;font:600 12.5px Lora;color:#cfc4ea;white-space:nowrap}
 .chip.on{color:var(--gold);font-weight:700}
 
-.card{margin-top:10px;border:solid 26px;border-image:url(img/n-frame.webp) 90 fill / 26px;padding:0 4px;transition:transform .35s,opacity .35s}
-.card.out{transform:translateX(-30px) rotate(-3deg);opacity:0}
+.card{position:relative;z-index:5;touch-action:pan-y;user-select:none;border:solid 26px;border-image:url(img/n-frame.webp) 90 fill / 26px;padding:0 4px;transition:transform .35s,opacity .35s}
+.deck{position:relative;margin-top:16px;padding-bottom:58px}
+.ghost{position:absolute;left:0;right:0;top:0;bottom:58px;border:solid 26px;border-image:url(img/n-frame.webp) 90 fill / 26px;pointer-events:none;
+  transform:translateY(calc(var(--i)*20px)) scale(calc(1 - var(--i)*.035));opacity:calc(1 - var(--i)*.28);filter:brightness(.7);z-index:calc(4 - var(--i));transition:transform .35s,opacity .35s}
+.ghost.none{opacity:0}
+.card.anim{transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .35s}
+.card.fly-l{transform:translateX(-130%) rotate(-16deg);opacity:0}
+.card.fly-r{transform:translateX(130%) rotate(16deg);opacity:0}
+.card.in{animation:cin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes cin{from{transform:translateY(14px) scale(.95);opacity:.6}}
+.swipe{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 12px Lora;color:#a99cc9}
 .eyebrow{display:flex;justify-content:space-between;font:600 12px Lora;color:#b8a9e6}
 .eyebrow b{color:var(--gold);font-weight:600}
 .sent{font:600 21px/1.5 Lora;color:#fff3d6;margin-top:10px}
@@ -75,11 +84,12 @@
   <i class="fly" style="left:12%;top:35%;--x:30px;--y:-50px;--d:8s"></i>
   <i class="fly" style="left:85%;top:62%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
   <div class="screen">
-    <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Повторение</h1><span class="gold" id="cnt"></span></div>
+    <div class="head cm-top"><a class="back" href="index.html" aria-label="Назад"></a><h1>Повторение</h1><span class="gold" id="cnt"></span></div>
     <div class="tube" id="tube" style="--p:0%"><img src="img/t2-empty.webp" alt=""><div class="liq"><img src="img/t2-liquid.webp" alt=""></div></div>
     <div class="chips"><span class="chip on" id="today"></span><span class="chip" id="tmr">завтра 5</span><span class="chip">через 3 дня 8</span></div>
 
-    <div class="card cm-top cm-bot" id="card">
+    <div class="deck cm-bot" id="deck"><div class="ghost" style="--i:2"></div><div class="ghost" style="--i:1"></div>
+    <div class="card" id="card">
       <div class="eyebrow"><span id="topic"></span><b>ошибка от 30.11</b></div>
       <div class="sent" id="sent"></div>
       <div class="hint" id="hint"></div>
@@ -93,6 +103,8 @@
         <button style="--c:#5BE39B" data-g="2">Легко<small>через 4 дня</small></button>
       </div>
     </div>
+    <div class="swipe">Свайпните карту в сторону, чтобы отложить её</div>
+    </div>
 
     <nav class="nav">
       <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
@@ -104,24 +116,33 @@
   <div class="pop" id="pop"><h3>Повторение готово</h3><span class="gold" id="pd"></span><p id="pt"></p><button class="train" onclick="location.href='index.html'">На главную</button></div>
 </div>
 <script>
-const C=Store.due();let n=0,again=0,easy=0;
+const Q=Store.due(),TOTAL=Q.length;let done=0,again=0,easy=0;
 const [d0,d1,d3]=Store.dueCounts();tmr.textContent='завтра '+d1;document.querySelectorAll('.chip')[2].textContent='через 3 дня '+d3;
-function load(){const c=C[n];card.classList.remove('shown','out');
- cnt.innerHTML=`${n+1}<small> / ${C.length}</small>`;today.textContent=`сегодня ${C.length-n}`;tube.style.setProperty('--p',(n/C.length*100)+'%');
+const ghosts=[...document.querySelectorAll('.ghost')];
+function load(){const c=Q[0];card.classList.remove('shown','fly-l','fly-r','anim');card.style.transform='';void card.offsetWidth;card.classList.add('in');setTimeout(()=>card.classList.remove('in'),360);
+ cnt.innerHTML=`${done+1}<small> / ${TOTAL}</small>`;today.textContent=`сегодня ${Q.length}`;tube.style.setProperty('--p',(done/TOTAL*100)+'%');
  topic.textContent=UI.TOPICS[c.t]||'Ошибка';document.querySelector('.eyebrow b').textContent='ошибка от '+new Date(c.from).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'});
  hint.textContent=c.hint?'('+c.hint+')':'';was.textContent=c.wrote;
  sent.innerHTML=c.s.replace('___',`<input id="ans" style="width:${Math.max(3,c.a.length)*.6+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
- rule.innerHTML='';ans.onkeydown=e=>{if(e.key=='Enter')reveal(true)}}
-function reveal(check){const c=C[n];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
+ rule.innerHTML='';ans.onkeydown=e=>{if(e.key=='Enter')reveal(true)};
+ ghosts[1].classList.toggle('none',Q.length<2);ghosts[0].classList.toggle('none',Q.length<3)}
+function reveal(check){const c=Q[0];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
  const ok=check&&v==UI.norm(c.a);ans.readOnly=true;ans.classList.add(ok?'ok':'bad');if(!check)ans.value=c.a;
  rule.innerHTML=`<span class="right">${ok?'Верно: ':''}${c.a}</span>${c.why||''}`;card.classList.add('shown')}
 bd.onclick=()=>reveal(false);bc.onclick=()=>reveal(true);
-document.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g==0)again++;if(g==2)easy++;Store.gradeError(C[n].id,g);
- card.classList.add('out');setTimeout(()=>{n++;if(n<C.length)load();else done()},300)});
-function done(){Store.recipeDone(2);tube.style.setProperty('--p','100%');cnt.innerHTML=`${C.length}<small> / ${C.length}</small>`;today.textContent='сегодня 0';
- pd.textContent=C.length+' / '+C.length;pt.innerHTML=`Карточек «легко»: ${easy}. ${again?`Ещё раз сегодня: ${again}.`:'Сегодня всё повторено.'}<br>Остальные вернутся по расписанию.`;
+function fly(dir,after){card.classList.add('anim',dir<0?'fly-l':'fly-r');card.style.transform='';setTimeout(after,330)}
+document.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g==0)again++;if(g==2)easy++;Store.gradeError(Q[0].id,g);
+ fly(g==0?-1:1,()=>{Q.shift();done++;if(Q.length)load();else finish()})});
+// свайп: карта уходит в конец колоды
+let x0=null,dx=0;
+card.addEventListener('pointerdown',e=>{if(e.target.closest('input,button'))return;x0=e.clientX;dx=0;card.classList.remove('anim');card.setPointerCapture(e.pointerId)});
+card.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
+const up=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90&&Q.length>1){fly(Math.sign(dx),()=>{Q.push(Q.shift());load();UI.toast('Карта отложена в конец колоды')})}else{card.classList.add('anim');card.style.transform=''}};
+card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+function finish(){Store.recipeDone(2);tube.style.setProperty('--p','100%');cnt.innerHTML=`${TOTAL}<small> / ${TOTAL}</small>`;today.textContent='сегодня 0';
+ pd.textContent=TOTAL+' / '+TOTAL;pt.innerHTML=`Карточек «легко»: ${easy}. ${again?`Ещё раз сегодня: ${again}.`:'Сегодня всё повторено.'}<br>Остальные вернутся по расписанию.`;
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
-if(C.length)load();else{card.innerHTML='<div class="sent" style="text-align:center">Сегодня повторять нечего ✦</div><p class="hint" style="text-align:center">Новые ошибки из заданий и диктанта появятся здесь.</p>';cnt.innerHTML='0';today.textContent='сегодня 0';Store.recipeDone(2)}
+if(Q.length)load();else{document.getElementById('deck').innerHTML='<div class="card"><div class="sent" style="text-align:center">Сегодня повторять нечего ✦</div><p class="hint" style="text-align:center">Новые ошибки из заданий и диктанта появятся здесь.</p></div>';cnt.innerHTML='0';today.textContent='сегодня 0';Store.recipeDone(2)}
 </script>
 <script src="js/nav.js"></script>
 </body>

@@ -148,12 +148,12 @@
   <i class="fly" style="left:88%;top:60%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
 
   <div class="screen">
-    <div class="top"><a class="close" href="gruppa.html#vremya" aria-label="Закрыть"></a><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
+    <div class="top cm-top"><a class="close" href="gruppa.html#vremya" aria-label="Закрыть"></a><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
     <div class="tube" id="tube" style="--p:0%"><img src="img/t2-empty.webp" alt=""><div class="liq"><img src="img/t2-liquid.webp" alt=""></div></div>
     <div class="instr"><b>Пример:</b> Ona wczoraj <u>czytała</u> książkę. <i>(czytać)</i></div>
     <div class="div"></div>
 
-    <div class="book cm-top cm-bot">
+    <div class="book cm-bot">
       <div class="who" id="who"></div>
       <div class="sent" id="sent"></div>
       <div class="inf" id="inf"></div>
@@ -199,8 +199,8 @@ function load(){const q=Q[n];hinted=false;checked=false;
  if(q.type==='choice'){
   sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');
   document.querySelector('.kbd').style.display='none';bh.style.display='none';ch.style.display='';document.querySelector('.note2').style.display='none';
-  ch.innerHTML=q.opts.map(o=>`<button class="opt">${o}</button>`).join('');
-  ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));inp().textContent=b.textContent})
+  ch.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('');
+  ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));inp().textContent=b.dataset.v})
  }else{
   sent.innerHTML=q.s.replace('___',`<input id="ans" style="width:${w*.56+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
   document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';document.querySelector('.note2').style.display=q.hint?'':'none';

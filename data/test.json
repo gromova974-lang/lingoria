@@ -2,7 +2,7 @@
   "_info": "Тест на уровень. lv — уровень вопроса, t — тема котла. s_f/s_m, opts_f/opts_m, a_f/a_m — варианты под род ученика.",
   "grammar": [
     {"lv":"A1","t":"g01","s":"To jest ___ dom.","opts":["mój","moja","moje"],"a":"mój"},
-    {"lv":"A1","t":"g09","s":"Ja ___ z Ukrainy.","opts":["jestem","jesteś","jest"],"a":"jestem"},
+    {"lv":"A1","t":"g09","s":"Ja ___ z Białorusi.","opts":["jestem","jesteś","jest"],"a":"jestem"},
     {"lv":"A1","t":"g09","s":"Ile ___ lat?","opts":["mam","masz","ma"],"a":"masz"},
     {"lv":"A1","t":"g09","s":"Lubię ___ kawę rano.","opts":["pić","piję","pije"],"a":"pić"},
 

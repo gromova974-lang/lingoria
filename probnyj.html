@@ -9,7 +9,7 @@
 <style>
 .phone{background:url(img/bg-lake.webp) center/cover}
 .phone::before{background:linear-gradient(#000a,#0004 30%,#0005 70%,#000b)}
-.screen{padding:4px 16px 20px}
+.screen{padding:4px 16px 0}
 .top{display:flex;align-items:center;gap:8px}
 .close{width:44px;height:44px;background:url(img/t-close.webp) center/contain no-repeat;border:0;cursor:pointer;flex-shrink:0}
 .timer{flex:1;height:40px;display:grid;place-items:center;border:0 solid;border-width:0 34px;border-image:url(img/t-plate.webp) 0 150 fill / 0 34px;font:700 21px "Cormorant Garamond",serif;letter-spacing:.03em}
@@ -24,17 +24,17 @@
 .parts .cur img{filter:drop-shadow(0 0 10px #b79bffcc);transform:scale(1.15)}
 .parts .cur::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px #ffcf6a}
 
-.card{margin-top:10px;border:solid 24px;border-image:url(img/n-frame.webp) 90 fill / 24px;padding:0 4px}
+.card{margin-top:10px;border:solid 30px;border-image:url(img/card-frame.webp) 120 fill / 30px;padding:0 2px}
 .eyebrow{font:600 12px Lora;color:#b8a9e6;letter-spacing:.04em}
 .card h2{font:700 25px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin-top:2px}
 .player{display:flex;align-items:center;gap:12px;margin-top:10px}
-.play{width:56px;height:56px;border-radius:50%;border:0;flex-shrink:0;cursor:pointer;display:grid;place-items:center;
+.play{width:50px;height:46px;background:url(img/play.webp) center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 3px 5px #000a);border-radius:50%;border:0;flex-shrink:0;cursor:pointer;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 5px #e6c27a,0 4px 12px #000,0 0 18px #ffcf6a66;transition:transform .15s}
 .play:active{transform:scale(.92)}
 .play:disabled{filter:grayscale(1) brightness(.6);cursor:default}
-.play svg{width:20px;height:20px;fill:#3b2414}
-.wave{flex:1;height:44px;display:flex;align-items:center;gap:2px}
-.wave i{flex:1;border-radius:2px;background:#5a4a86;height:var(--h);transition:background .2s}
+.play svg{display:none}
+.wave{flex:1;height:30px;display:flex;align-items:center;gap:3px;padding:0 6px}
+.wave i{flex:1;max-width:4px;border-radius:2px;background:#5a4a86;height:var(--h);transition:background .2s}
 .wave i.on{background:linear-gradient(#e7dcff,#9b7bff);box-shadow:0 0 6px #9b7bff}
 .playing .wave i{animation:wv .9s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes wv{50%{transform:scaleY(.45)}}
@@ -79,7 +79,7 @@
 <div class="phone">
   <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
   <div class="screen">
-    <div class="top"><button class="close" id="cl" aria-label="Выйти из экзамена"></button><div class="timer"><span><small>осталось</small><span id="tm">2:45:00</span></span></div><div class="partn">1 из 5</div></div>
+    <div class="top cm-top"><button class="close" id="cl" aria-label="Выйти из экзамена"></button><div class="timer"><span><small>осталось</small><span id="tm">2:45:00</span></span></div><div class="partn">1 из 5</div></div>
 
     <div class="parts">
       <div class="cur"><img src="img/art-3.webp" alt="">слушание</div>
@@ -89,7 +89,7 @@
       <div><img src="img/art-5.webp" alt="">речь</div>
     </div>
 
-    <div class="card cm-top cm-bot">
+    <div class="card cm-bot">
       <div class="eyebrow" id="ey"></div>
       <h2>Диалоги</h2>
       <div class="player" id="pl"><button class="play" id="pb" aria-label="Слушать"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button><div class="wave" id="wv"></div></div>
@@ -99,6 +99,12 @@
       <button class="next" id="nx" disabled>Дальше</button>
       <div class="foot">Ответ можно поменять до конца части</div>
     </div>
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a class="on" href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
   </div>
 
   <div class="pop" id="popEnd"><img src="img/art-3.webp" alt=""><h3>Аудирование готово</h3><p id="pe"></p><p style="font-size:12.5px;color:#a99cc9">Как на настоящем экзамене, баллы — в самом конце.</p>
@@ -133,5 +139,6 @@ cl.onclick=()=>show(popExit);stay.onclick=()=>hide(popExit);
 toRead.onclick=()=>UI.toast('Чтение в пробном экзамене появится в следующей версии');
 let left=2*3600+45*60;setInterval(()=>{left--;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;tm.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`},1000);
 </script>
+<script src="js/nav.js"></script>
 </body>
 </html>

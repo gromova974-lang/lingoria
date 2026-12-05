@@ -69,6 +69,7 @@
   <i class="fly" style="left:50%;top:85%;--x:20px;--y:-40px;--d:9s;animation-delay:4s"></i>
 
   <div class="screen">
+    <a class="gear" href="nastrojki.html" aria-label="Настройки" style="position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6"></a>
     <img class="orn" src="img/a-orn.webp" alt="">
     <div class="title"><img src="img/a-laurel.webp" alt=""><h1>Награды</h1><img class="r" src="img/a-laurel.webp" alt=""></div>
 
@@ -89,11 +90,6 @@
       <p><em>3 дня без занятий:</em> Искра грустит, награды за серию сбрасываются.</p>
     </div>
 
-    <div class="card remind"><div class="t"><b>Напоминать в 19:00</b><span>если сегодня ещё не занимались</span></div><div class="sw on" id="sw" role="switch" aria-checked="true"></div></div>
-
-    <div class="backup"><button id="bExp">Сохранить копию прогресса</button><button id="bImp">Загрузить копию</button><input type="file" id="fImp" accept=".json,application/json" hidden></div>
-    <button class="retest" id="bRe">Пройти тест на уровень заново</button>
-
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
       <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
@@ -106,7 +102,6 @@
 function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
 document.querySelectorAll('.bd').forEach(b=>b.onclick=()=>toast(b.dataset.d));
-sw.onclick=()=>{const on=sw.classList.toggle('on');sw.setAttribute('aria-checked',on);toast(on?'Напомню в 19:00':'Напоминание выключено')};
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Этот экран ещё в работе')}));
 </script>
 <script>
@@ -115,13 +110,6 @@ document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e
  const fire=document.querySelectorAll('.bd')[5];fire.dataset.d='Занимайтесь 30 дней подряд. Сейчас: '+st+'.';
  const dil=document.querySelectorAll('.bd')[0];if(!B.diligent)dil.dataset.d='Занимайтесь 5 дней подряд. Сейчас: '+st+'.';
  const end=document.querySelectorAll('.bd')[1];if(!B.endings)end.dataset.d='Нужно 50 верных окончаний. Сейчас: '+Store.stats().endingsOk+'.';
- const on=Store.setting('remind');sw.classList.toggle('on',!!on);sw.setAttribute('aria-checked',!!on);
- sw.onclick=e=>{e.stopImmediatePropagation();const v=!sw.classList.contains('on');sw.classList.toggle('on',v);Store.setting('remind',v);UI.toast(v?'Напомню в 19:00':'Напоминание выключено')};
- bExp.onclick=()=>{const blob=new Blob([Store.exportJSON()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eliksir-progress-'+Store.dayKey()+'.json';a.click();UI.toast('Копия сохранена в загрузки')};
- bImp.onclick=()=>fImp.click();
- bRe.onclick=()=>{const d=document.createElement('div');d.className='pop2';d.innerHTML='<h3>Пройти тест заново?</h3>Прогресс, серия и ошибки начнутся с нуля. Если хотите их сохранить, сначала нажмите «Сохранить копию прогресса».<div class="r2"><button id="rN" style="background:#2a2140;color:#efe6ff">Отмена</button><button id="rY" style="background:#e0a443;color:#3b2414">Начать заново</button></div>';document.querySelector('.phone').appendChild(d);
-  rN.onclick=()=>d.remove();rY.onclick=()=>{Store.reset();location.replace('start.html')}};
- fImp.onchange=()=>{const f=fImp.files[0];if(!f)return;f.text().then(t=>{try{Store.importJSON(t);UI.toast('Прогресс загружен');setTimeout(()=>location.reload(),800)}catch(e){UI.toast(e.message)}})};
 })();
 </script>
 <script src="js/nav.js"></script>

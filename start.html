@@ -41,7 +41,7 @@
 .q{font:700 20px/1.45 Lora;color:#fff3d6;text-align:center;margin-top:4px}
 .q .gap{display:inline-block;min-width:3.2em;border-bottom:2.5px solid #c9973f;color:#ffe7a0}
 .txt{font:500 14.5px/1.55 Lora;color:#2b1a0e;background:#f3e3c3;border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 1px #c9a46a,0 3px 10px #0006}
-.play{width:62px;height:62px;margin:6px auto 0;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+.play{width:60px;height:56px;margin:6px auto 0;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 5px #e6c27a,0 4px 12px #000}
 .play svg{width:22px;height:22px;fill:#3b2414}
 .play.on{animation:pulse 1.2s infinite}
@@ -59,6 +59,7 @@
 .bar2 .t i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:8px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .weak{font:500 14px/1.5 Lora;color:#e6dcff;margin-top:12px}
 .weak b{color:#ffcf9a}
+.sback{position:absolute;z-index:6;left:14px;top:calc(env(safe-area-inset-top,0px) + 8px)}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -71,6 +72,7 @@
 <body>
 <script src="js/store.js"></script><script src="js/ui.js"></script>
 <div class="phone">
+  <a class="back sback" id="sback" href="#" aria-label="Назад" hidden></a>
   <div class="screen"><div class="wrap" id="v"></div></div>
 </div>
 <script>
@@ -82,7 +84,9 @@ const dots=()=>`<div class="dots">${STEPS.slice(1,6).map((_,i)=>`<i class="${i<s
 function choose(title,sub,opts,key,next){
   v.innerHTML=`${dots()}<div class="card"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</span></button>`).join('')}</div></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('on');P[key]=opts[+b.dataset.i][2];setTimeout(next,220)})}
-function go(){const s=STEPS[step];
+function back(show){sback.hidden=!show}
+sback.onclick=e=>{e.preventDefault();e.stopPropagation();if(inTest){UI.stop();if(k>0){k--;showQ()}else{inTest=false;step=STEPS.indexOf('intro');go()}}else if(step>0){step--;if(STEPS[step]==='date'&&P.goal==='free')step--;go()}};
+function go(){const s=STEPS[step];back(step>0);
   if(s==='hello'){v.innerHTML=`<div class="hero"><img class="logo" src="img/icon-512.png" alt=""><h1>Эликсир</h1><p>Польский до экзамена B1 и B2.<br>Сначала познакомимся и узнаем ваш уровень — это займёт около 10 минут.</p></div><button class="go" id="n">Начать</button>`;n.onclick=()=>{step++;go()}}
   else if(s==='name'){v.innerHTML=`${dots()}<div class="card"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;
     nm.onkeydown=e=>{if(e.key==='Enter')n.click()};n.onclick=()=>{P.name=nm.value.trim();step++;go()}}
@@ -97,15 +101,15 @@ function go(){const s=STEPS[step];
   else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — около 25 вопросов от простых к сложным.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
 
 /* ---------- тест ---------- */
-let Q=[],k=0,ans=[];
-async function startTest(){const [t,au]=await Promise.all([UI.data('test'),UI.data('audio')]);const g=P.gender||'f';
+let Q=[],k=0,ans=[],inTest=false;
+async function startTest(){inTest=true;if(Q.length){k=0;showQ();return}const [t,au]=await Promise.all([UI.data('test'),UI.data('audio')]);const g=P.gender||'f';
   t.grammar.forEach(x=>Q.push({kind:'g',lv:x.lv,t:x.t,s:x['s_'+g]||x.s,opts:x['opts_'+g]||x.opts,a:x['a_'+g]||x.a}));
   t.reading.forEach(r=>r.qs.forEach(q=>Q.push({kind:'r',lv:r.lv,text:r.text,s:q.q,opts:q.opts,a:q.a})));
   const items={};au.sluchanie.forEach(p=>p.items.forEach(it=>items[it.file]=it));
   t.listening.forEach(f=>{const it=items[f];Q.push({kind:'l',file:f,lines:it.lines,s:it.q,opts:it.opts,a:it.opts[it.a]})});
   ans=Array(Q.length).fill(null);showQ()}
 const SEC={g:'Грамматика',r:'Чтение',l:'Аудирование'};
-function showQ(){const q=Q[k];let sel=null;
+function showQ(){const q=Q[k];let sel=null;back(true);
   v.innerHTML=`<div class="ttop"><span>${SEC[q.kind]}</span><span>${k+1} из ${Q.length}</span></div><div class="prog"><i style="--p:${k/Q.length*100}%"></i></div>
    <div class="card">${q.kind==='r'?`<div class="txt">${q.text}</div>`:''}${q.kind==='l'?`<div class="sec">Нажмите и послушайте</div><button class="play" id="pl"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button>`:''}
    <div class="q">${q.kind==='g'?q.s.replace('___','<span class="gap">&nbsp;</span>'):q.s}</div>
@@ -118,7 +122,7 @@ function showQ(){const q=Q[k];let sel=null;
 function next(a){UI.stop();ans[k]=a;k++;if(k<Q.length)showQ();else finish()}
 
 /* ---------- результат ---------- */
-function finish(){const LV=['A1','A2','B1','B2'],by={};LV.forEach(l=>by[l]=[0,0]);const tp={},errs=[];let r=[0,0],l=[0,0];
+function finish(){inTest=false;back(false);const LV=['A1','A2','B1','B2'],by={};LV.forEach(l=>by[l]=[0,0]);const tp={},errs=[];let r=[0,0],l=[0,0];
   Q.forEach((q,i)=>{const ok=ans[i]===q.a;
     if(q.kind==='g'){by[q.lv][1]++;if(ok)by[q.lv][0]++;const o=tp[q.t]||(tp[q.t]=[0,0]);o[1]++;if(ok)o[0]++;
       if(!ok)errs.push({t:q.t,s:q.s,hint:q.opts.join(' / '),a:q.a,wrote:ans[i]||'не знаю',why:'Правильный ответ: <b>'+q.a+'</b>.'})}
