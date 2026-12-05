@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тренировка слов · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.wcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.wcard .eyebrow{align-self:stretch}
+.word{font:700 32px/1.15 "Cormorant Garamond",serif;color:var(--gold);word-break:break-word}
+.word.ru{font:700 24px/1.3 Lora;color:#fff3d6}
+.meta{font:500 13px Lora;color:#b8a9e6}
+.new{display:inline-block;font:700 13px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#d9a441);border-radius:99px;padding:3px 10px}
+.say{width:56px;height:52px;border:0;background:url(img/play.webp) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 3px 5px #000a)}
+.say:active{transform:scale(.92)}
+.say.big{width:84px;height:78px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.keys{display:flex;gap:6px}
+.keys button{flex:1;height:44px;background:url(img/t-key.webp) center/100% 100% no-repeat;border:0;font:700 20px Lora;color:#fff3d6;cursor:pointer;text-shadow:0 1px 2px #000}
+.inp.big{min-height:56px;font-size:20px;text-align:center}
+.inp.ok{box-shadow:inset 0 0 0 2px #3fd49a}.inp.no{box-shadow:inset 0 0 0 2px #ff8f86}
+.fix{font:700 22px/1.3 Lora;color:#fff3d6;letter-spacing:.02em}
+.fix u{text-decoration:none;color:#ffb0a8;border-bottom:2px solid #ff8f86}
+.row2{display:flex;gap:8px}
+.row2 .ghost{flex:1;height:44px;font-size:18px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat div{padding:8px 4px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
+.stat b{display:block;font:700 24px Lora;color:var(--gold)}
+.stat small{font:500 13px/1.3 Lora;color:#cfc4ea}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body class="lib">
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/vocab.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="top"><a class="close" href="slownik.html" aria-label="Закончить и вернуться в словарь"></a><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
+    <div class="card wcard" id="cd"></div>
+    <div class="ans" id="ans"></div>
+    <div class="rule" id="rl" hidden></div>
+    <button class="go" id="go" disabled>Проверить</button>
+    <div class="row2" id="r2"><button class="ghost" id="kn">Уже знаю</button><button class="ghost" id="sk">Пропустить</button></div>
+
+    <nav class="nav">
+      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+  <div class="pop" id="pop"><h3 id="ph"></h3><div class="big" id="pr"></div><p id="pp"></p><div class="stat" id="st"></div>
+    <button class="go" id="more">Ещё слова</button><button class="ghost" id="back">К словарю</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const PL='ąćęłńóśźż'.split('');
+const TITLE={rec:'Что значит это слово?',recall:'Как это по-польски?',write:'Напишите по-польски',listen:'Послушайте и напишите'};
+let D=null,Q=[],i=0,ok=0,done=0,pick=null,checked=false,cur=null;
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L');
+const say=t=>UI.play('w-none',[['K',t]],.9);
+
+function start(extra){const s=Vocab.session(D,12,extra);i=0;ok=0;done=0;$('pts').textContent='0 ✦';
+  const a=s.rev.map(w=>({w,t:Vocab.type(w.pl)})),b=s.fresh.map(w=>({w,t:'rec',intro:1}));
+  // новые слова: сначала узнать, а ближе к концу — вспомнить
+  Q=UI.shuffle(a.concat(b)).concat(UI.shuffle(s.fresh.map(w=>({w,t:'recall',second:1}))));
+  closePop();if(!Q.length){finish(true);return}show()}
+
+function opts(w,field){const T=D.topics.find(t=>t.name===w.top)||D.topics[Math.floor(Math.random()*D.topics.length)];
+  const src=UI.shuffle(T.words.concat(UI.shuffle(D.topics.flatMap(t=>t.words)).slice(0,30)));const out=[field==='ru'?w.ru:w.pl];
+  for(const [pl,ru] of src){const v=field==='ru'?ru:pl;if(out.length>=4)break;if(!out.includes(v)&&pl!==w.pl)out.push(v)}return UI.shuffle(out)}
+
+function show(){cur=Q[i];pick=null;checked=false;const {w,t}=cur,st=Vocab.state(w.pl);
+  if((t==='write'||t==='listen'))cur.p=Vocab.pair(w);
+  $('cnt').textContent=`слово ${i+1} из ${Q.length}`;$('r2').hidden=false;$('rl').hidden=true;$('go').disabled=true;$('go').textContent='Проверить';
+  const isNew=cur.intro&&!st,known=st&&st.k;
+  $('cd').innerHTML=`<div class="eyebrow">${TITLE[t]}</div>${isNew?'<span class="new">Новое слово</span>':''}`+
+   (t==='rec'?`<div class="word">${w.pl}</div><button class="say" id="sy" aria-label="Произнести"></button>`:
+    t==='recall'?`<div class="word ru">${w.ru}</div>`:
+    t==='write'?`<div class="word ru">${cur.p.ru}</div>`:
+    `<button class="say big" id="sy" aria-label="Послушать ещё раз"></button>`)+
+   `<div class="meta">${w.top}${w.lv?' · '+w.lv:''}${known?' · вы отметили «знаю»':''}</div>`;
+  const sy=$('sy');if(sy)sy.onclick=()=>say(t==='listen'?cur.p.pl:Vocab.clean(w.pl));
+  if(t==='rec')say(Vocab.clean(w.pl));if(t==='listen')setTimeout(()=>say(cur.p.pl),250);
+  if(t==='rec'||t==='recall'){const o=opts(w,t==='rec'?'ru':'pl');cur.right=t==='rec'?w.ru:w.pl;
+    $('ans').innerHTML='<div class="opts">'+o.map((x,k)=>`<button class="opt" data-v="${x.replace(/"/g,'&quot;')}"><i>${'ABCD'[k]}</i><span>${x}</span></button>`).join('')+'</div>';
+    $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('go').disabled=false})}
+  else{$('ans').innerHTML=`<input class="inp big" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-польски"><div class="keys">${PL.map(k=>`<button>${k}</button>`).join('')}</div>`;
+    const inp=$('in');inp.oninput=()=>{$('go').disabled=!inp.value.trim()};inp.onkeydown=e=>{if(e.key==='Enter'&&!$('go').disabled)$('go').click()};
+    $('ans').querySelectorAll('.keys button').forEach(b=>b.onmousedown=e=>{e.preventDefault();if(checked)return;const s=inp.selectionStart??inp.value.length,f=inp.selectionEnd??s;
+      inp.value=inp.value.slice(0,s)+b.textContent+inp.value.slice(f);inp.setSelectionRange(s+1,s+1);inp.focus();$('go').disabled=false})}
+  // «Уже знаю» — только при знакомстве со словом; дальше такое слово встречается лишь в письменных заданиях
+  $('kn').hidden=!(t==='rec'||t==='recall')||known||(st&&st.s>=2);$('scr').scrollTop=0}
+
+function mark(typed,right){let h='';for(let k=0;k<right.length;k++){const c=right[k];h+=(typed[k]||'').toLowerCase()===c.toLowerCase()?c:'<u>'+c+'</u>'}return h}
+
+$('go').onclick=()=>{const {w,t}=cur;
+  if(!checked){checked=true;let right,msg='';
+    if(t==='rec'||t==='recall'){right=pick===cur.right;
+      $('ans').querySelectorAll('.opt').forEach(b=>{b.classList.toggle('on',b.dataset.v===cur.right);b.classList.toggle('no',b.dataset.v===pick&&!right)});if(!right)msg='<b class="bad">Неверно.</b>'}
+    else{const v=$('in').value,c=cur.p.pl;right=UI.norm(v)===UI.norm(c);$('in').classList.add(right?'ok':'no');$('in').readOnly=true;
+      if(!right)msg=(UI.norm(strip(v))===UI.norm(strip(c))?'<b class="bad">Почти!</b> Проверьте польские буквы.':'<b class="bad">Неверно.</b>')+`<div class="fix" style="margin-top:6px">${mark(UI.norm(v),c)}</div>`}
+    Vocab.grade(w.pl,right,cur.intro);done++;if(right){ok++;$('pts').textContent=ok*10+' ✦'}
+    // если слово забыто на «вспомнить», не ставим его в очередь второй раз
+    $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':msg+' ')+`<div style="margin-top:4px"><b>${Vocab.clean(w.pl)}</b> — ${w.ru}</div>`;$('rl').hidden=false;
+    if(t!=='rec')say(t==='write'||t==='listen'?cur.p.pl:Vocab.clean(w.pl));
+    $('go').textContent=i<Q.length-1?'Дальше':'Завершить';$('go').disabled=false;$('r2').hidden=true;return}
+  next()};
+function next(){i++;if(i<Q.length)show();else finish()}
+$('sk').onclick=()=>{if(checked){next();return}next()};
+$('kn').onclick=()=>{Vocab.know(cur.w.pl);Q=Q.filter((x,k)=>k<=i||x.w.pl!==cur.w.pl);UI.toast('Отмечено: будет встречаться только в письменных заданиях');next()};
+
+function finish(empty){const s=Vocab.stats(D);if(done)Store.log('words',ok,done);
+  $('ph').textContent=empty?'На сегодня всё':'Слова повторены';
+  $('pr').textContent=empty?'✓':ok+' / '+done;
+  $('pp').textContent=empty?'Повторять пока нечего, а новые слова на сегодня уже взяты. Можно взять ещё, если хочется.':
+    s.due?'Ещё '+s.due+' '+UI.plural(s.due,'слово','слова','слов')+' ждут повторения.':'Слова вернутся, когда придёт время их повторить.';
+  $('st').innerHTML=`<div><b>${s.learned}</b><small>выучено</small></div><div><b>${s.learning}</b><small>в процессе</small></div><div><b>${s.known}</b><small>уже знали</small></div>`;
+  $('more').textContent=s.due?'Повторить ещё':'Ещё новые слова';
+  document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
+function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}
+$('more').onclick=()=>start(!Vocab.stats(D).due);$('back').onclick=()=>location.href='slownik.html';
+UI.data('slownik').then(d=>{D=d;start(false)});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

@@ -16,6 +16,13 @@
 .w button{width:44px;height:44px;border:0;border-radius:50%;flex-shrink:0;cursor:pointer;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:700 18px Lora;color:var(--gold)}
 .w button.say{background:url(img/play.webp) center/36px no-repeat;box-shadow:none}
 .w button.on{background:linear-gradient(#ffe7a0,#d9a441);color:#3b2414;box-shadow:none}
+.trn{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;border-radius:16px;text-decoration:none;color:inherit;background:linear-gradient(90deg,#2a1d44f0,#1a1430f0);box-shadow:inset 0 0 0 1.5px #c9973f99,0 4px 10px #0008}
+.trn:active{transform:scale(.98)}
+.trn img{width:48px;height:48px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 3px #000)}
+.trn .m{flex:1;min-width:0}
+.trn b{display:block;font:700 22px/1.15 "Cormorant Garamond",serif;color:var(--gold)}
+.trn small{display:block;font:500 14px/1.4 Lora;color:#cfc4ea;margin-top:2px}
+.trn .ar{font:700 22px Lora;color:#c9973f}
 .empty{font:500 15px/1.5 Lora;color:#cfc4ea;text-align:center;padding:16px}
 .fc{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 .fc .pl{font:700 32px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
@@ -31,10 +38,11 @@
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
 <body class="lib">
-<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/vocab.js"></script>
 <div class="phone">
   <div class="screen" id="scr">
     <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Словарь</h1></div>
+    <a class="trn" href="slowa.html"><img src="img/b-book.webp" alt=""><div class="m"><b>Тренировка слов</b><small id="trs">Узнать, вспомнить, написать</small></div><span class="ar">›</span></a>
     <input class="inp" id="q" type="search" placeholder="Найти слово по-польски или по-русски" autocomplete="off">
     <div class="chips2" id="tb"></div>
     <div class="chips2" id="lvf"><button class="on" data-l="">Все уровни</button><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div>
@@ -79,7 +87,7 @@ function card(){if(!deck.length){$('fc').hidden=true;UI.toast('Все карто
  const w=deck[0];$('fc').hidden=false;$('fn').textContent='осталось '+deck.length;$('fpl').textContent=w.pl;$('fru').textContent='';$('show').hidden=false;$('frow').hidden=true;UI.play('w-none',[['K',w.pl]],.9)}
 $('show').onclick=()=>{$('fru').textContent=deck[0].ru;$('show').hidden=true;$('frow').hidden=false};
 $('again').onclick=()=>{deck.push(deck.shift());card()};$('know').onclick=()=>{deck.shift();card()};
-UI.data('slownik').then(d=>{D=d;if(!Store.words().length)TAB=TOPS()[0].id;tabs();render()});
+UI.data('slownik').then(d=>{D=d;{const v=Vocab.stats(d);$('trs').textContent=(v.due?'повторить '+v.due+' · ':'')+'выучено '+v.total+(v.newLeft?' · новых '+v.newLeft:'')}if(!Store.words().length)TAB=TOPS()[0].id;tabs();render()});
 </script>
 <script src="js/nav.js"></script>
 </body>
