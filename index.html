@@ -150,6 +150,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   </div>
 </div>
 <script>
+if(!Store.profile()||!Store.profile().level)location.replace('start.html');
 // серия дней
 const st=Store.streak();
 document.querySelector('.streak').innerHTML='<img src="img/flame.webp" alt="">'+(st?st+' '+UI.plural(st,'день','дня','дней')+' подряд':'Начните серию');
@@ -160,6 +161,8 @@ document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодн�
 const wt=Store.recipeTopic(),due=Store.due().length;
 const R=[['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],['Диктант по аудио','diktant.html'],['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],['Короткий текст','pismo.html']];
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
+const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.5,.17,.17,.16];
+rows.forEach((r,i)=>{r.dataset.t=Math.max(2,Math.round(MIN*SPLIT[i]))+' мин'});document.querySelector('.time').textContent='⏱ '+MIN+' мин';
 rows.forEach((r,i)=>{r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
 const go=document.getElementById('go');
 function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;

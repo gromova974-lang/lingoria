@@ -69,7 +69,7 @@
     <div class="top"><a class="close" href="masterskaya.html" aria-label="Закрыть"></a><div class="ttl">Письмо</div><div class="need">80–100 слов</div></div>
 
     <div class="task">
-      <p>Napisz e-mail do koleżanki. Podziękuj za prezent, opisz, jak spędziłaś urodziny, i zaproś ją na weekend.</p>
+      <p id="task">Napisz e-mail do koleżanki. Podziękuj za prezent, opisz, jak spędziłaś urodziny, i zaproś ją na weekend.</p>
       <div class="ck" id="ck">
         <div><i>✓</i>поблагодарить за подарок</div>
         <div><i>✓</i>описать день рождения</div>
@@ -121,6 +121,7 @@ go.onclick=review;
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
 fix.onclick=()=>{close();tx.focus()};ok.onclick=()=>{close();if(window._ok&&!window._saved){window._saved=1;Store.recordPart('pisanie',window._ok[0],window._ok[1]);Store.recipeDone(3);UI.toast('Текст сохранён в прогрессе ✦')}};
 </script>
+<script>if(Store.gender()==="m"){task.textContent="Napisz e-mail do kolegi. Podziękuj za prezent, opisz, jak spędziłeś urodziny, i zaproś go na weekend.";tx.value=tx.value.replace("Kasiu","Marku").replace("spędziłam","spędziłem").replace("poszliśmy z siostrą","poszedłem z bratem")}</script>
 <script src="js/nav.js"></script>
 </body>
 </html>

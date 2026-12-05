@@ -103,7 +103,11 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Это�
  document.querySelectorAll('.ready .pt').forEach((el,i)=>{const k=ORDER[i],v=pp[k];el.classList.toggle('none',v==null);
   el.querySelector('.n').innerHTML=UI.PARTS[k]+(v==null?'<em>нет данных</em>':'<span class="gold">'+v+'<small>%</small></span>');
   el.querySelector('.thr').style.setProperty('--p',(v||0)+'%')});
- const d=Math.max(0,Math.ceil((new Date('2027-06-19')-Date.now())/864e5));
+ const PR=Store.profile()||{},M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+ let ed=PR.date?new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,20):new Date(Date.now()+182*864e5);
+ document.querySelector('.chip').textContent=(PR.goal==='free'?'Ориентир':(PR.goal||'B1'))+' · '+M[ed.getMonth()]+' '+ed.getFullYear();
+ if(PR.goal==='B2')document.querySelector('.count .r').style.display='none';
+ const d=Math.max(0,Math.ceil((ed-Date.now())/864e5));
  document.querySelector('.count .gold').innerHTML='≈ '+d+' <small>'+UI.plural(d,'день','дня','дней')+'</small>';
  const ex=Store.exams();const H=document.querySelectorAll('.hist');
  if(ex.length){const e=ex[0],r=e.parts.sluchanie;H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';

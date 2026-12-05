@@ -185,6 +185,7 @@ keys.querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();co
 const ch=document.createElement('div');ch.className='choices';document.querySelector('.kbd').after(ch);
 let EX={};
 UI.data('zadania').then(d=>{EX=d.examples;
+  const G=Store.gender();d.items=d.items.filter(x=>!x.only||x.only===G).map(x=>{if(G!=='m')return x;const y=Object.assign({},x);for(const k of ['s','a','who','inf','hint','why'])if(x[k+'_m']!=null)y[k]=x[k+'_m'];return y});
   let mine=UI.shuffle(d.items.filter(x=>x.t===T));
   if(mine.length<8){const others=Object.keys(d.topics).filter(k=>k!==T).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
     for(const k of others){if(mine.length>=10)break;mine=mine.concat(UI.shuffle(d.items.filter(x=>x.t===k)).slice(0,10-mine.length))}}

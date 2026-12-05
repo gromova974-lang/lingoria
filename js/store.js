@@ -25,9 +25,10 @@
 
   function fresh(){
     const t=now(), s={v:1,created:t,days:{},xp:0,topics:{},parts:{},errors:[],recipe:{},stats:{endingsOk:0,recipesDone:0},settings:{remind:true},exams:[]};
-    for(const k in SEED_TOPICS) s.topics[k]={p:SEED_TOPICS[k],last:t,half:3,n:0};
-    for(const k in SEED_PARTS) s.parts[k]=SEED_PARTS[k]==null?null:{p:SEED_PARTS[k],last:t,half:5,n:0};
-    s.errors=SEED_ERRORS.map((e,i)=>({id:'seed'+i,t:e[0],s:e[1],hint:e[2],a:e[3],wrote:e[4],why:e[5],from:t,due:t,step:0}));
+    // до теста на уровень — нейтральные значения; тест их перезапишет
+    for(const k in SEED_TOPICS) s.topics[k]={p:.3,last:t,half:3,n:0};
+    for(const k in SEED_PARTS) s.parts[k]=null;
+    s.profile=null;
     return s;
   }
   let S;
@@ -86,7 +87,18 @@
     // копия прогресса
     exportJSON:()=>JSON.stringify(S),
     importJSON(txt){const o=JSON.parse(txt);if(!o||o.v!==1)throw new Error('Это не файл прогресса Эликсира');S=o;save()},
-    reset(){S=fresh();save()}
+    reset(){S=fresh();save()},
+    // профиль ученика
+    profile:()=>S.profile,
+    setProfile(o){S.profile=Object.assign(S.profile||{},o);save()},
+    gender:()=>(S.profile&&S.profile.gender)||'f',
+    // результат теста на уровень: стартовые значения тем и частей, ошибки в повторение
+    applyTest(r){const t=now(),BASE={A0:.08,A1:.15,A2:.3,B1:.5,B2:.7}[r.level]||.3;
+      for(const k of B1_TOPICS){const got=r.topics[k];S.topics[k]={p:got==null?BASE:Math.max(.05,Math.min(.95,.55*BASE+.45*got)),last:t,half:3,n:0}}
+      for(const k of ['sluchanie','czytanie'])S.parts[k]=r.parts[k]==null?null:{p:Math.max(.05,Math.min(.95,.5*BASE+.5*r.parts[k])),last:t,half:5,n:0};
+      S.parts.pisanie=null;S.parts.mowienie=null;
+      (r.errors||[]).forEach(e=>Store.addError(e));
+      Store.setProfile({level:r.level,tested:t})}
   };
   window.Store=Store;
 })();
