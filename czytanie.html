@@ -63,7 +63,7 @@ function q(){const Q=T.qs[qi];pick=null;checked=false;$('rl').hidden=true;$('nx'
  $('cnt').textContent=`вопрос ${qi+1} из ${T.qs.length}`;$('q').textContent=Q.q;
  if(Q.type==='tf'){$('ans').innerHTML='<div class="tf"><button data-v="1">Prawda</button><button data-v="0">Fałsz</button></div>';
   $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));$('nx').disabled=false})}
- else{$('ans').innerHTML='<div class="opts">'+Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('')+'</div>';
+ else{$('ans').innerHTML='<div class="opts">'+Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABCDE'[i]}</i><span>${o}</span></button>`).join('')+'</div>';
   $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=+b.dataset.i;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}}
 $('nx').onclick=()=>{const Q=T.qs[qi];
  if(!checked){checked=true;const right=pick===Q.a;if(right){ok++;$('pts').textContent=ok*10+' ✦'}

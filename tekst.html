@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Грамматика в тексте · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.head h1{flex:1;min-width:0;font:700 24px/1.1 "Cormorant Garamond",serif;color:#FFE7A0;margin:0}
+.head .cnt{font:700 15px Lora;color:#F3D28B}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;padding:8px 0;border:0;border-radius:99px;font:700 14px Lora;color:#cfc4ea;background:#0008;box-shadow:inset 0 0 0 1px #c9973f55;cursor:pointer}
+.tabs button.on{color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 10px #ffcf6a66}
+.lead{font:500 13.5px/1.45 Lora;color:#cfc4ea;margin:0}
+.card{padding:14px;border-radius:16px;background:linear-gradient(180deg,#1b1530f0,#120e22e6);box-shadow:inset 0 0 0 1px #c9973f44,0 4px 10px #0007;font:500 16px/1.9 Lora;color:#eee6ff}
+.card h2{font:700 21px/1.15 "Cormorant Garamond",serif;color:#F3D28B;margin:0 0 8px}
+.card .eb{font:600 12.5px Lora;color:#b8a9e6;margin-bottom:4px}
+.card input{font:600 16px Lora;color:#FFE7A0;background:#0006;border:0;border-bottom:2px solid #c9973f;border-radius:6px 6px 0 0;padding:0 4px;min-width:3em;outline:none;text-align:center}
+.card input:focus{background:#c9973f22}
+.card input.ok{border-color:#5BE39B;color:#7df0b0}.card input.bad{border-color:#ff6b7a;color:#ff9aa5;text-decoration:line-through}
+.card i.inf{font:italic 500 13px Lora;color:#a99cc9;margin-left:2px}
+.card .fix{font:700 14px Lora;color:#7df0b0;margin-left:4px}
+.src{font:500 15px/1.5 Lora;color:#eee6ff;padding:10px 12px;border-radius:12px;background:#ffffff0d;margin-bottom:10px}
+.use{font:600 13.5px Lora;color:#cfc4ea;margin-bottom:8px}.use b{color:#FFE7A0;font-size:15px}
+.base{font:700 26px/1.2 Lora;color:#FFE7A0;margin-bottom:6px}
+.why{margin-top:10px;padding:8px 10px;border-radius:10px;font:500 13.5px/1.45 Lora;color:#eee6ff;background:#e0a44314;box-shadow:inset 3px 0 0 #e0a443}
+.why.bad{background:#d0505a1c;box-shadow:inset 3px 0 0 #e0707a}
+.why b{color:#FFE7A0}
+.keys{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.keys button{width:34px;height:40px;border:0;border-radius:10px;background:#2a2042;box-shadow:inset 0 0 0 1px #c9973f66;font:600 17px Lora;color:#F3D28B;cursor:pointer}
+.go{display:block;width:100%;padding:13px;border:0;border-radius:99px;font:700 16px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 12px #ffcf6a55;cursor:pointer}
+.go:disabled{opacity:.5}
+.pop{position:absolute;left:16px;right:16px;top:50%;transform:translate(0,-40%);opacity:0;visibility:hidden;transition:.3s;z-index:20;padding:20px;border-radius:20px;background:#1b1530;box-shadow:0 0 0 1px #c9973f,0 10px 40px #000;text-align:center}
+.pop.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.pop h3{font:700 24px "Cormorant Garamond",serif;color:#FFE7A0;margin:0 0 8px}
+.pop .big{font:700 34px Lora;color:#F3D28B}
+.pop p{font:500 14px/1.45 Lora;color:#eee6ff;margin:8px 0 16px}
+.pop .ghost{display:block;width:100%;margin-top:8px;padding:10px;border:0;background:none;font:600 15px Lora;color:#c9973f;cursor:pointer}
+.phone.dim .screen{filter:brightness(.4)}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head"><a class="back" href="kotel.html" aria-label="Назад"></a><h1>Грамматика в тексте</h1><span class="cnt" id="cnt"></span></div>
+    <div class="tabs" id="tabs"><button data-m="cloze" class="on">Текст</button><button data-m="trans">Перефраз</button><button data-m="word">Слово</button></div>
+    <p class="lead" id="ld"></p>
+    <div class="card" id="cd"></div>
+    <div class="keys" id="ks"></div>
+    <button class="go" id="go">Проверить</button>
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+  <div class="pop" id="pop"><h3>Готово</h3><div class="big" id="pr"></div><p id="pp"></p><button class="go" id="more">Ещё</button><button class="ghost" id="tl">К грамматике</button></div>
+</div>
+<script>
+// Три формата из экзаменационной части «Poprawność gramatyczna»:
+// cloze — текст с пропусками (форма слова в скобках), trans — перефразировать с данным словом, word — словообразование.
+const LEAD={cloze:'Поставьте слово в скобках в нужную форму. Смотрите на весь текст: время, род, падеж зависят от соседних предложений.',
+ trans:'Перескажите предложение другими словами, обязательно используя слово-подсказку. Смысл должен остаться прежним.',
+ word:'Образуйте от данного слова нужную часть речи и поставьте её в правильную форму.'};
+const N={trans:8,word:10};
+let warned=false,D=null,M='cloze',S=[],k=0,ok=0,total=0,checked=false,last=null;
+const lvls=()=>{const l=(Store.profile()||{}).level||'A2';return l==='B2'?['B1','B2']:l==='B1'?['B1','B2']:['A2','B1']};
+const seen=()=>Store.setting('popSeen')||{};
+function pick(arr,n,key){const L=lvls(),sn=seen(),pool=arr.filter(x=>L.includes(x.lvl));
+ const sc=x=>(sn[key(x)]||0)+Math.random()*1e6;return pool.slice().sort((a,b)=>sc(a)-sc(b)).slice(0,n)}
+function mark(key){const sn=seen();sn[key]=Date.now();Store.setting('popSeen',sn)}
+const esc=s=>String(s).replace(/</g,'&lt;');
+function start(m){M=m;tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ld.textContent=LEAD[m];k=0;ok=0;
+ if(m==='cloze'){S=pick(D.cloze,1,x=>x.title);total=S[0].gaps.length;mark(S[0].title)}else{S=pick(D[m],N[m],x=>x.s);total=S.length}
+ show()}
+function inputW(a){return Math.max(...a.map(x=>x.length))*.62+1.2}
+function show(){checked=false;go.textContent='Проверить';go.disabled=false;last=null;
+ if(M==='cloze'){const c=S[0];cnt.textContent=c.lvl;
+  cd.innerHTML=`<div class="eb">${c.lvl} · текст с пропусками</div><h2>${c.title}</h2><div id="tx">`+esc(c.text).replace(/\{(\d+)\}/g,(_,i)=>{const g=c.gaps[i];return`<input data-i="${i}" style="width:${inputW(g.a)}em" autocomplete="off" autocapitalize="off" spellcheck="false"><i class="inf">(${g.inf})</i>`})+'</div>'}
+ else{const x=S[k];cnt.textContent=(k+1)+' / '+S.length;
+  const inp=`<input style="width:${inputW(x.a)}em" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  cd.innerHTML=M==='trans'?`<div class="eb">${x.lvl} · перефразируйте</div><div class="src">${x.src}</div><div class="use">Используйте: <b>${x.use}</b></div><div>${esc(x.s).replace('___',inp)}</div>`
+   :`<div class="eb">${x.lvl} · образуйте слово</div><div class="base">${x.base}</div><div>${esc(x.s).replace('___',inp)}</div>`}
+ cd.querySelectorAll('input').forEach(i=>{i.onfocus=()=>last=i;i.onkeydown=e=>{if(e.key==='Enter'){const all=[...cd.querySelectorAll('input')],n=all[all.indexOf(i)+1];n?n.focus():check()}}});
+ const f=cd.querySelector('input');if(M!=='cloze')setTimeout(()=>f.focus(),100);scr.scrollTop=0}
+ks.innerHTML='ąćęłńóśźż'.split('').map(c=>`<button>${c}</button>`).join('');
+ks.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();const i=last||cd.querySelector('input');if(!i||i.readOnly)return;const a=i.selectionStart??i.value.length;i.value=i.value.slice(0,a)+b.textContent+i.value.slice(i.selectionEnd??a);i.setSelectionRange(a+1,a+1);i.focus()});
+// предложение текста, в котором стоит пропуск i (остальные пропуски — уже с правильными формами)
+function sentence(c,i){const full=c.text.replace(/\{(\d+)\}/g,(_,j)=>+j===+i?'___':c.gaps[j].a[0]);const parts=full.match(/[^.!?]+[.!?]*/g)||[full];return(parts.find(p=>p.includes('___'))||full).trim()}
+const byT={};
+function rec(t,good){const o=byT[t]||(byT[t]=[0,0]);o[1]++;if(good)o[0]++}
+function check(){if(checked){next();return}
+ const ins=[...cd.querySelectorAll('input')];if(ins.some(i=>!i.value.trim())&&!warned){warned=true;UI.toast('Не все пропуски заполнены. Нажмите ещё раз, чтобы проверить так',3000);return}warned=false;
+ checked=true;
+ if(M==='cloze'){const c=S[0];let right=0;
+  ins.forEach(i=>{const g=c.gaps[i.dataset.i],v=UI.norm(i.value),good=g.a.map(UI.norm).includes(v);i.readOnly=true;i.classList.add(good?'ok':'bad');
+   if(good)right++;else{i.insertAdjacentHTML('afterend',`<b class="fix">${g.a[0]}</b>`);Store.addError({t:g.t,s:sentence(c,i.dataset.i),hint:g.inf,a:g.a,wrote:i.value||'—',why:'Форма слова «'+g.inf+'» в этом тексте: <b>'+g.a[0]+'</b>.'})}
+   rec(g.t,good)});
+  ok=right;cd.insertAdjacentHTML('beforeend',`<div class="why${right===ins.length?'':' bad'}">${right===ins.length?'<b>Без ошибок!</b>':'Верно '+right+' из '+ins.length+'. Ошибки попали в «Повторение».'}</div>`);
+  go.textContent='Итог'}
+ else{const x=S[k],i=ins[0],v=UI.norm(i.value),good=x.a.map(UI.norm).includes(v);i.readOnly=true;i.classList.add(good?'ok':'bad');
+  if(good)ok++;else{i.insertAdjacentHTML('afterend',`<b class="fix">${x.a[0]}</b>`);Store.addError({t:x.t,s:(M==='trans'?x.src+' → ':x.base+': ')+x.s,hint:M==='trans'?'используйте: '+x.use:x.base,a:x.a,wrote:i.value||'—',why:x.why})}
+  rec(x.t,good);mark(x.s);
+  cd.insertAdjacentHTML('beforeend',`<div class="why${good?'':' bad'}">${good?'<b>Верно!</b> ':''}${x.why}</div>`);
+  go.textContent=k<S.length-1?'Дальше':'Итог'}}
+function next(){if(M!=='cloze'&&k<S.length-1){k++;show();return}finish()}
+function finish(){for(const t in byT){const [a,n]=byT[t];if(t==='wf')Store.log('wf',a,n);else Store.recordTopic(t,a,n);delete byT[t]}
+ pr.textContent=ok+' / '+total;pp.textContent=ok===total?'Без единой ошибки!':ok/total>=.6?'Хороший результат. Ошибки ждут в «Повторении».':'Есть над чем поработать. Откройте правила по темам с ошибками.';
+ document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
+const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
+more.onclick=()=>{close();start(M)};tl.onclick=()=>location.href='kotel.html';
+go.onclick=check;
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>start(b.dataset.m));
+fetch('data/poprawnosc.json').then(r=>r.json()).then(d=>{D=d;start(new URLSearchParams(location.search).get('m')||'cloze')});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

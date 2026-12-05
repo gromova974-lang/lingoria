@@ -27,6 +27,22 @@ details.smp pre{white-space:pre-wrap;margin:0 0 12px;font:500 15px/1.6 Lora;colo
 .res{display:flex;flex-direction:column;gap:4px}
 .res div{font:600 15px/1.4 Lora}
 .res .y{color:#5BE39B}.res .n{color:#ff8f86}
+.an{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.an div{display:flex;gap:8px;font:500 14px/1.45 Lora}.an i{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px Lora;font-style:normal;margin-top:1px}
+.an .ok i{background:#5BE39B33;color:#5BE39B}.an .mid i{background:#ffb54733;color:#ffb547}.an .no i{background:#ff8f8633;color:#ff8f86}
+.sc[hidden]{display:none}.sc{display:flex;flex-direction:column;gap:12px}
+.sc h3{margin:0;font:700 20px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
+.sc .lead2{font:500 13.5px/1.45 Lora;color:#cfc4ea;margin:0}
+.cr{padding:10px 12px;border-radius:12px;background:#120e22e6;box-shadow:inset 0 0 0 1px #c9973f55}
+.cr b{display:block;font:700 15px Lora;color:#fff3d6}.cr span{display:block;font:500 13px/1.4 Lora;color:#cfc4ea;margin:2px 0 8px}
+.cr .seg{display:flex;gap:6px}.cr .seg button{flex:1;padding:7px 0;border:0;border-radius:99px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f55;font:600 13px Lora;color:#cfc4ea;cursor:pointer}
+.cr .seg button.on{background:linear-gradient(#ffe7a0,#e0a443);color:#3b2414}
+.stp{padding:10px 12px;border-radius:12px;background:#120e22e6;box-shadow:inset 0 0 0 1px #c9973f44}
+.stp .sn{font:700 14px/1.35 Lora;color:var(--gold);margin-bottom:6px}
+.cmp2{display:flex;flex-direction:column;gap:6px;font:500 14px/1.5 Lora;color:#fff3d6}
+.cmp2 small{display:block;font:600 11.5px Lora;color:#a99cc9;text-transform:uppercase;letter-spacing:.04em}
+.cmp2 .none{color:#ff8f86}
+.ghostb{display:block;width:100%;padding:11px;border:0;border-radius:99px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f;font:700 15px Lora;color:var(--gold);cursor:pointer}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/train.css">
@@ -55,6 +71,7 @@ details.smp pre{white-space:pre-wrap;margin:0 0 12px;font:500 15px/1.6 Lora;colo
     <div class="keys" id="ks" hidden></div>
     <div class="rule" id="rl" hidden></div>
     <button class="go" id="ck" hidden>Проверить</button>
+    <div class="sc" id="sc" hidden></div>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
@@ -69,7 +86,7 @@ const $=id=>document.getElementById(id);
 let D=null,G=null;
 const drafts=()=>Store.setting('drafts')||{};
 const words=t=>(t.trim().match(/[\p{L}\-]+/gu)||[]).length;
-function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','bk','ks','ck'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
+function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','bk','ks','ck'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('sc').hidden=true;$('scr').scrollTop=0}
 function list(){mode(false);const dr=drafts(),dn=Store.setting('writeDone')||[];
  const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.genres.filter(g=>g.tr===TR).concat(D.genres.filter(g=>!g.tr)).map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.tr?'✦ ':''}${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':dr[g.id]?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
   '<a class="li" href="pismo.html"><img src="img/t-quill.webp" alt=""><div class="m"><b>Задание с разбором</b><small>Письмо подруге: проверка окончаний и пунктов задания</small></div><span class="ar">›</span></a>';
@@ -91,12 +108,26 @@ $('ck').onclick=()=>{upd();const t=$('tx').value.trim();if(!t){$('tx').focus();r
  const res=G.check.map(([name,re])=>[name,new RegExp(re,'imu').test(t)]);res.push(['Длина '+lo+'–'+hi+' слов (сейчас '+w+')',w>=lo*.9&&w<=hi*1.15]);
  const n=res.filter(r=>r[1]).length;
  $('rl').innerHTML='<div class="res">'+res.map(([a,b])=>`<div class="${b?'y':'n'}">${b?'✓':'✕'} ${a}</div>`).join('')+'</div><div style="margin-top:8px">'+(n===res.length?'<b class="good">Все элементы жанра на месте.</b> Сравните с образцом: на экзамене ещё оценивают грамматику, словарь и пунктуацию.':n===res.length-1&&!res[res.length-1][1]?'<b class="good">Элементы жанра на месте.</b> Осталось попасть в нужную длину: на экзамене за слишком короткий текст снимают баллы.':'<b class="bad">Не хватает элементов жанра.</b> Загляните в структуру и фразы выше.')+'</div>';
+ $('rl').insertAdjacentHTML('beforeend','<div class="sub" style="margin-top:12px">Что нашла проверка</div><div class="an">'+Pisz.analyze(t).map(([c,m])=>`<div class="${c}"><i>${c==='ok'?'✓':'!'}</i><span>${m}</span></div>`).join('')+'</div><div style="margin-top:8px;font:500 12.5px/1.4 Lora;color:#a99cc9">Правила ловят не всё: окончания внутри фраз проверьте сами по критериям ниже.</div><button class="ghostb" id="scb" style="margin-top:12px">Самопроверка и сравнение с образцом</button>');
+ $('scb').onclick=()=>selfCheck(t);
  $('rl').hidden=false;Store.recordPart('pisanie',n,res.length);
  if(n===res.length){const dn=Store.setting('writeDone')||[];if(!dn.includes(G.id))Store.setting('writeDone',dn.concat(G.id))}
  $('rl').scrollIntoView({behavior:'smooth',block:'center'})};
+// самопроверка по критериям письменной части PKPJ: 0 — нет, 1 — частично, 2 — да
+function selfCheck(t){const sc=$('sc'),sel=Array(Pisz.CRIT.length).fill(null);
+ sc.innerHTML='<h3>Оцените себя по критериям экзамена</h3><p class="lead2">Так оценивают письменную часть: за каждый критерий 0, 1 или 2 балла. Перечитайте текст и честно отметьте.</p>'+
+  Pisz.CRIT.map(([n,d],i)=>`<div class="cr"><b>${n}</b><span>${d}</span><div class="seg" data-i="${i}"><button data-v="0">Нет</button><button data-v="1">Частично</button><button data-v="2">Да</button></div></div>`).join('')+
+  '<h3>Сравните с образцом по шагам</h3><p class="lead2">Посмотрите, что образец делает на каждом шаге структуры, и чего не хватает у вас.</p>'+Pisz.steps(G.parts,G.sample,t)+
+  '<button class="go" id="scs" disabled>Сохранить оценку</button>';
+ sc.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel[+g.dataset.i]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('scs').disabled=sel.includes(null)}));
+ $('scs').onclick=()=>{const sum=sel.reduce((a,b)=>a+b,0);Store.recordPart('pisanie',sum,8);
+  const low=Pisz.CRIT.filter((_,i)=>sel[i]<2).map(c=>c[0].toLowerCase());
+  UI.toast(sum===8?'8 из 8 — отличный текст ✦':'Сохранено: '+sum+' из 8. Поработайте над: '+low.join(', '),3500);$('scs').disabled=true};
+ sc.hidden=false;sc.scrollIntoView({behavior:'smooth',block:'start'})}
 $('cl').onclick=list;
 UI.data('gatunki').then(d=>{D=d;const id=new URLSearchParams(location.search).get('g');id?open(id):list()});
 </script>
+<script src="js/pisz.js"></script>
 <script src="js/nav.js"></script>
 </body>
 </html>

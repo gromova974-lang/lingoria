@@ -1,8 +1,11 @@
 {
- "_info": "Тексты для тренировки чтения. Формат вопросов — как в части «Rozumienie tekstów pisanych» государственного экзамена (certyfikatpolski.pl): выбор ответа из трёх (choice) и «prawda / fałsz» (tf). lvl — уровень по CEFR. words — словарик к тексту (можно добавить в «Мой словарь»).",
+ "_info": "Тексты для тренировки чтения. Формат вопросов — как в части «Rozumienie tekstów pisanych» государственного экзамена (certyfikatpolski.pl): выбор ответа из трёх (choice) и «prawda / fałsz» (tf). lvl — уровень по CEFR. words — словарик к тексту (можно добавить в «Мой словарь»). Форматы: выбор ответа (choice), prawda / fałsz (tf), подбор заголовков, вставка пропущенных предложений, «кто что сказал» — все через choice.",
  "texts": [
   {
-   "id": "c1", "lvl": "A2", "kind": "Ogłoszenie", "title": "Pokój do wynajęcia",
+   "id": "c1",
+   "lvl": "A2",
+   "kind": "Ogłoszenie",
+   "title": "Pokój do wynajęcia",
    "src": "Ogłoszenie z portalu internetowego",
    "text": [
     "Wynajmę jasny pokój w trzypokojowym mieszkaniu na Mokotowie, 10 minut pieszo od stacji metra. Pokój ma 14 metrów, jest umeblowany: łóżko, biurko, szafa i duże okno na park.",
@@ -10,15 +13,69 @@
     "Szukamy osoby niepalącej, spokojnej i lubiącej porządek. Niestety, nie akceptujemy zwierząt. Pokój jest wolny od 1 marca. Proszę dzwonić po 17:00 albo pisać SMS-a."
    ],
    "qs": [
-    {"type": "choice", "q": "Gdzie jest mieszkanie?", "opts": ["w centrum, obok parku", "niedaleko metra", "za miastem"], "a": 1, "why": "«10 minut pieszo od stacji metra» — недалеко от метро."},
-    {"type": "tf", "q": "W cenie pokoju jest internet.", "a": true, "why": "«w tym internet i media» — w tym = «включая»."},
-    {"type": "tf", "q": "Można zamieszkać z kotem.", "a": false, "why": "«nie akceptujemy zwierząt» — животных не принимают."},
-    {"type": "choice", "q": "Kiedy najlepiej zadzwonić?", "opts": ["rano", "w południe", "wieczorem"], "a": 2, "why": "«po 17:00» — после пяти, то есть вечером."}
+    {
+     "type": "choice",
+     "q": "Gdzie jest mieszkanie?",
+     "opts": [
+      "w centrum, obok parku",
+      "niedaleko metra",
+      "za miastem"
+     ],
+     "a": 1,
+     "why": "«10 minut pieszo od stacji metra» — недалеко от метро."
+    },
+    {
+     "type": "tf",
+     "q": "W cenie pokoju jest internet.",
+     "a": true,
+     "why": "«w tym internet i media» — w tym = «включая»."
+    },
+    {
+     "type": "tf",
+     "q": "Można zamieszkać z kotem.",
+     "a": false,
+     "why": "«nie akceptujemy zwierząt» — животных не принимают."
+    },
+    {
+     "type": "choice",
+     "q": "Kiedy najlepiej zadzwonić?",
+     "opts": [
+      "rano",
+      "w południe",
+      "wieczorem"
+     ],
+     "a": 2,
+     "why": "«po 17:00» — после пяти, то есть вечером."
+    }
    ],
-   "words": [["wynająć", "сдать / снять (жильё)"], ["umeblowany", "меблированный"], ["wspólny", "общий"], ["kaucja", "залог"], ["niepalący", "некурящий"]]
+   "words": [
+    [
+     "wynająć",
+     "сдать / снять (жильё)"
+    ],
+    [
+     "umeblowany",
+     "меблированный"
+    ],
+    [
+     "wspólny",
+     "общий"
+    ],
+    [
+     "kaucja",
+     "залог"
+    ],
+    [
+     "niepalący",
+     "некурящий"
+    ]
+   ]
   },
   {
-   "id": "c2", "lvl": "A2", "kind": "E-mail", "title": "Wiadomość od Marty",
+   "id": "c2",
+   "lvl": "A2",
+   "kind": "E-mail",
+   "title": "Wiadomość od Marty",
    "src": "Prywatny e-mail",
    "text": [
     "Cześć Kasiu! Dziękuję za zaproszenie na urodziny, ale niestety w sobotę nie mogę przyjść. Mój brat bierze ślub w Gdańsku i cała rodzina jedzie tam już w piątek.",
@@ -26,15 +83,65 @@
     "Napisz, czy wtorek ci pasuje. Baw się dobrze w sobotę! Ściskam, Marta"
    ],
    "qs": [
-    {"type": "choice", "q": "Dlaczego Marta nie przyjdzie na urodziny?", "opts": ["jest chora", "jedzie na ślub brata", "musi pracować"], "a": 1, "why": "«Mój brat bierze ślub w Gdańsku» — свадьба брата."},
-    {"type": "tf", "q": "Marta jedzie do Gdańska w sobotę rano.", "a": false, "why": "«cała rodzina jedzie tam już w piątek» — едут уже в пятницу."},
-    {"type": "choice", "q": "Co Marta proponuje?", "opts": ["kawę we wtorek", "kolację w sobotę", "kino w piątek"], "a": 0, "why": "«We wtorek… mogłybyśmy pójść na kawę»."},
-    {"type": "tf", "q": "Marta ma prezent dla Kasi.", "a": true, "why": "«Mam dla ciebie mały prezent!»"}
+    {
+     "type": "choice",
+     "q": "Dlaczego Marta nie przyjdzie na urodziny?",
+     "opts": [
+      "jest chora",
+      "jedzie na ślub brata",
+      "musi pracować"
+     ],
+     "a": 1,
+     "why": "«Mój brat bierze ślub w Gdańsku» — свадьба брата."
+    },
+    {
+     "type": "tf",
+     "q": "Marta jedzie do Gdańska w sobotę rano.",
+     "a": false,
+     "why": "«cała rodzina jedzie tam już w piątek» — едут уже в пятницу."
+    },
+    {
+     "type": "choice",
+     "q": "Co Marta proponuje?",
+     "opts": [
+      "kawę we wtorek",
+      "kolację w sobotę",
+      "kino w piątek"
+     ],
+     "a": 0,
+     "why": "«We wtorek… mogłybyśmy pójść na kawę»."
+    },
+    {
+     "type": "tf",
+     "q": "Marta ma prezent dla Kasi.",
+     "a": true,
+     "why": "«Mam dla ciebie mały prezent!»"
+    }
    ],
-   "words": [["brać ślub", "жениться / выходить замуж"], ["pasować", "подходить (о времени)"], ["ściskam", "обнимаю (в конце письма)"], ["rynek", "рыночная площадь"]]
+   "words": [
+    [
+     "brać ślub",
+     "жениться / выходить замуж"
+    ],
+    [
+     "pasować",
+     "подходить (о времени)"
+    ],
+    [
+     "ściskam",
+     "обнимаю (в конце письма)"
+    ],
+    [
+     "rynek",
+     "рыночная площадь"
+    ]
+   ]
   },
   {
-   "id": "c3", "lvl": "B1", "kind": "Artykuł", "title": "Polacy i grzybobranie",
+   "id": "c3",
+   "lvl": "B1",
+   "kind": "Artykuł",
+   "title": "Polacy i grzybobranie",
    "src": "Artykuł z magazynu o stylu życia",
    "text": [
     "Kiedy we wrześniu w lasach robi się mokro i chłodno, tysiące Polaków wstają o świcie, biorą koszyk i nóż i jadą na grzyby. Grzybobranie to dla wielu rodzin tradycja, która łączy pokolenia: dziadkowie uczą wnuków, które grzyby można zbierać, a których trzeba unikać.",
@@ -42,15 +149,73 @@
     "Lekarze co roku przypominają jednak, że grzybobranie może być niebezpieczne. Niektóre trujące grzyby są bardzo podobne do jadalnych. Jeśli nie mamy pewności, lepiej pokazać zbiory w stacji sanitarno-epidemiologicznej, gdzie specjaliści sprawdzą je za darmo."
    ],
    "qs": [
-    {"type": "choice", "q": "Według tekstu grzybobranie to przede wszystkim…", "opts": ["sposób na zarabianie pieniędzy", "rodzinna tradycja", "nowa moda wśród młodych"], "a": 1, "why": "«dla wielu rodzin tradycja, która łączy pokolenia»."},
-    {"type": "tf", "q": "Prawdziwek to inna nazwa borowika.", "a": true, "why": "«borowik, nazywany też prawdziwkiem»."},
-    {"type": "tf", "q": "Grzyby można tylko suszyć.", "a": false, "why": "Их также маринуют и сразу готовят суп или соус."},
-    {"type": "choice", "q": "Co radzą lekarze, gdy nie jesteśmy pewni grzybów?", "opts": ["wyrzucić wszystkie", "zapytać sąsiada", "pokazać je specjalistom"], "a": 2, "why": "«pokazać zbiory w stacji sanitarno-epidemiologicznej»."}
+    {
+     "type": "choice",
+     "q": "Według tekstu grzybobranie to przede wszystkim…",
+     "opts": [
+      "sposób na zarabianie pieniędzy",
+      "rodzinna tradycja",
+      "nowa moda wśród młodych"
+     ],
+     "a": 1,
+     "why": "«dla wielu rodzin tradycja, która łączy pokolenia»."
+    },
+    {
+     "type": "tf",
+     "q": "Prawdziwek to inna nazwa borowika.",
+     "a": true,
+     "why": "«borowik, nazywany też prawdziwkiem»."
+    },
+    {
+     "type": "tf",
+     "q": "Grzyby można tylko suszyć.",
+     "a": false,
+     "why": "Их также маринуют и сразу готовят суп или соус."
+    },
+    {
+     "type": "choice",
+     "q": "Co radzą lekarze, gdy nie jesteśmy pewni grzybów?",
+     "opts": [
+      "wyrzucić wszystkie",
+      "zapytać sąsiada",
+      "pokazać je specjalistom"
+     ],
+     "a": 2,
+     "why": "«pokazać zbiory w stacji sanitarno-epidemiologicznej»."
+    }
    ],
-   "words": [["o świcie", "на рассвете"], ["unikać", "избегать"], ["cenić", "ценить"], ["trujący", "ядовитый"], ["jadalny", "съедобный"], ["zbiory", "собранное, урожай"]]
+   "words": [
+    [
+     "o świcie",
+     "на рассвете"
+    ],
+    [
+     "unikać",
+     "избегать"
+    ],
+    [
+     "cenić",
+     "ценить"
+    ],
+    [
+     "trujący",
+     "ядовитый"
+    ],
+    [
+     "jadalny",
+     "съедобный"
+    ],
+    [
+     "zbiory",
+     "собранное, урожай"
+    ]
+   ]
   },
   {
-   "id": "c4", "lvl": "B1", "kind": "Informacja", "title": "Muzeum nocą",
+   "id": "c4",
+   "lvl": "B1",
+   "kind": "Informacja",
+   "title": "Muzeum nocą",
    "src": "Strona internetowa miasta",
    "text": [
     "Już w najbliższą sobotę w naszym mieście odbędzie się Noc Muzeów. Od 19:00 do 1:00 w nocy ponad trzydzieści muzeów i galerii otworzy swoje drzwi dla zwiedzających. Wstęp do wszystkich miejsc jest bezpłatny.",
@@ -58,15 +223,73 @@
     "Między muzeami będą kursować specjalne autobusy. Organizatorzy radzą, żeby zaplanować trasę wcześniej, ponieważ do najpopularniejszych miejsc ustawiają się długie kolejki."
    ],
    "qs": [
-    {"type": "tf", "q": "Za wejście do muzeów trzeba zapłacić.", "a": false, "why": "«Wstęp… jest bezpłatny» — вход бесплатный."},
-    {"type": "choice", "q": "Na co trzeba zapisać się wcześniej?", "opts": ["na warsztaty", "na autobus", "na zwiedzanie galerii"], "a": 0, "why": "«Na zajęcia warsztatowe obowiązują zapisy przez internet»."},
-    {"type": "tf", "q": "Muzea będą otwarte do pierwszej w nocy.", "a": true, "why": "«Od 19:00 do 1:00 w nocy»."},
-    {"type": "choice", "q": "Dlaczego warto zaplanować trasę?", "opts": ["bo autobusy nie kursują", "bo przed popularnymi muzeami są kolejki", "bo muzea zamykają się wcześniej"], "a": 1, "why": "«ustawiają się długie kolejki»."}
+    {
+     "type": "tf",
+     "q": "Za wejście do muzeów trzeba zapłacić.",
+     "a": false,
+     "why": "«Wstęp… jest bezpłatny» — вход бесплатный."
+    },
+    {
+     "type": "choice",
+     "q": "Na co trzeba zapisać się wcześniej?",
+     "opts": [
+      "na warsztaty",
+      "na autobus",
+      "na zwiedzanie galerii"
+     ],
+     "a": 0,
+     "why": "«Na zajęcia warsztatowe obowiązują zapisy przez internet»."
+    },
+    {
+     "type": "tf",
+     "q": "Muzea będą otwarte do pierwszej w nocy.",
+     "a": true,
+     "why": "«Od 19:00 do 1:00 w nocy»."
+    },
+    {
+     "type": "choice",
+     "q": "Dlaczego warto zaplanować trasę?",
+     "opts": [
+      "bo autobusy nie kursują",
+      "bo przed popularnymi muzeami są kolejki",
+      "bo muzea zamykają się wcześniej"
+     ],
+     "a": 1,
+     "why": "«ustawiają się długie kolejki»."
+    }
    ],
-   "words": [["odbyć się", "состояться"], ["zwiedzający", "посетитель"], ["wstęp", "вход"], ["zapisy", "запись (регистрация)"], ["kursować", "курсировать"], ["kolejka", "очередь"]]
+   "words": [
+    [
+     "odbyć się",
+     "состояться"
+    ],
+    [
+     "zwiedzający",
+     "посетитель"
+    ],
+    [
+     "wstęp",
+     "вход"
+    ],
+    [
+     "zapisy",
+     "запись (регистрация)"
+    ],
+    [
+     "kursować",
+     "курсировать"
+    ],
+    [
+     "kolejka",
+     "очередь"
+    ]
+   ]
   },
   {
-   "id": "c5", "lvl": "B2", "kind": "Felieton", "title": "Biuro w kuchni",
+   "id": "c5",
+   "lvl": "B2",
+   "kind": "Felieton",
+   "title": "Biuro w kuchni",
    "src": "Felieton z tygodnika opinii",
    "text": [
     "Jeszcze kilka lat temu praca zdalna była przywilejem nielicznych. Dziś dla milionów pracowników biurowych stała się codziennością, a pracodawcy, którzy jej odmawiają, coraz częściej mają trudności ze znalezieniem kandydatów.",
@@ -74,15 +297,82 @@
     "Psycholodzy pracy zauważają ponadto, że brak codziennego kontaktu z zespołem sprzyja poczuciu osamotnienia. Dlatego coraz więcej firm wybiera model hybrydowy: dwa lub trzy dni w biurze, pozostałe w domu. Wygląda na to, że właśnie ten kompromis ma największe szanse, by przetrwać."
    ],
    "qs": [
-    {"type": "choice", "q": "Jak zmieniła się praca zdalna według autora?", "opts": ["była powszechna, a teraz jest rzadka", "z przywileju stała się codziennością", "zawsze była popularna"], "a": 1, "why": "«była przywilejem nielicznych… stała się codziennością»."},
-    {"type": "tf", "q": "Firmy bez pracy zdalnej łatwiej znajdują pracowników.", "a": false, "why": "Наоборот: «mają trudności ze znalezieniem kandydatów»."},
-    {"type": "choice", "q": "Co oznacza, że „granica się zaciera”?", "opts": ["praca i życie prywatne mieszają się", "ludzie częściej podróżują", "biura są coraz mniejsze"], "a": 0, "why": "zacierać się — стираться: работа смешивается с личной жизнью."},
-    {"type": "choice", "q": "Jaki wniosek formułuje autor?", "opts": ["praca zdalna zniknie", "wszyscy wrócą do biur", "model hybrydowy ma największe szanse"], "a": 2, "why": "«ten kompromis ma największe szanse, by przetrwać»."}
+    {
+     "type": "choice",
+     "q": "Jak zmieniła się praca zdalna według autora?",
+     "opts": [
+      "była powszechna, a teraz jest rzadka",
+      "z przywileju stała się codziennością",
+      "zawsze była popularna"
+     ],
+     "a": 1,
+     "why": "«była przywilejem nielicznych… stała się codziennością»."
+    },
+    {
+     "type": "tf",
+     "q": "Firmy bez pracy zdalnej łatwiej znajdują pracowników.",
+     "a": false,
+     "why": "Наоборот: «mają trudności ze znalezieniem kandydatów»."
+    },
+    {
+     "type": "choice",
+     "q": "Co oznacza, że „granica się zaciera”?",
+     "opts": [
+      "praca i życie prywatne mieszają się",
+      "ludzie częściej podróżują",
+      "biura są coraz mniejsze"
+     ],
+     "a": 0,
+     "why": "zacierać się — стираться: работа смешивается с личной жизнью."
+    },
+    {
+     "type": "choice",
+     "q": "Jaki wniosek formułuje autor?",
+     "opts": [
+      "praca zdalna zniknie",
+      "wszyscy wrócą do biur",
+      "model hybrydowy ma największe szanse"
+     ],
+     "a": 2,
+     "why": "«ten kompromis ma największe szanse, by przetrwać»."
+    }
    ],
-   "words": [["przywilej", "привилегия"], ["odmawiać", "отказывать"], ["zwolennik", "сторонник"], ["pogodzić", "совместить, примирить"], ["zacierać się", "стираться (о границе)"], ["sprzyjać", "способствовать"], ["przetrwać", "выжить, сохраниться"]]
+   "words": [
+    [
+     "przywilej",
+     "привилегия"
+    ],
+    [
+     "odmawiać",
+     "отказывать"
+    ],
+    [
+     "zwolennik",
+     "сторонник"
+    ],
+    [
+     "pogodzić",
+     "совместить, примирить"
+    ],
+    [
+     "zacierać się",
+     "стираться (о границе)"
+    ],
+    [
+     "sprzyjać",
+     "способствовать"
+    ],
+    [
+     "przetrwać",
+     "выжить, сохраниться"
+    ]
+   ]
   },
   {
-   "id": "c6", "lvl": "B2", "kind": "Reportaż", "title": "Miasto na rowerze",
+   "id": "c6",
+   "lvl": "B2",
+   "kind": "Reportaż",
+   "title": "Miasto na rowerze",
    "src": "Fragment reportażu z dziennika",
    "text": [
     "Gdy dziesięć lat temu władze miasta ogłosiły budowę stu kilometrów dróg rowerowych, wielu mieszkańców pukało się w czoło. Kierowcy protestowali, że zabraknie miejsc parkingowych, a sklepikarze obawiali się spadku obrotów.",
@@ -90,12 +380,2009 @@
     "Nie oznacza to, że wszystkie problemy zostały rozwiązane. Zimą wiele ścieżek jest odśnieżanych zbyt późno, a na niektórych skrzyżowaniach wciąż dochodzi do niebezpiecznych sytuacji. Urzędnicy zapowiadają jednak kolejne inwestycje."
    ],
    "qs": [
-    {"type": "choice", "q": "Jak mieszkańcy zareagowali na początku na plan budowy dróg?", "opts": ["z entuzjazmem", "sceptycznie", "obojętnie"], "a": 1, "why": "pukać się w czoło — крутить пальцем у виска: скептически."},
-    {"type": "tf", "q": "Klienci na rowerach wydają jednorazowo więcej niż kierowcy.", "a": false, "why": "«choć jednorazowo wydają mniej» — за раз тратят меньше, но приходят чаще."},
-    {"type": "tf", "q": "Liczba rowerzystów wzrosła cztery razy.", "a": true, "why": "«wzrosła czterokrotnie»."},
-    {"type": "choice", "q": "Jaki problem nadal istnieje?", "opts": ["za mało rowerzystów", "późne odśnieżanie ścieżek", "brak sklepów w centrum"], "a": 1, "why": "«Zimą wiele ścieżek jest odśnieżanych zbyt późno»."}
+    {
+     "type": "choice",
+     "q": "Jak mieszkańcy zareagowali na początku na plan budowy dróg?",
+     "opts": [
+      "z entuzjazmem",
+      "sceptycznie",
+      "obojętnie"
+     ],
+     "a": 1,
+     "why": "pukać się w czoło — крутить пальцем у виска: скептически."
+    },
+    {
+     "type": "tf",
+     "q": "Klienci na rowerach wydają jednorazowo więcej niż kierowcy.",
+     "a": false,
+     "why": "«choć jednorazowo wydają mniej» — за раз тратят меньше, но приходят чаще."
+    },
+    {
+     "type": "tf",
+     "q": "Liczba rowerzystów wzrosła cztery razy.",
+     "a": true,
+     "why": "«wzrosła czterokrotnie»."
+    },
+    {
+     "type": "choice",
+     "q": "Jaki problem nadal istnieje?",
+     "opts": [
+      "za mało rowerzystów",
+      "późne odśnieżanie ścieżek",
+      "brak sklepów w centrum"
+     ],
+     "a": 1,
+     "why": "«Zimą wiele ścieżek jest odśnieżanych zbyt późno»."
+    }
    ],
-   "words": [["władze", "власти"], ["pukać się w czoło", "крутить пальцем у виска"], ["obroty", "оборот (торговый)"], ["czterokrotnie", "в четыре раза"], ["odśnieżać", "убирать снег"], ["zapowiadać", "объявлять заранее"]]
+   "words": [
+    [
+     "władze",
+     "власти"
+    ],
+    [
+     "pukać się w czoło",
+     "крутить пальцем у виска"
+    ],
+    [
+     "obroty",
+     "оборот (торговый)"
+    ],
+    [
+     "czterokrotnie",
+     "в четыре раза"
+    ],
+    [
+     "odśnieżać",
+     "убирать снег"
+    ],
+    [
+     "zapowiadać",
+     "объявлять заранее"
+    ]
+   ]
+  },
+  {
+   "id": "c7",
+   "lvl": "A2",
+   "kind": "Ogłoszenie",
+   "title": "Zaginął pies!",
+   "src": "Ogłoszenie na tablicy w bloku",
+   "text": [
+    "Zaginął pies! W niedzielę wieczorem w parku przy ulicy Leśnej uciekł nasz pies Burek. To mały, brązowy pies z białą łapą. Ma czerwoną obrożę z numerem telefonu.",
+    "Burek jest przyjazny, ale boi się samochodów i głośnych dźwięków. Jeśli ktoś go widział, prosimy o kontakt pod numerem 601 234 567. Dla znalazcy czeka nagroda — 300 złotych. Dzieci bardzo tęsknią!"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Gdzie zginął pies?",
+     "opts": [
+      "w parku",
+      "na ulicy przed domem",
+      "w lesie za miastem"
+     ],
+     "a": 0,
+     "why": "«w parku przy ulicy Leśnej» — Leśna здесь название улицы, не лес."
+    },
+    {
+     "type": "tf",
+     "q": "Pies ma białą łapę.",
+     "a": true,
+     "why": "«brązowy pies z białą łapą»."
+    },
+    {
+     "type": "tf",
+     "q": "Burek lubi samochody.",
+     "a": false,
+     "why": "«boi się samochodów» — боится машин."
+    },
+    {
+     "type": "choice",
+     "q": "Co dostanie osoba, która znajdzie psa?",
+     "opts": [
+      "pieniądze",
+      "prezent od dzieci",
+      "nowego psa"
+     ],
+     "a": 0,
+     "why": "«nagroda — 300 złotych»."
+    }
+   ],
+   "words": [
+    [
+     "zaginąć",
+     "пропасть"
+    ],
+    [
+     "obroża",
+     "ошейник"
+    ],
+    [
+     "łapa",
+     "лапа"
+    ],
+    [
+     "znalazca",
+     "нашедший"
+    ],
+    [
+     "nagroda",
+     "награда"
+    ]
+   ]
+  },
+  {
+   "id": "c8",
+   "lvl": "A2",
+   "kind": "E-mail",
+   "title": "Zmiana terminu lekcji",
+   "src": "E-mail od nauczycielki",
+   "text": [
+    "Dzień dobry, Pani Olgo! Niestety muszę przełożyć naszą lekcję angielskiego z czwartku na piątek. W czwartek mam ważne spotkanie w pracy i wrócę do domu dopiero o 19:00.",
+    "Czy pasuje Pani piątek o 18:00? Lekcja będzie trwała tak jak zwykle — 60 minut. Jeśli piątek Pani nie pasuje, możemy spotkać się w sobotę rano. Proszę o odpowiedź do środy.",
+    "Pozdrawiam serdecznie, Ewa Nowak"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Dlaczego Ewa zmienia termin?",
+     "opts": [
+      "jest chora",
+      "ma spotkanie w pracy",
+      "wyjeżdża"
+     ],
+     "a": 1,
+     "why": "«mam ważne spotkanie w pracy»."
+    },
+    {
+     "type": "tf",
+     "q": "Lekcja w piątek będzie krótsza.",
+     "a": false,
+     "why": "«tak jak zwykle — 60 minut»."
+    },
+    {
+     "type": "choice",
+     "q": "Kiedy jeszcze mogą się spotkać?",
+     "opts": [
+      "w sobotę rano",
+      "w czwartek wieczorem",
+      "w niedzielę"
+     ],
+     "a": 0,
+     "why": "«możemy spotkać się w sobotę rano»."
+    },
+    {
+     "type": "tf",
+     "q": "Olga musi odpowiedzieć przed czwartkiem.",
+     "a": true,
+     "why": "«do środy» — то есть до четверга."
+    }
+   ],
+   "words": [
+    [
+     "przełożyć",
+     "перенести"
+    ],
+    [
+     "pasować",
+     "подходить"
+    ],
+    [
+     "jak zwykle",
+     "как обычно"
+    ],
+    [
+     "odpowiedź",
+     "ответ"
+    ]
+   ]
+  },
+  {
+   "id": "c9",
+   "lvl": "A2",
+   "kind": "Informacja",
+   "title": "Basen „Delfin”",
+   "src": "Informacja dla klientów",
+   "text": [
+    "Basen jest otwarty od poniedziałku do piątku w godzinach 6:00–22:00, a w weekendy od 8:00 do 20:00. Bilet normalny na godzinę kosztuje 18 zł, bilet ulgowy dla dzieci, studentów i seniorów — 12 zł. Karnet na 10 wejść kosztuje 150 zł.",
+    "W środy od 17:00 do 19:00 basen jest zamknięty dla klientów indywidualnych, bo odbywają się zajęcia dla szkół. Na basen trzeba wziąć klapki i czepek. Ręczniki można wypożyczyć w kasie za 5 zł."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ile zapłaci student za godzinę?",
+     "opts": [
+      "18 zł",
+      "12 zł",
+      "5 zł"
+     ],
+     "a": 1,
+     "why": "Студент — льготный билет: 12 zł."
+    },
+    {
+     "type": "tf",
+     "q": "W sobotę można pływać o 21:00.",
+     "a": false,
+     "why": "«w weekendy od 8:00 do 20:00»."
+    },
+    {
+     "type": "choice",
+     "q": "Dlaczego w środę wieczorem basen jest zamknięty?",
+     "opts": [
+      "jest sprzątanie",
+      "pływają uczniowie ze szkół",
+      "jest remont"
+     ],
+     "a": 1,
+     "why": "«odbywają się zajęcia dla szkół»."
+    },
+    {
+     "type": "tf",
+     "q": "Ręcznik trzeba mieć swój.",
+     "a": false,
+     "why": "«Ręczniki można wypożyczyć» — полотенце можно взять напрокат."
+    }
+   ],
+   "words": [
+    [
+     "bilet ulgowy",
+     "льготный билет"
+    ],
+    [
+     "karnet",
+     "абонемент"
+    ],
+    [
+     "klapki",
+     "шлёпанцы"
+    ],
+    [
+     "czepek",
+     "шапочка для плавания"
+    ],
+    [
+     "wypożyczyć",
+     "взять напрокат"
+    ]
+   ]
+  },
+  {
+   "id": "c10",
+   "lvl": "A2",
+   "kind": "Zaproszenie",
+   "title": "Urodziny Zosi",
+   "src": "Wiadomość do znajomych",
+   "text": [
+    "Kochani! W sobotę 14 czerwca kończę trzydzieści lat i chcę to świętować razem z Wami! Zapraszam na grilla do mojego ogrodu na ulicy Słonecznej 8. Zaczynamy o 16:00, a skończymy, kiedy wszyscy będą zmęczeni.",
+    "Jedzenie i napoje przygotuję sama, ale jeśli ktoś chce, może przynieść ciasto albo sałatkę. Prezentów nie potrzebuję — najważniejsze, żebyście byli! Jeśli będzie padać, impreza odbędzie się w domu.",
+    "Dajcie znać do środy, czy przyjdziecie. Ściskam, Zosia"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Z jakiej okazji jest impreza?",
+     "opts": [
+      "urodziny Zosi",
+      "nowy dom",
+      "koniec szkoły"
+     ],
+     "a": 0,
+     "why": "«kończę trzydzieści lat»."
+    },
+    {
+     "type": "tf",
+     "q": "Goście muszą przynieść jedzenie.",
+     "a": false,
+     "why": "«jeśli ktoś chce, może przynieść» — не обязательно."
+    },
+    {
+     "type": "tf",
+     "q": "Przy złej pogodzie impreza będzie w domu.",
+     "a": true,
+     "why": "«Jeśli będzie padać, impreza odbędzie się w domu»."
+    },
+    {
+     "type": "choice",
+     "q": "Co Zosia mówi o prezentach?",
+     "opts": [
+      "chce dostać książki",
+      "nie są potrzebne",
+      "kupi je sama"
+     ],
+     "a": 1,
+     "why": "«Prezentów nie potrzebuję»."
+    }
+   ],
+   "words": [
+    [
+     "świętować",
+     "праздновать"
+    ],
+    [
+     "ogród",
+     "сад"
+    ],
+    [
+     "napoje",
+     "напитки"
+    ],
+    [
+     "dać znać",
+     "дать знать"
+    ],
+    [
+     "impreza",
+     "вечеринка"
+    ]
+   ]
+  },
+  {
+   "id": "c11",
+   "lvl": "A2",
+   "kind": "Ogłoszenie",
+   "title": "Kurs kuchni polskiej",
+   "src": "Ogłoszenie centrum kultury",
+   "text": [
+    "Chcesz nauczyć się robić pierogi, bigos i żurek? Zapraszamy na kurs gotowania w centrum kultury „Kamienica”. Kurs trwa cztery tygodnie, zajęcia są w każdy czwartek od 18:00 do 21:00.",
+    "Na każdych zajęciach gotujemy jedno danie, a potem razem je jemy. Prowadząca mówi po polsku i po angielsku, więc kurs jest dobry także dla osób, które dopiero uczą się polskiego.",
+    "Cena: 400 zł za cały kurs, wszystkie produkty są w cenie. Liczba miejsc: 10. Zapisy przez stronę internetową."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Jak często są zajęcia?",
+     "opts": [
+      "codziennie",
+      "raz w tygodniu",
+      "dwa razy w miesiącu"
+     ],
+     "a": 1,
+     "why": "«w każdy czwartek»."
+    },
+    {
+     "type": "tf",
+     "q": "Za produkty trzeba zapłacić osobno.",
+     "a": false,
+     "why": "«wszystkie produkty są w cenie»."
+    },
+    {
+     "type": "choice",
+     "q": "Dla kogo jest kurs?",
+     "opts": [
+      "tylko dla Polaków",
+      "także dla cudzoziemców",
+      "tylko dla kucharzy"
+     ],
+     "a": 1,
+     "why": "«dobry także dla osób, które dopiero uczą się polskiego»."
+    },
+    {
+     "type": "tf",
+     "q": "Na kurs można zapisać się telefonicznie.",
+     "a": false,
+     "why": "«Zapisy przez stronę internetową»."
+    }
+   ],
+   "words": [
+    [
+     "danie",
+     "блюдо"
+    ],
+    [
+     "prowadząca",
+     "ведущая"
+    ],
+    [
+     "w cenie",
+     "входит в стоимость"
+    ],
+    [
+     "zapisy",
+     "запись"
+    ]
+   ]
+  },
+  {
+   "id": "c12",
+   "lvl": "B1",
+   "kind": "Artykuł",
+   "title": "Polska Wigilia",
+   "src": "Artykuł z portalu o kulturze",
+   "text": [
+    "Wigilia, czyli wieczór 24 grudnia, to dla wielu Polaków najważniejszy dzień świąt Bożego Narodzenia. Choć oficjalnie nie jest to dzień wolny od pracy, większość sklepów zamyka się wcześniej, a ludzie wracają do domów rodzinnych nawet z drugiego końca kraju.",
+    "Kolację zaczyna się, kiedy na niebie pojawi się pierwsza gwiazdka. Przed jedzeniem wszyscy dzielą się opłatkiem i składają sobie życzenia. Na stole powinno być dwanaście potraw, ale bez mięsa: barszcz z uszkami, pierogi z kapustą i grzybami, karp, kompot z suszonych owoców. Pod obrusem kładzie się trochę siana, które przypomina, że Jezus urodził się w stajni.",
+    "Ciekawym zwyczajem jest dodatkowe nakrycie dla niespodziewanego gościa. Symbolizuje ono gościnność i pamięć o bliskich, których nie ma z nami. Po kolacji rodziny śpiewają kolędy i otwierają prezenty, a część z nich idzie o północy na pasterkę, czyli mszę w kościele."
+   ],
+   "qs": [
+    {
+     "type": "tf",
+     "q": "24 grudnia jest w Polsce dniem wolnym od pracy.",
+     "a": false,
+     "why": "«oficjalnie nie jest to dzień wolny od pracy»."
+    },
+    {
+     "type": "choice",
+     "q": "Kiedy zaczyna się kolację wigilijną?",
+     "opts": [
+      "o 18:00",
+      "gdy pojawi się pierwsza gwiazda",
+      "po powrocie z kościoła"
+     ],
+     "a": 1,
+     "why": "«kiedy na niebie pojawi się pierwsza gwiazdka»."
+    },
+    {
+     "type": "choice",
+     "q": "Czego nie je się na Wigilię?",
+     "opts": [
+      "ryby",
+      "mięsa",
+      "pierogów"
+     ],
+     "a": 1,
+     "why": "«dwanaście potraw, ale bez mięsa»."
+    },
+    {
+     "type": "choice",
+     "q": "Po co jest dodatkowe nakrycie?",
+     "opts": [
+      "dla niespodziewanego gościa",
+      "dla dzieci",
+      "na prezenty"
+     ],
+     "a": 0,
+     "why": "«dodatkowe nakrycie dla niespodziewanego gościa»."
+    },
+    {
+     "type": "tf",
+     "q": "Pasterka to msza o północy.",
+     "a": true,
+     "why": "«o północy na pasterkę, czyli mszę»."
+    }
+   ],
+   "words": [
+    [
+     "opłatek",
+     "облатка"
+    ],
+    [
+     "składać życzenia",
+     "поздравлять"
+    ],
+    [
+     "obrus",
+     "скатерть"
+    ],
+    [
+     "siano",
+     "сено"
+    ],
+    [
+     "nakrycie",
+     "прибор (на столе)"
+    ],
+    [
+     "kolęda",
+     "колядка"
+    ]
+   ]
+  },
+  {
+   "id": "c13",
+   "lvl": "B1",
+   "kind": "Nagłówki",
+   "title": "Jak przygotować się do rozmowy o pracę",
+   "src": "Poradnik z portalu o karierze",
+   "text": [
+    "<i>Dopasuj nagłówki A–E do akapitów 1–4. Jeden nagłówek jest dodatkowy.</i>",
+    "<b>1.</b> Zanim pójdziesz na rozmowę, dowiedz się jak najwięcej o firmie. Przeczytaj jej stronę internetową, sprawdź, czym się zajmuje i jakie ma wartości. Rekruterzy często pytają: „Dlaczego chce pan u nas pracować?” — i chcą usłyszeć konkretną odpowiedź.",
+    "<b>2.</b> Przygotuj krótką opowieść o swoim doświadczeniu. Nie powtarzaj całego CV, tylko wybierz dwa, trzy przykłady sytuacji, w których odniosłeś sukces albo rozwiązałeś trudny problem. Ćwicz na głos, najlepiej przed lustrem albo z przyjacielem.",
+    "<b>3.</b> Pierwsze wrażenie jest bardzo ważne. Ubierz się schludnie i odpowiednio do stanowiska — w banku obowiązuje inny styl niż w agencji reklamowej. Przyjdź dziesięć minut wcześniej, ale nie pół godziny: zbyt wczesne przyjście też może być kłopotem.",
+    "<b>4.</b> Na końcu rozmowy prawie zawsze pada pytanie: „Czy ma pan jakieś pytania?”. Nigdy nie odpowiadaj „nie”. Zapytaj na przykład o pierwsze zadania na stanowisku albo o to, jak wygląda zwykły dzień w zespole. To pokazuje, że naprawdę interesujesz się pracą.",
+    "<b>Nagłówki:</b> <b>A</b> Wygląd i punktualność · <b>B</b> Poznaj pracodawcę · <b>C</b> Zadawaj pytania · <b>D</b> Negocjuj pensję · <b>E</b> Opowiedz o swoich sukcesach"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Akapit 1 — który nagłówek pasuje?",
+     "opts": [
+      "Wygląd i punktualność",
+      "Poznaj pracodawcę",
+      "Zadawaj pytania",
+      "Negocjuj pensję",
+      "Opowiedz o swoich sukcesach"
+     ],
+     "a": 1,
+     "why": "Ключевая мысль абзаца 1 — «Poznaj pracodawcę»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 2 — który nagłówek pasuje?",
+     "opts": [
+      "Wygląd i punktualność",
+      "Poznaj pracodawcę",
+      "Zadawaj pytania",
+      "Negocjuj pensję",
+      "Opowiedz o swoich sukcesach"
+     ],
+     "a": 4,
+     "why": "Ключевая мысль абзаца 2 — «Opowiedz o swoich sukcesach»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 3 — który nagłówek pasuje?",
+     "opts": [
+      "Wygląd i punktualność",
+      "Poznaj pracodawcę",
+      "Zadawaj pytania",
+      "Negocjuj pensję",
+      "Opowiedz o swoich sukcesach"
+     ],
+     "a": 0,
+     "why": "Ключевая мысль абзаца 3 — «Wygląd i punktualność»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 4 — który nagłówek pasuje?",
+     "opts": [
+      "Wygląd i punktualność",
+      "Poznaj pracodawcę",
+      "Zadawaj pytania",
+      "Negocjuj pensję",
+      "Opowiedz o swoich sukcesach"
+     ],
+     "a": 2,
+     "why": "Ключевая мысль абзаца 4 — «Zadawaj pytania»."
+    }
+   ],
+   "words": [
+    [
+     "stanowisko",
+     "должность"
+    ],
+    [
+     "schludnie",
+     "опрятно"
+    ],
+    [
+     "wrażenie",
+     "впечатление"
+    ],
+    [
+     "doświadczenie",
+     "опыт"
+    ],
+    [
+     "zespół",
+     "команда"
+    ]
+   ]
+  },
+  {
+   "id": "c14",
+   "lvl": "B1",
+   "kind": "Luki",
+   "title": "Historia pierogów",
+   "src": "Artykuł o kuchni polskiej",
+   "text": [
+    "<i>Wstaw w luki (1)–(3) brakujące zdania A–D. Jedno zdanie jest dodatkowe.</i>",
+    "Pierogi to jedno z najbardziej znanych polskich dań. <b>(1)</b> ______ Według legendy przywiózł je do Polski w XIII wieku święty Jacek, który wracał z podróży na Wschód.",
+    "Dziś pierogi je się w całym kraju i na wiele sposobów. Najpopularniejsze są „ruskie”, czyli z ziemniakami i serem. <b>(2)</b> ______ Na słodko podaje się pierogi z truskawkami albo jagodami, często ze śmietaną i cukrem.",
+    "<b>(3)</b> ______ Co roku w sierpniu w Krakowie odbywa się Festiwal Pierogów, na który przyjeżdżają tysiące turystów. Kucharze z całej Polski rywalizują tam o tytuł najlepszych pierogów.",
+    "<b>Zdania:</b> <b>A</b> Ich nazwa pochodzi od dawnej nazwy regionu, a nie od nazwy państwa. · <b>B</b> Ich historia jest jednak dłuższa, niż myśli wiele osób. · <b>C</b> Pierogi mają nawet swoje święto. · <b>D</b> Pierogi trzeba gotować co najmniej godzinę."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (1)?",
+     "opts": [
+      "Ich nazwa pochodzi od dawnej nazwy regionu, a nie od nazwy państwa.",
+      "Ich historia jest jednak dłuższa, niż myśli wiele osób.",
+      "Pierogi mają nawet swoje święto.",
+      "Pierogi trzeba gotować co najmniej godzinę."
+     ],
+     "a": 1,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (2)?",
+     "opts": [
+      "Ich nazwa pochodzi od dawnej nazwy regionu, a nie od nazwy państwa.",
+      "Ich historia jest jednak dłuższa, niż myśli wiele osób.",
+      "Pierogi mają nawet swoje święto.",
+      "Pierogi trzeba gotować co najmniej godzinę."
+     ],
+     "a": 0,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (3)?",
+     "opts": [
+      "Ich nazwa pochodzi od dawnej nazwy regionu, a nie od nazwy państwa.",
+      "Ich historia jest jednak dłuższa, niż myśli wiele osób.",
+      "Pierogi mają nawet swoje święto.",
+      "Pierogi trzeba gotować co najmniej godzinę."
+     ],
+     "a": 2,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "tf",
+     "q": "Festiwal Pierogów odbywa się zimą.",
+     "a": false,
+     "why": "«w sierpniu» — летом."
+    }
+   ],
+   "words": [
+    [
+     "danie",
+     "блюдо"
+    ],
+    [
+     "według legendy",
+     "по легенде"
+    ],
+    [
+     "na słodko",
+     "сладкими"
+    ],
+    [
+     "rywalizować",
+     "соревноваться"
+    ]
+   ]
+  },
+  {
+   "id": "c15",
+   "lvl": "B1",
+   "kind": "Kto to mówi?",
+   "title": "Miasto czy wieś?",
+   "src": "Wypowiedzi z forum internetowego",
+   "text": [
+    "<i>Przeczytaj wypowiedzi. Do każdego zdania dopasuj osobę.</i>",
+    "<b>Kasia:</b> Pięć lat temu przeprowadziliśmy się z Warszawy na wieś. Na początku brakowało mi kina i kawiarni, ale teraz nie zamieniłabym ciszy i ogrodu na nic. Jedyny problem to dojazd: dzieci do szkoły wożę samochodem, bo autobus jeździ dwa razy dziennie.",
+    "<b>Marek:</b> Ja na wsi bym nie wytrzymał. Lubię mieć wszystko blisko: siłownię, sklepy, znajomych. Owszem, mieszkanie w mieście jest drogie, ale za to nie tracę czasu na dojazdy, bo do pracy chodzę pieszo.",
+    "<b>Pani Halina:</b> Całe życie mieszkałam w Łodzi, a na emeryturze kupiłam domek pod miastem. Mam kury i warzywnik, czuję się zdrowsza. Ale kiedy jestem chora, do lekarza mam piętnaście kilometrów i to mnie martwi.",
+    "<b>Tomek:</b> Mieszkam w małym miasteczku i uważam, że to najlepsze rozwiązanie. Mam blisko do lasu, ale też do szkoły i przychodni. Pracuję zdalnie, więc nie muszę codziennie jeździć do dużego miasta."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ta osoba ma daleko do lekarza.",
+     "opts": [
+      "Kasia",
+      "Marek",
+      "Pani Halina",
+      "Tomek"
+     ],
+     "a": 2,
+     "why": "Это говорит Pani Halina."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba chodzi do pracy pieszo.",
+     "opts": [
+      "Kasia",
+      "Marek",
+      "Pani Halina",
+      "Tomek"
+     ],
+     "a": 1,
+     "why": "Это говорит Marek."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba na początku tęskniła za rozrywkami w mieście.",
+     "opts": [
+      "Kasia",
+      "Marek",
+      "Pani Halina",
+      "Tomek"
+     ],
+     "a": 0,
+     "why": "Это говорит Kasia."
+    },
+    {
+     "type": "choice",
+     "q": "Dla tej osoby ważne jest, że może pracować z domu.",
+     "opts": [
+      "Kasia",
+      "Marek",
+      "Pani Halina",
+      "Tomek"
+     ],
+     "a": 3,
+     "why": "Это говорит Tomek."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba hoduje zwierzęta.",
+     "opts": [
+      "Kasia",
+      "Marek",
+      "Pani Halina",
+      "Tomek"
+     ],
+     "a": 2,
+     "why": "Это говорит Pani Halina."
+    }
+   ],
+   "words": [
+    [
+     "dojazd",
+     "дорога (до места)"
+    ],
+    [
+     "wytrzymać",
+     "выдержать"
+    ],
+    [
+     "emerytura",
+     "пенсия"
+    ],
+    [
+     "warzywnik",
+     "огород"
+    ],
+    [
+     "przychodnia",
+     "поликлиника"
+    ]
+   ]
+  },
+  {
+   "id": "c16",
+   "lvl": "B1",
+   "kind": "Regulamin",
+   "title": "Regulamin hostelu",
+   "src": "Regulamin na stronie hostelu",
+   "text": [
+    "1. Doba hotelowa zaczyna się o 14:00 i kończy o 11:00. Późniejsze wymeldowanie jest możliwe za dodatkową opłatą 30 zł, jeśli pokój nie jest zarezerwowany.",
+    "2. Cisza nocna obowiązuje od 22:00 do 7:00. W tym czasie prosimy nie rozmawiać głośno na korytarzach.",
+    "3. Kuchnia jest dostępna dla gości przez całą dobę. Po gotowaniu każdy gość myje swoje naczynia.",
+    "4. W całym budynku obowiązuje zakaz palenia. Za palenie w pokoju hostel pobiera karę w wysokości 500 zł.",
+    "5. Bagaż można zostawić w przechowalni za darmo w dniu wymeldowania do godziny 20:00.",
+    "6. Za rzeczy wartościowe pozostawione w pokoju hostel nie odpowiada. Sejfy są dostępne w recepcji."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Do której trzeba opuścić pokój bez dodatkowej opłaty?",
+     "opts": [
+      "do 11:00",
+      "do 14:00",
+      "do 20:00"
+     ],
+     "a": 0,
+     "why": "«kończy się o 11:00»."
+    },
+    {
+     "type": "tf",
+     "q": "Z kuchni można korzystać w nocy.",
+     "a": true,
+     "why": "«przez całą dobę» — круглосуточно."
+    },
+    {
+     "type": "choice",
+     "q": "Ile kosztuje zostawienie bagażu w dniu wyjazdu?",
+     "opts": [
+      "30 zł",
+      "nic",
+      "500 zł"
+     ],
+     "a": 1,
+     "why": "«za darmo»."
+    },
+    {
+     "type": "tf",
+     "q": "Hostel odpowiada za pieniądze zostawione w pokoju.",
+     "a": false,
+     "why": "«hostel nie odpowiada»."
+    },
+    {
+     "type": "choice",
+     "q": "Co trzeba zrobić po gotowaniu?",
+     "opts": [
+      "zapłacić za gaz",
+      "umyć naczynia",
+      "oddać klucz"
+     ],
+     "a": 1,
+     "why": "«każdy gość myje swoje naczynia»."
+    }
+   ],
+   "words": [
+    [
+     "doba hotelowa",
+     "гостиничные сутки"
+    ],
+    [
+     "wymeldowanie",
+     "выезд (выселение)"
+    ],
+    [
+     "cisza nocna",
+     "ночная тишина"
+    ],
+    [
+     "przechowalnia",
+     "камера хранения"
+    ],
+    [
+     "kara",
+     "штраф"
+    ]
+   ]
+  },
+  {
+   "id": "c17",
+   "lvl": "B1",
+   "kind": "List formalny",
+   "title": "Reklamacja",
+   "src": "List do sklepu internetowego",
+   "text": [
+    "Szanowni Państwo,",
+    "10 marca kupiłem w Państwa sklepie internetowym ekspres do kawy marki „Aroma” (numer zamówienia 45781). Przesyłka dotarła po tygodniu, chociaż na stronie była informacja o dostawie w ciągu dwóch dni.",
+    "Niestety, już po trzech dniach używania ekspres przestał działać: nie podgrzewa wody, a na wyświetlaczu pojawia się komunikat o błędzie. Urządzenie było używane zgodnie z instrukcją.",
+    "W związku z tym proszę o wymianę ekspresu na nowy albo zwrot pieniędzy. Do listu załączam zdjęcie paragonu i zdjęcie wyświetlacza. Proszę o odpowiedź w ciągu 14 dni.",
+    "Z poważaniem<br>Adam Wiśniewski"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Czego dotyczy list?",
+     "opts": [
+      "spóźnionej przesyłki i zepsutego urządzenia",
+      "złej obsługi w sklepie",
+      "zbyt wysokiej ceny"
+     ],
+     "a": 0,
+     "why": "Доставка опоздала, а кофеварка сломалась."
+    },
+    {
+     "type": "tf",
+     "q": "Ekspres przyszedł szybciej, niż obiecywał sklep.",
+     "a": false,
+     "why": "«po tygodniu», хотя обещали два дня."
+    },
+    {
+     "type": "choice",
+     "q": "Czego chce Adam?",
+     "opts": [
+      "nowego ekspresu albo zwrotu pieniędzy",
+      "rabatu na następne zakupy",
+      "naprawy w serwisie"
+     ],
+     "a": 0,
+     "why": "«proszę o wymianę… albo zwrot pieniędzy»."
+    },
+    {
+     "type": "tf",
+     "q": "Adam dołączył do listu zdjęcia.",
+     "a": true,
+     "why": "«załączam zdjęcie paragonu i zdjęcie wyświetlacza»."
+    }
+   ],
+   "words": [
+    [
+     "reklamacja",
+     "жалоба (рекламация)"
+    ],
+    [
+     "przesyłka",
+     "посылка"
+    ],
+    [
+     "wyświetlacz",
+     "дисплей"
+    ],
+    [
+     "wymiana",
+     "замена"
+    ],
+    [
+     "zwrot pieniędzy",
+     "возврат денег"
+    ],
+    [
+     "paragon",
+     "чек"
+    ]
+   ]
+  },
+  {
+   "id": "c18",
+   "lvl": "B1",
+   "kind": "Artykuł",
+   "title": "Polacy i kawa",
+   "src": "Artykuł z magazynu",
+   "text": [
+    "Jeszcze trzydzieści lat temu Polska była krajem herbaty. Kawę pito głównie w domu, najczęściej jako „kawę po turecku”, czyli zalaną wrzątkiem bezpośrednio w szklance. Dziś sytuacja wygląda zupełnie inaczej.",
+    "W dużych miastach kawiarnie są na każdym rogu, a młodzi ludzie znają różnicę między espresso, flat white i cold brew. Według badań przeciętny Polak wypija ponad dwie filiżanki kawy dziennie, a wydatki na kawę poza domem rosną z roku na rok.",
+    "Zmienił się też sposób picia. Kawa przestała być tylko napojem, który ma obudzić. Stała się elementem stylu życia: spotykamy się „na kawę”, pracujemy w kawiarniach z laptopem, a niektórzy kupują własne młynki i ekspresy, żeby parzyć kawę jak barista.",
+    "Herbata wciąż jest popularna, szczególnie zimą i wśród starszych osób. Eksperci przewidują jednak, że za kilka lat kawa wyprzedzi ją pod względem sprzedaży."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Jak kiedyś najczęściej pito kawę w Polsce?",
+     "opts": [
+      "w kawiarniach",
+      "zalaną wrzątkiem w szklance",
+      "z ekspresu"
+     ],
+     "a": 1,
+     "why": "«zalaną wrzątkiem bezpośrednio w szklance»."
+    },
+    {
+     "type": "tf",
+     "q": "Polacy wydają coraz więcej na kawę poza domem.",
+     "a": true,
+     "why": "«wydatki na kawę poza domem rosną»."
+    },
+    {
+     "type": "choice",
+     "q": "Co znaczy, że kawa stała się elementem stylu życia?",
+     "opts": [
+      "jest tańsza niż herbata",
+      "łączy się ze spotkaniami i pracą",
+      "pije się ją tylko rano"
+     ],
+     "a": 1,
+     "why": "Встречаемся «на кофе», работаем в кафе."
+    },
+    {
+     "type": "tf",
+     "q": "Kawa już teraz sprzedaje się lepiej niż herbata.",
+     "a": false,
+     "why": "Эксперты только прогнозируют, что «za kilka lat kawa wyprzedzi»."
+    }
+   ],
+   "words": [
+    [
+     "wrzątek",
+     "кипяток"
+    ],
+    [
+     "filiżanka",
+     "чашка"
+    ],
+    [
+     "wydatki",
+     "расходы"
+    ],
+    [
+     "młynek",
+     "кофемолка"
+    ],
+    [
+     "parzyć",
+     "заваривать"
+    ],
+    [
+     "wyprzedzić",
+     "обогнать"
+    ]
+   ]
+  },
+  {
+   "id": "c19",
+   "lvl": "B1",
+   "kind": "Blog",
+   "title": "Pół roku w Gdańsku",
+   "src": "Wpis na blogu",
+   "text": [
+    "Kiedy rok temu postanowiłam przeprowadzić się z Mińska do Gdańska, wszyscy pytali: „Dlaczego akurat tam?”. Odpowiedź była prosta: morze. Zawsze marzyłam o tym, żeby mieszkać blisko plaży.",
+    "Pierwsze tygodnie nie były łatwe. Musiałam załatwić mnóstwo spraw w urzędach, a mój polski był wtedy na poziomie A2. Urzędniczki mówiły bardzo szybko, a ja rozumiałam co trzecie słowo. Na szczęście pomogła mi sąsiadka, pani Basia, która chodziła ze mną do urzędu i tłumaczyła trudne zdania.",
+    "Teraz czuję się tu jak w domu. Pracuję w małej agencji marketingowej, w weekendy jeżdżę rowerem wzdłuż morza, a wieczorami chodzę na kurs polskiego. Najbardziej tęsknię za mamą i za jej pierogami — ale polskie pierogi też są niezłe!"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Dlaczego autorka wybrała Gdańsk?",
+     "opts": [
+      "miała tam pracę",
+      "chciała mieszkać nad morzem",
+      "mieszkała tam jej rodzina"
+     ],
+     "a": 1,
+     "why": "«Odpowiedź była prosta: morze»."
+    },
+    {
+     "type": "tf",
+     "q": "Na początku autorka dobrze rozumiała urzędniczki.",
+     "a": false,
+     "why": "«rozumiałam co trzecie słowo»."
+    },
+    {
+     "type": "choice",
+     "q": "Kim jest pani Basia?",
+     "opts": [
+      "nauczycielką polskiego",
+      "sąsiadką autorki",
+      "urzędniczką"
+     ],
+     "a": 1,
+     "why": "«pomogła mi sąsiadka, pani Basia»."
+    },
+    {
+     "type": "tf",
+     "q": "Autorka nadal uczy się polskiego.",
+     "a": true,
+     "why": "«wieczorami chodzę na kurs polskiego»."
+    }
+   ],
+   "words": [
+    [
+     "wnioski",
+     "выводы"
+    ],
+    [
+     "załatwić sprawę",
+     "уладить дело"
+    ],
+    [
+     "urząd",
+     "учреждение, ведомство"
+    ],
+    [
+     "tęsknić za",
+     "скучать по"
+    ]
+   ]
+  },
+  {
+   "id": "c20",
+   "lvl": "B1",
+   "kind": "Informacja",
+   "title": "Zapisy do przedszkola",
+   "src": "Komunikat urzędu miasta",
+   "text": [
+    "Wnioski o przyjęcie dziecka do przedszkola miejskiego można składać od 1 do 20 marca przez internet, na stronie urzędu miasta. Rodzice mogą wybrać maksymalnie trzy przedszkola w kolejności od najbardziej preferowanego.",
+    "Do przedszkola przyjmowane są dzieci w wieku od 3 do 6 lat. Pierwszeństwo mają dzieci z rodzin wielodzietnych, dzieci, których rodzeństwo już chodzi do danego przedszkola, oraz dzieci, których oboje rodzice pracują.",
+    "Listy dzieci przyjętych zostaną opublikowane 15 kwietnia. Rodzice muszą potwierdzić wolę zapisu do 25 kwietnia — w przeciwnym razie miejsce zostanie przekazane kolejnemu dziecku z listy rezerwowej. Pobyt dziecka w przedszkolu do 5 godzin dziennie jest bezpłatny."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Jak można złożyć wniosek?",
+     "opts": [
+      "osobiście w przedszkolu",
+      "przez internet",
+      "telefonicznie"
+     ],
+     "a": 1,
+     "why": "«przez internet, na stronie urzędu miasta»."
+    },
+    {
+     "type": "tf",
+     "q": "Można wybrać pięć przedszkoli.",
+     "a": false,
+     "why": "«maksymalnie trzy»."
+    },
+    {
+     "type": "choice",
+     "q": "Które dziecko ma pierwszeństwo?",
+     "opts": [
+      "dziecko, którego brat chodzi już do tego przedszkola",
+      "najmłodsze dziecko",
+      "dziecko mieszkające najbliżej"
+     ],
+     "a": 0,
+     "why": "«dzieci, których rodzeństwo już chodzi do danego przedszkola»."
+    },
+    {
+     "type": "choice",
+     "q": "Co się stanie, jeśli rodzice nie potwierdzą zapisu do 25 kwietnia?",
+     "opts": [
+      "zapłacą karę",
+      "stracą miejsce",
+      "dziecko automatycznie pójdzie do innego przedszkola"
+     ],
+     "a": 1,
+     "why": "«miejsce zostanie przekazane kolejnemu dziecku»."
+    },
+    {
+     "type": "tf",
+     "q": "Pięć godzin dziennie w przedszkolu nic nie kosztuje.",
+     "a": true,
+     "why": "«do 5 godzin dziennie jest bezpłatny»."
+    }
+   ],
+   "words": [
+    [
+     "wniosek",
+     "заявление"
+    ],
+    [
+     "pierwszeństwo",
+     "приоритет"
+    ],
+    [
+     "rodzina wielodzietna",
+     "многодетная семья"
+    ],
+    [
+     "rodzeństwo",
+     "братья и сёстры"
+    ],
+    [
+     "potwierdzić",
+     "подтвердить"
+    ]
+   ]
+  },
+  {
+   "id": "c21",
+   "lvl": "B1",
+   "kind": "Nagłówki",
+   "title": "Zdrowy sen",
+   "src": "Artykuł z poradnika zdrowia",
+   "text": [
+    "<i>Dopasuj nagłówki A–E do akapitów 1–4. Jeden nagłówek jest dodatkowy.</i>",
+    "<b>1.</b> Dorosły człowiek potrzebuje od siedmiu do dziewięciu godzin snu na dobę. Kto śpi mniej, częściej choruje, gorzej się koncentruje i łatwiej się denerwuje. Krótki sen przez kilka nocy można odrobić, ale długotrwały brak snu poważnie szkodzi zdrowiu.",
+    "<b>2.</b> Organizm lubi rytm. Lekarze radzą, by kłaść się spać i wstawać codziennie o tej samej porze — także w weekendy. Odsypianie w sobotę do południa rozregulowuje nasz wewnętrzny zegar.",
+    "<b>3.</b> Światło ekranów hamuje produkcję melatoniny, hormonu snu. Dlatego na godzinę przed snem warto odłożyć telefon i zamiast przeglądać media społecznościowe, poczytać papierową książkę.",
+    "<b>4.</b> Sypialnia powinna być ciemna, cicha i chłodna — idealna temperatura to około 18 stopni. Warto też zainwestować w wygodny materac i poduszkę, bo spędzamy w łóżku jedną trzecią życia.",
+    "<b>Nagłówki:</b> <b>A</b> Stałe godziny snu · <b>B</b> Ile snu potrzebujemy? · <b>C</b> Jedzenie przed snem · <b>D</b> Odpowiednie miejsce do spania · <b>E</b> Bez telefonu przed snem"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Akapit 1 — który nagłówek pasuje?",
+     "opts": [
+      "Stałe godziny snu",
+      "Ile snu potrzebujemy?",
+      "Jedzenie przed snem",
+      "Odpowiednie miejsce do spania",
+      "Bez telefonu przed snem"
+     ],
+     "a": 1,
+     "why": "Ключевая мысль абзаца 1 — «Ile snu potrzebujemy?»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 2 — który nagłówek pasuje?",
+     "opts": [
+      "Stałe godziny snu",
+      "Ile snu potrzebujemy?",
+      "Jedzenie przed snem",
+      "Odpowiednie miejsce do spania",
+      "Bez telefonu przed snem"
+     ],
+     "a": 0,
+     "why": "Ключевая мысль абзаца 2 — «Stałe godziny snu»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 3 — który nagłówek pasuje?",
+     "opts": [
+      "Stałe godziny snu",
+      "Ile snu potrzebujemy?",
+      "Jedzenie przed snem",
+      "Odpowiednie miejsce do spania",
+      "Bez telefonu przed snem"
+     ],
+     "a": 4,
+     "why": "Ключевая мысль абзаца 3 — «Bez telefonu przed snem»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 4 — który nagłówek pasuje?",
+     "opts": [
+      "Stałe godziny snu",
+      "Ile snu potrzebujemy?",
+      "Jedzenie przed snem",
+      "Odpowiednie miejsce do spania",
+      "Bez telefonu przed snem"
+     ],
+     "a": 3,
+     "why": "Ключевая мысль абзаца 4 — «Odpowiednie miejsce do spania»."
+    }
+   ],
+   "words": [
+    [
+     "doba",
+     "сутки"
+    ],
+    [
+     "odrobić",
+     "наверстать"
+    ],
+    [
+     "odsypiać",
+     "отсыпаться"
+    ],
+    [
+     "hamować",
+     "тормозить"
+    ],
+    [
+     "sypialnia",
+     "спальня"
+    ]
+   ]
+  },
+  {
+   "id": "c22",
+   "lvl": "B2",
+   "kind": "Felieton",
+   "title": "Kultura narzekania",
+   "src": "Felieton z tygodnika",
+   "text": [
+    "Zapytaj Polaka, jak się ma, a usłyszysz: „Stara bieda” albo „Może być”. Rzadko kto odpowie entuzjastycznie, że świetnie. Cudzoziemcy często odbierają to jako pesymizm, ale socjologowie twierdzą, że narzekanie pełni u nas zupełnie inną funkcję.",
+    "Według badań narzekanie jest przede wszystkim rytuałem społecznym. Pozwala nawiązać kontakt z nieznajomym — wystarczy wspomnieć o pogodzie, korkach albo cenach, by od razu znaleźć wspólny temat. Kto chwali się sukcesami, ryzykuje, że zostanie uznany za zarozumiałego.",
+    "Nie oznacza to jednak, że Polacy są nieszczęśliwi. W europejskich rankingach zadowolenia z życia Polska plasuje się w środku stawki, a deklarowane poczucie szczęścia systematycznie rośnie. Paradoksalnie ci sami ludzie, którzy narzekają w rozmowie, w anonimowych ankietach przyznają, że są ze swojego życia raczej zadowoleni.",
+    "Czy warto więc oduczać się narzekania? Psychologowie są podzieleni. Jedni uważają, że ciągłe skupianie się na problemach obniża nastrój. Inni przypominają, że wspólne ponarzekanie bywa formą wsparcia — i że lepiej czasem westchnąć nad pogodą, niż udawać, że wszystko jest idealne."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Jaką funkcję według socjologów pełni narzekanie?",
+     "opts": [
+      "wyraża głęboki pesymizm",
+      "ułatwia kontakt z innymi",
+      "służy do krytyki władzy"
+     ],
+     "a": 1,
+     "why": "«rytuał społeczny… pozwala nawiązać kontakt»."
+    },
+    {
+     "type": "tf",
+     "q": "Mówienie o swoich sukcesach jest w Polsce zawsze dobrze odbierane.",
+     "a": false,
+     "why": "Можно прослыть «zarozumiałym» — высокомерным."
+    },
+    {
+     "type": "choice",
+     "q": "Co pokazują anonimowe ankiety?",
+     "opts": [
+      "Polacy są raczej zadowoleni z życia",
+      "Polacy są najszczęśliwsi w Europie",
+      "Polacy nie chcą odpowiadać na pytania"
+     ],
+     "a": 0,
+     "why": "«przyznają, że są… raczej zadowoleni»."
+    },
+    {
+     "type": "choice",
+     "q": "Jakie jest stanowisko psychologów?",
+     "opts": [
+      "wszyscy radzą przestać narzekać",
+      "mają różne zdania",
+      "uważają narzekanie za chorobę"
+     ],
+     "a": 1,
+     "why": "«Psychologowie są podzieleni»."
+    },
+    {
+     "type": "tf",
+     "q": "Według tekstu wspólne narzekanie może być formą wsparcia.",
+     "a": true,
+     "why": "«wspólne ponarzekanie bywa formą wsparcia»."
+    }
+   ],
+   "words": [
+    [
+     "narzekać",
+     "жаловаться"
+    ],
+    [
+     "zarozumiały",
+     "высокомерный"
+    ],
+    [
+     "w środku stawki",
+     "в середине списка"
+    ],
+    [
+     "podzielony",
+     "разделившийся (во мнениях)"
+    ],
+    [
+     "westchnąć",
+     "вздохнуть"
+    ],
+    [
+     "wsparcie",
+     "поддержка"
+    ]
+   ]
+  },
+  {
+   "id": "c23",
+   "lvl": "B2",
+   "kind": "Luki",
+   "title": "Sztuczna inteligencja w biurze",
+   "src": "Artykuł z portalu ekonomicznego",
+   "text": [
+    "<i>Wstaw w luki (1)–(3) brakujące zdania A–D. Jedno zdanie jest dodatkowe.</i>",
+    "Jeszcze kilka lat temu sztuczna inteligencja kojarzyła się głównie z filmami science fiction. <b>(1)</b> ______ Programy oparte na AI piszą dziś e-maile, streszczają długie raporty i tłumaczą dokumenty w ciągu kilku sekund.",
+    "Pracodawcy podkreślają, że nowe narzędzia pozwalają oszczędzić czas na rutynowych zadaniach. <b>(2)</b> ______ Z sondażu przeprowadzonego wśród polskich pracowników biurowych wynika, że prawie połowa obawia się utraty pracy w ciągu najbliższej dekady.",
+    "Eksperci uspokajają: historia pokazuje, że technologia częściej zmienia zawody, niż je likwiduje. <b>(3)</b> ______ Kluczowe staje się więc ciągłe uczenie się — kto potrafi mądrze korzystać z nowych narzędzi, będzie na rynku pracy bardziej potrzebny, a nie mniej.",
+    "<b>Zdania:</b> <b>A</b> Pracownicy nie podzielają jednak w pełni tego entuzjazmu. · <b>B</b> Dziś coraz częściej korzystamy z niej w codziennej pracy. · <b>C</b> Tak było z komputerami, które nie wyeliminowały księgowych, lecz zmieniły ich obowiązki. · <b>D</b> Dlatego wiele firm całkowicie zrezygnowało z zatrudniania nowych osób."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (1)?",
+     "opts": [
+      "Pracownicy nie podzielają jednak w pełni tego entuzjazmu.",
+      "Dziś coraz częściej korzystamy z niej w codziennej pracy.",
+      "Tak było z komputerami, które nie wyeliminowały księgowych, lecz zmieniły ich obowiązki.",
+      "Dlatego wiele firm całkowicie zrezygnowało z zatrudniania nowych osób."
+     ],
+     "a": 1,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (2)?",
+     "opts": [
+      "Pracownicy nie podzielają jednak w pełni tego entuzjazmu.",
+      "Dziś coraz częściej korzystamy z niej w codziennej pracy.",
+      "Tak było z komputerami, które nie wyeliminowały księgowych, lecz zmieniły ich obowiązki.",
+      "Dlatego wiele firm całkowicie zrezygnowało z zatrudniania nowych osób."
+     ],
+     "a": 0,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (3)?",
+     "opts": [
+      "Pracownicy nie podzielają jednak w pełni tego entuzjazmu.",
+      "Dziś coraz częściej korzystamy z niej w codziennej pracy.",
+      "Tak było z komputerami, które nie wyeliminowały księgowych, lecz zmieniły ich obowiązki.",
+      "Dlatego wiele firm całkowicie zrezygnowało z zatrudniania nowych osób."
+     ],
+     "a": 2,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "tf",
+     "q": "Ponad połowa pracowników boi się utraty pracy.",
+     "a": false,
+     "why": "«prawie połowa» — почти половина, то есть меньше половины."
+    }
+   ],
+   "words": [
+    [
+     "kojarzyć się",
+     "ассоциироваться"
+    ],
+    [
+     "streszczać",
+     "пересказывать кратко"
+    ],
+    [
+     "narzędzie",
+     "инструмент"
+    ],
+    [
+     "sondaż",
+     "опрос"
+    ],
+    [
+     "obawiać się",
+     "опасаться"
+    ]
+   ]
+  },
+  {
+   "id": "c24",
+   "lvl": "B2",
+   "kind": "Reportaż",
+   "title": "Bar mleczny",
+   "src": "Reportaż z gazety",
+   "text": [
+    "Jest dwunasta trzydzieści, a kolejka w barze mlecznym „Pod Arkadami” sięga aż do drzwi. Stoją w niej emeryci, studenci, robotnicy w roboczych ubraniach i — coraz częściej — młodzi pracownicy korporacji z identyfikatorami na szyi. Za ladą pani Grażyna, która pracuje tu od trzydziestu lat, nakłada pierogi i naleśniki z serem.",
+    "Bary mleczne powstały w PRL-u jako tanie stołówki dla pracowników. Nazwa wzięła się stąd, że serwowano w nich głównie dania mleczne i jarskie. Po 1989 roku wiele z nich zamknięto, bo nie wytrzymały konkurencji z fast foodami. Te, które przetrwały, do dziś otrzymują dotacje państwowe, dzięki czemu obiad z dwóch dań kosztuje tu mniej niż kawa w modnej kawiarni.",
+    "— Przychodzą do nas ludzie, którzy liczą każdy grosz, ale też tacy, którzy po prostu chcą zjeść jak u babci — mówi kierowniczka baru. — Młodzi mówią, że to taki powrót do korzeni. A dla nas najważniejsze, że nikt nie wychodzi głodny.",
+    "Przyszłość barów mlecznych nie jest jednak pewna. Dotacje od lat nie rosną, a koszty prądu i produktów — owszem. Część właścicieli podnosi ceny, inni ograniczają menu. Kolejka pod Arkadami pokazuje jednak, że na tanie, domowe jedzenie wciąż jest duży popyt."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Kto przychodzi do baru?",
+     "opts": [
+      "tylko emeryci",
+      "bardzo różni ludzie",
+      "głównie turyści"
+     ],
+     "a": 1,
+     "why": "Пенсионеры, студенты, рабочие, офисные сотрудники."
+    },
+    {
+     "type": "choice",
+     "q": "Dlaczego obiad w barze mlecznym jest tani?",
+     "opts": [
+      "bar dostaje pieniądze od państwa",
+      "pracownicy zarabiają mało",
+      "porcje są małe"
+     ],
+     "a": 0,
+     "why": "«otrzymują dotacje państwowe»."
+    },
+    {
+     "type": "tf",
+     "q": "Po 1989 roku barów mlecznych było coraz więcej.",
+     "a": false,
+     "why": "«wiele z nich zamknięto»."
+    },
+    {
+     "type": "choice",
+     "q": "Co zagraża barom mlecznym?",
+     "opts": [
+      "brak klientów",
+      "rosnące koszty przy niezmienionych dotacjach",
+      "nowe przepisy sanitarne"
+     ],
+     "a": 1,
+     "why": "«Dotacje od lat nie rosną, a koszty… owszem»."
+    },
+    {
+     "type": "tf",
+     "q": "Według kierowniczki młodych przyciąga tu sentyment.",
+     "a": true,
+     "why": "«powrót do korzeni» — возвращение к корням."
+    }
+   ],
+   "words": [
+    [
+     "kolejka",
+     "очередь"
+    ],
+    [
+     "lada",
+     "прилавок"
+    ],
+    [
+     "stołówka",
+     "столовая"
+    ],
+    [
+     "jarski",
+     "вегетарианский"
+    ],
+    [
+     "dotacja",
+     "дотация"
+    ],
+    [
+     "popyt",
+     "спрос"
+    ]
+   ]
+  },
+  {
+   "id": "c25",
+   "lvl": "B2",
+   "kind": "Kto to mówi?",
+   "title": "Czterodniowy tydzień pracy",
+   "src": "Wypowiedzi z debaty radiowej",
+   "text": [
+    "<i>Przeczytaj wypowiedzi. Do każdego zdania dopasuj osobę.</i>",
+    "<b>Agnieszka:</b> Jestem właścicielką firmy IT. Wprowadziliśmy czterodniowy tydzień rok temu jako eksperyment. Bałam się spadku wydajności, a stało się odwrotnie: ludzie są bardziej skupieni, rzadziej biorą zwolnienia lekarskie. Nie wyobrażam sobie powrotu do starego systemu.",
+    "<b>Paweł:</b> Prowadzę sklep i w handlu to po prostu niemożliwe. Sklep musi być otwarty sześć dni w tygodniu, więc musiałbym zatrudnić więcej osób, a na to mnie nie stać. Takie pomysły są dobre dla biur, nie dla wszystkich.",
+    "<b>Monika:</b> Jestem księgową, pracuję cztery dni po dziesięć godzin i szczerze mówiąc, nie jestem zachwycona. Te dni są bardzo męczące, a w piątek odsypiam, zamiast odpoczywać aktywnie. Wolałabym krótszy dzień pracy niż krótszy tydzień.",
+    "<b>Prof. Nowicki:</b> Badania z kilku krajów są obiecujące, ale ostrożnie z wnioskami. Efekty zależą od branży i od tego, czy naprawdę skracamy czas pracy, czy tylko upychamy te same godziny w mniejszej liczbie dni. To drugie rozwiązanie rzadko się sprawdza."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Ta osoba nie może sobie pozwolić na nowych pracowników.",
+     "opts": [
+      "Agnieszka",
+      "Paweł",
+      "Monika",
+      "Prof. Nowicki"
+     ],
+     "a": 1,
+     "why": "Это говорит Paweł."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba zauważyła, że pracownicy rzadziej chorują.",
+     "opts": [
+      "Agnieszka",
+      "Paweł",
+      "Monika",
+      "Prof. Nowicki"
+     ],
+     "a": 0,
+     "why": "Это говорит Agnieszka."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba wolałaby pracować krócej każdego dnia.",
+     "opts": [
+      "Agnieszka",
+      "Paweł",
+      "Monika",
+      "Prof. Nowicki"
+     ],
+     "a": 2,
+     "why": "Это говорит Monika."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba ostrzega przed zbyt szybkimi wnioskami.",
+     "opts": [
+      "Agnieszka",
+      "Paweł",
+      "Monika",
+      "Prof. Nowicki"
+     ],
+     "a": 3,
+     "why": "Это говорит Prof. Nowicki."
+    },
+    {
+     "type": "choice",
+     "q": "Ta osoba opisuje zmęczenie po długich dniach pracy.",
+     "opts": [
+      "Agnieszka",
+      "Paweł",
+      "Monika",
+      "Prof. Nowicki"
+     ],
+     "a": 2,
+     "why": "Это говорит Monika."
+    }
+   ],
+   "words": [
+    [
+     "wydajność",
+     "производительность"
+    ],
+    [
+     "zwolnienie lekarskie",
+     "больничный"
+    ],
+    [
+     "nie stać mnie",
+     "я не могу себе позволить"
+    ],
+    [
+     "branża",
+     "отрасль"
+    ],
+    [
+     "upychać",
+     "запихивать"
+    ]
+   ]
+  },
+  {
+   "id": "c26",
+   "lvl": "B2",
+   "kind": "Artykuł",
+   "title": "Smog w polskich miastach",
+   "src": "Artykuł z portalu informacyjnego",
+   "text": [
+    "Każdej zimy polskie miasta pojawiają się na czele europejskich rankingów najbardziej zanieczyszczonych miejsc. W Krakowie, Rybniku czy Nowym Sączu normy stężenia pyłów zawieszonych bywają przekraczane kilkukrotnie. Główną przyczyną nie są wcale samochody, jak wielu sądzi, lecz domowe piece, w których spala się węgiel niskiej jakości, a czasem nawet śmieci.",
+    "Skutki zdrowotne są poważne. Lekarze alarmują, że smog zwiększa ryzyko astmy, chorób serca i nowotworów płuc, a szczególnie narażone są dzieci i osoby starsze.",
+    "Walka ze smogiem przynosi jednak efekty. Kraków jako pierwsze polskie miasto całkowicie zakazał palenia węglem i drewnem, a państwowy program dopłat pomaga właścicielom domów wymienić stare piece na pompy ciepła lub ogrzewanie gazowe. Jakość powietrza w wielu miejscach wyraźnie się poprawiła.",
+    "Problemem pozostają małe miejscowości, gdzie wymiana pieca to dla wielu rodzin wydatek przekraczający ich możliwości, nawet z dopłatą. Eksperci podkreślają, że bez większego wsparcia dla najuboższych smog nie zniknie."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Co jest główną przyczyną smogu według tekstu?",
+     "opts": [
+      "ruch samochodowy",
+      "stare piece w domach",
+      "fabryki"
+     ],
+     "a": 1,
+     "why": "«Główną przyczyną… domowe piece»."
+    },
+    {
+     "type": "tf",
+     "q": "Smog jest szczególnie groźny dla dzieci.",
+     "a": true,
+     "why": "«szczególnie narażone są dzieci i osoby starsze»."
+    },
+    {
+     "type": "choice",
+     "q": "Co zrobił Kraków?",
+     "opts": [
+      "zakazał palenia węglem i drewnem",
+      "zamknął centrum dla samochodów",
+      "zbudował nowe elektrownie"
+     ],
+     "a": 0,
+     "why": "«całkowicie zakazał palenia węglem i drewnem»."
+    },
+    {
+     "type": "choice",
+     "q": "Dlaczego w małych miejscowościach problem trudno rozwiązać?",
+     "opts": [
+      "mieszkańcy nie wierzą w smog",
+      "wymiana pieca jest dla wielu za droga",
+      "nie ma tam gazu"
+     ],
+     "a": 1,
+     "why": "«wydatek przekraczający ich możliwości»."
+    },
+    {
+     "type": "tf",
+     "q": "Jakość powietrza w Polsce nigdzie się nie poprawiła.",
+     "a": false,
+     "why": "«w wielu miejscach wyraźnie się poprawiła»."
+    }
+   ],
+   "words": [
+    [
+     "zanieczyszczenie",
+     "загрязнение"
+    ],
+    [
+     "pył zawieszony",
+     "взвешенная пыль"
+    ],
+    [
+     "piec",
+     "печь"
+    ],
+    [
+     "węgiel",
+     "уголь"
+    ],
+    [
+     "dopłata",
+     "доплата (субсидия)"
+    ],
+    [
+     "pompa ciepła",
+     "тепловой насос"
+    ]
+   ]
+  },
+  {
+   "id": "c27",
+   "lvl": "B2",
+   "kind": "Nagłówki",
+   "title": "Język obcy po trzydziestce",
+   "src": "Artykuł z magazynu psychologicznego",
+   "text": [
+    "<i>Dopasuj nagłówki A–E do akapitów 1–4. Jeden nagłówek jest dodatkowy.</i>",
+    "<b>1.</b> Wiele osób wierzy, że po trzydziestce nauka języka jest skazana na porażkę. Badania tego nie potwierdzają. Dorośli uczą się słownictwa i gramatyki często szybciej niż dzieci, bo potrafią analizować, porównywać i świadomie stosować strategie. Trudniej jest im jedynie osiągnąć idealny akcent.",
+    "<b>2.</b> Zamiast uczyć się wszystkiego, warto zacząć od tego, czego naprawdę potrzebujemy. Osoba, która przeprowadza się do innego kraju, powinna najpierw opanować język urzędów, sklepów i pracy, a dopiero później słownictwo literackie.",
+    "<b>3.</b> Lepiej uczyć się piętnaście minut dziennie niż trzy godziny raz w tygodniu. Mózg zapamiętuje informacje, które wracają w regularnych odstępach — na tym opierają się aplikacje do powtórek z algorytmem krzywej zapominania.",
+    "<b>4.</b> Strach przed popełnieniem błędu to największa przeszkoda dorosłych. Dzieci mówią bez zahamowań, dorośli wolą milczeć, niż powiedzieć coś niepoprawnie. Tymczasem to właśnie mówienie z błędami, a potem ich poprawianie, prowadzi do postępów.",
+    "<b>Nagłówki:</b> <b>A</b> Regularność ponad intensywność · <b>B</b> Odwaga zamiast perfekcji · <b>C</b> Wiek nie jest przeszkodą · <b>D</b> Nauka przez filmy i seriale · <b>E</b> Najpierw to, co praktyczne"
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Akapit 1 — który nagłówek pasuje?",
+     "opts": [
+      "Regularność ponad intensywność",
+      "Odwaga zamiast perfekcji",
+      "Wiek nie jest przeszkodą",
+      "Nauka przez filmy i seriale",
+      "Najpierw to, co praktyczne"
+     ],
+     "a": 2,
+     "why": "Ключевая мысль абзаца 1 — «Wiek nie jest przeszkodą»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 2 — który nagłówek pasuje?",
+     "opts": [
+      "Regularność ponad intensywność",
+      "Odwaga zamiast perfekcji",
+      "Wiek nie jest przeszkodą",
+      "Nauka przez filmy i seriale",
+      "Najpierw to, co praktyczne"
+     ],
+     "a": 4,
+     "why": "Ключевая мысль абзаца 2 — «Najpierw to, co praktyczne»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 3 — który nagłówek pasuje?",
+     "opts": [
+      "Regularność ponad intensywność",
+      "Odwaga zamiast perfekcji",
+      "Wiek nie jest przeszkodą",
+      "Nauka przez filmy i seriale",
+      "Najpierw to, co praktyczne"
+     ],
+     "a": 0,
+     "why": "Ключевая мысль абзаца 3 — «Regularność ponad intensywność»."
+    },
+    {
+     "type": "choice",
+     "q": "Akapit 4 — który nagłówek pasuje?",
+     "opts": [
+      "Regularność ponad intensywność",
+      "Odwaga zamiast perfekcji",
+      "Wiek nie jest przeszkodą",
+      "Nauka przez filmy i seriale",
+      "Najpierw to, co praktyczne"
+     ],
+     "a": 1,
+     "why": "Ключевая мысль абзаца 4 — «Odwaga zamiast perfekcji»."
+    }
+   ],
+   "words": [
+    [
+     "skazany na porażkę",
+     "обречённый на неудачу"
+    ],
+    [
+     "opanować",
+     "освоить"
+    ],
+    [
+     "odstęp",
+     "промежуток"
+    ],
+    [
+     "zahamowanie",
+     "скованность"
+    ],
+    [
+     "postęp",
+     "прогресс"
+    ]
+   ]
+  },
+  {
+   "id": "c28",
+   "lvl": "B2",
+   "kind": "Recenzja",
+   "title": "„Cisza nad jeziorem”",
+   "src": "Recenzja filmowa",
+   "text": [
+    "Nowy film Anny Rybickiej to kameralna opowieść o trzech siostrach, które po latach spotykają się w rodzinnym domu na Mazurach, by uporządkować sprawy po śmierci ojca. Brzmi jak typowy dramat rodzinny? Tylko z pozoru.",
+    "Reżyserka unika łatwych rozwiązań. Nie ma tu wielkich kłótni ani spektakularnych wyznań — napięcie buduje się w ciszy, w niedokończonych zdaniach i spojrzeniach. Świetne są zwłaszcza zdjęcia: mglisty krajobraz jeziora staje się niemal czwartą bohaterką filmu.",
+    "Najmocniejszym punktem są jednak aktorki. Debiutująca na dużym ekranie Zofia Marczak jako najmłodsza z sióstr gra z niezwykłą naturalnością, a jej wspólne sceny z doświadczoną Ewą Lis należą do najlepszych w tegorocznym polskim kinie.",
+    "Jeśli czegoś filmowi brakuje, to tempa. Środkowa część wyraźnie się dłuży i nie każdy widz wytrzyma dwie i pół godziny spokojnej narracji. Mimo to „Cisza nad jeziorem” to kino mądre i piękne — warto dać mu szansę."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "O czym jest film?",
+     "opts": [
+      "o konflikcie sióstr o pieniądze",
+      "o spotkaniu sióstr po śmierci ojca",
+      "o wakacjach na Mazurach"
+     ],
+     "a": 1,
+     "why": "«spotykają się… by uporządkować sprawy po śmierci ojca»."
+    },
+    {
+     "type": "tf",
+     "q": "W filmie jest dużo głośnych kłótni.",
+     "a": false,
+     "why": "«Nie ma tu wielkich kłótni»."
+    },
+    {
+     "type": "choice",
+     "q": "Co recenzent chwali najbardziej?",
+     "opts": [
+      "muzykę",
+      "grę aktorek",
+      "zabawny scenariusz"
+     ],
+     "a": 1,
+     "why": "«Najmocniejszym punktem są… aktorki»."
+    },
+    {
+     "type": "choice",
+     "q": "Jaka jest główna wada filmu?",
+     "opts": [
+      "jest za krótki",
+      "w środku jest za wolny",
+      "ma słabe zdjęcia"
+     ],
+     "a": 1,
+     "why": "«Środkowa część wyraźnie się dłuży»."
+    },
+    {
+     "type": "tf",
+     "q": "Recenzent poleca film.",
+     "a": true,
+     "why": "«warto dać mu szansę»."
+    }
+   ],
+   "words": [
+    [
+     "kameralny",
+     "камерный"
+    ],
+    [
+     "z pozoru",
+     "на первый взгляд"
+    ],
+    [
+     "napięcie",
+     "напряжение"
+    ],
+    [
+     "wyznanie",
+     "признание"
+    ],
+    [
+     "dłużyć się",
+     "тянуться"
+    ],
+    [
+     "zdjęcia (w filmie)",
+     "операторская работа"
+    ]
+   ]
+  },
+  {
+   "id": "c29",
+   "lvl": "B2",
+   "kind": "Luki",
+   "title": "Tatry",
+   "src": "Artykuł z przewodnika turystycznego",
+   "text": [
+    "<i>Wstaw w luki (1)–(3) brakujące zdania A–D. Jedno zdanie jest dodatkowe.</i>",
+    "Tatry to najwyższe góry w Polsce i jedyne o charakterze alpejskim. <b>(1)</b> ______ Najwyższym szczytem po polskiej stronie są Rysy, które mają 2499 metrów.",
+    "Każdego roku Tatry odwiedza kilka milionów turystów, co stanowi poważne wyzwanie dla przyrody. <b>(2)</b> ______ W sezonie letnim na najpopularniejszych szlakach, takich jak droga do Morskiego Oka, tworzą się prawdziwe korki.",
+    "Góry bywają też niebezpieczne. Pogoda potrafi zmienić się w ciągu kilkunastu minut, a burze w wysokich partiach są szczególnie groźne. <b>(3)</b> ______ Ratownicy przypominają, by przed wyjściem sprawdzić prognozę i zawsze informować bliskich o planowanej trasie.",
+    "<b>Zdania:</b> <b>A</b> Większa część pasma leży na Słowacji, a w Polsce — tylko około jednej piątej. · <b>B</b> Dlatego cały polski obszar Tatr jest parkiem narodowym, a schodzenie ze szlaków jest zabronione. · <b>C</b> Mimo to co roku wielu turystów wybiera się w góry w sandałach i bez kurtki. · <b>D</b> Wstęp do parku jest bezpłatny przez cały rok."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (1)?",
+     "opts": [
+      "Większa część pasma leży na Słowacji, a w Polsce — tylko około jednej piątej.",
+      "Dlatego cały polski obszar Tatr jest parkiem narodowym, a schodzenie ze szlaków jest zabronione.",
+      "Mimo to co roku wielu turystów wybiera się w góry w sandałach i bez kurtki.",
+      "Wstęp do parku jest bezpłatny przez cały rok."
+     ],
+     "a": 0,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (2)?",
+     "opts": [
+      "Większa część pasma leży na Słowacji, a w Polsce — tylko około jednej piątej.",
+      "Dlatego cały polski obszar Tatr jest parkiem narodowym, a schodzenie ze szlaków jest zabronione.",
+      "Mimo to co roku wielu turystów wybiera się w góry w sandałach i bez kurtki.",
+      "Wstęp do parku jest bezpłatny przez cały rok."
+     ],
+     "a": 1,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "choice",
+     "q": "Które zdanie pasuje w miejsce (3)?",
+     "opts": [
+      "Większa część pasma leży na Słowacji, a w Polsce — tylko około jednej piątej.",
+      "Dlatego cały polski obszar Tatr jest parkiem narodowym, a schodzenie ze szlaków jest zabronione.",
+      "Mimo to co roku wielu turystów wybiera się w góry w sandałach i bez kurtki.",
+      "Wstęp do parku jest bezpłatny przez cały rok."
+     ],
+     "a": 2,
+     "why": "Смотрите на связь с предложениями до и после пропуска."
+    },
+    {
+     "type": "tf",
+     "q": "Pogoda w Tatrach jest stabilna i łatwa do przewidzenia.",
+     "a": false,
+     "why": "«Pogoda potrafi zmienić się w ciągu kilkunastu minut»."
+    }
+   ],
+   "words": [
+    [
+     "szczyt",
+     "вершина"
+    ],
+    [
+     "szlak",
+     "туристическая тропа"
+    ],
+    [
+     "wyzwanie",
+     "вызов"
+    ],
+    [
+     "ratownik",
+     "спасатель"
+    ],
+    [
+     "trasa",
+     "маршрут"
+    ]
+   ]
+  },
+  {
+   "id": "c30",
+   "lvl": "B2",
+   "kind": "Artykuł popularnonaukowy",
+   "title": "Dlaczego zapominamy?",
+   "src": "Artykuł z magazynu naukowego",
+   "text": [
+    "Pod koniec XIX wieku niemiecki psycholog Hermann Ebbinghaus przeprowadził na sobie nietypowy eksperyment. Uczył się na pamięć ciągów bezsensownych sylab, a następnie sprawdzał, ile z nich pamięta po godzinie, dniu i tygodniu. Wyniki były zaskakujące: już po dobie zapominał ponad połowę materiału.",
+    "Tak powstała słynna krzywa zapominania. Pokazuje ona, że najwięcej informacji tracimy w pierwszych godzinach po nauce, a potem tempo zapominania spada. Dobra wiadomość jest taka, że każde powtórzenie „spłaszcza” krzywą — po kolejnej powtórce pamiętamy dłużej.",
+    "Na tej obserwacji opiera się metoda powtórek rozłożonych w czasie. Zamiast powtarzać materiał dziesięć razy jednego wieczoru, lepiej wrócić do niego po jednym dniu, potem po trzech, po tygodniu i po miesiącu. Przy tym samym nakładzie pracy zapamiętujemy w ten sposób znacznie więcej.",
+    "Znaczenie ma też sposób powtarzania. Samo czytanie notatek daje słabe efekty. Znacznie skuteczniejsze jest aktywne przypominanie sobie, na przykład odpowiadanie na pytania czy uzupełnianie luk — mózg traktuje wtedy informację jako ważną i chętniej ją zachowuje."
+   ],
+   "qs": [
+    {
+     "type": "choice",
+     "q": "Na czym polegał eksperyment Ebbinghausa?",
+     "opts": [
+      "uczył się bezsensownych sylab i sprawdzał, ile pamięta",
+      "badał pamięć studentów",
+      "porównywał różne języki"
+     ],
+     "a": 0,
+     "why": "«Uczył się… bezsensownych sylab, a następnie sprawdzał»."
+    },
+    {
+     "type": "tf",
+     "q": "Najwięcej zapominamy w pierwszych godzinach po nauce.",
+     "a": true,
+     "why": "«najwięcej informacji tracimy w pierwszych godzinach»."
+    },
+    {
+     "type": "choice",
+     "q": "Co daje każde powtórzenie?",
+     "opts": [
+      "przyspiesza zapominanie",
+      "sprawia, że pamiętamy dłużej",
+      "nie ma znaczenia"
+     ],
+     "a": 1,
+     "why": "«po kolejnej powtórce pamiętamy dłużej»."
+    },
+    {
+     "type": "choice",
+     "q": "Jaki sposób powtarzania jest najskuteczniejszy?",
+     "opts": [
+      "czytanie notatek",
+      "aktywne przypominanie sobie",
+      "powtarzanie wiele razy jednego wieczoru"
+     ],
+     "a": 1,
+     "why": "«Znacznie skuteczniejsze jest aktywne przypominanie»."
+    },
+    {
+     "type": "tf",
+     "q": "Metoda powtórek rozłożonych wymaga więcej pracy.",
+     "a": false,
+     "why": "«Przy tym samym nakładzie pracy»."
+    }
+   ],
+   "words": [
+    [
+     "krzywa zapominania",
+     "кривая забывания"
+    ],
+    [
+     "doba",
+     "сутки"
+    ],
+    [
+     "spłaszczać",
+     "сглаживать"
+    ],
+    [
+     "nakład pracy",
+     "затраты труда"
+    ],
+    [
+     "luka",
+     "пропуск"
+    ],
+    [
+     "skuteczny",
+     "эффективный"
+    ]
+   ]
   }
  ]
 }

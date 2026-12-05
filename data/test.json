@@ -1,39 +1,474 @@
 {
-  "_info": "Тест на уровень. lv — уровень вопроса, t — тема котла. s_f/s_m, opts_f/opts_m, a_f/a_m — варианты под род ученика.",
-  "grammar": [
-    {"lv":"A1","t":"g01","s":"To jest ___ dom.","opts":["mój","moja","moje"],"a":"mój"},
-    {"lv":"A1","t":"g09","s":"Ja ___ z Białorusi.","opts":["jestem","jesteś","jest"],"a":"jestem"},
-    {"lv":"A1","t":"g09","s":"Ile ___ lat?","opts":["mam","masz","ma"],"a":"masz"},
-    {"lv":"A1","t":"g09","s":"Lubię ___ kawę rano.","opts":["pić","piję","pije"],"a":"pić"},
-
-    {"lv":"A2","t":"g08","s":"Wczoraj Marek ___ do kina.","opts":["poszedł","poszła","pójdzie"],"a":"poszedł"},
-    {"lv":"A2","t":"g02","s":"Niestety, nie mam ___.","opts":["samochód","samochodu","samochodem"],"a":"samochodu"},
-    {"lv":"A2","t":"g05","s":"Do pracy jeżdżę ___.","opts":["autobus","autobusem","autobusie"],"a":"autobusem"},
-    {"lv":"A2","t":"g17","s":"Ta sukienka jest ___ niż tamta.","opts":["ładna","ładniejsza","najładniejsza"],"a":"ładniejsza"},
-    {"lv":"A2","t":"g05","s":"Często rozmawiam z ___.","opts":["mama","mamą","mamy"],"a":"mamą"},
-
-    {"lv":"B1","t":"g08","s_f":"My (ja i siostra) wczoraj ___ obiad.","s_m":"My (ja i brat) wczoraj ___ obiad.","opts":["zrobiliśmy","zrobiłyśmy","zrobiły"],"a_f":"zrobiłyśmy","a_m":"zrobiliśmy"},
-    {"lv":"B1","t":"g13","s_f":"Gdybym miała czas, ___ w góry.","s_m":"Gdybym miał czas, ___ w góry.","opts_f":["pojadę","pojechałabym","jechałam"],"opts_m":["pojadę","pojechałbym","jechałem"],"a_f":"pojechałabym","a_m":"pojechałbym"},
-    {"lv":"B1","t":"g11","s":"Jutro na pewno ___ ci tę książkę.","opts":["oddaję","oddam","oddawałem"],"a":"oddam"},
-    {"lv":"B1","t":"g14","s":"Bardzo tęsknię ___ domem.","opts":["po","za","do"],"a":"za"},
-    {"lv":"B1","t":"g15","s":"Boję się ___.","opts":["psy","psów","psami"],"a":"psów"},
-    {"lv":"B1","t":"g12","s":"___ pizzę na kolację! (давайте)","opts":["Zamówcie","Zamówmy","Zamawiaj"],"a":"Zamówmy"},
-
-    {"lv":"B2","t":"g04","s":"Książka, ___ teraz czytam, jest bardzo ciekawa.","opts":["którą","która","którego"],"a":"którą"},
-    {"lv":"B2","t":"g11","s":"Ten projekt został ___ przez nasz zespół.","opts":["przygotowany","przygotowując","przygotowanie"],"a":"przygotowany"},
-    {"lv":"B2","t":"g11","s":"___ do domu, zobaczyłam, że drzwi są otwarte.","opts":["Wracając","Wracała","Wrócić"],"a":"Wracając"},
-    {"lv":"B2","t":"g14","s":"Mimo ___ deszczu poszliśmy na spacer.","opts":["silny","silnego","silnym"],"a":"silnego"},
-    {"lv":"B2","t":"g16","s":"Dyrektor poprosił, ___ wszyscy przyszli punktualnie.","opts":["że","bo","żeby"],"a":"żeby"}
-  ],
-  "reading": [
-    {"lv":"A2","text":"Biblioteka miejska zaprasza na spotkanie z autorką książek dla dzieci. Spotkanie odbędzie się w sobotę o godzinie 11:00 w sali na pierwszym piętrze. Wstęp jest bezpłatny, ale trzeba się wcześniej zapisać przez telefon.",
-     "qs":[
-       {"q":"Kiedy jest spotkanie?","opts":["w sobotę rano","w sobotę wieczorem","w niedzielę"],"a":"w sobotę rano"},
-       {"q":"Co trzeba zrobić przed spotkaniem?","opts":["kupić bilet","zapisać się przez telefon","przyjść godzinę wcześniej"],"a":"zapisać się przez telefon"}]},
-    {"lv":"B1","text":"Coraz więcej firm w Polsce pozwala pracownikom pracować z domu. Badania pokazują, że osoby pracujące zdalnie oszczędzają czas, ale częściej czują się samotne. Dlatego wiele firm wprowadza model hybrydowy: dwa lub trzy dni w biurze, a resztę tygodnia w domu.",
-     "qs":[
-       {"q":"Jaki problem mają osoby pracujące zdalnie?","opts":["mniej zarabiają","czują się samotne","tracą czas na dojazdy"],"a":"czują się samotne"},
-       {"q":"Co to jest model hybrydowy?","opts":["praca tylko w biurze","część dni w biurze, część w domu","praca w dwóch firmach"],"a":"część dni w biurze, część w domu"}]}
-  ],
-  "listening": ["s1-01","s2-04","s2-06"]
+ "_info": "Тест на уровень. lv — уровень вопроса, t — тема котла. s_f/s_m, opts_f/opts_m, a_f/a_m — варианты под род ученика. Объём: 30 вопросов по грамматике (A1–B2), 5 текстов по чтению (10 вопросов), 6 записей.",
+ "grammar": [
+  {
+   "lv": "A1",
+   "t": "g01",
+   "s": "To jest ___ dom.",
+   "opts": [
+    "mój",
+    "moja",
+    "moje"
+   ],
+   "a": "mój"
+  },
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Ja ___ z Białorusi.",
+   "opts": [
+    "jestem",
+    "jesteś",
+    "jest"
+   ],
+   "a": "jestem"
+  },
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Ile ___ lat?",
+   "opts": [
+    "mam",
+    "masz",
+    "ma"
+   ],
+   "a": "masz"
+  },
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Lubię ___ kawę rano.",
+   "opts": [
+    "pić",
+    "piję",
+    "pije"
+   ],
+   "a": "pić"
+  },
+  {
+   "lv": "A2",
+   "t": "g08",
+   "s": "Wczoraj Marek ___ do kina.",
+   "opts": [
+    "poszedł",
+    "poszła",
+    "pójdzie"
+   ],
+   "a": "poszedł"
+  },
+  {
+   "lv": "A2",
+   "t": "g02",
+   "s": "Niestety, nie mam ___.",
+   "opts": [
+    "samochód",
+    "samochodu",
+    "samochodem"
+   ],
+   "a": "samochodu"
+  },
+  {
+   "lv": "A2",
+   "t": "g05",
+   "s": "Do pracy jeżdżę ___.",
+   "opts": [
+    "autobus",
+    "autobusem",
+    "autobusie"
+   ],
+   "a": "autobusem"
+  },
+  {
+   "lv": "A2",
+   "t": "g17",
+   "s": "Ta sukienka jest ___ niż tamta.",
+   "opts": [
+    "ładna",
+    "ładniejsza",
+    "najładniejsza"
+   ],
+   "a": "ładniejsza"
+  },
+  {
+   "lv": "A2",
+   "t": "g05",
+   "s": "Często rozmawiam z ___.",
+   "opts": [
+    "mama",
+    "mamą",
+    "mamy"
+   ],
+   "a": "mamą"
+  },
+  {
+   "lv": "A2",
+   "t": "g21",
+   "s": "Mam ___ siostry.",
+   "opts": [
+    "dwa",
+    "dwie",
+    "dwoje"
+   ],
+   "a": "dwie"
+  },
+  {
+   "lv": "B1",
+   "t": "g08",
+   "s_f": "My (ja i siostra) wczoraj ___ obiad.",
+   "s_m": "My (ja i brat) wczoraj ___ obiad.",
+   "opts": [
+    "zrobiliśmy",
+    "zrobiłyśmy",
+    "zrobiły"
+   ],
+   "a_f": "zrobiłyśmy",
+   "a_m": "zrobiliśmy"
+  },
+  {
+   "lv": "B1",
+   "t": "g13",
+   "s_f": "Gdybym miała czas, ___ w góry.",
+   "s_m": "Gdybym miał czas, ___ w góry.",
+   "opts_f": [
+    "pojadę",
+    "pojechałabym",
+    "jechałam"
+   ],
+   "opts_m": [
+    "pojadę",
+    "pojechałbym",
+    "jechałem"
+   ],
+   "a_f": "pojechałabym",
+   "a_m": "pojechałbym"
+  },
+  {
+   "lv": "B1",
+   "t": "g11",
+   "s": "Jutro na pewno ___ ci tę książkę.",
+   "opts": [
+    "oddaję",
+    "oddam",
+    "oddawałem"
+   ],
+   "a": "oddam"
+  },
+  {
+   "lv": "B1",
+   "t": "g14",
+   "s": "Bardzo tęsknię ___ domem.",
+   "opts": [
+    "po",
+    "za",
+    "do"
+   ],
+   "a": "za"
+  },
+  {
+   "lv": "B1",
+   "t": "g15",
+   "s": "Boję się ___.",
+   "opts": [
+    "psy",
+    "psów",
+    "psami"
+   ],
+   "a": "psów"
+  },
+  {
+   "lv": "B1",
+   "t": "g12",
+   "s": "___ pizzę na kolację! (давайте)",
+   "opts": [
+    "Zamówcie",
+    "Zamówmy",
+    "Zamawiaj"
+   ],
+   "a": "Zamówmy"
+  },
+  {
+   "lv": "B1",
+   "t": "g21",
+   "s": "W grupie jest ___ studentów.",
+   "opts": [
+    "pięć",
+    "pięciu",
+    "pięcioro"
+   ],
+   "a": "pięciu"
+  },
+  {
+   "lv": "B1",
+   "t": "g22",
+   "s": "Idę do kina z ___.",
+   "opts": [
+    "on",
+    "nim",
+    "jego"
+   ],
+   "a": "nim"
+  },
+  {
+   "lv": "B1",
+   "t": "g23",
+   "s": "Codziennie ___ do pracy autobusem.",
+   "opts": [
+    "jadę",
+    "jeżdżę",
+    "idę"
+   ],
+   "a": "jeżdżę"
+  },
+  {
+   "lv": "B1",
+   "t": "g25",
+   "s": "Zapytał mnie, ___ mam czas.",
+   "opts": [
+    "że",
+    "czy",
+    "żeby"
+   ],
+   "a": "czy"
+  },
+  {
+   "lv": "B1",
+   "t": "g15",
+   "s": "Czekam ___ autobus już pół godziny.",
+   "opts": [
+    "na",
+    "za",
+    "do"
+   ],
+   "a": "na"
+  },
+  {
+   "lv": "B2",
+   "t": "g04",
+   "s": "Książka, ___ teraz czytam, jest bardzo ciekawa.",
+   "opts": [
+    "którą",
+    "która",
+    "którego"
+   ],
+   "a": "którą"
+  },
+  {
+   "lv": "B2",
+   "t": "g11",
+   "s": "Ten projekt został ___ przez nasz zespół.",
+   "opts": [
+    "przygotowany",
+    "przygotowując",
+    "przygotowanie"
+   ],
+   "a": "przygotowany"
+  },
+  {
+   "lv": "B2",
+   "t": "g11",
+   "s": "___ do domu, zobaczyłam, że drzwi są otwarte.",
+   "opts": [
+    "Wracając",
+    "Wracała",
+    "Wrócić"
+   ],
+   "a": "Wracając"
+  },
+  {
+   "lv": "B2",
+   "t": "g14",
+   "s": "Mimo ___ deszczu poszliśmy na spacer.",
+   "opts": [
+    "silny",
+    "silnego",
+    "silnym"
+   ],
+   "a": "silnego"
+  },
+  {
+   "lv": "B2",
+   "t": "g16",
+   "s": "Dyrektor poprosił, ___ wszyscy przyszli punktualnie.",
+   "opts": [
+    "że",
+    "bo",
+    "żeby"
+   ],
+   "a": "żeby"
+  },
+  {
+   "lv": "B2",
+   "t": "g19",
+   "s": "Ten dom ___ w 1920 roku.",
+   "opts": [
+    "został zbudowany",
+    "zbudował",
+    "był budować"
+   ],
+   "a": "został zbudowany"
+  },
+  {
+   "lv": "B2",
+   "t": "g20",
+   "s": "___ do domu, Ania spotkała sąsiada.",
+   "opts": [
+    "Wracając",
+    "Wracający",
+    "Wracać"
+   ],
+   "a": "Wracając"
+  },
+  {
+   "lv": "B2",
+   "t": "g24",
+   "s": "Ten film bardzo ___ podoba.",
+   "opts": [
+    "mi się",
+    "się mi",
+    "mnie się"
+   ],
+   "a": "mi się"
+  },
+  {
+   "lv": "B2",
+   "t": "g13",
+   "s": "Gdyby Marek wiedział wcześniej, ___ ci.",
+   "opts": [
+    "pomógłby",
+    "pomoże",
+    "pomagał"
+   ],
+   "a": "pomógłby"
+  }
+ ],
+ "reading": [
+  {
+   "lv": "A2",
+   "text": "Biblioteka miejska zaprasza na spotkanie z autorką książek dla dzieci. Spotkanie odbędzie się w sobotę o godzinie 11:00 w sali na pierwszym piętrze. Wstęp jest bezpłatny, ale trzeba się wcześniej zapisać przez telefon.",
+   "qs": [
+    {
+     "q": "Kiedy jest spotkanie?",
+     "opts": [
+      "w sobotę rano",
+      "w sobotę wieczorem",
+      "w niedzielę"
+     ],
+     "a": "w sobotę rano"
+    },
+    {
+     "q": "Co trzeba zrobić przed spotkaniem?",
+     "opts": [
+      "kupić bilet",
+      "zapisać się przez telefon",
+      "przyjść godzinę wcześniej"
+     ],
+     "a": "zapisać się przez telefon"
+    }
+   ]
+  },
+  {
+   "lv": "A2",
+   "text": "Apteka „Pod Lipą” jest czynna od poniedziałku do piątku od 8:00 do 20:00, w soboty do 14:00. W niedziele i święta apteka jest zamknięta. Najbliższa apteka całodobowa znajduje się przy ulicy Długiej 12.",
+   "qs": [
+    {
+     "q": "Kiedy apteka „Pod Lipą” jest zamknięta?",
+     "opts": [
+      "w niedzielę",
+      "w sobotę rano",
+      "w piątek o 19:00"
+     ],
+     "a": "w niedzielę"
+    },
+    {
+     "q": "Gdzie można kupić leki w nocy?",
+     "opts": [
+      "w aptece „Pod Lipą”",
+      "przy ulicy Długiej",
+      "w przychodni"
+     ],
+     "a": "przy ulicy Długiej"
+    }
+   ]
+  },
+  {
+   "lv": "B1",
+   "text": "Coraz więcej firm w Polsce pozwala pracownikom pracować z domu. Badania pokazują, że osoby pracujące zdalnie oszczędzają czas, ale częściej czują się samotne. Dlatego wiele firm wprowadza model hybrydowy: dwa lub trzy dni w biurze, a resztę tygodnia w domu.",
+   "qs": [
+    {
+     "q": "Jaki problem mają osoby pracujące zdalnie?",
+     "opts": [
+      "mniej zarabiają",
+      "czują się samotne",
+      "tracą czas na dojazdy"
+     ],
+     "a": "czują się samotne"
+    },
+    {
+     "q": "Co to jest model hybrydowy?",
+     "opts": [
+      "praca tylko w biurze",
+      "część dni w biurze, część w domu",
+      "praca w dwóch firmach"
+     ],
+     "a": "część dni w biurze, część w domu"
+    }
+   ]
+  },
+  {
+   "lv": "B2",
+   "text": "Coraz więcej Polaków rezygnuje z własnego samochodu na rzecz carsharingu, czyli wynajmu aut na minuty przez aplikację. Najczęściej korzystają z niego mieszkańcy dużych miast w wieku 25–40 lat. Choć minuta jazdy kosztuje niewiele, przy dłuższych trasach taka usługa bywa droższa od taksówki, dlatego większość użytkowników traktuje ją jako uzupełnienie komunikacji miejskiej.",
+   "qs": [
+    {
+     "q": "Kto najczęściej korzysta z carsharingu?",
+     "opts": [
+      "mieszkańcy dużych miast w wieku 25–40 lat",
+      "emeryci",
+      "mieszkańcy wsi"
+     ],
+     "a": "mieszkańcy dużych miast w wieku 25–40 lat"
+    },
+    {
+     "q": "Jak większość użytkowników traktuje carsharing?",
+     "opts": [
+      "jako sposób na długie trasy",
+      "jako uzupełnienie komunikacji miejskiej",
+      "jako tańszą taksówkę"
+     ],
+     "a": "jako uzupełnienie komunikacji miejskiej"
+    }
+   ]
+  },
+  {
+   "lv": "B2",
+   "text": "Autor felietonu przekonuje, że moda na „slow life” to w dużej mierze produkt marketingu. Jego zdaniem firmy sprzedają nam kosztowne kursy medytacji i drogie kubki do herbaty, obiecując spokój, którego nie da się kupić. Prawdziwe zwolnienie tempa — pisze — wymaga raczej rezygnacji niż zakupów: z nadgodzin, z części obowiązków, z ciągłej dostępności w telefonie.",
+   "qs": [
+    {
+     "q": "Jaki jest główny pogląd autora?",
+     "opts": [
+      "„slow life” wymyślili lekarze",
+      "moda na „slow life” często służy sprzedaży",
+      "każdy powinien zapisać się na medytację"
+     ],
+     "a": "moda na „slow life” często służy sprzedaży"
+    },
+    {
+     "q": "Co według autora naprawdę pomaga zwolnić?",
+     "opts": [
+      "rezygnacja z części obowiązków",
+      "wyjazd na wakacje",
+      "nowe zakupy do domu"
+     ],
+     "a": "rezygnacja z części obowiązków"
+    }
+   ]
+  }
+ ],
+ "listening": [
+  "s1-01",
+  "s2-04",
+  "s2-06",
+  "s1-08",
+  "s2-09",
+  "s2-12"
+ ]
 }

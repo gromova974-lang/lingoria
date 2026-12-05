@@ -1,0 +1,1449 @@
+{
+"_info": "Орфография: правила (по zasady pisowni PWN) и тренировка. s — слово или фраза с пропуском «_» / «___», opts — варианты, a — верный.",
+"topics": [
+{
+"id": "ou",
+"title": "Ó или U",
+"sub": "góra, ołówek, kupować",
+"rule": "<b>Ó</b> пишется, когда в другой форме слова есть <b>o, e</b> или <b>a</b>:<ul class=\"ex\"><li>st<b>ó</b>ł — st<b>o</b>ły, w<b>ó</b>z — w<b>o</b>zić, l<b>ó</b>d — l<b>o</b>du</li><li>szk<b>ó</b>ł — szk<b>o</b>ła, dr<b>ó</b>g — dr<b>o</b>ga</li></ul>Всегда <b>ó</b>: окончание <b>-ów</b> (kotów, Rzeszów), суффиксы <b>-ówka, -ówna</b>.<br>Всегда <b>u</b>: <b>-unek, -uszek, -utki</b> (rysunek, kwiatuszek, malutki), глаголы на <b>-uje</b> (pracuje), в начале слова (ucho, ulica).<div class=\"warn\">Без проверки, запомнить: g<b>ó</b>ra, kr<b>ó</b>l, ż<b>ó</b>łty, c<b>ó</b>rka, r<b>ó</b>ża, kt<b>ó</b>ry, p<b>ó</b>źno, m<b>ó</b>zg, pi<b>ó</b>ro, oł<b>ó</b>wek.</div>",
+"items": [
+{
+"s": "st_ł",
+"a": "ó",
+"why": "stół — stoły (o ↔ ó)",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "w_z",
+"a": "ó",
+"why": "wóz — wozić",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "n_ż",
+"a": "ó",
+"why": "nóż — noże",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "l_d",
+"a": "ó",
+"why": "lód — lodu",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "s_l",
+"a": "ó",
+"why": "sól — solić",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "ogr_d",
+"a": "ó",
+"why": "ogród — ogrody",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "wiele dr_g",
+"a": "ó",
+"why": "dróg — droga",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "nie ma szk_ł",
+"a": "ó",
+"why": "szkół — szkoła",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "pięć kot_w",
+"a": "ó",
+"why": "окончание -ów",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "miasto Rzesz_w",
+"a": "ó",
+"why": "-ów в названиях городов",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "g_ra",
+"a": "ó",
+"why": "góra — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "kr_l",
+"a": "ó",
+"why": "król — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "ż_łty",
+"a": "ó",
+"why": "żółty — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "c_rka",
+"a": "ó",
+"why": "córka — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "r_ża",
+"a": "ó",
+"why": "róża — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "kt_ry",
+"a": "ó",
+"why": "który — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "p_źno",
+"a": "ó",
+"why": "późno — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "m_zg",
+"a": "ó",
+"why": "mózg — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "pi_ro",
+"a": "ó",
+"why": "pióro — запомнить",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "prac_je",
+"a": "u",
+"why": "глаголы на -uje: pracuje",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "mal_je",
+"a": "u",
+"why": "maluje — -uje",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "kup_je",
+"a": "u",
+"why": "kupuje — -uje",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "rys_nek",
+"a": "u",
+"why": "-unek: rysunek",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "kwiat_szek",
+"a": "u",
+"why": "-uszek: kwiatuszek",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "mal_tki",
+"a": "u",
+"why": "-utki: malutki",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "_cho",
+"a": "u",
+"why": "u в начале слова",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "_lica",
+"a": "u",
+"why": "u в начале слова",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "d_żo",
+"a": "u",
+"why": "dużo — нет чередования с o",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "k_chnia",
+"a": "u",
+"why": "kuchnia",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "t_taj",
+"a": "u",
+"why": "tutaj",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "b_rza",
+"a": "u",
+"why": "burza",
+"opts": [
+"ó",
+"u"
+]
+},
+{
+"s": "sk_ter",
+"a": "u",
+"why": "skuter — иностранное слово",
+"opts": [
+"ó",
+"u"
+]
+}
+]
+},
+{
+"id": "rz",
+"title": "RZ или Ż",
+"sub": "rzeka, żaba, morze — może",
+"rule": "<b>Rz</b> пишется:<ul class=\"ex\"><li>когда в другой форме есть <b>r</b>: mo<b>rz</b>e — mo<b>r</b>ski, dob<b>rz</b>e — dob<b>r</b>y, wie<b>rz</b>ę — wia<b>r</b>a</li><li>после <b>p, b, t, d, k, g, ch, j, w</b>: p<b>rz</b>y, b<b>rz</b>eg, t<b>rz</b>y, d<b>rz</b>ewo, k<b>rz</b>esło, g<b>rz</b>yb</li><li>в окончаниях <b>-arz, -erz</b>: lekarz, kucharz, rycerz</li></ul><b>Ż</b> пишется, когда в другой форме есть <b>g, dz, h, z, s</b>:<ul class=\"ex\"><li>dro<b>ż</b>ej — dro<b>g</b>a, mo<b>ż</b>e — mo<b>g</b>ę, ksią<b>ż</b>ka — księ<b>g</b>a, wo<b>ż</b>ę — wo<b>z</b>ić</li></ul><div class=\"warn\"><b>może</b> (возможно: mogę) и <b>morze</b> (море: morski) звучат одинаково — проверяйте по родственным словам.</div><div class=\"tip\">Без проверки, запомнить: <b>ż</b>aba, <b>ż</b>ółw, <b>ż</b>ona, <b>ż</b>ycie, te<b>ż</b>, <b>rz</b>eka, <b>rz</b>ecz.</div>",
+"items": [
+{
+"s": "p_yjaciel",
+"a": "rz",
+"why": "после p — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "t_y",
+"a": "rz",
+"why": "после t — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "d_ewo",
+"a": "rz",
+"why": "после d — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "k_esło",
+"a": "rz",
+"why": "после k — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "g_yb",
+"a": "rz",
+"why": "после g — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "b_eg",
+"a": "rz",
+"why": "после b — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "nad mo_em",
+"a": "rz",
+"why": "morze — morski (r)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "dob_e",
+"a": "rz",
+"why": "dobrze — dobry",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "leka_",
+"a": "rz",
+"why": "-arz: lekarz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "kucha_",
+"a": "rz",
+"why": "-arz: kucharz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "pisa_",
+"a": "rz",
+"why": "-arz: pisarz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "pat_ę",
+"a": "rz",
+"why": "после t — rz",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "wie_ę",
+"a": "rz",
+"why": "wierzę — wiara (r)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "go_ej",
+"a": "rz",
+"why": "gorzej — gorszy (r)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "_eka",
+"a": "rz",
+"why": "rzeka — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "_ecz",
+"a": "rz",
+"why": "rzecz — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "dro_ej",
+"a": "ż",
+"why": "drożej — droga (g)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "to mo_e być prawda",
+"a": "ż",
+"why": "może — mogę (g)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "ksią_ka",
+"a": "ż",
+"why": "książka — księga (g)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "wo_ę dzieci do szkoły",
+"a": "ż",
+"why": "wożę — wozić (z)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "dłu_szy",
+"a": "ż",
+"why": "dłuższy — długi (g)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "wa_ny",
+"a": "ż",
+"why": "ważny — waga (g)",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "_aba",
+"a": "ż",
+"why": "żaba — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "_ółw",
+"a": "ż",
+"why": "żółw — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "_ona",
+"a": "ż",
+"why": "żona — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "_ycie",
+"a": "ż",
+"why": "życie — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "te_",
+"a": "ż",
+"why": "też — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "nó_",
+"a": "ż",
+"why": "nóż — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "ró_a",
+"a": "ż",
+"why": "róża — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "pla_a",
+"a": "ż",
+"why": "plaża — запомнить",
+"opts": [
+"rz",
+"ż"
+]
+},
+{
+"s": "stra_ak",
+"a": "ż",
+"why": "strażak — straż",
+"opts": [
+"rz",
+"ż"
+]
+}
+]
+},
+{
+"id": "ch",
+"title": "CH или H",
+"sub": "chleb, herbata",
+"rule": "<b>Ch</b> — в большинстве польских слов и почти всегда <b>в конце слова</b>: da<b>ch</b>, stra<b>ch</b>, zapa<b>ch</b>.<br><b>H</b> — в основном в заимствованиях: <b>h</b>erbata, <b>h</b>istoria, <b>h</b>otel, <b>h</b>obby.<div class=\"tip\">Если слово похоже на русское со звуком «г» или английское с «h» — чаще <b>h</b>: <b>h</b>istoria, <b>h</b>armonia, <b>h</b>onor, <b>h</b>ałas.</div><div class=\"warn\">Внутри польских слов — <b>ch</b>: <b>ch</b>łopiec, ku<b>ch</b>nia, ko<b>ch</b>ać, <b>ch</b>ory, mu<b>ch</b>a.</div>",
+"items": [
+{
+"s": "_leb",
+"a": "ch",
+"why": "chleb",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_łopiec",
+"a": "ch",
+"why": "chłopiec",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_odzić",
+"a": "ch",
+"why": "chodzić",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_ory",
+"a": "ch",
+"why": "chory",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "mu_a",
+"a": "ch",
+"why": "mucha",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "ko_ać",
+"a": "ch",
+"why": "kochać",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "ku_nia",
+"a": "ch",
+"why": "kuchnia",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "su_y",
+"a": "ch",
+"why": "suchy",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_mura",
+"a": "ch",
+"why": "chmura",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_ętnie",
+"a": "ch",
+"why": "chętnie",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "da_",
+"a": "ch",
+"why": "в конце слова — ch",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "stra_",
+"a": "ch",
+"why": "в конце слова — ch",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "gro_",
+"a": "ch",
+"why": "в конце слова — ch",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "zapa_",
+"a": "ch",
+"why": "в конце слова — ch",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "ru_",
+"a": "ch",
+"why": "в конце слова — ch",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_erbata",
+"a": "h",
+"why": "заимствование",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_istoria",
+"a": "h",
+"why": "заимствование",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_ałas",
+"a": "h",
+"why": "hałas",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_otel",
+"a": "h",
+"why": "заимствование",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_obby",
+"a": "h",
+"why": "заимствование",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_onor",
+"a": "h",
+"why": "заимствование",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_amulec",
+"a": "h",
+"why": "hamulec",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "bo_ater",
+"a": "h",
+"why": "bohater",
+"opts": [
+"ch",
+"h"
+]
+},
+{
+"s": "_ak",
+"a": "h",
+"why": "hak",
+"opts": [
+"ch",
+"h"
+]
+}
+]
+},
+{
+"id": "ji",
+"title": "-i, -ji или -ii",
+"sub": "stacji, historii, nadziei",
+"rule": "Родительный, дательный и предложный падеж слов на <b>-ja / -ia</b>:<ul class=\"ex\"><li>после <b>c, s, z</b> — <b>-ji</b>: sta<b>cja</b> → sta<b>cji</b>, se<b>sja</b> → se<b>sji</b>, A<b>zja</b> → A<b>zji</b></li><li>после других согласных в заимствованиях — <b>-ii</b>: histo<b>ria</b> → histo<b>rii</b>, che<b>mia</b> → che<b>mii</b>, Ang<b>lia</b> → Ang<b>lii</b></li><li>после гласной — <b>-i</b>: nadzie<b>ja</b> → nadziei, szy<b>ja</b> → szyi, ale<b>ja</b> → alei</li><li>в польских словах на <b>-ia</b> — <b>-i</b>: zie<b>mia</b> → ziemi, kuch<b>nia</b> → kuchni</li></ul><div class=\"tip\">Проверка на слух: если в слове слышно «и-и» (histor-ii) — пишется <b>-ii</b>.</div>",
+"items": [
+{
+"s": "Nie ma tu stac_.",
+"a": "ji",
+"why": "после c, s, z → -ji",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Jadę do Az_.",
+"a": "ji",
+"why": "после c, s, z → -ji",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Oglądam program w telewiz_.",
+"a": "ji",
+"why": "после c, s, z → -ji",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Mieszkam we Franc_.",
+"a": "ji",
+"why": "после c, s, z → -ji",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "W tej sytuac_ trudno coś zrobić.",
+"a": "ji",
+"why": "после c, s, z → -ji",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Lubię lekcje histor_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Nie lubię chem_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Byłam w Angl_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Brakuje nam energ_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Książka o biolog_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Byliśmy w Belg_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Nie trać nadzie_.",
+"a": "i",
+"why": "после гласной или в польском слове → -i",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Ból szy_.",
+"a": "i",
+"why": "после гласной или в польском слове → -i",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Spacer wzdłuż ale_.",
+"a": "i",
+"why": "после гласной или в польском слове → -i",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Mapa ziem_.",
+"a": "i",
+"why": "после гласной или в польском слове → -i",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Jesteśmy w kuchn_.",
+"a": "i",
+"why": "после гласной или в польском слове → -i",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Wyjechał z Turc_.",
+"a": "ji",
+"why": "после c, s, z → -ji",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Rozmowa o teor_.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+},
+{
+"s": "Pracuje w aptece przy lin_ tramwajowej.",
+"a": "ii",
+"why": "после другой согласной → -ii",
+"opts": [
+"i",
+"ji",
+"ii"
+]
+}
+]
+},
+{
+"id": "nie",
+"title": "NIE слитно или раздельно",
+"sub": "nie wiem, niedobry, nie lepszy",
+"rule": "С 1997 года правило простое:<ul class=\"ex\"><li><b>раздельно</b> с глаголами: <b>nie wiem, nie ma, nie chcę</b></li><li><b>раздельно</b> с числительными, местоимениями, наречиями-предикативами: <b>nie ja, nie dwa, nie wolno, nie można</b></li><li><b>раздельно</b> со сравнительной и превосходной степенью: <b>nie lepszy, nie najlepiej</b></li><li><b>слитно</b> с существительными: <b>nieprawda, nieszczęście, nieporządek</b></li><li><b>слитно</b> с прилагательными и наречиями в обычной степени: <b>niedobry, niedaleko, niemożliwe</b></li><li><b>слитно</b> с причастиями-прилагательными: <b>niezamknięty, niepalący</b></li></ul><div class=\"warn\">Исключения-глаголы, всегда слитно: <b>nienawidzić, niepokoić, niedowidzieć</b>. И слова без «nie» не существующие: <b>niestety, niedziela, niezbędny</b>.</div>",
+"items": [
+{
+"s": "___, gdzie on jest.",
+"a": "Nie wiem",
+"why": "глагол — раздельно",
+"opts": [
+"Nie wiem",
+"Niewiem"
+]
+},
+{
+"s": "To jest ___!",
+"a": "nieprawda",
+"why": "существительное — слитно",
+"opts": [
+"nie prawda",
+"nieprawda"
+]
+},
+{
+"s": "To ___ pomysł.",
+"a": "niedobry",
+"why": "прилагательное — слитно",
+"opts": [
+"nie dobry",
+"niedobry"
+]
+},
+{
+"s": "Ten jest ___ od tamtego.",
+"a": "nie lepszy",
+"why": "сравнительная степень — раздельно",
+"opts": [
+"nie lepszy",
+"nielepszy"
+]
+},
+{
+"s": "___ poniedziałków.",
+"a": "Nienawidzę",
+"why": "исключение: nienawidzić — слитно",
+"opts": [
+"Nie nawidzę",
+"Nienawidzę"
+]
+},
+{
+"s": "To mnie ___.",
+"a": "niepokoi",
+"why": "исключение: niepokoić — слитно",
+"opts": [
+"nie pokoi",
+"niepokoi"
+]
+},
+{
+"s": "Dzisiaj ___ szefa.",
+"a": "nie ma",
+"why": "глагол — раздельно",
+"opts": [
+"nie ma",
+"niema"
+]
+},
+{
+"s": "Sklep jest ___.",
+"a": "niedaleko",
+"why": "наречие — слитно",
+"opts": [
+"nie daleko",
+"niedaleko"
+]
+},
+{
+"s": "Drzwi były ___.",
+"a": "niezamknięte",
+"why": "причастие-прилагательное — слитно",
+"opts": [
+"nie zamknięte",
+"niezamknięte"
+]
+},
+{
+"s": "Szukamy osoby ___.",
+"a": "niepalącej",
+"why": "причастие — слитно",
+"opts": [
+"nie palącej",
+"niepalącej"
+]
+},
+{
+"s": "To ___, to on!",
+"a": "nie ja",
+"why": "местоимение — раздельно",
+"opts": [
+"nie ja",
+"nieja"
+]
+},
+{
+"s": "Mam ___, ale trzy koty.",
+"a": "nie dwa",
+"why": "числительное — раздельно",
+"opts": [
+"nie dwa",
+"niedwa"
+]
+},
+{
+"s": "Wczoraj ___ prądu.",
+"a": "nie było",
+"why": "глагол — раздельно",
+"opts": [
+"nie było",
+"niebyło"
+]
+},
+{
+"s": "To było wielkie ___.",
+"a": "nieszczęście",
+"why": "существительное — слитно",
+"opts": [
+"nie szczęście",
+"nieszczęście"
+]
+},
+{
+"s": "Ta droga jest ___.",
+"a": "niebezpieczna",
+"why": "прилагательное — слитно",
+"opts": [
+"nie bezpieczna",
+"niebezpieczna"
+]
+},
+{
+"s": "Czuję się ___.",
+"a": "nie najlepiej",
+"why": "превосходная степень — раздельно",
+"opts": [
+"nie najlepiej",
+"nienajlepiej"
+]
+},
+{
+"s": "___ o tym mówić.",
+"a": "Nie chcę",
+"why": "глагол — раздельно",
+"opts": [
+"Nie chcę",
+"Niechcę"
+]
+},
+{
+"s": "To krzesło jest ___.",
+"a": "niewygodne",
+"why": "прилагательное — слитно",
+"opts": [
+"nie wygodne",
+"niewygodne"
+]
+},
+{
+"s": "Klient był ___.",
+"a": "niezadowolony",
+"why": "прилагательное — слитно",
+"opts": [
+"nie zadowolony",
+"niezadowolony"
+]
+},
+{
+"s": "Tu ___ palić.",
+"a": "nie wolno",
+"why": "nie wolno — раздельно",
+"opts": [
+"nie wolno",
+"niewolno"
+]
+},
+{
+"s": "___, nie mogę przyjść.",
+"a": "Niestety",
+"why": "без «nie» не бывает — слитно",
+"opts": [
+"Nie stety",
+"Niestety"
+]
+},
+{
+"s": "___ się przeprowadziłam.",
+"a": "Niedawno",
+"why": "наречие — слитно",
+"opts": [
+"Nie dawno",
+"Niedawno"
+]
+},
+{
+"s": "To jest ___!",
+"a": "niemożliwe",
+"why": "прилагательное — слитно",
+"opts": [
+"nie możliwe",
+"niemożliwe"
+]
+},
+{
+"s": "Tu ___ parkować.",
+"a": "nie można",
+"why": "nie można — раздельно",
+"opts": [
+"nie można",
+"niemożna"
+]
+},
+{
+"s": "W pokoju był straszny ___.",
+"a": "nieporządek",
+"why": "существительное — слитно",
+"opts": [
+"nie porządek",
+"nieporządek"
+]
+},
+{
+"s": "Mówi ___ po polsku.",
+"a": "nie tylko",
+"why": "частица — раздельно",
+"opts": [
+"nie tylko",
+"nietylko"
+]
+},
+{
+"s": "W ___ idziemy do kina.",
+"a": "niedzielę",
+"why": "niedziela — слитно",
+"opts": [
+"nie dzielę",
+"niedzielę"
+]
+}
+]
+},
+{
+"id": "caps",
+"title": "Заглавные буквы",
+"sub": "Polak, polski, Boże Narodzenie",
+"rule": "<b>С заглавной</b>:<ul class=\"ex\"><li>имена, фамилии, названия стран, городов, рек, гор: <b>Polska, Kraków, Wisła, Tatry</b></li><li>жители стран и континентов: <b>Polak, Białorusin, Europejczyk</b></li><li>праздники: <b>Wigilia, Boże Narodzenie, Wielkanoc, Dzień Matki</b></li><li>официальные названия: <b>Uniwersytet Warszawski, Rynek Główny</b></li><li>в письмах — вежливо к адресату: <b>Ty, Ciebie, Pan, Pani</b></li></ul><b>Со строчной</b>:<ul class=\"ex\"><li>прилагательные от названий: <b>polski, krakowski, europejski</b></li><li>жители городов: <b>warszawianka, krakowianin</b></li><li>дни недели и месяцы: <b>poniedziałek, maj</b></li><li>слова ulica, plac, rzeka перед названием: <b>ulica Długa, plac Zamkowy</b></li></ul><div class=\"warn\">В русском «поляк» и «понедельник» пишутся одинаково строчными, в польском — <b>Polak</b>, но <b>poniedziałek</b>.</div>",
+"items": [
+{
+"s": "Mój mąż jest ___.",
+"a": "Polak",
+"opts": [
+"Polak",
+"polak"
+],
+"why": "житель страны — с заглавной"
+},
+{
+"s": "Uczę się języka ___.",
+"a": "polskiego",
+"opts": [
+"Polskiego",
+"polskiego"
+],
+"why": "прилагательное — со строчной"
+},
+{
+"s": "Spotkajmy się w ___.",
+"a": "poniedziałek",
+"opts": [
+"Poniedziałek",
+"poniedziałek"
+],
+"why": "дни недели — со строчной"
+},
+{
+"s": "Urodziłam się w ___.",
+"a": "maju",
+"opts": [
+"Maju",
+"maju"
+],
+"why": "месяцы — со строчной"
+},
+{
+"s": "Moja koleżanka jest ___ — urodziła się w Warszawie.",
+"a": "warszawianką",
+"opts": [
+"Warszawianką",
+"warszawianką"
+],
+"why": "житель города — со строчной"
+},
+{
+"s": "Olga jest ___.",
+"a": "Białorusinką",
+"opts": [
+"Białorusinką",
+"białorusinką"
+],
+"why": "житель страны — с заглавной"
+},
+{
+"s": "Na ___ jemy dwanaście potraw.",
+"a": "Wigilię",
+"opts": [
+"Wigilię",
+"wigilię"
+],
+"why": "праздник — с заглавной"
+},
+{
+"s": "Święta ___ spędzamy z rodziną.",
+"a": "Bożego Narodzenia",
+"opts": [
+"Bożego Narodzenia",
+"bożego narodzenia"
+],
+"why": "праздник — с заглавной"
+},
+{
+"s": "Mieszkam przy ___.",
+"a": "ulicy Długiej",
+"opts": [
+"Ulicy Długiej",
+"ulicy Długiej"
+],
+"why": "слово ulica — со строчной, название — с заглавной"
+},
+{
+"s": "Szanowny ___!",
+"a": "Panie",
+"opts": [
+"Panie",
+"panie"
+],
+"why": "в письме — вежливо с заглавной"
+},
+{
+"s": "Dziękuję ___ za list!",
+"a": "Ci",
+"opts": [
+"Ci",
+"ci"
+],
+"why": "в письме к адресату — с заглавной"
+},
+{
+"s": "Latem jedziemy nad ___.",
+"a": "Morze Bałtyckie",
+"opts": [
+"Morze Bałtyckie",
+"morze bałtyckie"
+],
+"why": "официальное название — оба слова с заглавной"
+},
+{
+"s": "Byłaś już w ___?",
+"a": "Krakowie",
+"opts": [
+"Krakowie",
+"krakowie"
+],
+"why": "город — с заглавной"
+},
+{
+"s": "Lubię spacerować po ___ rynku.",
+"a": "krakowskim",
+"opts": [
+"Krakowskim",
+"krakowskim"
+],
+"why": "прилагательное — со строчной"
+},
+{
+"s": "Spotkamy się na ___.",
+"a": "Rynku Głównym",
+"opts": [
+"Rynku Głównym",
+"rynku głównym"
+],
+"why": "название площади — с заглавной"
+},
+{
+"s": "Zimą jeździmy w ___.",
+"a": "Tatry",
+"opts": [
+"Tatry",
+"tatry"
+],
+"why": "горы — с заглавной"
+},
+{
+"s": "W maju obchodzimy ___.",
+"a": "Dzień Matki",
+"opts": [
+"Dzień Matki",
+"dzień matki"
+],
+"why": "праздник — с заглавной"
+},
+{
+"s": "Studiuje na ___.",
+"a": "Uniwersytecie Warszawskim",
+"opts": [
+"Uniwersytecie Warszawskim",
+"uniwersytecie warszawskim"
+],
+"why": "официальное название — с заглавной"
+},
+{
+"s": "To największe miasto w ___.",
+"a": "Europie",
+"opts": [
+"Europie",
+"europie"
+],
+"why": "континент — с заглавной"
+},
+{
+"s": "To jest projekt ___.",
+"a": "europejski",
+"opts": [
+"Europejski",
+"europejski"
+],
+"why": "прилагательное — со строчной"
+}
+]
+}
+]
+}

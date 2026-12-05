@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Произношение · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.head h1{flex:1;min-width:0;font:700 24px/1.1 "Cormorant Garamond",serif;color:#FFE7A0;margin:0}
+.head .cnt{font:700 15px Lora;color:#F3D28B}
+.lead{font:500 13.5px/1.45 Lora;color:#cfc4ea;margin:0}
+.lst{display:flex;flex-direction:column;gap:8px}
+.lnk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#1b1530e6,#120e22d9);box-shadow:inset 0 0 0 1px #c9973f44;color:#eee6ff;cursor:pointer}
+.lnk .ic{flex-shrink:0;min-width:44px;height:44px;padding:0 8px;box-sizing:border-box;border-radius:22px;display:grid;place-items:center;font:700 15px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443)}
+.lnk .m{flex:1;min-width:0}.lnk b{display:block;font:700 16px/1.25 Lora}.lnk small{display:block;font:500 12.5px/1.35 Lora;color:#b8a9e6}
+.lnk .pc{font:700 15px Lora!important;color:#F3D28B}
+.card{padding:14px;border-radius:16px;background:linear-gradient(180deg,#1b1530f0,#120e22e6);box-shadow:inset 0 0 0 1px #c9973f44,0 4px 10px #0007;font:500 14.5px/1.5 Lora;color:#eee6ff}
+.card h2{font:700 20px/1.2 "Cormorant Garamond",serif;color:#F3D28B;margin:0 0 6px}
+.card b{color:#FFE7A0}
+.snd{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.snd li{display:flex;gap:10px}.snd li i{flex-shrink:0;min-width:34px;font:700 16px Lora;font-style:normal;color:#FFE7A0}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pairs button{display:flex;align-items:center;gap:6px;padding:8px 12px;border:0;border-radius:99px;background:#2a2042;box-shadow:inset 0 0 0 1px #c9973f66;font:600 15px Lora;color:#F3D28B;cursor:pointer}
+.pairs button::before{content:"";width:0;height:0;border-left:8px solid #e0a443;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pairs .eq{flex-basis:100%;font:500 13px Lora;color:#cfc4ea;margin-top:2px}
+.modes{display:flex;gap:8px}
+.modes button{flex:1;padding:12px 6px;border:0;border-radius:14px;font:700 15px/1.25 Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);cursor:pointer}
+.modes button.alt{background:#2a2042;color:#F3D28B;box-shadow:inset 0 0 0 1px #c9973f}
+.q{text-align:center}
+.q .w{font:700 32px/1.3 Lora;color:#fff3d6;margin:6px 0}
+.q .hint{font:500 13.5px/1.4 Lora;color:#cfc4ea}
+.sb{width:84px;height:84px;margin:6px auto;border:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff4c2,#e0a443 70%);box-shadow:0 0 0 3px #5a3a12,0 0 18px #ffcf6a66;cursor:pointer}
+.sb svg{width:30px;height:30px;fill:#3b2414;margin-left:5px}
+.sb.mic svg{margin-left:0}
+.sb.on{animation:pulse 1s ease-in-out infinite}
+.mic2{display:block;width:96px;height:96px;margin:4px auto;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.mic2 img{width:100%;height:100%;display:block}
+.mic2.on{animation:pulse 1s ease-in-out infinite;box-shadow:0 0 0 0 #ff5a4a}
+@keyframes pulse{50%{box-shadow:0 0 0 3px #5a3a12,0 0 0 12px #ff5a4a44}}
+.opts{display:flex;gap:8px}
+.opts button{flex:1;min-height:56px;border:0;border-radius:14px;background:#2a2042;box-shadow:inset 0 0 0 1px #c9973f88;font:700 20px Lora;color:#F3D28B;cursor:pointer}
+.opts button.ok{background:#1d5a3a;box-shadow:inset 0 0 0 2px #5BE39B;color:#c9ffe0}.opts button.no{background:#5a1d26;box-shadow:inset 0 0 0 2px #ff6b7a;color:#ffd0d5}
+.why{padding:8px 10px;border-radius:10px;font:500 14px/1.45 Lora;color:#eee6ff;background:#e0a44314;box-shadow:inset 3px 0 0 #e0a443}
+.why.bad{background:#d0505a1c;box-shadow:inset 3px 0 0 #e0707a}.why b{color:#FFE7A0}
+.go{display:block;width:100%;padding:13px;border:0;border-radius:99px;font:700 16px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 12px #ffcf6a55;cursor:pointer}
+.ghost{display:block;width:100%;padding:10px;border:0;background:none;font:600 15px Lora;color:#c9973f;cursor:pointer}
+.pop{position:absolute;left:16px;right:16px;top:50%;transform:translate(0,-40%);opacity:0;visibility:hidden;transition:.3s;z-index:20;padding:20px;border-radius:20px;background:#1b1530;box-shadow:0 0 0 1px #c9973f,0 10px 40px #000;text-align:center}
+.pop.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.pop h3{font:700 24px "Cormorant Garamond",serif;color:#FFE7A0;margin:0 0 8px}.pop .big{font:700 34px Lora;color:#F3D28B}
+.pop p{font:500 14px/1.45 Lora;color:#eee6ff;margin:8px 0 16px}
+.phone.dim .screen{filter:brightness(.4)}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head"><a class="back" id="bk" href="mowienie.html" aria-label="Назад"></a><h1 id="tt">Произношение</h1><span class="cnt" id="cnt"></span></div>
+    <p class="lead" id="ld">Звуки, которые русскоговорящие чаще всего путают. Сначала научитесь их различать на слух, потом скажите сами — телефон проверит.</p>
+    <div class="lst" id="ls"></div>
+    <div class="card" id="tc" hidden></div>
+    <div class="modes" id="md" hidden><button id="mh">Слушать и узнавать</button><button class="alt" id="ms">Сказать самой</button></div>
+    <div class="card q" id="qc" hidden></div>
+    <div class="opts" id="op" hidden></div>
+    <div class="why" id="wy" hidden></div>
+    <button class="go" id="nx" hidden>Дальше</button>
+    <button class="ghost" id="sk" hidden>Пропустить</button>
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+  <div class="pop" id="pop"><h3>Готово</h3><div class="big" id="pr"></div><p id="pp"></p><button class="go" id="more">Ещё раз</button><button class="ghost" id="tl">К звукам</button></div>
+</div>
+<script>
+// Группы звуков: как произносить (по-русски), пары слов для сравнения, слова для узнавания на слух.
+const G=[
+ {id:'s',ic:'sz · ś · s',title:'SZ, Ś или S',sub:'kasza — Kasia, wiesz — wieś',opts:['sz','ś / si','s'],
+  how:[['sz','твёрдое, как русское «ш»: <b>sz</b>afa, ko<b>sz</b>'],['ś, si','мягкое, близко к русскому «щ», но короче и легче: <b>ś</b>roda, <b>si</b>ostra, wie<b>ś</b>'],['s','как русское «с»: <b>s</b>ok, no<b>s</b>']],
+  pairs:[['kasza','Kasia'],['wiesz','wieś'],['proszę','prosię'],['szum','sum']],
+  words:[['środa',1],['szkoła',0],['siostra',1],['szafa',0],['ślub',1],['sok',2],['prosić',1],['kosz',0],['nos',2],['wieś',1],['wiesz',0],['sałata',2],['siedem',1],['syn',2],['szum',0]]},
+ {id:'c',ic:'cz · ć · c',title:'CZ, Ć или C',sub:'czy — ci, lecz — leć',opts:['cz','ć / ci','c'],
+  how:[['ć, ci','это русское «ч» — мягкое: <b>ci</b>ocia, by<b>ć</b>, <b>ć</b>wiczenie'],['cz','твёрже русского «ч»: язык чуть назад, губы вперёд: <b>cz</b>as, klu<b>cz</b>'],['c','как русское «ц»: <b>c</b>ena, no<b>c</b>']],
+  note:'Главная ловушка: русское «ч» в польском — это <b>ć</b>, а не cz. «Чай» по-польски <b>czaj</b> звучал бы слишком мягко.',
+  pairs:[['czy','ci'],['lecz','leć'],['cześć','ciesz się']],
+  words:[['ciocia',1],['czekolada',0],['cebula',2],['ćwiczenie',1],['czas',0],['cena',2],['być',1],['klucz',0],['noc',2],['cicho',1],['uczeń',0],['taniec',2],['mieć',1],['cukier',2],['czwartek',0]]},
+ {id:'z',ic:'ż · ź · z',title:'Ż (RZ), Ź или Z',sub:'żona, zima, zupa',opts:['ż / rz','ź / zi','z'],
+  how:[['ż, rz','звучат одинаково, как русское «ж»: <b>ż</b>ona, <b>rz</b>eka'],['ź, zi','мягкое «жь»: <b>zi</b>ma, <b>ź</b>le, <b>zi</b>emia'],['z','как русское «з»: <b>z</b>upa, <b>z</b>ero']],
+  pairs:[['może','morze'],['zima','żaba'],['źle','zło']],eq:'«może» и «morze» звучат одинаково: разница только в написании.',
+  words:[['żaba',0],['rzeka',0],['zamek',2],['zima',1],['źle',1],['żona',0],['ziemia',1],['zupa',2],['morze',0],['wózek',2],['jeździć',1],['zero',2],['rzecz',0],['buzia',1]]},
+ {id:'a',ic:'ą · ę',title:'Носовые Ą и Ę',sub:'mąka — męka, idą — idę',opts:['ą','ę'],
+  how:[['ą','носовое «о». В конце слова — почти «оу»: id<b>ą</b>, s<b>ą</b>. Перед b, p — «ом»: z<b>ą</b>b. Перед t, d — «он»: k<b>ą</b>t'],['ę','носовое «е». В конце слова почти обычное «е»: id<b>ę</b> [идэ]. Перед b, p — «ем»: d<b>ę</b>by. Перед t, d — «ен»: pi<b>ę</b>tro'],['перед l, ł','носовой звук пропадает: wzi<b>ę</b>ła [вжела], wzi<b>ą</b>ł [вжоў]']],
+  pairs:[['mąka','męka'],['idą','idę'],['będą','będę']],
+  words:[['ręka',1],['ząb',0],['mąka',0],['męka',1],['idą',0],['idę',1],['są',0],['piękny',1],['mąż',0],['święto',1],['wąski',0],['język',1]]},
+ {id:'l',ic:'ł · l',title:'Ł или L',sub:'łata — lata, łaska — laska',opts:['ł','l'],
+  how:[['ł','как английское w или краткое «у»: <b>ł</b>adny [ўадны], by<b>ł</b> [быў]'],['l','среднее: мягче русского «л», но твёрже «ль»: <b>l</b>ato, <b>l</b>ody']],
+  note:'Если сказать ł как русское твёрдое «л», вас поймут, но акцент будет слышен сразу.',
+  pairs:[['łata','lata'],['łaska','laska'],['ładny','lato']],
+  words:[['ładny',0],['lato',1],['łóżko',0],['lody',1],['mała',0],['mila',1],['był',0],['stół',0],['sól',1],['pałac',0],['palec',1],['głowa',0],['glina',1],['łaska',0],['laska',1]]}];
+const N=10,NS=6;let g=null,Q=[],k=0,ok=0,mode='hear',done=false,rec=null;
+const $=id=>document.getElementById(id);
+const stat=()=>Store.setting('wymowa')||{};
+const say=(w,r)=>UI.play('w-'+w.replace(/\s+/g,'-'),[['K',w]],r).then(m=>{if(m==='none')UI.toast('На этом устройстве нет польского голоса. Включите польский голос в настройках телефона.',3500)});
+function view(v){$('ls').hidden=$('ld').hidden=v!=='list';$('tc').hidden=$('md').hidden=v!=='topic';['qc','op','wy','nx','sk'].forEach(i=>$(i).hidden=v!=='q');scr.scrollTop=0}
+function list(){stopRec();view('list');tt.textContent='Произношение';cnt.textContent='';bk.onclick=null;const st=stat();
+ ls.innerHTML=G.map(x=>`<a class="lnk" data-id="${x.id}"><span class="ic">${x.ic}</span><div class="m"><b>${x.title}</b><small>${x.sub}</small></div>${st[x.id]!=null?`<span class="pc">${st[x.id]}%</span>`:''}</a>`).join('');
+ ls.querySelectorAll('.lnk').forEach(a=>a.onclick=()=>topic(a.dataset.id))}
+function topic(id){stopRec();g=G.find(x=>x.id===id);view('topic');tt.textContent=g.title;cnt.textContent='';bk.onclick=e=>{e.preventDefault();list()};
+ tc.innerHTML=`<h2>Как произносить</h2><ul class="snd">${g.how.map(([a,b])=>`<li><i>${a}</i><span>${b}</span></li>`).join('')}</ul>${g.note?`<div class="why" style="margin-top:10px">${g.note}</div>`:''}
+  <h2 style="margin-top:14px">Послушайте пары</h2><div class="pairs">${g.pairs.flat().map(w=>`<button data-w="${w}">${w}</button>`).join('')}${g.eq?`<div class="eq">${g.eq}</div>`:''}</div>`;
+ tc.querySelectorAll('.pairs button').forEach(b=>b.onclick=()=>say(b.dataset.w,.8))}
+mh.onclick=()=>start('hear');ms.onclick=()=>start('say');
+function start(m){mode=m;k=0;ok=0;Q=UI.shuffle(g.words.slice()).slice(0,m==='hear'?N:NS);view('q');bk.onclick=e=>{e.preventDefault();stopRec();topic(g.id)};q()}
+const PLAY='<svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg>',MIC='<svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg>';
+function q(){const [w,a]=Q[k];done=false;cnt.textContent=(k+1)+' / '+Q.length;wy.hidden=true;nx.hidden=true;sk.hidden=mode!=='say';
+ if(mode==='hear'){qc.innerHTML=`<div class="hint">Послушайте слово и выберите звук</div><button class="sb" id="pb">${PLAY}</button><div class="hint">можно слушать несколько раз</div>`;
+  pb.onclick=()=>say(w,.85);setTimeout(()=>say(w,.85),300);op.hidden=false;op.innerHTML=g.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');
+  op.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+ else{op.hidden=true;qc.innerHTML=`<div class="hint">Скажите вслух</div><div class="w">${w}</div><button class="sb" id="lb" style="width:56px;height:56px">${PLAY}</button><div class="hint" style="margin:6px 0">послушать образец</div><button class="mic2" id="mb" aria-label="Записать"><img src="img/mic.webp" alt=""></button><div class="hint" id="st">нажмите на микрофон и скажите слово</div>`;
+  lb.onclick=()=>say(w,.8);mb.onclick=()=>listen(w)}}
+function pick(i){if(done)return;done=true;const [w,a]=Q[k],good=i===a;if(good)ok++;
+ op.querySelectorAll('button').forEach(b=>{const j=+b.dataset.i;if(j===a)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+ qc.querySelector('.hint').innerHTML=`Это слово: <b style="font-size:24px;color:#FFE7A0">${w}</b>`;
+ wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Верно!</b>':'Здесь звук <b>'+g.opts[a]+'</b>. Послушайте ещё раз и сравните.';wy.hidden=false;
+ nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false}
+const clean=s=>s.toLowerCase().replace(/[^\p{L}\s]/gu,'').trim();
+function stopRec(){try{rec&&rec.abort()}catch(e){}rec=null}
+function listen(w){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){UI.toast('Этот браузер не распознаёт речь. Откройте приложение в Chrome.',3500);return}
+ if(rec){stopRec();mb.classList.remove('on');return}
+ rec=new R();rec.lang='pl-PL';rec.interimResults=false;rec.maxAlternatives=5;mb.classList.add('on');st.textContent='слушаю…';
+ rec.onresult=e=>{const alts=[...e.results[0]].map(x=>clean(x.transcript)),t=clean(w),good=alts.some(a=>a===t||a.split(' ').includes(t));
+  done=true;if(good)ok++;st.innerHTML='телефон услышал: <b>'+(alts[0]||'—')+'</b>';
+  wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Отлично!</b> Телефон узнал слово.':'Телефон услышал другое слово. Послушайте образец и попробуйте ещё раз — или идите дальше.';wy.hidden=false;
+  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true};
+ rec.onerror=e=>{st.textContent=e.error==='not-allowed'?'нет доступа к микрофону':'не расслышала, попробуйте ещё раз'};
+ rec.onend=()=>{mb&&mb.classList.remove('on');rec=null};
+ try{rec.start()}catch(e){rec=null;mb.classList.remove('on')}}
+nx.onclick=()=>{stopRec();if(k<Q.length-1){k++;q();return}finish()};
+sk.onclick=()=>{stopRec();if(k<Q.length-1){k++;q();return}finish()};
+function finish(){UI.stop();Store.log('wymowa',ok,Q.length);const st=stat();if(mode==='hear'){st[g.id]=Math.round(ok/Q.length*100);Store.setting('wymowa',st)}
+ pr.textContent=ok+' / '+Q.length;pp.textContent=mode==='hear'?(ok===Q.length?'Вы различаете эти звуки на слух!':'Послушайте пары ещё раз — ухо привыкает за несколько дней.'):(ok>=Q.length-1?'Телефон понял почти всё — хорошее произношение.':'Слушайте образец и повторяйте медленно. Распознавание строже живого собеседника.');
+ document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
+const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
+more.onclick=()=>{close();start(mode)};tl.onclick=()=>{close();list()};
+if(Store.gender&&Store.gender()==='m')ms.textContent='Сказать самому';
+const t0=new URLSearchParams(location.search).get('t');t0?topic(t0):list();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,1652 @@
+{
+"_info": "Грамматика в тексте, как в части «Poprawność gramatyczna» PKPJ: текст с пропусками (форма слова в скобках), трансформация предложений («перефразируйте, используя…»), словообразование.",
+"cloze": [
+{
+"lvl": "A2",
+"title": "Weekend Kasi",
+"text": "Kasia {0} w Krakowie od trzech lat. W sobotę rano {1} z koleżanką na rynek. Kupiły tam świeże {2} i kwiaty. Potem poszły do {3}, która jest obok {4}. Kasia zamówiła kawę z {5}, a jej koleżanka — herbatę. Wieczorem Kasia {6} film w domu. W przyszły weekend {7} do rodziców.",
+"gaps": [
+{
+"inf": "mieszkać",
+"a": [
+"mieszka"
+],
+"t": "g09"
+},
+{
+"inf": "pojechać",
+"a": [
+"pojechała"
+],
+"t": "g08"
+},
+{
+"inf": "owoc",
+"a": [
+"owoce"
+],
+"t": "g04"
+},
+{
+"inf": "kawiarnia",
+"a": [
+"kawiarni"
+],
+"t": "g02"
+},
+{
+"inf": "kościół",
+"a": [
+"kościoła"
+],
+"t": "g02"
+},
+{
+"inf": "mleko",
+"a": [
+"mlekiem"
+],
+"t": "g05"
+},
+{
+"inf": "oglądać",
+"a": [
+"oglądała"
+],
+"t": "g08"
+},
+{
+"inf": "jechać",
+"a": [
+"pojedzie"
+],
+"t": "g10"
+}
+]
+},
+{
+"lvl": "A2",
+"title": "Ogłoszenie dla mieszkańców",
+"text": "Szanowni Mieszkańcy! W przyszły wtorek od 8:00 do 14:00 nie będzie {0}. Pracownicy firmy będą wymieniać rury w {1}. Prosimy nie parkować samochodów przed {2} do budynku. Za utrudnienia {3}. W razie pytań prosimy dzwonić do {4}. Numer telefonu jest na {5} ogłoszeń na parterze.",
+"gaps": [
+{
+"inf": "ciepła woda",
+"a": [
+"ciepłej wody"
+],
+"t": "g02"
+},
+{
+"inf": "piwnica",
+"a": [
+"piwnicy"
+],
+"t": "g06"
+},
+{
+"inf": "wejście",
+"a": [
+"wejściem"
+],
+"t": "g05"
+},
+{
+"inf": "przepraszać",
+"a": [
+"przepraszamy"
+],
+"t": "g09"
+},
+{
+"inf": "administrator",
+"a": [
+"administratora"
+],
+"t": "g02"
+},
+{
+"inf": "tablica",
+"a": [
+"tablicy"
+],
+"t": "g06"
+}
+]
+},
+{
+"lvl": "A2",
+"title": "Wiadomość od Tomka",
+"text": "Cześć, Aniu! Jutro {0} wolny dzień i chciałbym {1} zaprosić na obiad. Znam świetną restaurację niedaleko {2}. Możemy się spotkać o {3}? Jeśli nie {4}, napisz. Wieczorem {5} i wszystko ustalimy. Pozdrawiam, Tomek",
+"gaps": [
+{
+"inf": "mieć",
+"a": [
+"mam"
+],
+"t": "g09"
+},
+{
+"inf": "ty",
+"a": [
+"cię"
+],
+"t": "g22"
+},
+{
+"inf": "dworzec",
+"a": [
+"dworca"
+],
+"t": "g02"
+},
+{
+"inf": "pierwsza",
+"a": [
+"pierwszej"
+],
+"t": "g21"
+},
+{
+"inf": "móc",
+"a": [
+"możesz"
+],
+"t": "g09"
+},
+{
+"inf": "zadzwonić",
+"a": [
+"zadzwonię"
+],
+"t": "g10"
+}
+]
+},
+{
+"lvl": "B1",
+"title": "Praca z domu",
+"text": "Coraz więcej Polaków {0} z domu. Według badań aż trzydzieści procent {1} biurowych spędza w domu co najmniej dwa dni w tygodniu. Taki model ma wiele {2}: nie trzeba tracić czasu na {3}, a obiad można zjeść we własnej kuchni. Eksperci {4} jednak, że praca w samotności może prowadzić do {5}. Dlatego warto regularnie spotykać się z {6} z zespołu. Gdyby firmy {7} więcej spotkań, pracownicy czuliby się lepiej.",
+"gaps": [
+{
+"inf": "pracować",
+"a": [
+"pracuje"
+],
+"t": "g09"
+},
+{
+"inf": "pracownik",
+"a": [
+"pracowników"
+],
+"t": "g21"
+},
+{
+"inf": "zaleta",
+"a": [
+"zalet"
+],
+"t": "g02"
+},
+{
+"inf": "dojazd",
+"a": [
+"dojazdy"
+],
+"t": "g04"
+},
+{
+"inf": "ostrzegać",
+"a": [
+"ostrzegają"
+],
+"t": "g09"
+},
+{
+"inf": "stres",
+"a": [
+"stresu"
+],
+"t": "g02"
+},
+{
+"inf": "kolega",
+"a": [
+"kolegami"
+],
+"t": "g05"
+},
+{
+"inf": "organizować",
+"a": [
+"organizowały"
+],
+"t": "g13"
+}
+]
+},
+{
+"lvl": "B1",
+"title": "List do sąsiadki",
+"text": "Droga Pani Zofio! Piszemy, ponieważ w sobotę {0} urodziny naszego syna. Przyjdzie {1} dzieci i kilku dorosłych. Może być trochę głośno, dlatego z góry Panią {2}. Impreza skończy się przed {3}. Jeśli hałas będzie Pani przeszkadzał, proszę do {4} zapukać. Będzie nam bardzo miło, jeśli Pani też {5} na kawałek tortu. Z pozdrowieniami — Kowalscy",
+"gaps": [
+{
+"inf": "organizować",
+"a": [
+"organizujemy"
+],
+"t": "g09"
+},
+{
+"inf": "pięć",
+"a": [
+"pięcioro"
+],
+"t": "g21"
+},
+{
+"inf": "przepraszać",
+"a": [
+"przepraszamy"
+],
+"t": "g09"
+},
+{
+"inf": "dwudziesta",
+"a": [
+"dwudziestą"
+],
+"t": "g21"
+},
+{
+"inf": "my",
+"a": [
+"nas"
+],
+"t": "g22"
+},
+{
+"inf": "wpaść",
+"a": [
+"wpadnie"
+],
+"t": "g10"
+}
+]
+},
+{
+"lvl": "B1",
+"title": "U lekarza",
+"text": "Pan Marek od tygodnia {0} się źle. W końcu zapisał się do {1} rodzinnego. Lekarka go zbadała i powiedziała, że to nic {2}. Przepisała mu {3} i kazała mu leżeć w {4} przez trzy dni. {5} do domu, pan Marek kupił w aptece wszystkie leki. Obiecał żonie, że następnym razem nie będzie {6} tak długo.",
+"gaps": [
+{
+"inf": "czuć",
+"a": [
+"czuł"
+],
+"t": "g08"
+},
+{
+"inf": "lekarz",
+"a": [
+"lekarza"
+],
+"t": "g02"
+},
+{
+"inf": "poważny",
+"a": [
+"poważnego"
+],
+"t": "g02"
+},
+{
+"inf": "lek",
+"a": [
+"leki"
+],
+"t": "g04"
+},
+{
+"inf": "łóżko",
+"a": [
+"łóżku"
+],
+"t": "g06"
+},
+{
+"inf": "Wracać",
+"a": [
+"Wracając"
+],
+"t": "g20"
+},
+{
+"inf": "czekać",
+"a": [
+"czekał",
+"czekać"
+],
+"t": "g10"
+}
+]
+},
+{
+"lvl": "B1",
+"title": "Spóźniony pociąg",
+"text": "Ewa codziennie {0} do pracy pociągiem. Dzisiaj pociąg nie przyjechał, więc {1} autobusem. Kiedy {2} na przystanku, zaczęło padać. Do biura miała jeszcze dziesięć minut pieszo, więc szybko {3} przez park. Gdy {4} do biura, szef już na nią czekał. Na szczęście tylko się uśmiechnął i powiedział, że on też się dzisiaj {5}.",
+"gaps": [
+{
+"inf": "jeździć",
+"a": [
+"jeździ"
+],
+"t": "g23"
+},
+{
+"inf": "pojechać",
+"a": [
+"pojechała"
+],
+"t": "g23"
+},
+{
+"inf": "wysiąść",
+"a": [
+"wysiadła"
+],
+"t": "g08"
+},
+{
+"inf": "iść",
+"a": [
+"szła"
+],
+"t": "g23"
+},
+{
+"inf": "wejść",
+"a": [
+"weszła"
+],
+"t": "g23"
+},
+{
+"inf": "spóźnić",
+"a": [
+"spóźnił"
+],
+"t": "g08"
+}
+]
+},
+{
+"lvl": "B1",
+"title": "Kurs języka polskiego",
+"text": "Szkoła językowa „Mosty” zaprasza na kurs {0} dla obcokrajowców. Zajęcia {1} się dwa razy w tygodniu, we wtorki i {2}. Grupy liczą maksymalnie osiem {3}. Kurs prowadzą doświadczeni {4}. Po zakończeniu kursu każdy uczestnik {5} certyfikat. Zapisy przyjmujemy do końca {6}.",
+"gaps": [
+{
+"inf": "język polski",
+"a": [
+"języka polskiego"
+],
+"t": "g02"
+},
+{
+"inf": "odbywać",
+"a": [
+"odbywają"
+],
+"t": "g09"
+},
+{
+"inf": "czwartek",
+"a": [
+"czwartki"
+],
+"t": "g04"
+},
+{
+"inf": "osoba",
+"a": [
+"osób"
+],
+"t": "g21"
+},
+{
+"inf": "lektor",
+"a": [
+"lektorzy"
+],
+"t": "g01"
+},
+{
+"inf": "otrzymać",
+"a": [
+"otrzyma"
+],
+"t": "g10"
+},
+{
+"inf": "wrzesień",
+"a": [
+"września"
+],
+"t": "g02"
+}
+]
+},
+{
+"lvl": "B2",
+"title": "Życie ze smartfonem",
+"text": "Trudno dziś wyobrazić sobie życie bez {0}. Sięgamy po niego, zanim jeszcze {1} z łóżka. Psychologowie zwracają uwagę, że ciągłe {2} wiadomości osłabia koncentrację. Z badań {3} w zeszłym roku wynika, że przeciętny Polak spędza z telefonem ponad cztery godziny dziennie. Gdybyśmy choć część tego czasu {4} na rozmowę z bliskimi, nasze relacje byłyby lepsze. Nie chodzi o to, by z {5} całkowicie zrezygnować, lecz by korzystać z niej {6}.",
+"gaps": [
+{
+"inf": "smartfon",
+"a": [
+"smartfona",
+"smartfonu"
+],
+"t": "g02"
+},
+{
+"inf": "wstać",
+"a": [
+"wstaniemy"
+],
+"t": "g10"
+},
+{
+"inf": "sprawdzać",
+"a": [
+"sprawdzanie"
+],
+"t": "wf"
+},
+{
+"inf": "przeprowadzić",
+"a": [
+"przeprowadzonych"
+],
+"t": "g20"
+},
+{
+"inf": "poświęcić",
+"a": [
+"poświęcili"
+],
+"t": "g13"
+},
+{
+"inf": "technologia",
+"a": [
+"technologii"
+],
+"t": "g02"
+},
+{
+"inf": "świadomy",
+"a": [
+"świadomie"
+],
+"t": "wf"
+}
+]
+},
+{
+"lvl": "B2",
+"title": "Nowy most",
+"text": "Nowy most na Wiśle {0} do użytku w ubiegłym miesiącu. Budowa {1} prawie cztery lata i kosztowała ponad dwieście milionów {2}. Według {3} pobliskich osiedli korki zmniejszyły się o połowę. Władze zapowiedziały, że w przyszłym roku {4} również nowa linia tramwajowa. Część ekologów twierdzi jednak, że inwestycja {5} przyrodzie nad rzeką. Spór między {6} a ekologami wciąż trwa.",
+"gaps": [
+{
+"inf": "zostać oddać",
+"a": [
+"został oddany"
+],
+"t": "g19"
+},
+{
+"inf": "trwać",
+"a": [
+"trwała"
+],
+"t": "g08"
+},
+{
+"inf": "złoty",
+"a": [
+"złotych"
+],
+"t": "g21"
+},
+{
+"inf": "mieszkaniec",
+"a": [
+"mieszkańców"
+],
+"t": "g02"
+},
+{
+"inf": "zbudować",
+"a": [
+"zostanie zbudowana"
+],
+"t": "g19"
+},
+{
+"inf": "zaszkodzić",
+"a": [
+"zaszkodziła"
+],
+"t": "g08"
+},
+{
+"inf": "urzędnik",
+"a": [
+"urzędnikami"
+],
+"t": "g05"
+}
+]
+},
+{
+"lvl": "B2",
+"title": "Konferencja prasowa",
+"text": "Na konferencji prasowej minister powiedział, że rząd {0} obniżyć podatki. Dziennikarze zapytali, {1} zmiany obejmą także małe firmy. Minister odpowiedział, że szczegóły {2} w przyszłym tygodniu. Poprosił też, żeby media nie {3} niesprawdzonych informacji. Mimo {4} ze strony opozycji zapewnił, że budżet jest stabilny. Według ekspertów obietnice rządu są jednak {5}.",
+"gaps": [
+{
+"inf": "planować",
+"a": [
+"planuje"
+],
+"t": "g25"
+},
+{
+"inf": "spójnik",
+"a": [
+"czy"
+],
+"t": "g25"
+},
+{
+"inf": "przedstawić",
+"a": [
+"zostaną przedstawione"
+],
+"t": "g19"
+},
+{
+"inf": "publikować",
+"a": [
+"publikowały"
+],
+"t": "g25"
+},
+{
+"inf": "krytyka",
+"a": [
+"krytyki"
+],
+"t": "g02"
+},
+{
+"inf": "nierealny",
+"a": [
+"nierealne"
+],
+"t": "g01"
+}
+]
+},
+{
+"lvl": "B2",
+"title": "Wolontariat",
+"text": "{0} od dwóch lat w Gdańsku, Olga postanowiła zostać wolontariuszką. Pomaga w schronisku dla {1}. Psy {2} do schroniska są często chore i przestraszone. {3} się nimi, Olga nauczyła się cierpliwości. Gdyby nie wolontariat, nie {4} tylu wspaniałych ludzi. Teraz namawia do pomocy {5} swoich znajomych.",
+"gaps": [
+{
+"inf": "Mieszkać",
+"a": [
+"Mieszkając"
+],
+"t": "g20"
+},
+{
+"inf": "zwierzę",
+"a": [
+"zwierząt"
+],
+"t": "g02"
+},
+{
+"inf": "przywozić",
+"a": [
+"przywożone"
+],
+"t": "g20"
+},
+{
+"inf": "opiekować",
+"a": [
+"Opiekując"
+],
+"t": "g20"
+},
+{
+"inf": "poznać",
+"a": [
+"poznałaby"
+],
+"t": "g13"
+},
+{
+"inf": "wszyscy",
+"a": [
+"wszystkich"
+],
+"t": "g04"
+}
+]
+}
+],
+"trans": [
+{
+"lvl": "B1",
+"t": "g13",
+"src": "Marek nie ma czasu, więc nie pójdzie do kina.",
+"use": "gdyby",
+"s": "___ czas, poszedłby do kina.",
+"a": [
+"gdyby Marek miał",
+"gdyby miał"
+],
+"why": "Нереальное условие: gdyby + форма на -ł, во второй части — by."
+},
+{
+"lvl": "B1",
+"t": "g13",
+"src": "Anna nie zna angielskiego, dlatego nie dostała tej pracy.",
+"use": "znać",
+"s": "Gdyby Anna ___ angielski, dostałaby tę pracę.",
+"a": [
+"znała"
+],
+"why": "После gdyby — форма прошедшего времени: znała."
+},
+{
+"lvl": "B1",
+"t": "g19",
+"src": "Architekt zaprojektował ten dom w 1920 roku.",
+"use": "zostać",
+"s": "Ten dom ___ przez architekta w 1920 roku.",
+"a": [
+"został zaprojektowany"
+],
+"why": "Пассив события: zostać + страдательное причастие. Dom — м. р.: został zaprojektowany."
+},
+{
+"lvl": "B2",
+"t": "g19",
+"src": "Policja zatrzymała dwóch złodziei.",
+"use": "zostać",
+"s": "Dwaj złodzieje ___ przez policję.",
+"a": [
+"zostali zatrzymani"
+],
+"why": "Złodzieje — мужчины: zostali zatrzymani."
+},
+{
+"lvl": "B1",
+"t": "g25",
+"src": "Kasia powiedziała: „Jestem zmęczona”.",
+"use": "że",
+"s": "Kasia powiedziała, ___.",
+"a": [
+"że jest zmęczona"
+],
+"why": "Утверждение → że. Время не меняется, лицо — меняется: jestem → jest."
+},
+{
+"lvl": "B1",
+"t": "g25",
+"src": "Tomek zapytał mnie: „Masz czas jutro?”",
+"use": "czy",
+"s": "Tomek zapytał mnie, ___ jutro.",
+"a": [
+"czy mam czas"
+],
+"why": "Вопрос «да / нет» → czy. «Ты» превращается в «я»: masz → mam."
+},
+{
+"lvl": "B1",
+"t": "g25",
+"src": "Mama powiedziała do syna: „Zadzwoń wieczorem!”",
+"use": "żeby",
+"s": "Mama poprosiła syna, ___ wieczorem.",
+"a": [
+"żeby zadzwonił",
+"aby zadzwonił"
+],
+"why": "Просьба → żeby + форма на -ł."
+},
+{
+"lvl": "B1",
+"t": "g25",
+"src": "Turysta zapytał: „Gdzie jest dworzec?”",
+"use": "gdzie",
+"s": "Turysta zapytał, ___.",
+"a": [
+"gdzie jest dworzec"
+],
+"why": "Вопрос со словом — это слово и становится союзом."
+},
+{
+"lvl": "B1",
+"t": "g17",
+"src": "Kraków jest mniejszy niż Warszawa.",
+"use": "większy",
+"s": "Warszawa jest ___ Kraków.",
+"a": [
+"większa niż"
+],
+"why": "Warszawa — ж. р.: większa. Сравнение — niż + им. падеж."
+},
+{
+"lvl": "B1",
+"t": "g17",
+"src": "Nikt w klasie nie biega tak szybko jak Piotr.",
+"use": "najszybciej",
+"s": "Piotr biega ___ w klasie.",
+"a": [
+"najszybciej"
+],
+"why": "Превосходная степень наречия: szybko → szybciej → najszybciej."
+},
+{
+"lvl": "B1",
+"t": "g16",
+"src": "To jest książka. Marek czytał ją w zeszłym roku.",
+"use": "który",
+"s": "To jest książka, ___ w zeszłym roku.",
+"a": [
+"którą Marek czytał",
+"którą czytał Marek"
+],
+"why": "Książka — ж. р., винительный: którą."
+},
+{
+"lvl": "B1",
+"t": "g16",
+"src": "Znam kobietę. Jej syn jest lekarzem.",
+"use": "który",
+"s": "Znam kobietę, ___ jest lekarzem.",
+"a": [
+"której syn"
+],
+"why": "«Чей» в придаточном — родительный: której syn."
+},
+{
+"lvl": "B1",
+"t": "g16",
+"src": "Ten dom ma sto lat. Mieszkam w tym domu.",
+"use": "który",
+"s": "Dom, ___, ma sto lat.",
+"a": [
+"w którym mieszkam"
+],
+"why": "Предлог стоит перед który: w którym (предложный)."
+},
+{
+"lvl": "B1",
+"t": "g14",
+"src": "Nie poszli na spacer, bo padał deszcz.",
+"use": "z powodu",
+"s": "Nie poszli na spacer ___.",
+"a": [
+"z powodu deszczu"
+],
+"why": "Z powodu + родительный: deszcz → deszczu."
+},
+{
+"lvl": "B2",
+"t": "g14",
+"src": "Mimo że było zimno, dzieci bawiły się na dworze.",
+"use": "mimo",
+"s": "___ dzieci bawiły się na dworze.",
+"a": [
+"mimo zimna"
+],
+"why": "Mimo + родительный: zimno → zimna."
+},
+{
+"lvl": "B1",
+"t": "g14",
+"src": "Zanim zjesz obiad, umyj ręce.",
+"use": "przed",
+"s": "Umyj ręce ___.",
+"a": [
+"przed obiadem"
+],
+"why": "Przed + творительный."
+},
+{
+"lvl": "B1",
+"t": "g14",
+"src": "Kiedy skończył pracę, poszedł na siłownię.",
+"use": "po",
+"s": "___ poszedł na siłownię.",
+"a": [
+"po pracy"
+],
+"why": "Po + предложный: praca → po pracy."
+},
+{
+"lvl": "B1",
+"t": "g11",
+"src": "Ania skończyła pisać list.",
+"use": "napisać",
+"s": "Ania ___ list.",
+"a": [
+"napisała"
+],
+"why": "Законченное действие — совершенный вид: napisała."
+},
+{
+"lvl": "B1",
+"t": "g12",
+"src": "Czy możesz zamknąć okno?",
+"use": "tryb rozkazujący",
+"s": "___ okno, proszę!",
+"a": [
+"zamknij"
+],
+"why": "Повелительное: zamknąć → zamknij."
+},
+{
+"lvl": "B1",
+"t": "g12",
+"src": "Nie powinieneś tu palić.",
+"use": "tryb rozkazujący",
+"s": "___ tutaj!",
+"a": [
+"nie pal"
+],
+"why": "Запрет — nie + повелительное несовершенного вида: nie pal."
+},
+{
+"lvl": "B1",
+"t": "g10",
+"src": "Mam zamiar jutro odwiedzić babcię.",
+"use": "czas przyszły",
+"s": "Jutro ___ babcię.",
+"a": [
+"odwiedzę"
+],
+"why": "Будущее совершенного вида — простая форма: odwiedzę."
+},
+{
+"lvl": "B1",
+"t": "g15",
+"src": "Ania lubi muzykę klasyczną.",
+"use": "interesować się",
+"s": "Ania ___ klasyczną.",
+"a": [
+"interesuje się muzyką"
+],
+"why": "Interesować się + творительный: muzyką."
+},
+{
+"lvl": "B1",
+"t": "g15",
+"src": "Rozwiązanie tego problemu jest dla mnie bardzo ważne.",
+"use": "zależeć",
+"s": "Bardzo ___ na rozwiązaniu tego problemu.",
+"a": [
+"mi zależy"
+],
+"why": "Komuś zależy na czymś: mi zależy."
+},
+{
+"lvl": "B1",
+"t": "g15",
+"src": "Bilet kosztował Marka 50 złotych.",
+"use": "zapłacić",
+"s": "Marek ___ 50 złotych.",
+"a": [
+"zapłacił za bilet"
+],
+"why": "Zapłacić za + винительный."
+},
+{
+"lvl": "B2",
+"t": "g21",
+"src": "W firmie pracuje dwóch Polaków.",
+"use": "dwaj",
+"s": "W firmie pracują ___.",
+"a": [
+"dwaj polacy"
+],
+"why": "Dwaj + им. мн. ч. мужчин, глагол во мн. ч.: pracują dwaj Polacy."
+},
+{
+"lvl": "B1",
+"t": "g21",
+"src": "Mam syna i córkę.",
+"use": "dwoje",
+"s": "Mam ___.",
+"a": [
+"dwoje dzieci"
+],
+"why": "Дети разного пола — собирательное: dwoje dzieci."
+},
+{
+"lvl": "B1",
+"t": "g22",
+"src": "Daję prezent Markowi.",
+"use": "on",
+"s": "Daję ___ prezent.",
+"a": [
+"mu"
+],
+"why": "Дательный «он» без ударения — mu."
+},
+{
+"lvl": "B1",
+"t": "g22",
+"src": "Idę do kina z Anną.",
+"use": "ona",
+"s": "Idę do kina z ___.",
+"a": [
+"nią"
+],
+"why": "После предлога — форма на n-: z nią."
+},
+{
+"lvl": "B2",
+"t": "g20",
+"src": "Kiedy wracała do domu, spotkała sąsiada.",
+"use": "wracać",
+"s": "___, spotkała sąsiada.",
+"a": [
+"wracając do domu"
+],
+"why": "Одновременное действие, одно подлежащее — деепричастие на -ąc."
+},
+{
+"lvl": "B2",
+"t": "g20",
+"src": "List, który napisał Mickiewicz, jest w muzeum.",
+"use": "napisany",
+"s": "List ___ przez Mickiewicza jest w muzeum.",
+"a": [
+"napisany"
+],
+"why": "Страдательное причастие: napisany (list — м. р.)."
+},
+{
+"lvl": "B2",
+"t": "g20",
+"src": "Ludzie, którzy mieszkają w centrum, narzekają na hałas.",
+"use": "mieszkać",
+"s": "Ludzie ___ w centrum narzekają na hałas.",
+"a": [
+"mieszkający"
+],
+"why": "Действительное причастие: mieszkają → mieszkający."
+},
+{
+"lvl": "B2",
+"t": "g19",
+"src": "Tu nie wolno palić.",
+"use": "się",
+"s": "Tu ___.",
+"a": [
+"nie pali się",
+"się nie pali"
+],
+"why": "Безличная форма с się: nie pali się."
+},
+{
+"lvl": "B2",
+"t": "g19",
+"src": "Ludzie mówią, że zima będzie ciężka.",
+"use": "się",
+"s": "___, że zima będzie ciężka.",
+"a": [
+"mówi się"
+],
+"why": "Безличное «говорят» — mówi się."
+},
+{
+"lvl": "B2",
+"t": "g16",
+"src": "Chociaż był zmęczony, pracował do nocy.",
+"use": "mimo że",
+"s": "___ zmęczony, pracował do nocy.",
+"a": [
+"mimo że był"
+],
+"why": "Chociaż = mimo że."
+},
+{
+"lvl": "B2",
+"t": "g13",
+"src": "Szkoda, że nie przyszedłeś.",
+"use": "gdybyś",
+"s": "___, byłoby weselej.",
+"a": [
+"gdybyś przyszedł"
+],
+"why": "Gdyby + -ś (ты) + форма на -ł: gdybyś przyszedł."
+},
+{
+"lvl": "B2",
+"t": "g13",
+"src": "Radzę ci odpocząć.",
+"use": "na twoim miejscu",
+"s": "Na twoim miejscu ___.",
+"a": [
+"odpocząłbym",
+"odpoczęłabym"
+],
+"why": "Совет через условное наклонение: odpocząłbym / odpoczęłabym."
+},
+{
+"lvl": "B2",
+"t": "g13",
+"src": "Przyjdź jutro, bardzo proszę.",
+"use": "żeby",
+"s": "Bardzo proszę, ___ jutro.",
+"a": [
+"żebyś przyszedł",
+"żebyś przyszła"
+],
+"why": "Просьба: żeby + -ś + форма на -ł."
+},
+{
+"lvl": "B2",
+"t": "g14",
+"src": "Zdał egzamin dzięki pomocy kolegi.",
+"use": "gdyby nie",
+"s": "___ pomoc kolegi, nie zdałby egzaminu.",
+"a": [
+"gdyby nie"
+],
+"why": "Gdyby nie + именительный: «если бы не…»."
+},
+{
+"lvl": "B1",
+"t": "g08",
+"src": "Ania i jej mama robią zakupy.",
+"use": "czas przeszły",
+"s": "Wczoraj Ania i jej mama ___ zakupy.",
+"a": [
+"robiły"
+],
+"why": "Только женщины — форма на -ły: robiły."
+},
+{
+"lvl": "B1",
+"t": "g08",
+"src": "Piotr i Kasia idą do kina.",
+"use": "czas przeszły",
+"s": "Wczoraj Piotr i Kasia ___ do kina.",
+"a": [
+"poszli",
+"szli"
+],
+"why": "Есть мужчина — форма на -li: poszli."
+}
+],
+"word": [
+{
+"lvl": "B1",
+"t": "wf",
+"base": "decydować",
+"lem": "decyzja",
+"s": "To była bardzo trudna ___.",
+"a": [
+"decyzja"
+],
+"why": "decydować → <b>decyzja</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "pracować",
+"lem": "praca",
+"s": "Od miesiąca szukam nowej ___.",
+"a": [
+"pracy"
+],
+"why": "pracować → <b>praca</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "uczyć się",
+"lem": "nauka",
+"s": "___ języka wymaga czasu.",
+"a": [
+"nauka"
+],
+"why": "uczyć się → <b>nauka</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "pływać",
+"lem": "pływanie",
+"s": "Moim ulubionym sportem jest ___.",
+"a": [
+"pływanie"
+],
+"why": "pływać → <b>pływanie</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "czytać",
+"lem": "czytanie",
+"s": "___ książek rozwija wyobraźnię.",
+"a": [
+"czytanie"
+],
+"why": "czytać → <b>czytanie</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "spotkać",
+"lem": "spotkanie",
+"s": "Mam ważne ___ o dziesiątej.",
+"a": [
+"spotkanie"
+],
+"why": "spotkać → <b>spotkanie</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "odpocząć",
+"lem": "odpoczynek",
+"s": "Po pracy potrzebuję ___.",
+"a": [
+"odpoczynku"
+],
+"why": "odpocząć → <b>odpoczynek</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "zmienić",
+"lem": "zmiana",
+"s": "W firmie było ostatnio dużo ___.",
+"a": [
+"zmian"
+],
+"why": "zmienić → <b>zmiana</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "rozmawiać",
+"lem": "rozmowa",
+"s": "To była bardzo miła ___.",
+"a": [
+"rozmowa"
+],
+"why": "rozmawiać → <b>rozmowa</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "pytać",
+"lem": "pytanie",
+"s": "Mam do pana jedno ___.",
+"a": [
+"pytanie"
+],
+"why": "pytać → <b>pytanie</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "odpowiadać",
+"lem": "odpowiedź",
+"s": "Czekam na pani ___.",
+"a": [
+"odpowiedź"
+],
+"why": "odpowiadać → <b>odpowiedź</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "rozwijać",
+"lem": "rozwój",
+"s": "Firma inwestuje w ___ pracowników.",
+"a": [
+"rozwój"
+],
+"why": "rozwijać → <b>rozwój</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "wybierać",
+"lem": "wybór",
+"s": "W tym sklepie jest duży ___ owoców.",
+"a": [
+"wybór"
+],
+"why": "wybierać → <b>wybór</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "wzrastać",
+"lem": "wzrost",
+"s": "Ekonomiści obserwują ___ cen.",
+"a": [
+"wzrost"
+],
+"why": "wzrastać → <b>wzrost</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "zapraszać",
+"lem": "zaproszenie",
+"s": "Dziękuję za ___ na ślub.",
+"a": [
+"zaproszenie"
+],
+"why": "zapraszać → <b>zaproszenie</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "próbować",
+"lem": "próba",
+"s": "To była jej pierwsza ___.",
+"a": [
+"próba"
+],
+"why": "próbować → <b>próba</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "rozwiązać",
+"lem": "rozwiązanie",
+"s": "Musimy szybko znaleźć ___.",
+"a": [
+"rozwiązanie"
+],
+"why": "rozwiązać → <b>rozwiązanie</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "przygotować",
+"lem": "przygotowanie",
+"s": "___ do egzaminu trwało rok.",
+"a": [
+"przygotowanie"
+],
+"why": "przygotować → <b>przygotowanie</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "zdrowie",
+"lem": "zdrowy",
+"s": "Staram się jeść ___ jedzenie.",
+"a": [
+"zdrowe"
+],
+"why": "zdrowie → <b>zdrowy</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "słońce",
+"lem": "słoneczny",
+"s": "Dzisiaj jest piękny, ___ dzień.",
+"a": [
+"słoneczny"
+],
+"why": "słońce → <b>słoneczny</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "zima",
+"lem": "zimowy",
+"s": "Potrzebuję ciepłej ___ kurtki.",
+"a": [
+"zimowej"
+],
+"why": "zima → <b>zimowy</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "Polska",
+"lem": "polski",
+"s": "Uczę się języka ___.",
+"a": [
+"polskiego"
+],
+"why": "Polska → <b>polski</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "morze",
+"lem": "morski",
+"s": "Lubię ___ powietrze.",
+"a": [
+"morskie"
+],
+"why": "morze → <b>morski</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "drewno",
+"lem": "drewniany",
+"s": "W kuchni stoi duży ___ stół.",
+"a": [
+"drewniany"
+],
+"why": "drewno → <b>drewniany</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "ekonomia",
+"lem": "ekonomiczny",
+"s": "Kraj ma poważne problemy ___.",
+"a": [
+"ekonomiczne"
+],
+"why": "ekonomia → <b>ekonomiczny</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "historia",
+"lem": "historyczny",
+"s": "To bardzo stary, ___ budynek.",
+"a": [
+"historyczny"
+],
+"why": "historia → <b>historyczny</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "miasto",
+"lem": "miejski",
+"s": "Codziennie korzystam z transportu ___.",
+"a": [
+"miejskiego"
+],
+"why": "miasto → <b>miejski</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "Białoruś",
+"lem": "białoruski",
+"s": "Mam ___ paszport.",
+"a": [
+"białoruski"
+],
+"why": "Białoruś → <b>białoruski</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "uczyć",
+"lem": "nauczyciel",
+"s": "Mój ___ jest bardzo cierpliwy.",
+"a": [
+"nauczyciel"
+],
+"why": "uczyć → <b>nauczyciel</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "pisać",
+"lem": "pisarz",
+"s": "Sienkiewicz był znanym polskim ___.",
+"a": [
+"pisarzem"
+],
+"why": "pisać → <b>pisarz</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "sprzedawać",
+"lem": "sprzedawca",
+"s": "___ pomógł mi wybrać buty.",
+"a": [
+"sprzedawca"
+],
+"why": "sprzedawać → <b>sprzedawca</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "kierować",
+"lem": "kierowca",
+"s": "___ autobusu był bardzo miły.",
+"a": [
+"kierowca"
+],
+"why": "kierować → <b>kierowca</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "lekarz",
+"lem": "lekarka",
+"s": "Moja siostra jest ___.",
+"a": [
+"lekarką"
+],
+"why": "lekarz → <b>lekarka</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "student",
+"lem": "studentka",
+"s": "Ania jest ___ prawa.",
+"a": [
+"studentką"
+],
+"why": "student → <b>studentka</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "Białoruś",
+"lem": "Białorusinka",
+"s": "Olga jest ___.",
+"a": [
+"białorusinką"
+],
+"why": "Białoruś → <b>Białorusinka</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "dobry",
+"lem": "dobrze",
+"s": "Mówisz już bardzo ___ po polsku.",
+"a": [
+"dobrze"
+],
+"why": "dobry → <b>dobrze</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "szybki",
+"lem": "szybko",
+"s": "Czas mija tak ___!",
+"a": [
+"szybko"
+],
+"why": "szybki → <b>szybko</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "łatwy",
+"lem": "łatwo",
+"s": "Nie jest ___ znaleźć tu mieszkanie.",
+"a": [
+"łatwo"
+],
+"why": "łatwy → <b>łatwo</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "cierpliwy",
+"lem": "cierpliwie",
+"s": "Czekał na nią ___ przez godzinę.",
+"a": [
+"cierpliwie"
+],
+"why": "cierpliwy → <b>cierpliwie</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "bezpieczny",
+"lem": "bezpiecznie",
+"s": "Jedź ___!",
+"a": [
+"bezpiecznie"
+],
+"why": "bezpieczny → <b>bezpiecznie</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "wolny",
+"lem": "wolność",
+"s": "___ słowa jest bardzo ważna.",
+"a": [
+"wolność"
+],
+"why": "wolny → <b>wolność</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "trudny",
+"lem": "trudność",
+"s": "Na początku mieliśmy pewne ___.",
+"a": [
+"trudności"
+],
+"why": "trudny → <b>trudność</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "bezpieczny",
+"lem": "bezpieczeństwo",
+"s": "Najważniejsze jest ___ dzieci.",
+"a": [
+"bezpieczeństwo"
+],
+"why": "bezpieczny → <b>bezpieczeństwo</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "możliwy",
+"lem": "możliwość",
+"s": "Mamy dwie ___: zostać albo wyjechać.",
+"a": [
+"możliwości"
+],
+"why": "możliwy → <b>możliwość</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "piękny",
+"lem": "piękno",
+"s": "Turyści podziwiają ___ gór.",
+"a": [
+"piękno"
+],
+"why": "piękny → <b>piękno</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "zadowolony",
+"lem": "niezadowolony",
+"s": "Klient był ___ z usługi.",
+"a": [
+"niezadowolony"
+],
+"why": "zadowolony → <b>niezadowolony</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "możliwy",
+"lem": "niemożliwy",
+"s": "To jest po prostu ___!",
+"a": [
+"niemożliwe"
+],
+"why": "możliwy → <b>niemożliwy</b>"
+},
+{
+"lvl": "B2",
+"t": "wf",
+"base": "zależny",
+"lem": "niezależny",
+"s": "Ona chce być ___ finansowo.",
+"a": [
+"niezależna"
+],
+"why": "zależny → <b>niezależny</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "kot",
+"lem": "kotek",
+"s": "Mamy małego, czarnego ___.",
+"a": [
+"kotka"
+],
+"why": "kot → <b>kotek</b>"
+},
+{
+"lvl": "B1",
+"t": "wf",
+"base": "dom",
+"lem": "domek",
+"s": "Mieszkają w małym ___ na wsi.",
+"a": [
+"domku"
+],
+"why": "dom → <b>domek</b>"
+}
+]
+}

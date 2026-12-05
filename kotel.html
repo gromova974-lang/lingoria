@@ -64,7 +64,7 @@
 groups.innerHTML=GRAM.map(g=>{const p=avg(g),ok=g.items.filter(i=>i[4]>=70).length,weak=g.items.some(i=>i[4]<40);
  return `<a class="grp frame${weak?' weak':''}" href="gruppa.html#${g.id}">
   <div class="ring">${ringSVG(p)}<img src="${g.ico}" alt=""></div>
-  <b>${g.name}</b><span class="gold">${p}<small>%</small></span><small class="cnt">освоено ${ok} из ${g.items.length}</small></a>`}).join('')+`<a class="mixb frame" href="zadanie.html?t=mix"><img src="img/b-flask.webp" alt=""><div><b>Смешанная тренировка</b><small>Все темы вперемешку, как на экзамене</small></div><span class="ar">›</span></a>`;
+  <b>${g.name}</b><span class="gold">${p}<small>%</small></span><small class="cnt">освоено ${ok} из ${g.items.length}</small></a>`}).join('')+`<a class="mixb frame" href="zadanie.html?t=mix"><img src="img/b-flask.webp" alt=""><div><b>Смешанная тренировка</b><small>Все темы вперемешку, как на экзамене</small></div><span class="ar">›</span></a><a class="mixb frame" href="tekst.html"><img src="img/ico-book.webp" alt=""><div><b>Грамматика в тексте</b><small>Текст с пропусками, перефраз, словообразование</small></div><span class="ar">›</span></a><a class="mixb frame" href="ortografia.html"><img src="img/t-quill.webp" alt=""><div><b>Орфография</b><small>ó/u, rz/ż, ch/h, nie, заглавные</small></div><span class="ar">›</span></a>`;
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent='Этот экран ещё в работе';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}));
 </script>

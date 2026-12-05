@@ -39,6 +39,11 @@ details.ph ul{margin:0 0 12px;padding-left:18px;font:500 15px/1.5 Lora;color:#ff
 .tm{font:700 28px "Cormorant Garamond",serif;color:var(--gold)}
 audio{width:100%;height:44px}
 .said{font:500 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006}
+.said mark{background:#e0a44333;color:#FFE7A0;border-radius:4px;padding:0 2px}.said mark.c{background:#5BE39B22;color:#9ff5c6}
+.said h4{margin:12px 0 6px;font:700 17px/1.2 "Cormorant Garamond",serif;color:var(--gold)}.said h4:first-child{margin-top:0}
+.said .pl{display:flex;gap:8px;font:500 14px/1.4 Lora;margin-top:4px}.said .pl i{flex-shrink:0;font-style:normal;font-weight:700;width:18px}
+.said .pl.y i{color:#5BE39B}.said .pl.n{color:#cfc4ea}.said .pl.n i{color:#ff8f86}
+.said .st{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.said .st span{padding:4px 10px;border-radius:99px;background:#ffffff12;font:600 13px Lora}
 .crit{display:flex;flex-direction:column;gap:8px}
 .crit label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;font:600 15px/1.4 Lora;color:#eee6ff;cursor:pointer}
 .crit input{width:22px;height:22px;accent-color:#d9a441;flex-shrink:0}
@@ -91,7 +96,7 @@ let D=null,T=null,K='',rec=null,chunks=[],sr=null,heard='',left=60,tick=null,pha
 const doneM=()=>Store.setting('speakDone')||[];
 function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);['tp','cd','rc'].forEach(i=>$(i).hidden=!on);['au','said','cr','sv'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
 function list(){stopAll();mode(false);const dn=doneM();
- const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.tasks.filter(t=>t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
+ const TR=(Store.profile()||{}).track;$('ls').innerHTML=(K?'':'<a class="li" href="wymowa.html"><img src="img/mic.webp" alt=""><div class="m"><b>Произношение</b><small>ś / sz, ć / cz, ą / ę, ł — слушать и говорить</small></div><span class="ar">›</span></a>')+D.tasks.filter(t=>t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
@@ -115,8 +120,31 @@ async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];h
  tick=setInterval(()=>{left++;show();if(left>=180)stop()},1000)}
 function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
  $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');if(left<45)UI.toast('Меньше 45 секунд — на экзамене этого мало. Можно записать заново',3500);
- setTimeout(()=>{if(heard.trim()){$('said').innerHTML='<b style="color:var(--gold)">Телефон услышал:</b> '+heard.trim();$('said').hidden=false}},700);
+ setTimeout(feedback,700);
  $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');$('cr').hidden=false;$('sv').hidden=false}
+// разбор сказанного: что распознал телефон, какие пункты плана и фразы прозвучали, связки, темп
+const QW=new Set('co jak jaki jaka jakie jakim czy kto gdzie kiedy dlaczego czym kogo komu ile twoim twoja twój twoje zdaniem twojej opisz powiedz według może można jest są się nie tak ten ta to tym tego tej lub albo oraz który która które'.split(' '));
+const CONN=['że','bo','ponieważ','dlatego','więc','ale','jednak','natomiast','chociaż','mimo że','żeby','jeśli','gdyby','kiedy','potem','najpierw','moim zdaniem','wydaje mi się','na przykład','poza tym','który','która','które'];
+const cp=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i};
+const same=(a,b)=>cp(a,b)>=Math.max(4,Math.min(a.length,b.length)-3);
+const toks=t=>(t.toLowerCase().match(/\p{L}+/gu)||[]);
+function feedback(){const h=heard.trim(),box=$('said');
+ if(!h){box.innerHTML=(window.SpeechRecognition||window.webkitSpeechRecognition)?'Телефон не распознал речь. Говорите ближе к микрофону, громче и без долгих пауз.':'Этот браузер не умеет распознавать речь, поэтому разбора не будет. Послушайте запись и оцените себя по критериям ниже. Распознавание работает в Chrome.';box.hidden=false;return}
+ const H=toks(h),has=k=>H.some(w=>same(k,w));
+ const keys=x=>toks(x).filter(w=>w.length>=4&&!QW.has(w));
+ const plan=T.plan.map(p=>{const k=keys(p),hit=k.filter(has);return[p,k.length?hit.length>=Math.min(2,Math.ceil(k.length/3)):false,hit]});
+ const phr=T.phrases.filter(p=>{const k=keys(p.replace(/…/g,''));return k.length&&k.every(has)});
+ const used=CONN.filter(c=>new RegExp('(?<!\\p{L})'+c+'(?!\\p{L})','iu').test(h));
+ const hot=plan.flatMap(p=>p[2]).concat(T.phrases.flatMap(p=>keys(p.replace(/…/g,'')))),isHot=l=>l.length>=4&&hot.some(k=>same(k,l));
+ const cn=new Set(CONN.filter(c=>!c.includes(' ')));
+ const shown=h.replace(/\p{L}+/gu,w=>{const l=w.toLowerCase();return cn.has(l)?`<mark class="c">${w}</mark>`:isHot(l)?`<mark>${w}</mark>`:w});
+ const wpm=left>5?Math.round(H.length/left*60):0;
+ box.innerHTML=`<h4>Что вы сказали</h4><div>${shown}</div>
+  <h4>Пункты плана</h4>${plan.map(([p,y])=>`<div class="pl ${y?'y':'n'}"><i>${y?'✓':'○'}</i><span>${p}</span></div>`).join('')}
+  <h4>Итог</h4><div class="st"><span>${H.length} ${UI.plural(H.length,"слово","слова","слов")}</span>${wpm?`<span>${wpm} слов в минуту</span>`:''}<span>связок: ${used.length}</span>${phr.length?`<span>фраз из списка: ${phr.length}</span>`:''}</div>
+  <div style="margin-top:8px;font:500 13px/1.45 Lora;color:#cfc4ea">${plan.every(p=>p[1])?'Все пункты плана прозвучали.':'Пункты с ○ не прозвучали или телефон их не расслышал — проверьте по записи.'} ${used.length<3?'Добавьте связки: <b>bo, dlatego, ale, moim zdaniem</b>.':''} ${wpm&&wpm<60?'Темп медленный: на B1 обычно 70–110 слов в минуту.':''}</div>
+  <div style="margin-top:6px;font:500 12px/1.4 Lora;color:#a99cc9">Золотом — слова из плана и фраз, зелёным — связки. Распознавание иногда ошибается, особенно с акцентом.</div>`;
+ box.hidden=false}
 function stopAll(){clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
 $('mic').onclick=()=>phase==='rec'?stop():start();
 $('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);

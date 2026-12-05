@@ -117,7 +117,10 @@ const H=[30,55,80,45,95,60,35,70,90,50,40,85,65,30,75,55,95,45,60,35,80,50,70,40
 let Q=[],n=0,plays=0,ans=[],busy=false,t0=0,tick=null;
 wv.innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join('');
 const bars=[...wv.children],q_=document.getElementById('q'),h2=document.querySelector('.card h2');
-UI.data('audio').then(d=>{d.sluchanie.filter(p=>p.part<=2).forEach(p=>p.items.forEach(it=>Q.push(Object.assign({part:p.part,title:p.title},it))));ans=Array(Q.length).fill(null);load()});
+// каждая попытка — новые записи: по 5 из частей 1 и 2, сначала те, что в пробном экзамене ещё не звучали
+UI.data('audio').then(d=>{const seen=Store.setting('examSeen')||{};
+ d.sluchanie.filter(p=>p.part<=2).forEach(p=>p.items.map(it=>[it,(seen[it.file]||0)+Math.random()*1e5]).sort((a,b)=>a[1]-b[1]).slice(0,5).forEach(([it])=>Q.push(Object.assign({part:p.part,title:p.title},it))));
+ Q.forEach(q=>seen[q.file]=Date.now());Store.setting('examSeen',seen);ans=Array(Q.length).fill(null);load()});
 function load(){const q=Q[n];plays=0;busy=false;
  ey.textContent=`Задание ${q.part} · запись ${n+1} из ${Q.length}`;h2.textContent=q.title;q_.textContent=q.q;
  opts.innerHTML=q.opts.map((o,i)=>`<div class="opt${ans[n]===i?' on':''}" data-i="${i}"><i>${'ABC'[i]}</i>${o}</div>`).join('');

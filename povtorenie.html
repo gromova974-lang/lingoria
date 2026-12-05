@@ -124,12 +124,12 @@ function load(){const c=Q[0];card.classList.remove('shown','fly-l','fly-r','anim
  cnt.innerHTML=`${done+1}<small> / ${TOTAL}</small>`;today.textContent=`сегодня ${Q.length}`;tube.style.setProperty('--p',(done/TOTAL*100)+'%');
  topic.textContent=UI.TOPICS[c.t]||'Ошибка';document.querySelector('.eyebrow b').textContent='ошибка от '+new Date(c.from).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'});
  hint.textContent=c.hint?'('+c.hint+')':'';was.textContent=c.wrote;
- sent.innerHTML=c.s.replace('___',`<input id="ans" style="width:${Math.max(3,c.a.length)*.6+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+ sent.innerHTML=c.s.replace('___',`<input id="ans" style="width:${Math.max(3,...[].concat(c.a).map(x=>x.length))*.6+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
  rule.innerHTML='';ans.onkeydown=e=>{if(e.key=='Enter')reveal(true)};
  ghosts[1].classList.toggle('none',Q.length<2);ghosts[0].classList.toggle('none',Q.length<3)}
 function reveal(check){const c=Q[0];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
- const ok=check&&v==UI.norm(c.a);ans.readOnly=true;ans.classList.add(ok?'ok':'bad');if(!check)ans.value=c.a;
- rule.innerHTML=`<span class="right">${ok?'Верно: ':''}${c.a}</span>${c.why||''}`;card.classList.add('shown')}
+ const A=[].concat(c.a),ok=check&&A.map(UI.norm).includes(v);ans.readOnly=true;ans.classList.add(ok?'ok':'bad');if(!check)ans.value=A[0];
+ rule.innerHTML=`<span class="right">${ok?'Верно: ':''}${A.join(' / ')}</span>${c.why||''}`;card.classList.add('shown')}
 bd.onclick=()=>reveal(false);bc.onclick=()=>reveal(true);
 function fly(dir,after){card.classList.add('anim',dir<0?'fly-l':'fly-r');card.style.transform='';setTimeout(after,330)}
 document.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g==0)again++;if(g==2)easy++;Store.gradeError(Q[0].id,g);

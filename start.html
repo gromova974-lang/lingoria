@@ -122,14 +122,14 @@ function go(){const s=STEPS[step];back(step>0);
     v.innerHTML=`${dots()}<div class="card fr2"><h2>Когда экзамен?</h2><div class="sub">Выберите месяц и год, число — если уже знаете. Дату можно будет поменять в настройках.</div><div id="dp"></div><button class="later" id="lt">Пока не знаю</button></div><button class="go" id="n">Дальше</button>`;
     const get=UI.datePick(dp,P.date);n.onclick=()=>{P.date=get();step++;go()};lt.onclick=()=>{P.date=null;step++;go()}}
   else if(s==='minutes')choose('Сколько времени в день?','Рецепт дня будет рассчитан на это время.',[['15 минут','лёгкий темп',15],['30 минут','хороший темп',30],['60 минут','интенсив, быстрее всего',60]],'minutes',()=>{step++;go()});
-  else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card fr2"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — около 25 вопросов от простых к сложным.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
+  else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card fr2"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — 46 вопросов от простых к сложным, примерно 20 минут.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
 
 /* ---------- тест ---------- */
 let Q=[],k=0,ans=[],inTest=false;
 async function startTest(){inTest=true;if(Q.length){k=0;showQ();return}const [t,au]=await Promise.all([UI.data('test'),UI.data('audio')]);const g=P.gender||'f';
   t.grammar.forEach(x=>Q.push({kind:'g',lv:x.lv,t:x.t,s:x['s_'+g]||x.s,opts:x['opts_'+g]||x.opts,a:x['a_'+g]||x.a}));
   t.reading.forEach(r=>r.qs.forEach(q=>Q.push({kind:'r',lv:r.lv,text:r.text,s:q.q,opts:q.opts,a:q.a})));
-  const items={};au.sluchanie.forEach(p=>p.items.forEach(it=>items[it.file]=it));
+  const items={};au.sluchanie.forEach(p=>(p.items||[]).forEach(it=>items[it.file]=it));
   t.listening.forEach(f=>{const it=items[f];Q.push({kind:'l',file:f,lines:it.lines,s:it.q,opts:it.opts,a:it.opts[it.a]})});
   ans=Array(Q.length).fill(null);showQ()}
 const SEC={g:'Грамматика',r:'Чтение',l:'Аудирование'};

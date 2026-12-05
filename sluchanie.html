@@ -60,16 +60,23 @@ const H=[30,55,80,45,95,60,35,70,90,50,40,85,65,30,75,55,95,45,60,35,80,50,70,40
 $('wv').innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join('');
 let D=null,P=null,U=[],ui=0,qi=0,ok=0,total=0,pick=null,checked=false,rate=1,spk=0;
 // одна «запись» = файл(ы) + вопросы к ним
+// одна тренировка = 5 объявлений / диалогов, одно интервью, один рассказ или один набор мнений.
+// Сначала уровень ученика и то, что ещё не звучало.
+const heardAt=()=>Store.setting('heardAt')||{};
+function fresh(list,n,key){const h=heardAt(),lv=(Store.profile()||{}).level||'A2',ok={A0:['A2'],A1:['A2'],A2:['A2','B1'],B1:['A2','B1','B2'],B2:['B1','B2']}[lv]||['A2','B1'];
+ const pool=list.filter(x=>!x.lvl||ok.includes(x.lvl)),use=pool.length>=n?pool:list;
+ return use.map(x=>[x,(h[key(x)]||0)+Math.random()*1e5]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(x=>x[0])}
 function units(p){
- if(p.part===5){return[{files:p.items.map(i=>[i.file,i.lines]),qs:p.match.map(m=>({type:'choice',q:m.s,opts:['Osoba 1','Osoba 2','Osoba 3','Osoba 4'],a:m.a-1}))}]}
- return p.items.map(it=>({files:[[it.file,it.lines]],qs:it.questions?it.questions.map(x=>Object.assign({type:'choice'},x)):it.tf?it.tf.map(x=>({type:'tf',q:x.s,a:x.a})):[{type:'choice',q:it.q,opts:it.opts,a:it.a}]}))}
+ if(p.part===5){const set=fresh(p.sets,1,x=>x.items[0].file)[0];P.sub=set.title;return[{files:set.items.map(i=>[i.file,i.lines]),qs:set.match.map(m=>({type:'choice',q:m.s,opts:['Osoba 1','Osoba 2','Osoba 3','Osoba 4'],a:m.a-1}))}]}
+ const items=fresh(p.items,p.part<=2?5:1,x=>x.file);
+ return items.map(it=>({files:[[it.file,it.lines]],qs:it.questions?it.questions.map(x=>Object.assign({type:'choice'},x)):it.tf?it.tf.map(x=>({type:'tf',q:x.s,a:x.a})):[{type:'choice',q:it.q,opts:it.opts,a:it.a}]}))}
 const doneP=()=>Store.setting('listenDone')||[];
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','q','ans','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
 function list(){UI.stop();mode(false);const dn=doneP();
  $('ls').innerHTML=D.sluchanie.map(p=>`<a class="li" data-p="${p.part}"><span class="pn">${p.part}</span><div class="m"><b>${p.title}</b><small>${p.how.split('.')[0]}.${dn.includes(p.part)?' <span style="color:#5BE39B">✓</span>':''}</small></div><span class="ar">›</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(+a.dataset.p))}
-function open(n){P=D.sluchanie.find(p=>p.part===n);U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
-function unit(){const u=U[ui];spk=0;$('ey').textContent=`Часть ${P.part} · запись ${ui+1} из ${U.length}`;$('ti').textContent=P.title;
+function open(n){P=D.sluchanie.find(p=>p.part===n);P.sub='';U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
+function unit(){const u=U[ui];spk=0;$('ey').textContent=`Часть ${P.part} · запись ${ui+1} из ${U.length}`;$('ti').textContent=P.title+(P.sub?' · '+P.sub:'');
  $('spk').hidden=u.files.length<2;$('spk').innerHTML=u.files.map((_,i)=>`<button class="${i?'':'on'}" data-i="${i}">${i+1}</button>`).join('');
  $('spk').querySelectorAll('button').forEach(b=>b.onclick=()=>{spk=+b.dataset.i;$('spk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));play()});
  qi=0;q()}
@@ -93,7 +100,7 @@ $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
   $('rl').hidden=false;$('nx').textContent=last&&ui===U.length-1?'Завершить':'Дальше';return}
  qi++;if(qi<u.qs.length){q();return}
  ui++;if(ui<U.length){unit();$('scr').scrollTop=0;return}finish()};
-function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part));
+function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part));
  $('pr').textContent=ok+' / '+total;$('pp').textContent=ok/total>=.5?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Послушайте записи ещё раз с текстом.';
  $('more').hidden=P.part===5;document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
 function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}

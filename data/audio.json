@@ -1,134 +1,1304 @@
 {
-  "voices": {
-    "K": "Женский голос (Kobieta)",
-    "M": "Мужской голос (Mężczyzna)"
-  },
-  "sluchanie": [
+ "voices": {
+  "K": "Женский голос (Kobieta)",
+  "M": "Мужской голос (Mężczyzna)"
+ },
+ "sluchanie": [
+  {
+   "part": 1,
+   "title": "Короткие объявления",
+   "how": "Один голос. Обычный темп, как объявление на вокзале или в магазине.",
+   "items": [
     {
-      "part": 1,
-      "title": "Короткие объявления",
-      "how": "Один голос. Обычный темп, как объявление на вокзале или в магазине.",
-      "items": [
-        {"file": "s1-01", "lines": [["K", "Uwaga, uwaga! Pociąg pośpieszny z Krakowa do Gdańska, planowany przyjazd o godzinie czternastej dwadzieścia, przyjedzie z opóźnieniem około trzydziestu minut. Przepraszamy za utrudnienia."]],
-         "q": "Co się stało z pociągiem?", "opts": ["przyjedzie wcześniej", "jest opóźniony o pół godziny", "został odwołany"], "a": 1},
-        {"file": "s1-02", "lines": [["M", "Drodzy klienci! Tylko dzisiaj wszystkie owoce i warzywa są tańsze o dwadzieścia procent. Zapraszamy do działu spożywczego na parterze. Promocja trwa do godziny dwudziestej."]],
-         "q": "Do kiedy trwa promocja?", "opts": ["do końca tygodnia", "do jutra rana", "do dwudziestej dzisiaj"], "a": 2},
-        {"file": "s1-03", "lines": [["K", "Dzień dobry, tu Anna z przychodni na Długiej. Dzwonię w sprawie pani wizyty u dentysty. Niestety, lekarz jest chory, więc musimy przełożyć wizytę z wtorku na czwartek, na tę samą godzinę. Proszę o telefon, jeśli ten termin pani nie pasuje."]],
-         "q": "Dlaczego wizyta jest przełożona?", "opts": ["lekarz jest chory", "przychodnia jest zamknięta", "pacjentka o to prosiła"], "a": 0},
-        {"file": "s1-04", "lines": [["M", "A teraz prognoza pogody na jutro. Rano będzie pochmurno i chłodno, około pięciu stopni. Po południu zacznie padać deszcz, a wieczorem w górach może spaść śnieg. Weźcie ze sobą parasol!"]],
-         "q": "Jaka będzie pogoda jutro po południu?", "opts": ["słonecznie", "deszczowo", "śnieg w całym kraju"], "a": 1},
-        {"file": "s1-05", "lines": [["K", "Szanowni rodzice! Informujemy, że w piątek lekcje w naszej szkole skończą się o godzinie dwunastej, ponieważ nauczyciele mają szkolenie. Po lekcjach dzieci mogą zostać w świetlicy do szesnastej."]],
-         "q": "Co dzieci mogą zrobić po lekcjach w piątek?", "opts": ["pojechać na wycieczkę", "mieć dodatkowe zajęcia", "zostać w świetlicy"], "a": 2}
+     "file": "s1-01",
+     "lines": [
+      [
+       "K",
+       "Uwaga, uwaga! Pociąg pośpieszny z Krakowa do Gdańska, planowany przyjazd o godzinie czternastej dwadzieścia, przyjedzie z opóźnieniem około trzydziestu minut. Przepraszamy za utrudnienia."
       ]
+     ],
+     "q": "Co się stało z pociągiem?",
+     "opts": [
+      "przyjedzie wcześniej",
+      "jest opóźniony o pół godziny",
+      "został odwołany"
+     ],
+     "a": 1,
+     "lvl": "A2"
     },
     {
-      "part": 2,
-      "title": "Диалоги",
-      "how": "Два голоса: женский и мужской. Живой разговорный темп, короткая пауза между репликами.",
-      "items": [
-        {"file": "s2-01", "lines": [["K", "Tomek, spotkajmy się jutro o piątej."], ["M", "Dobrze. Może przed kinem?"], ["K", "Nie, lepiej w kawiarni na rynku, tam jest ciepło."], ["M", "W porządku, do jutra!"]],
-         "q": "Gdzie spotkają się Ania i Tomek?", "opts": ["przed kinem", "w kawiarni na rynku", "na przystanku"], "a": 1},
-        {"file": "s2-02", "lines": [["K", "Dzień dobry, chciałabym zapisać się do lekarza na czwartek."], ["M", "Niestety, w czwartek nie ma już wolnych terminów. Może być piątek o dziesiątej rano?"], ["K", "Dobrze, biorę piątek."]],
-         "q": "Kiedy kobieta pójdzie do lekarza?", "opts": ["w czwartek", "w piątek rano", "w piątek wieczorem"], "a": 1},
-        {"file": "s2-03", "lines": [["M", "Przepraszam, ile kosztuje ten płaszcz?"], ["K", "Normalnie trzysta złotych, ale dziś mamy promocję: minus pięćdziesiąt procent."], ["M", "Świetnie, w takim razie go biorę."]],
-         "q": "Ile mężczyzna zapłaci za płaszcz?", "opts": ["300 zł", "50 zł", "150 zł"], "a": 2},
-        {"file": "s2-04", "lines": [["K", "Cześć, Marek! Jak było na wakacjach?"], ["M", "Super, ale krótko. Byliśmy tylko tydzień nad morzem, bo żona musiała wrócić do pracy."], ["K", "A pogoda?"], ["M", "Pierwsze trzy dni padało, potem było już słońce."]],
-         "q": "Jak długo Marek był na wakacjach?", "opts": ["trzy dni", "tydzień", "dwa tygodnie"], "a": 1},
-        {"file": "s2-05", "lines": [["M", "Kasiu, możesz kupić chleb w drodze do domu?"], ["K", "Mogę, ale sklep na rogu jest dziś zamknięty. Pójdę do piekarni obok poczty."], ["M", "Dzięki! I weź jeszcze mleko."]],
-         "q": "Gdzie Kasia kupi chleb?", "opts": ["w sklepie na rogu", "na poczcie", "w piekarni obok poczty"], "a": 2},
-        {"file": "s2-06", "lines": [["K", "Przepraszam, jak dojść do dworca?"], ["M", "Proszę iść prosto do świateł, a potem skręcić w lewo. Dworzec będzie po prawej stronie, obok dużego hotelu."], ["K", "Daleko to?"], ["M", "Nie, jakieś dziesięć minut pieszo."]],
-         "q": "Gdzie jest dworzec?", "opts": ["obok hotelu, po prawej stronie", "przy światłach, po lewej stronie", "za hotelem"], "a": 0}
+     "file": "s1-02",
+     "lines": [
+      [
+       "M",
+       "Drodzy klienci! Tylko dzisiaj wszystkie owoce i warzywa są tańsze o dwadzieścia procent. Zapraszamy do działu spożywczego na parterze. Promocja trwa do godziny dwudziestej."
       ]
+     ],
+     "q": "Do kiedy trwa promocja?",
+     "opts": [
+      "do końca tygodnia",
+      "do jutra rana",
+      "do dwudziestej dzisiaj"
+     ],
+     "a": 2,
+     "lvl": "A2"
     },
     {
-      "part": 3,
-      "title": "Интервью",
-      "how": "Два голоса: журналистка (женский) и гость (мужской). Спокойный темп радиоинтервью.",
-      "items": [
-        {"file": "s3-01", "lines": [
-          ["K", "Dzień dobry, naszym gościem jest dziś Paweł Nowak, kucharz, który otworzył restaurację w Lublinie. Panie Pawle, skąd pomysł na własną restaurację?"],
-          ["M", "Dzień dobry. Gotuję od dziecka, bo w moim domu wszyscy lubili dobrze zjeść. Po studiach pracowałem pięć lat w restauracjach we Francji i tam postanowiłem, że kiedyś otworzę coś swojego w Polsce."],
-          ["K", "Co można u pana zjeść?"],
-          ["M", "Przede wszystkim kuchnię regionalną, ale w nowoczesnej wersji. Na przykład pierogi z kaszą i grzybami, ale podane z sosem, którego nauczyłem się we Francji."],
-          ["K", "Czy trudno było zacząć?"],
-          ["M", "Bardzo. Pierwszy rok był najgorszy, bo mieliśmy mało gości i dużo kosztów. Pomogli mi znajomi, którzy opowiadali o nas w internecie."],
-          ["K", "A plany na przyszłość?"],
-          ["M", "Chciałbym otworzyć małą szkołę gotowania dla dzieci. Uważam, że dzieci powinny wiedzieć, skąd bierze się jedzenie."]],
-         "questions": [
-           {"q": "Gdzie Paweł pracował po studiach?", "opts": ["we Francji", "w Lublinie", "w szkole gotowania"], "a": 0},
-           {"q": "Jaką kuchnię serwuje restauracja?", "opts": ["tylko francuską", "włoską", "regionalną w nowoczesnej wersji"], "a": 2},
-           {"q": "Dlaczego pierwszy rok był trudny?", "opts": ["było mało gości i dużo kosztów", "brakowało kucharzy", "restauracja była zamknięta"], "a": 0},
-           {"q": "Kto pomógł Pawłowi?", "opts": ["bank", "znajomi, którzy pisali w internecie", "rodzina z Francji"], "a": 1},
-           {"q": "Co Paweł chce zrobić w przyszłości?", "opts": ["otworzyć drugą restaurację", "wrócić do Francji", "otworzyć szkołę gotowania dla dzieci"], "a": 2}
-         ]}
+     "file": "s1-03",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, tu Anna z przychodni na Długiej. Dzwonię w sprawie pani wizyty u dentysty. Niestety, lekarz jest chory, więc musimy przełożyć wizytę z wtorku na czwartek, na tę samą godzinę. Proszę o telefon, jeśli ten termin pani nie pasuje."
       ]
+     ],
+     "q": "Dlaczego wizyta jest przełożona?",
+     "opts": [
+      "lekarz jest chory",
+      "przychodnia jest zamknięta",
+      "pacjentka o to prosiła"
+     ],
+     "a": 0,
+     "lvl": "A2"
     },
     {
-      "part": 4,
-      "title": "Правда или неправда",
-      "how": "Один женский голос. Спокойный рассказ о себе.",
-      "items": [
-        {"file": "s4-01", "lines": [["K", "Nazywam się Iryna i od czterech lat mieszkam w Poznaniu. Przyjechałam tu na studia, ale po studiach zostałam, bo dostałam pracę w agencji reklamowej. Na początku polski był dla mnie bardzo trudny, szczególnie wymowa i końcówki. Teraz rozumiem prawie wszystko, ale czasem jeszcze mylę rodzaje, kiedy mówię o przeszłości. Najbardziej lubię w Poznaniu stare miasto i rogale świętomarcińskie, które jem każdego jedenastego listopada. W przyszłym roku chcę zdać egzamin z polskiego na poziomie B2, bo potrzebuję go do pracy."]],
-         "tf": [
-           {"s": "Iryna mieszka w Poznaniu od czterech lat.", "a": true},
-           {"s": "Iryna przyjechała do Polski do pracy.", "a": false},
-           {"s": "Teraz Iryna nie ma żadnych problemów z polskim.", "a": false},
-           {"s": "Iryna lubi stare miasto w Poznaniu.", "a": true},
-           {"s": "Iryna chce zdać egzamin na poziomie B1.", "a": false}
-         ]}
+     "file": "s1-04",
+     "lines": [
+      [
+       "M",
+       "A teraz prognoza pogody na jutro. Rano będzie pochmurno i chłodno, około pięciu stopni. Po południu zacznie padać deszcz, a wieczorem w górach może spaść śnieg. Weźcie ze sobą parasol!"
       ]
+     ],
+     "q": "Jaka będzie pogoda jutro po południu?",
+     "opts": [
+      "słonecznie",
+      "deszczowo",
+      "śnieg w całym kraju"
+     ],
+     "a": 1,
+     "lvl": "A2"
     },
     {
-      "part": 5,
-      "title": "Кто что сказал",
-      "how": "Четыре коротких мнения о работе из дома. Голоса чередуются: женский, мужской, женский, мужской. Лучше взять 4 разных голоса, если есть.",
-      "items": [
-        {"file": "s5-01", "speaker": 1, "lines": [["K", "Pracuję z domu od trzech lat i nie wyobrażam sobie powrotu do biura. Oszczędzam dwie godziny dziennie na dojazdach."]]},
-        {"file": "s5-02", "speaker": 2, "lines": [["M", "Dla mnie praca zdalna to samotność. Brakuje mi rozmów z kolegami przy kawie, dlatego dwa razy w tygodniu jeżdżę do biura."]]},
-        {"file": "s5-03", "speaker": 3, "lines": [["K", "Najtrudniejsze jest oddzielenie pracy od życia prywatnego. Kiedy laptop leży w kuchni, pracuję nawet wieczorem."]]},
-        {"file": "s5-04", "speaker": 4, "lines": [["M", "Moja firma nie pozwala na pracę z domu. Szkoda, bo mam małe dziecko i byłoby mi łatwiej."]]}
-      ],
-      "match": [
-        {"s": "Tęskni za kontaktem z ludźmi.", "a": 2},
-        {"s": "Chciałby pracować z domu, ale nie może.", "a": 4},
-        {"s": "Ma problem, żeby skończyć pracę o normalnej porze.", "a": 3},
-        {"s": "Dzięki pracy zdalnej ma więcej czasu.", "a": 1}
+     "file": "s1-05",
+     "lines": [
+      [
+       "K",
+       "Szanowni rodzice! Informujemy, że w piątek lekcje w naszej szkole skończą się o godzinie dwunastej, ponieważ nauczyciele mają szkolenie. Po lekcjach dzieci mogą zostać w świetlicy do szesnastej."
       ]
+     ],
+     "q": "Co dzieci mogą zrobić po lekcjach w piątek?",
+     "opts": [
+      "pojechać na wycieczkę",
+      "mieć dodatkowe zajęcia",
+      "zostać w świetlicy"
+     ],
+     "a": 2,
+     "lvl": "B1"
+    },
+    {
+     "file": "s1-06",
+     "lvl": "A2",
+     "lines": [
+      [
+       "K",
+       "Szanowni pasażerowie, informujemy, że z powodu remontu torów tramwaj numer osiem nie jeździ do końca miesiąca. Zamiast tramwaju kursuje autobus zastępczy, który odjeżdża z przystanku przed dworcem co dziesięć minut."
+      ]
+     ],
+     "q": "Co jeździ zamiast tramwaju?",
+     "opts": [
+      "autobus",
+      "metro",
+      "pociąg"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s1-07",
+     "lvl": "A2",
+     "lines": [
+      [
+       "M",
+       "Uwaga, klienci! Za piętnaście minut zamykamy sklep. Prosimy o kierowanie się do kas. Kasa numer trzy przyjmuje tylko płatności kartą. Dziękujemy za zakupy i zapraszamy jutro od godziny siódmej."
+      ]
+     ],
+     "q": "Kiedy sklep zostanie zamknięty?",
+     "opts": [
+      "za kwadrans",
+      "za godzinę",
+      "o siódmej"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s1-08",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, mówi Marta Kowalska z biura podróży „Słońce”. Dzwonię w sprawie wycieczki do Grecji. Niestety, lot w sobotę rano został odwołany, ale możemy zaproponować lot w sobotę wieczorem albo w niedzielę rano bez dopłaty. Proszę o kontakt do jutra."
+      ]
+     ],
+     "q": "Co się stało z lotem?",
+     "opts": [
+      "został odwołany",
+      "jest droższy",
+      "jest wcześniej"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s1-09",
+     "lvl": "B1",
+     "lines": [
+      [
+       "M",
+       "Drodzy słuchacze, z powodu silnego wiatru w Tatrach zamknięte są wszystkie szlaki powyżej schronisk. Ratownicy apelują do turystów, aby zostali w dolinach i nie wychodzili w wyższe partie gór aż do odwołania komunikatu."
+      ]
+     ],
+     "q": "Co radzą ratownicy?",
+     "opts": [
+      "zostać w dolinach",
+      "wrócić do domu",
+      "iść szybko na szczyt"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s1-10",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Szanowni mieszkańcy, w najbliższą sobotę w godzinach od dziesiątej do czternastej na parkingu przed urzędem odbędzie się zbiórka elektrośmieci. Można oddać stare telewizory, komputery, lodówki i baterie. Za każdy oddany sprzęt otrzymają Państwo sadzonkę drzewa."
+      ]
+     ],
+     "q": "Co można dostać za oddany sprzęt?",
+     "opts": [
+      "drzewko do posadzenia",
+      "bilet do kina",
+      "pieniądze"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s1-11",
+     "lvl": "B2",
+     "lines": [
+      [
+       "M",
+       "Informujemy, że od pierwszego marca zmieniają się zasady parkowania w centrum miasta. Strefa płatnego parkowania zostanie powiększona o kolejną dzielnicę, a opłaty będą obowiązywać także w soboty. Mieszkańcy strefy mogą wykupić abonament w obniżonej cenie."
+      ]
+     ],
+     "q": "Co zmienia się od marca?",
+     "opts": [
+      "płatna strefa będzie większa i obejmie soboty",
+      "parkowanie w centrum będzie darmowe",
+      "mieszkańcy zapłacą podwójnie"
+     ],
+     "a": 0
     }
-  ],
-  "dyktando": {
-    "how": "Один женский голос, чёткая дикция, чуть медленнее обычного. Каждая фраза — отдельный файл.",
-    "items": [
-      "Musimy kupić bilety na pociąg.",
-      "Oni sądzą, że to dobry pomysł.",
-      "Znajdujemy wszystko w internecie.",
-      "Idę z mamą do sklepu.",
-      "Zimą często tęsknimy za słońcem.",
-      "Moja siostra mieszka w Gdańsku.",
-      "Wczoraj zgubiłam klucze od mieszkania.",
-      "Chcę się nauczyć dobrze mówić po polsku.",
-      "Dziękuję za pomoc, to bardzo miłe.",
-      "Ona zawsze pije herbatę bez cukru.",
-      "W przyszłym tygodniu jedziemy nad morze.",
-      "Proszę zamknąć drzwi, bo jest zimno.",
-      "Rzadko chodzę do kina, wolę czytać książki.",
-      "Kupiłyśmy z siostrą nowy aparat.",
-      "Ten chłopiec ma dużo zabawek.",
-      "Przepraszam, czy ten autobus jedzie do centrum?",
-      "Wieczorem oglądaliśmy ciekawy film.",
-      "Nie mogę znaleźć mojego telefonu.",
-      "Każdego ranka robię sobie kawę z mlekiem.",
-      "Ich dzieci chodzą do tej samej szkoły.",
-      "Lekarz powiedział, że muszę więcej odpoczywać.",
-      "Gdybym miała czas, pojechałabym w góry.",
-      "Na śniadanie zjadłam jajecznicę z chlebem.",
-      "Mój brat pracuje w dużej firmie.",
-      "Zapomniałam parasola i zmokłam.",
-      "Pociąg odjeżdża z peronu trzeciego.",
-      "Wszyscy cieszą się z dobrej pogody.",
-      "Musisz się pospieszyć, bo spóźnisz się na spotkanie.",
-      "Ona mówi po polsku lepiej niż ja.",
-      "Jutro będę pisała egzamin z gramatyki."
-    ]
+   ]
+  },
+  {
+   "part": 2,
+   "title": "Диалоги",
+   "how": "Два голоса: женский и мужской. Живой разговорный темп, короткая пауза между репликами.",
+   "items": [
+    {
+     "file": "s2-01",
+     "lines": [
+      [
+       "K",
+       "Tomek, spotkajmy się jutro o piątej."
+      ],
+      [
+       "M",
+       "Dobrze. Może przed kinem?"
+      ],
+      [
+       "K",
+       "Nie, lepiej w kawiarni na rynku, tam jest ciepło."
+      ],
+      [
+       "M",
+       "W porządku, do jutra!"
+      ]
+     ],
+     "q": "Gdzie spotkają się Ania i Tomek?",
+     "opts": [
+      "przed kinem",
+      "w kawiarni na rynku",
+      "na przystanku"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-02",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, chciałabym zapisać się do lekarza na czwartek."
+      ],
+      [
+       "M",
+       "Niestety, w czwartek nie ma już wolnych terminów. Może być piątek o dziesiątej rano?"
+      ],
+      [
+       "K",
+       "Dobrze, biorę piątek."
+      ]
+     ],
+     "q": "Kiedy kobieta pójdzie do lekarza?",
+     "opts": [
+      "w czwartek",
+      "w piątek rano",
+      "w piątek wieczorem"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-03",
+     "lines": [
+      [
+       "M",
+       "Przepraszam, ile kosztuje ten płaszcz?"
+      ],
+      [
+       "K",
+       "Normalnie trzysta złotych, ale dziś mamy promocję: minus pięćdziesiąt procent."
+      ],
+      [
+       "M",
+       "Świetnie, w takim razie go biorę."
+      ]
+     ],
+     "q": "Ile mężczyzna zapłaci za płaszcz?",
+     "opts": [
+      "300 zł",
+      "50 zł",
+      "150 zł"
+     ],
+     "a": 2,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-04",
+     "lines": [
+      [
+       "K",
+       "Cześć, Marek! Jak było na wakacjach?"
+      ],
+      [
+       "M",
+       "Super, ale krótko. Byliśmy tylko tydzień nad morzem, bo żona musiała wrócić do pracy."
+      ],
+      [
+       "K",
+       "A pogoda?"
+      ],
+      [
+       "M",
+       "Pierwsze trzy dni padało, potem było już słońce."
+      ]
+     ],
+     "q": "Jak długo Marek był na wakacjach?",
+     "opts": [
+      "trzy dni",
+      "tydzień",
+      "dwa tygodnie"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-05",
+     "lines": [
+      [
+       "M",
+       "Kasiu, możesz kupić chleb w drodze do domu?"
+      ],
+      [
+       "K",
+       "Mogę, ale sklep na rogu jest dziś zamknięty. Pójdę do piekarni obok poczty."
+      ],
+      [
+       "M",
+       "Dzięki! I weź jeszcze mleko."
+      ]
+     ],
+     "q": "Gdzie Kasia kupi chleb?",
+     "opts": [
+      "w sklepie na rogu",
+      "na poczcie",
+      "w piekarni obok poczty"
+     ],
+     "a": 2,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-06",
+     "lines": [
+      [
+       "K",
+       "Przepraszam, jak dojść do dworca?"
+      ],
+      [
+       "M",
+       "Proszę iść prosto do świateł, a potem skręcić w lewo. Dworzec będzie po prawej stronie, obok dużego hotelu."
+      ],
+      [
+       "K",
+       "Daleko to?"
+      ],
+      [
+       "M",
+       "Nie, jakieś dziesięć minut pieszo."
+      ]
+     ],
+     "q": "Gdzie jest dworzec?",
+     "opts": [
+      "obok hotelu, po prawej stronie",
+      "przy światłach, po lewej stronie",
+      "za hotelem"
+     ],
+     "a": 0,
+     "lvl": "B1"
+    },
+    {
+     "file": "s2-07",
+     "lvl": "A2",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, szukam butów do biegania."
+      ],
+      [
+       "M",
+       "Jaki rozmiar?"
+      ],
+      [
+       "K",
+       "Trzydzieści osiem. Najlepiej coś lekkiego."
+      ],
+      [
+       "M",
+       "Mamy te niebieskie, są w promocji, kosztują dwieście złotych."
+      ],
+      [
+       "K",
+       "A czarne też są?"
+      ],
+      [
+       "M",
+       "Czarne niestety tylko w rozmiarze czterdzieści."
+      ],
+      [
+       "K",
+       "Szkoda. To wezmę niebieskie."
+      ]
+     ],
+     "q": "Jakie buty kupi kobieta?",
+     "opts": [
+      "niebieskie",
+      "czarne",
+      "żadne"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s2-08",
+     "lvl": "A2",
+     "lines": [
+      [
+       "M",
+       "Przychodnia „Zdrowie”, słucham."
+      ],
+      [
+       "K",
+       "Dzień dobry, chciałabym się zapisać do lekarza rodzinnego. Mam gorączkę od wczoraj."
+      ],
+      [
+       "M",
+       "Dzisiaj nie ma już wolnych miejsc, ale jutro o ósmej piętnaście jest termin."
+      ],
+      [
+       "K",
+       "A nie ma nic po południu? Rano pracuję."
+      ],
+      [
+       "M",
+       "Po południu jest dopiero w czwartek."
+      ],
+      [
+       "K",
+       "Dobrze, w takim razie biorę jutro rano. Poproszę szefa o wolne."
+      ]
+     ],
+     "q": "Kiedy kobieta pójdzie do lekarza?",
+     "opts": [
+      "jutro rano",
+      "dzisiaj",
+      "w czwartek po południu"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s2-09",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Słuchaj, co robimy w weekend? Może pojedziemy do Zakopanego?"
+      ],
+      [
+       "M",
+       "W góry? Prognoza mówi, że będzie padać cały weekend."
+      ],
+      [
+       "K",
+       "No to może kino i jakaś restauracja?"
+      ],
+      [
+       "M",
+       "Kino tak, ale restauracja… Przed wypłatą nie mam za dużo pieniędzy. Może ugotujemy coś u mnie?"
+      ],
+      [
+       "K",
+       "Świetnie, ja przyniosę deser."
+      ]
+     ],
+     "q": "Co zrobią w weekend?",
+     "opts": [
+      "pojadą w góry",
+      "pójdą do kina i zjedzą w domu",
+      "pójdą do restauracji"
+     ],
+     "a": 1
+    },
+    {
+     "file": "s2-10",
+     "lvl": "B1",
+     "lines": [
+      [
+       "M",
+       "Pani Anno, czy raport będzie gotowy na jutro?"
+      ],
+      [
+       "K",
+       "Prawie. Brakuje mi jeszcze danych z działu sprzedaży."
+      ],
+      [
+       "M",
+       "Rozmawiałem z nimi, mają je wysłać dzisiaj do piętnastej."
+      ],
+      [
+       "K",
+       "To zdążę. Wyślę raport jutro do dziesiątej."
+      ],
+      [
+       "M",
+       "Idealnie, bo o jedenastej mamy spotkanie z klientem."
+      ]
+     ],
+     "q": "Na co czeka Anna?",
+     "opts": [
+      "na dane z działu sprzedaży",
+      "na decyzję szefa",
+      "na spotkanie z klientem"
+     ],
+     "a": 0
+    },
+    {
+     "file": "s2-11",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Dzwonię w sprawie mieszkania na Kazimierzu. Czy ogłoszenie jest jeszcze aktualne?"
+      ],
+      [
+       "M",
+       "Tak. Dwa pokoje, czterdzieści pięć metrów, trzecie piętro bez windy."
+      ],
+      [
+       "K",
+       "Bez windy… A ile wynosi czynsz?"
+      ],
+      [
+       "M",
+       "Dwa tysiące osiemset plus opłaty, około czterystu złotych."
+      ],
+      [
+       "K",
+       "Czy można mieć kota?"
+      ],
+      [
+       "M",
+       "Kot nie jest problemem, ale pies już tak."
+      ],
+      [
+       "K",
+       "W takim razie chciałabym obejrzeć mieszkanie."
+      ]
+     ],
+     "q": "Co jest prawdą o mieszkaniu?",
+     "opts": [
+      "jest w nim winda",
+      "można mieć kota",
+      "czynsz wynosi czterysta złotych"
+     ],
+     "a": 1
+    },
+    {
+     "file": "s2-12",
+     "lvl": "B2",
+     "lines": [
+      [
+       "M",
+       "Dzwonię, bo od tygodnia pod moim oknem trwa remont ulicy. Hałas zaczyna się o szóstej rano!"
+      ],
+      [
+       "K",
+       "Rozumiem. Według przepisów prace mogą trwać od siódmej. Czy zgłaszał pan to straży miejskiej?"
+      ],
+      [
+       "M",
+       "Dwa razy. Usłyszałem, że firma ma specjalne pozwolenie."
+      ],
+      [
+       "K",
+       "To możliwe przy pilnych inwestycjach. Proponuję napisać skargę do urzędu miasta — wtedy muszą odpowiedzieć na piśmie w ciągu miesiąca."
+      ]
+     ],
+     "q": "Co radzi kobieta?",
+     "opts": [
+      "napisać skargę do urzędu",
+      "zadzwonić na policję",
+      "przeprowadzić się"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "title": "Интервью",
+   "how": "Два голоса: журналистка (женский) и гость (мужской). Спокойный темп радиоинтервью.",
+   "items": [
+    {
+     "file": "s3-01",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, naszym gościem jest dziś Paweł Nowak, kucharz, który otworzył restaurację w Lublinie. Panie Pawle, skąd pomysł na własną restaurację?"
+      ],
+      [
+       "M",
+       "Dzień dobry. Gotuję od dziecka, bo w moim domu wszyscy lubili dobrze zjeść. Po studiach pracowałem pięć lat w restauracjach we Francji i tam postanowiłem, że kiedyś otworzę coś swojego w Polsce."
+      ],
+      [
+       "K",
+       "Co można u pana zjeść?"
+      ],
+      [
+       "M",
+       "Przede wszystkim kuchnię regionalną, ale w nowoczesnej wersji. Na przykład pierogi z kaszą i grzybami, ale podane z sosem, którego nauczyłem się we Francji."
+      ],
+      [
+       "K",
+       "Czy trudno było zacząć?"
+      ],
+      [
+       "M",
+       "Bardzo. Pierwszy rok był najgorszy, bo mieliśmy mało gości i dużo kosztów. Pomogli mi znajomi, którzy opowiadali o nas w internecie."
+      ],
+      [
+       "K",
+       "A plany na przyszłość?"
+      ],
+      [
+       "M",
+       "Chciałbym otworzyć małą szkołę gotowania dla dzieci. Uważam, że dzieci powinny wiedzieć, skąd bierze się jedzenie."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Gdzie Paweł pracował po studiach?",
+       "opts": [
+        "we Francji",
+        "w Lublinie",
+        "w szkole gotowania"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Jaką kuchnię serwuje restauracja?",
+       "opts": [
+        "tylko francuską",
+        "włoską",
+        "regionalną w nowoczesnej wersji"
+       ],
+       "a": 2
+      },
+      {
+       "q": "Dlaczego pierwszy rok był trudny?",
+       "opts": [
+        "było mało gości i dużo kosztów",
+        "brakowało kucharzy",
+        "restauracja była zamknięta"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Kto pomógł Pawłowi?",
+       "opts": [
+        "bank",
+        "znajomi, którzy pisali w internecie",
+        "rodzina z Francji"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co Paweł chce zrobić w przyszłości?",
+       "opts": [
+        "otworzyć drugą restaurację",
+        "wrócić do Francji",
+        "otworzyć szkołę gotowania dla dzieci"
+       ],
+       "a": 2
+      }
+     ],
+     "lvl": "B1"
+    },
+    {
+     "file": "s3-02",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Naszym gościem jest Michał, który w zeszłym roku objechał całą Polskę na rowerze. Ile kilometrów pan przejechał?"
+      ],
+      [
+       "M",
+       "Prawie cztery tysiące. Jechałem wzdłuż granic kraju, a cała podróż trwała dwa miesiące."
+      ],
+      [
+       "K",
+       "Gdzie pan spał?"
+      ],
+      [
+       "M",
+       "Najczęściej pod namiotem, czasem w małych pensjonatach. Kilka razy ludzie zapraszali mnie do domu — to były najpiękniejsze momenty."
+      ],
+      [
+       "K",
+       "A co było najtrudniejsze?"
+      ],
+      [
+       "M",
+       "Góry na południu. W Bieszczadach padało przez pięć dni i myślałem, że zrezygnuję."
+      ],
+      [
+       "K",
+       "Ale pan nie zrezygnował."
+      ],
+      [
+       "M",
+       "Nie. Teraz piszę książkę o tej podróży. Chcę pokazać, że Polska jest piękna także poza dużymi miastami."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Jak długo trwała podróż?",
+       "opts": [
+        "dwa tygodnie",
+        "dwa miesiące",
+        "rok"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Gdzie Michał najczęściej spał?",
+       "opts": [
+        "w hotelach",
+        "pod namiotem",
+        "u rodziny"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co było dla niego najpiękniejsze?",
+       "opts": [
+        "zaproszenia od obcych ludzi",
+        "duże miasta",
+        "pogoda"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Co było najtrudniejsze?",
+       "opts": [
+        "deszcz w górach",
+        "upał nad morzem",
+        "brak pieniędzy"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Co Michał robi teraz?",
+       "opts": [
+        "planuje nową podróż",
+        "pisze książkę",
+        "pracuje w sklepie rowerowym"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "file": "s3-03",
+     "lvl": "B2",
+     "lines": [
+      [
+       "K",
+       "Rozmawiamy z Piotrem Zielińskim, założycielem fundacji, która łączy studentów z samotnymi seniorami. Skąd ten pomysł?"
+      ],
+      [
+       "M",
+       "Z własnego doświadczenia. Moja babcia po śmierci dziadka przez lata mieszkała sama i widziałem, jak samotność odbiera jej radość życia. Pomyślałem, że wielu studentów ma czas i chętnie by pomogło."
+      ],
+      [
+       "K",
+       "Na czym polega ta pomoc?"
+      ],
+      [
+       "M",
+       "Studenci odwiedzają seniorów raz w tygodniu. Robią razem zakupy, uczą obsługi smartfona, ale przede wszystkim rozmawiają. Korzystają obie strony — studenci mówią, że uczą się cierpliwości i słuchają niesamowitych historii."
+      ],
+      [
+       "K",
+       "Ile osób bierze udział w programie?"
+      ],
+      [
+       "M",
+       "W tej chwili ponad trzysta par w pięciu miastach. Największym problemem jest to, że chętnych seniorów jest dwa razy więcej niż wolontariuszy."
+      ],
+      [
+       "K",
+       "Jak można się zgłosić?"
+      ],
+      [
+       "M",
+       "Przez naszą stronę internetową. Każdy wolontariusz przechodzi krótkie szkolenie, bo rozmowa z osobą starszą wymaga pewnych umiejętności."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Skąd wziął się pomysł na fundację?",
+       "opts": [
+        "z historii babci",
+        "z badań naukowych",
+        "z prośby uniwersytetu"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Co robią studenci?",
+       "opts": [
+        "opiekują się chorymi w szpitalu",
+        "odwiedzają seniorów raz w tygodniu",
+        "uczą w szkołach"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co zyskują studenci?",
+       "opts": [
+        "pieniądze",
+        "cierpliwość i ciekawe historie",
+        "punkty na studiach"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Jaki jest największy problem fundacji?",
+       "opts": [
+        "za mało wolontariuszy",
+        "za mało pieniędzy",
+        "za mało seniorów"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Co musi zrobić wolontariusz?",
+       "opts": [
+        "przejść szkolenie",
+        "zapłacić składkę",
+        "mieć samochód"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "file": "s3-04",
+     "lvl": "B2",
+     "lines": [
+      [
+       "K",
+       "Moim gościem jest Tomasz Wróbel, który hoduje pszczoły na dachu biurowca w centrum Warszawy. Pszczoły w mieście — to brzmi dość nietypowo."
+      ],
+      [
+       "M",
+       "Wiele osób tak myśli, ale w mieście pszczołom jest często lepiej niż na wsi. Na polach stosuje się dużo chemii, a w miastach mamy parki, ogrody i drzewa, które kwitną od wiosny do jesieni."
+      ],
+      [
+       "K",
+       "Czy miód z miasta nie jest zanieczyszczony?"
+      ],
+      [
+       "M",
+       "Badania tego nie potwierdzają. Pszczoły działają jak filtr i zatrzymują zanieczyszczenia, więc miód jest czysty. Regularnie oddajemy go do laboratorium."
+      ],
+      [
+       "K",
+       "Czy sąsiedzi się nie boją?"
+      ],
+      [
+       "M",
+       "Na początku tak. Ale pszczoły miodne są spokojne i żądlą tylko wtedy, gdy czują zagrożenie. Teraz pracownicy biurowca sami pytają, kiedy będzie miód."
+      ],
+      [
+       "K",
+       "Co dzieje się z miodem?"
+      ],
+      [
+       "M",
+       "Firma daje go klientom jako prezent, a część sprzedajemy, żeby finansować edukację. Prowadzimy też warsztaty dla szkół."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Dlaczego pszczołom w mieście bywa lepiej?",
+       "opts": [
+        "jest mniej chemii i dużo kwiatów",
+        "jest cieplej",
+        "jest mniej ludzi"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Co pokazują badania miodu z miasta?",
+       "opts": [
+        "jest zanieczyszczony",
+        "jest czysty",
+        "jest słodszy"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Kiedy pszczoły żądlą?",
+       "opts": [
+        "zawsze przy ludziach",
+        "gdy czują zagrożenie",
+        "tylko wiosną"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Jak reagują dziś pracownicy biurowca?",
+       "opts": [
+        "boją się",
+        "interesują się miodem",
+        "chcą usunąć ule"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Na co idą pieniądze ze sprzedaży miodu?",
+       "opts": [
+        "na edukację",
+        "na nowe biuro",
+        "na podróże"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "title": "Правда или неправда",
+   "how": "Один женский голос. Спокойный рассказ о себе.",
+   "items": [
+    {
+     "file": "s4-01",
+     "lines": [
+      [
+       "K",
+       "Nazywam się Iryna i od czterech lat mieszkam w Poznaniu. Przyjechałam tu na studia, ale po studiach zostałam, bo dostałam pracę w agencji reklamowej. Na początku polski był dla mnie bardzo trudny, szczególnie wymowa i końcówki. Teraz rozumiem prawie wszystko, ale czasem jeszcze mylę rodzaje, kiedy mówię o przeszłości. Najbardziej lubię w Poznaniu stare miasto i rogale świętomarcińskie, które jem każdego jedenastego listopada. W przyszłym roku chcę zdać egzamin z polskiego na poziomie B2, bo potrzebuję go do pracy."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Iryna mieszka w Poznaniu od czterech lat.",
+       "a": true
+      },
+      {
+       "s": "Iryna przyjechała do Polski do pracy.",
+       "a": false
+      },
+      {
+       "s": "Teraz Iryna nie ma żadnych problemów z polskim.",
+       "a": false
+      },
+      {
+       "s": "Iryna lubi stare miasto w Poznaniu.",
+       "a": true
+      },
+      {
+       "s": "Iryna chce zdać egzamin na poziomie B1.",
+       "a": false
+      }
+     ],
+     "lvl": "B1"
+    },
+    {
+     "file": "s4-02",
+     "lvl": "B1",
+     "lines": [
+      [
+       "M",
+       "Mam na imię Andrzej i od dwudziestu lat jestem kierowcą autobusu w Krakowie. Wstaję o czwartej rano, bo pierwszy kurs zaczynam o piątej. Lubię tę pracę, chociaż jest stresująca — szczególnie w godzinach szczytu, kiedy na ulicach są korki, a pasażerowie się spieszą. Najmilsze są dla mnie dzieci, które machają mi z przystanku. Za trzy lata idę na emeryturę i planuję przeprowadzić się na wieś, do domu po rodzicach. Chcę mieć tam ogród i w końcu wysypiać się do ósmej."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Andrzej pracuje jako kierowca od dwudziestu lat.",
+       "a": true
+      },
+      {
+       "s": "Pierwszy kurs zaczyna o czwartej.",
+       "a": false
+      },
+      {
+       "s": "Najbardziej stresujące są godziny szczytu.",
+       "a": true
+      },
+      {
+       "s": "Andrzej jest już na emeryturze.",
+       "a": false
+      },
+      {
+       "s": "Na emeryturze chce mieszkać na wsi.",
+       "a": true
+      }
+     ]
+    },
+    {
+     "file": "s4-03",
+     "lvl": "B1",
+     "lines": [
+      [
+       "K",
+       "Nazywam się Natalia, mam trzydzieści dwa lata i dwa lata temu przyjechałam z Grodna do Białegostoku. Na Białorusi pracowałam jako nauczycielka matematyki, a tutaj na początku pracowałam w kawiarni, bo mój dyplom musiał zostać uznany. Teraz znowu uczę, ale w szkole prywatnej i tylko dzieci z młodszych klas. Polski znałam trochę z domu, bo moja babcia była Polką. Najtrudniejsze było dla mnie pisanie — polska ortografia to prawdziwy koszmar! W wolnym czasie chodzę z mężem na długie spacery po lesie."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Natalia przyjechała do Białegostoku dwa lata temu.",
+       "a": true
+      },
+      {
+       "s": "Od razu zaczęła pracować w szkole.",
+       "a": false
+      },
+      {
+       "s": "Teraz uczy w szkole państwowej.",
+       "a": false
+      },
+      {
+       "s": "Babcia Natalii była Polką.",
+       "a": true
+      },
+      {
+       "s": "Najtrudniejsza była dla niej wymowa.",
+       "a": false
+      }
+     ]
+    },
+    {
+     "file": "s4-04",
+     "lvl": "B2",
+     "lines": [
+      [
+       "K",
+       "Pracuję jako tłumaczka przysięgła języka niemieckiego i angielskiego. Ludzie myślą, że to spokojna praca przy biurku, ale w rzeczywistości bywa bardzo nerwowa. Często tłumaczę w sądzie albo u notariusza i jeden błąd może mieć poważne konsekwencje. Odkąd pojawiły się programy oparte na sztucznej inteligencji, zleceń na proste teksty jest mniej, ale dokumentu urzędowego komputer i tak nie poświadczy — do tego potrzebna jest moja pieczęć. Mimo stresu nie zamieniłabym tego zawodu na inny, bo ciągle uczę się czegoś nowego."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Kobieta tłumaczy z dwóch języków.",
+       "a": true
+      },
+      {
+       "s": "Według niej to spokojna praca.",
+       "a": false
+      },
+      {
+       "s": "Przez sztuczną inteligencję ma mniej zleceń na proste teksty.",
+       "a": true
+      },
+      {
+       "s": "Komputer może poświadczyć dokument urzędowy.",
+       "a": false
+      },
+      {
+       "s": "Kobieta chciałaby zmienić zawód.",
+       "a": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 5,
+   "title": "Кто что сказал",
+   "how": "Четыре коротких мнения на одну тему. Голоса чередуются. В каждой тренировке — один набор.",
+   "sets": [
+    {
+     "title": "Praca z domu",
+     "lvl": "B1",
+     "how": "Четыре коротких мнения о работе из дома. Голоса чередуются: женский, мужской, женский, мужской. Лучше взять 4 разных голоса, если есть.",
+     "items": [
+      {
+       "file": "s5-01",
+       "speaker": 1,
+       "lines": [
+        [
+         "K",
+         "Pracuję z domu od trzech lat i nie wyobrażam sobie powrotu do biura. Oszczędzam dwie godziny dziennie na dojazdach."
+        ]
+       ]
+      },
+      {
+       "file": "s5-02",
+       "speaker": 2,
+       "lines": [
+        [
+         "M",
+         "Dla mnie praca zdalna to samotność. Brakuje mi rozmów z kolegami przy kawie, dlatego dwa razy w tygodniu jeżdżę do biura."
+        ]
+       ]
+      },
+      {
+       "file": "s5-03",
+       "speaker": 3,
+       "lines": [
+        [
+         "K",
+         "Najtrudniejsze jest oddzielenie pracy od życia prywatnego. Kiedy laptop leży w kuchni, pracuję nawet wieczorem."
+        ]
+       ]
+      },
+      {
+       "file": "s5-04",
+       "speaker": 4,
+       "lines": [
+        [
+         "M",
+         "Moja firma nie pozwala na pracę z domu. Szkoda, bo mam małe dziecko i byłoby mi łatwiej."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Tęskni za kontaktem z ludźmi.",
+       "a": 2
+      },
+      {
+       "s": "Chciałby pracować z domu, ale nie może.",
+       "a": 4
+      },
+      {
+       "s": "Ma problem, żeby skończyć pracę o normalnej porze.",
+       "a": 3
+      },
+      {
+       "s": "Dzięki pracy zdalnej ma więcej czasu.",
+       "a": 1
+      }
+     ]
+    },
+    {
+     "title": "Urlop",
+     "lvl": "B1",
+     "how": "Четыре коротких мнения. Голоса чередуются: женский, мужской, женский, мужской.",
+     "items": [
+      {
+       "file": "s5b-01",
+       "speaker": 1,
+       "lines": [
+        [
+         "K",
+         "Co roku jeździmy z rodziną nad polskie morze. Wiem, że pogoda bywa niepewna, ale dzieci uwielbiają plażę, a ja nie muszę się martwić o loty i walizki."
+        ]
+       ]
+      },
+      {
+       "file": "s5b-02",
+       "speaker": 2,
+       "lines": [
+        [
+         "M",
+         "Ja nie potrafię leżeć na plaży. Na urlopie muszę się ruszać — w tym roku przeszedłem dwieście kilometrów szlakiem w górach."
+        ]
+       ]
+      },
+      {
+       "file": "s5b-03",
+       "speaker": 3,
+       "lines": [
+        [
+         "K",
+         "Wolę miasta. Muzea, kawiarnie, nowa kuchnia… W tym roku byłam w Lizbonie i już planuję kolejny wyjazd. Na hotel nie wydaję dużo, liczą się wrażenia."
+        ]
+       ]
+      },
+      {
+       "file": "s5b-04",
+       "speaker": 4,
+       "lines": [
+        [
+         "M",
+         "Szczerze mówiąc, urlop spędzam w domu. Odpoczywam, czytam, spotykam się ze znajomymi. Podróże mnie męczą, a tak oszczędzam też pieniądze."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Lubi aktywny wypoczynek w górach.",
+       "a": 2
+      },
+      {
+       "s": "Nie lubi podróżować.",
+       "a": 4
+      },
+      {
+       "s": "Wybiera miejsce wygodne dla dzieci.",
+       "a": 1
+      },
+      {
+       "s": "Interesuje się kulturą innych krajów.",
+       "a": 3
+      }
+     ]
+    },
+    {
+     "title": "Telefony w szkole",
+     "lvl": "B2",
+     "how": "Четыре коротких мнения. Голоса чередуются: женский, мужской, женский, мужской.",
+     "items": [
+      {
+       "file": "s5c-01",
+       "speaker": 1,
+       "lines": [
+        [
+         "M",
+         "Jako nauczyciel jestem za zakazem. Uczniowie na przerwach w ogóle ze sobą nie rozmawiali, tylko patrzyli w ekrany. Odkąd w naszej szkole telefony zostają w szafkach, na korytarzach znowu jest gwar."
+        ]
+       ]
+      },
+      {
+       "file": "s5c-02",
+       "speaker": 2,
+       "lines": [
+        [
+         "K",
+         "Jestem mamą dwóch nastolatków i rozumiem nauczycieli, ale chcę mieć z dziećmi kontakt. Wolałabym kompromis: telefon wyłączony na lekcjach, ale dostępny na przerwach."
+        ]
+       ]
+      },
+      {
+       "file": "s5c-03",
+       "speaker": 3,
+       "lines": [
+        [
+         "M",
+         "Mam szesnaście lat i uważam, że zakaz to przesada. Telefon to też narzędzie do nauki — sprawdzam słówka, korzystam ze słownika. Lepiej uczyć, jak mądrze z niego korzystać."
+        ]
+       ]
+      },
+      {
+       "file": "s5c-04",
+       "speaker": 4,
+       "lines": [
+        [
+         "K",
+         "Jestem psycholożką dziecięcą. Badania pokazują, że ciągłe powiadomienia obniżają koncentrację. Ale zakaz sam niczego nie rozwiąże, jeśli w domu dziecko spędza z telefonem sześć godzin dziennie."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Proponuje rozwiązanie pośrednie.",
+       "a": 2
+      },
+      {
+       "s": "Widzi pozytywną zmianę po wprowadzeniu zakazu.",
+       "a": 1
+      },
+      {
+       "s": "Zwraca uwagę na to, co dzieje się w domu.",
+       "a": 4
+      },
+      {
+       "s": "Uważa telefon za pomoc w nauce.",
+       "a": 3
+      }
+     ]
+    }
+   ]
   }
+ ],
+ "dyktando": {
+  "how": "Один женский голос, чёткая дикция, чуть медленнее обычного. Каждая фраза — отдельный файл.",
+  "items": [
+   "Musimy kupić bilety na pociąg.",
+   "Oni sądzą, że to dobry pomysł.",
+   "Znajdujemy wszystko w internecie.",
+   "Idę z mamą do sklepu.",
+   "Zimą często tęsknimy za słońcem.",
+   "Moja siostra mieszka w Gdańsku.",
+   "Wczoraj zgubiłam klucze od mieszkania.",
+   "Chcę się nauczyć dobrze mówić po polsku.",
+   "Dziękuję za pomoc, to bardzo miłe.",
+   "Ona zawsze pije herbatę bez cukru.",
+   "W przyszłym tygodniu jedziemy nad morze.",
+   "Proszę zamknąć drzwi, bo jest zimno.",
+   "Rzadko chodzę do kina, wolę czytać książki.",
+   "Kupiłyśmy z siostrą nowy aparat.",
+   "Ten chłopiec ma dużo zabawek.",
+   "Przepraszam, czy ten autobus jedzie do centrum?",
+   "Wieczorem oglądaliśmy ciekawy film.",
+   "Nie mogę znaleźć mojego telefonu.",
+   "Każdego ranka robię sobie kawę z mlekiem.",
+   "Ich dzieci chodzą do tej samej szkoły.",
+   "Lekarz powiedział, że muszę więcej odpoczywać.",
+   "Gdybym miała czas, pojechałabym w góry.",
+   "Na śniadanie zjadłam jajecznicę z chlebem.",
+   "Mój brat pracuje w dużej firmie.",
+   "Zapomniałam parasola i zmokłam.",
+   "Pociąg odjeżdża z peronu trzeciego.",
+   "Wszyscy cieszą się z dobrej pogody.",
+   "Musisz się pospieszyć, bo spóźnisz się na spotkanie.",
+   "Ona mówi po polsku lepiej niż ja.",
+   "Jutro będę pisała egzamin z gramatyki."
+  ]
+ }
 }

@@ -96,6 +96,7 @@ Bardzo dziękuję za piękny prezent, szalik jest cudowny. Urodziny spędziłam 
   <div class="pop" id="pop"><h3>Разбор текста</h3><div id="rv"></div>
     <div class="row2"><button class="s" id="fix">Исправить</button><button class="g" id="ok">Готово</button></div></div>
 </div>
+<script src="js/pisz.js"></script>
 <script>
 const CK=[/dzi[eę]kuj/i,/urodzin/i,/zaprasz|zapro[sś]|przyjed|weekend/i];
 const words=t=>(t.trim().match(/[\p{L}\-]+/gu)||[]).length;
@@ -114,6 +115,7 @@ function review(){const t=tx.value,w=words(t);const out=[];
  out.push(miss.length?['no','!',`Не хватает пункта: <b style="color:#ffcf9a">${miss.join(', ')}</b>. За каждый пункт — баллы.`]:['ok','✓','Все 3 пункта задания есть.']);
  out.push(w<80?['mid','!',`Слов ${w} из 80. Допишите ещё ${80-w}.`]:w>100?['mid','!',`Слов ${w} — уберите ${w-100}.`]:['ok','✓',`Слов ${w} — в норме.`]);
  if(!/pozdrawiam|ściskam|buziaki|do zobaczenia/i.test(t))out.push(['mid','!','Нет прощания в конце: <b>Pozdrawiam / Do zobaczenia!</b>']);
+ Pisz.analyze(t).forEach(([c,m])=>out.push([c,c==='ok'?'✓':'!',m]));
  window._ok=[out.filter(o=>o[0]==='ok').length,out.length];
  rv.innerHTML=out.map(o=>`<div class="it"><span class="d ${o[0]}">${o[1]}</span><span>${o[2]}</span></div>`).join('');
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
