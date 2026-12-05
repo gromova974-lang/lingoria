@@ -32,11 +32,15 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .final .gold,.pop .gold{font-size:40px!important}
 .panel .gold{font-size:26px!important}
 
-/* Короткие экраны: основной блок по центру между шапкой и меню */
-.cm-top{margin-top:0!important}
-.screen:has(.cm-top)::before{content:"";display:block;flex:1 1 0;min-height:8px;max-height:4.5vh;order:-1}.cm-bot{margin-bottom:auto!important}
-.screen:has(.cm-top) .nav{margin-top:0!important}
-.screen:has(.cm-top){padding-bottom:0!important}
+/* Сетка отступов (шаг 8 px) для ночных экранов:
+   поля 16, между блоками 16, связанные элементы 8, сверху небольшой отступ,
+   остаток высоты — 1 часть над контентом (не больше 24 px) и 2 части под ним. */
+html:has(link[href$="night.css"]) .screen{padding:env(safe-area-inset-top,0px) 16px 0!important;gap:16px}
+html:has(link[href$="night.css"]) .screen>*:not(.nav){margin-top:0!important;margin-bottom:0!important}
+html:has(link[href$="night.css"]) .screen>.nav{margin-top:0!important;order:10}
+html:has(link[href$="night.css"]) .screen::before{content:"";display:block;flex:1 1 0;min-height:8px;max-height:28px;order:-1}
+html:has(link[href$="night.css"]) .screen::after{content:"";display:block;flex:2 1 0;order:9}
+html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 /* Шестерёнка настроек */
 .gear{display:inline-block;width:42px;height:42px;flex-shrink:0;border-radius:50%;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3D28B' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/58% no-repeat,
@@ -58,3 +62,7 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .play{background:url(../img/play.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:drop-shadow(0 3px 6px #000b)}
 .play svg{display:none!important}
 .play.on::before,.play.on::after{border-radius:50%}
+/* Списки занимают всё место; экран без меню (знакомство) — по центру */
+html:has(link[href$="night.css"]) .screen:has(.list)::after,html:has(link[href$="night.css"]) .screen:has(.list)::before{flex-grow:0}
+html:has(link[href$="night.css"]) .screen:not(:has(.nav))::before{max-height:none}
+html:has(link[href$="night.css"]) .screen:not(:has(.nav))::after{flex-grow:1}
