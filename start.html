@@ -15,18 +15,15 @@
 .hero{text-align:center}
 .hero h1{font-size:44px;margin-top:10px}
 .hero p,.lead{font:500 16px/1.55 Lora;color:#e6dcff;text-align:center}
-.card{border:solid 24px;border-image:url(img/n-frame.webp) 90 fill / 24px;padding:0 4px}
-.card h2{font:700 28px/1.15 "Cormorant Garamond",serif;color:var(--gold);text-align:center}
-.card .sub{font:500 14px/1.5 Lora;color:#cfc4ea;text-align:center;margin-top:6px}
-.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:0;cursor:pointer;text-align:left;font:600 16px Lora;color:#efe6ff;
-  background:linear-gradient(90deg,#1d1633e6,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f55,0 3px 8px #0007;transition:box-shadow .2s,transform .1s}
-.opt:active{transform:scale(.98)}
-.opt small{display:block;font:500 13px Lora;color:#b8a9e6;margin-top:2px}
-.opt.on{box-shadow:inset 0 0 0 1.5px #f3d28b,0 0 14px #ffcf6a44}
-.opt i{width:22px;height:22px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 2px #8f7240;font:700 13px Lora;font-style:normal;display:grid;place-items:center;color:#8f7240}
-.opt.on i{background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 50%,#a8741f);color:#3b2414;box-shadow:none}
-.inp{width:100%;margin-top:14px;padding:13px 14px;border-radius:14px;border:0;outline:none;font:600 18px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77}
+.card{border:solid 30px;border-image:url(img/card-frame.webp) 130 fill / 30px;padding:4px 2px 6px}
+.card h2{font:700 28px/1.2 "Cormorant Garamond",serif;color:var(--gold);text-align:center}
+.card .sub{font:500 16px/1.5 Lora;color:#cfc4ea;text-align:center;margin-top:8px}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.optw .opt{width:100%}
+.optw .cap{display:block;font:500 13px/1.4 Lora;color:#b3a7d4;margin:4px 0 0 58px}
+.card .dpick{margin-top:20px}
+.later{display:block;margin:16px auto 0;background:none;border:0;color:#cfc4ea;font:600 14px Lora;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
+.inp{width:100%;margin-top:20px;min-height:48px;padding:12px 14px;border-radius:14px;border:0;outline:none;font:600 18px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77}
 .inp:focus{box-shadow:inset 0 0 0 1.5px #f3d28b}
 .go{display:block;width:100%;height:54px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 24px "Cormorant Garamond",serif;color:#3b2414;cursor:pointer}
 .go:disabled{filter:grayscale(.8) brightness(.55)}
@@ -89,7 +86,7 @@ const STEPS=['hello','name','gender','goal','date','minutes','intro'];
 const v=document.getElementById('v');
 const dots=()=>`<div class="dots">${STEPS.slice(1,6).map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>`;
 function choose(title,sub,opts,key,next){
-  v.innerHTML=`${dots()}<div class="card"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</span></button>`).join('')}</div></div>`;
+  v.innerHTML=`${dots()}<div class="card"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<div class="optw"><button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}</span></button>${o[1]?`<small class="cap">${o[1]}</small>`:''}</div>`).join('')}</div></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('on');P[key]=opts[+b.dataset.i][2];setTimeout(next,220)})}
 function back(show){sback.hidden=!show}
 sback.onclick=e=>{e.preventDefault();e.stopPropagation();if(inTest){UI.stop();if(k>0){k--;showQ()}else{inTest=false;step=STEPS.indexOf('intro');go()}}else if(step>0){step--;if(STEPS[step]==='date'&&P.goal==='free')step--;go()}};
@@ -102,11 +99,9 @@ function go(){const s=STEPS[step];back(step>0);
     nm.onkeydown=e=>{if(e.key==='Enter')n.click()};n.onclick=()=>{P.name=nm.value.trim();step++;go()}}
   else if(s==='gender')choose('Как о вас говорить?','В польском прошедшее время зависит от рода: «zrobiłam» — так говорит женщина, «zrobiłem» — мужчина. Задания будут под вас.',[['Я — женщина','zrobiłam, byłam, poszłam','f'],['Я — мужчина','zrobiłem, byłem, poszedłem','m']],'gender',()=>{step++;go()});
   else if(s==='goal')choose('Ваша цель','От неё зависит, к какому эликсиру мы идём.',[['Сдать экзамен B1','гражданство, ПМЖ, работа','B1'],['Сдать экзамен B2','учёба, работа с более высокими требованиями','B2'],['Просто подтянуть польский','без экзамена','free']],'goal',()=>{step++;go()});
-  else if(s==='date'){const Y=new Date().getFullYear();const M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-    const opts=[];let d=new Date();d.setDate(1);for(let i=2;i<=12;i+=2){const x=new Date(d.getFullYear(),d.getMonth()+i,1);opts.push([M[x.getMonth()]+' '+x.getFullYear(),'',x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')])}
-    opts.push(['Пока не знаю','поставим ориентир: через полгода',null]);
-    if(P.goal==='free'){P.date=null;step++;go();return}
-    choose('Когда экзамен?','Примерно. Дату можно будет поменять.',opts,'date',()=>{step++;go()})}
+  else if(s==='date'){if(P.goal==='free'){P.date=null;step++;go();return}
+    v.innerHTML=`${dots()}<div class="card"><h2>Когда экзамен?</h2><div class="sub">Выберите месяц и год, число — если уже знаете. Дату можно будет поменять в настройках.</div><div id="dp"></div><button class="later" id="lt">Пока не знаю</button></div><button class="go" id="n">Дальше</button>`;
+    const get=UI.datePick(dp,P.date);n.onclick=()=>{P.date=get();step++;go()};lt.onclick=()=>{P.date=null;step++;go()}}
   else if(s==='minutes')choose('Сколько времени в день?','Рецепт дня будет рассчитан на это время.',[['15 минут','лёгкий темп',15],['30 минут','хороший темп',30],['60 минут','интенсив, быстрее всего',60]],'minutes',()=>{step++;go()});
   else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — около 25 вопросов от простых к сложным.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
 

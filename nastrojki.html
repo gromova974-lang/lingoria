@@ -18,7 +18,7 @@
 .sec{border:solid 30px;border-image:url(img/card-frame.webp) 130 fill / 30px;padding:2px 2px 4px}
 .sec h3{font:700 24px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin:0 0 4px}
 .fld{display:block;margin-top:16px}.sec h3+.fld{margin-top:8px}
-.fld>span{display:block;font:600 14px/1.4 Lora;color:#cfc4ea;margin-bottom:8px}
+.fld>span,.dpick span{display:block;font:600 14px/1.4 Lora;color:#cfc4ea;margin-bottom:8px}
 .inp,.sel{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:0;outline:none;font:600 16px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77}
 .sel option{background:#1a1430;color:#fff3d6}
 .seg{display:flex;gap:8px}
@@ -53,7 +53,7 @@
       <label class="fld"><span>Имя</span><input class="inp" id="fName" maxlength="30" placeholder="Имя"></label>
       <div class="fld"><span>Как о вас говорить</span><div class="seg" id="fGender"><button data-v="f">Женщина</button><button data-v="m">Мужчина</button></div></div>
       <div class="fld"><span>Цель: экзамен или без него</span><div class="seg" id="fGoal"><button data-v="B1">B1</button><button data-v="B2">B2</button><button data-v="free">Без экзамена</button></div></div>
-      <label class="fld"><span>Месяц экзамена</span><select class="sel" id="fDate"></select></label>
+      <div class="fld"><span>Дата экзамена</span><div id="fDate"></div></div>
       <div class="fld"><span>Время в день</span><div class="seg" id="fMin"><button data-v="15">15 мин</button><button data-v="30">30 мин</button><button data-v="60">60 мин</button></div></div>
     </div>
 
@@ -98,9 +98,7 @@ fName.value=P.name||'';fName.onchange=()=>{Store.setProfile({name:fName.value.tr
 seg(fGender,P.gender||'f',v=>{Store.setProfile({gender:v});saved()});
 seg(fGoal,P.goal||'B1',v=>{Store.setProfile({goal:v});saved()});
 seg(fMin,P.minutes||60,v=>{Store.setProfile({minutes:+v});saved()});
-const M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-let o='<option value="">Пока не знаю</option>';const d=new Date();for(let i=1;i<=18;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1),v=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');o+=`<option value="${v}">${M[x.getMonth()]} ${x.getFullYear()}</option>`}
-fDate.innerHTML=o;fDate.value=P.date||'';fDate.onchange=()=>{Store.setProfile({date:fDate.value||null});saved()};
+UI.datePick(fDate,P.date,v=>{Store.setProfile({date:v});saved()});
 seg(fLang,Store.setting('lang')||'ru',v=>{Store.setting('lang',v);location.reload()});
 const on=Store.setting('remind');sw.classList.toggle('on',!!on);sw.setAttribute('aria-checked',!!on);
 tm.value=Store.setting('remindAt')||'19:00';tm.disabled=!on;tm.onchange=()=>{if(!tm.value)return;Store.setting('remindAt',tm.value);UI.toast('Напомню в '+tm.value)};

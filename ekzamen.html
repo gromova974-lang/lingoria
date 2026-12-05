@@ -107,7 +107,7 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Это�
   el.querySelector('.n').innerHTML=UI.PARTS[k]+(v==null?'<em>нет данных</em>':'<span class="gold">'+v+'<small>%</small></span>');
   el.querySelector('.thr').style.setProperty('--p',(v||0)+'%')});
  const PR=Store.profile()||{},M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
- let ed=PR.date?new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,20):new Date(Date.now()+182*864e5);
+ let ed=PR.date?new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20):new Date(Date.now()+182*864e5);
  document.querySelector('.chip').textContent=(PR.goal==='free'?'Ориентир':(PR.goal||'B1'))+' · '+M[ed.getMonth()]+' '+ed.getFullYear();
  if(PR.goal==='B2')document.querySelector('.count .r').style.display='none';
  const d=Math.max(0,Math.ceil((ed-Date.now())/864e5));

@@ -54,7 +54,8 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 .opt i{position:absolute!important;left:22px!important;top:50%!important;width:24px!important;height:24px!important;margin-top:-12px;border-radius:50%;box-shadow:none!important;background:none!important;
   display:grid!important;place-items:center;font:700 13px Lora,serif!important;font-style:normal!important;color:#5a3a12!important}
 .opt.on{background:none!important;color:#3b2414!important;filter:drop-shadow(0 0 10px #ffcf6a66)}
-.opt.on::before{content:"";position:absolute;left:-24px;right:-24px;top:-15%;bottom:-10%;z-index:0;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
+.opt{isolation:isolate}
+.opt.on::before{content:"";position:absolute;left:-24px;right:-24px;top:-15%;bottom:-10%;z-index:-1;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
 .opt>*{position:relative;z-index:1}
 .opt.on i{opacity:0}
 .opts,.choices{gap:4px!important}
@@ -66,3 +67,10 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 html:has(link[href$="night.css"]) .screen:has(.list)::after,html:has(link[href$="night.css"]) .screen:has(.list)::before{flex-grow:0}
 html:has(link[href$="night.css"]) .screen:not(:has(.nav))::before{max-height:none}
 html:has(link[href$="night.css"]) .screen:not(:has(.nav))::after{flex-grow:1}
+
+/* Выпадающие списки даты */
+.dpick{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;gap:8px}
+.dpick span{display:block;font:600 14px/1.3 Lora;color:#cfc4ea;margin-bottom:8px}
+.dsel{width:100%;min-height:48px;padding:0 10px;border:0;border-radius:12px;outline:none;font:600 16px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77;color-scheme:dark}
+.dsel option{background:#1a1430;color:#fff3d6}
+.dsel:focus{box-shadow:inset 0 0 0 1.5px #f3d28b}

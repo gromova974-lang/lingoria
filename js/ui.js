@@ -37,7 +37,17 @@
   // ссылки «в работе»
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"],[data-soon]');if(a){e.preventDefault();toast('Этот экран ещё в работе')}});
 
-  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice};
+  // Дата экзамена: три выпадающих списка (число необязательно). Значение: YYYY-MM или YYYY-MM-DD.
+  const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  function datePick(el,val,on){const now=new Date(),Y=now.getFullYear();
+    const [vy,vm,vd]=(val||'').split('-');
+    const opt=(v,t,cur)=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${t}</option>`;
+    el.innerHTML=`<div class="dpick"><label><span>Число</span><select class="dsel" data-k="d">${opt('','—',vd?+vd:'')}${Array.from({length:31},(_,i)=>opt(i+1,i+1,vd?+vd:'')).join('')}</select></label>`+
+      `<label class="m"><span>Месяц</span><select class="dsel" data-k="m">${MON.map((t,i)=>opt(i+1,t,vm?+vm:now.getMonth()+1)).join('')}</select></label>`+
+      `<label><span>Год</span><select class="dsel" data-k="y">${[Y,Y+1,Y+2,Y+3].map(y=>opt(y,y,vy||Y+1)).join('')}</select></label></div>`;
+    const get=()=>{const q=k=>el.querySelector(`[data-k=${k}]`).value,d=q('d');return q('y')+'-'+String(q('m')).padStart(2,'0')+(d?'-'+String(d).padStart(2,'0'):'')};
+    el.querySelectorAll('select').forEach(x=>x.onchange=()=>on&&on(get()));return get}
+  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях
