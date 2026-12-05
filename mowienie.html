@@ -30,14 +30,13 @@ details.ph summary::after{content:"›";margin-left:auto;font-size:20px;transiti
 details.ph[open] summary::after{transform:rotate(90deg)}
 details.ph ul{margin:0 0 12px;padding-left:18px;font:500 15px/1.5 Lora;color:#fff3d6}
 .rec{display:flex;flex-direction:column;align-items:center;gap:8px}
-.mic{width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 6px #e6c27a,0 6px 14px #000,0 0 24px #ffcf6a66}
-.mic svg{width:32px;height:32px;fill:#3b2414}
-.mic.on{background:radial-gradient(circle at 35% 30%,#ffd0c8,#ff6b6b 50%,#9c2020)}
-.mic.on::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #ff8f86;animation:ring 1.4s ease-out infinite}
+.mic{width:128px;height:128px;border:0;padding:0;cursor:pointer;position:relative;background:url(img/mic.webp) center/contain no-repeat;filter:drop-shadow(0 8px 14px #000c) drop-shadow(0 0 18px #ffcf6a55);transition:transform .15s}
+.mic:active{transform:scale(.94)}
+/* идёт запись: красноватое свечение и расходящееся кольцо */
+.mic.on{filter:drop-shadow(0 8px 14px #000c) drop-shadow(0 0 22px #ff6b6bcc)}
+.mic.on::before{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid #ff8f86;animation:ring 1.4s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
 .tm{font:700 28px "Cormorant Garamond",serif;color:var(--gold)}
-.st{font:500 14px/1.4 Lora;color:#cfc4ea;text-align:center}
 audio{width:100%;height:44px}
 .said{font:500 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006}
 .crit{display:flex;flex-direction:column;gap:8px}
@@ -70,8 +69,7 @@ audio{width:100%;height:44px}
     </div>
     <div class="rec" id="rc" hidden>
       <div class="tm" id="tm">1:00</div>
-      <button class="mic" id="mic" aria-label="Начать запись"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></button>
-      <div class="st" id="st">Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты</div>
+      <button class="mic" id="mic" aria-label="Начать запись"></button>
     </div>
     <audio id="au" controls hidden></audio>
     <div class="said" id="said" hidden></div>
@@ -99,8 +97,8 @@ function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
  $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
  $('plan').innerHTML=T.plan.map(p=>`<li>${p}</li>`).join('');$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
- $('mic').classList.remove('on');$('st').textContent='Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты';
- left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);$('st').textContent='Время подготовки вышло. Нажмите микрофон'}},1000)}
+ $('mic').classList.remove('on');
+ left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick)}},1000)}
 // крупный просмотр картинки
 const zoomOpen=()=>{$('zi').src=T.img;$('zm').classList.remove('big');document.querySelector('.phone').classList.add('dim');$('zm').classList.add('on')};
 $('px').onclick=zoomOpen;$('pic').onclick=zoomOpen;
@@ -113,10 +111,10 @@ async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];h
  catch(e){rec=null;UI.toast('Микрофон недоступен: говорите вслух, а потом оцените себя',3500)}
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(R){try{sr=new R();sr.lang='pl-PL';sr.continuous=true;sr.interimResults=false;sr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard+=e.results[i][0].transcript+' '};sr.onerror=()=>{};sr.start()}catch(e){sr=null}}
- $('mic').classList.add('on');$('mic').setAttribute('aria-label','Остановить запись');$('st').textContent='Идёт запись. Нажмите ещё раз, когда закончите';
+ $('mic').classList.add('on');$('mic').setAttribute('aria-label','Остановить запись');
  tick=setInterval(()=>{left++;show();if(left>=180)stop()},1000)}
 function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
- $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');$('st').textContent=left<45?'Меньше 45 секунд — на экзамене этого мало. Можно записать заново':'Послушайте себя и честно отметьте, что получилось';
+ $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');if(left<45)UI.toast('Меньше 45 секунд — на экзамене этого мало. Можно записать заново',3500);
  setTimeout(()=>{if(heard.trim()){$('said').innerHTML='<b style="color:var(--gold)">Телефон услышал:</b> '+heard.trim();$('said').hidden=false}},700);
  $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');$('cr').hidden=false;$('sv').hidden=false}
 function stopAll(){clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
