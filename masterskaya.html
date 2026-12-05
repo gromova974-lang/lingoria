@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Мастерская · Lingoria</title>
+<title>Тренировки · Lingoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#F3D28B;--ink:#3B2414;--cream:#FFF3D6;--ok:#5BE39B;--mid:#FFC35A;--bad:#FF6B6B}
@@ -84,6 +84,28 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .weak b{font:700 24px/1.2 "Cormorant Garamond",serif!important;margin-top:4px!important}
 .weak b span{display:block;font:600 14px/1.4 Lora,serif!important;margin-top:2px}
 .weak .go{height:44px;font-size:18px;flex-shrink:0}
+/* слова и словарь — отдельной полосой под частями экзамена */
+.extra{display:flex;gap:8px}
+.extra a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;text-decoration:none;font:700 15px Lora,serif;color:#fff3d6;
+ background:linear-gradient(#1d1633e6,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f77,0 3px 8px #0007}
+.extra img{width:28px;height:28px;object-fit:contain}
+/* лист со всеми тренажёрами части */
+.shade{position:absolute;inset:0;z-index:20;background:#05030ccc;opacity:0;visibility:hidden;transition:.3s}
+.shade.on{opacity:1;visibility:visible}
+.tsheet{position:absolute;left:0;right:0;bottom:0;z-index:21;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 24px);border-radius:24px 24px 0 0;
+ background:linear-gradient(#241a3c,#140f26);box-shadow:inset 0 1.5px 0 #c9973f99,0 -10px 30px #000a;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-height:80%;overflow-y:auto;scrollbar-width:none}
+.tsheet.on{transform:none}
+.tsheet .hd{display:flex;align-items:center;gap:12px}
+.tsheet .hd img{width:44px;height:44px;object-fit:contain}
+.tsheet h2{flex:1;font:700 26px/1.1 "Cormorant Garamond",serif;color:#F3D28B}
+.tsheet .hd small{display:block;font:600 13px Lora,serif;color:#b8a9e6}
+.tsheet .x{width:44px;height:44px;border:0;background:none;color:#cdbff0;font:400 28px/1 system-ui;cursor:pointer}
+.tsheet .lst{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.tsheet .lst a{display:block;padding:12px 16px;border-radius:14px;text-decoration:none;background:#ffffff0d;box-shadow:inset 0 0 0 1px #c9973f55}
+.tsheet .lst a.rec{box-shadow:inset 0 0 0 1.5px #F3D28B,0 0 14px #ffcf6a33}
+.tsheet .lst b{display:block;font:700 16px/1.3 Lora,serif;color:#fff3d6}
+.tsheet .lst span{display:block;font:500 13px/1.4 Lora,serif;color:#b8add6;margin-top:2px}
+.tsheet .lst em{float:right;font:600 12px Lora,serif;font-style:normal;color:#3b2414;background:#F3D28B;border-radius:99px;padding:2px 8px;margin-left:8px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0a12">
@@ -93,8 +115,8 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
 <body>
-<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
-<div class="note">Экран «Прогресс»: мастерская из 5 артефактов. Картинка окрашивается снизу вверх по прогрессу, золотая засечка на шкале — порог 50%, нужный для B1.</div>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
+<div class="note">Экран «Тренировки»: 5 частей экзамена, тап по части — все её тренажёры. Картинка окрашивается снизу вверх по прогрессу, золотая засечка на шкале — порог 50%, нужный для B1.</div>
 
 <div class="phone">
   <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
@@ -103,7 +125,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
   <i class="fly" style="left:70%;top:80%;--x:-40px;--y:-30px;--d:7s;animation-delay:1s"></i>
 
   <div class="screen">
-    <div class="head"><h1>Мастерская</h1><div class="elx" id="elx">Эликсир</div></div>
+    <div class="head"><h1>Тренировки</h1><div class="elx" id="elx">Эликсир</div></div>
 
     <div class="grid">
       <div class="card" style="--p:58%;--glow:#3FD49A" onclick="location.href='kotel.html'"><span class="seal ok">✓</span>
@@ -140,24 +162,40 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
       <button class="go" id="wkgo">Заняться</button>
     </div>
 
+    <div class="extra"><a href="slowa.html"><img src="img/ico-repeat.webp" alt="">Слова</a><a href="slownik.html"><img src="img/ico-book.webp" alt="">Словарь</a><a href="teoria.html"><img src="img/ico-text.webp" alt="">Правила</a></div>
+
     <nav class="nav">
-      <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
-      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
       <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
       <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
     </nav>
   </div>
+  <div class="shade" id="shade"></div>
+  <div class="tsheet" id="ts" role="dialog" aria-modal="true"><div class="hd"><img id="tsi" src="" alt=""><div style="flex:1"><h2 id="tsh"></h2><small id="tss"></small></div><button class="x" id="tsx" aria-label="Закрыть">×</button></div><div class="lst" id="tsl"></div></div>
 </div>
 <script>
 const ORDER=['gramatyka','czytanie','sluchanie','pisanie','mowienie'];
 const LINK={gramatyka:'kotel.html',czytanie:'czytanie.html',sluchanie:'sluchanie.html',pisanie:'gatunki.html',mowienie:'mowienie.html'};
 const pp=Store.parts();elx.textContent='Эликсир · '+Store.elixir()+'%';
+// все тренажёры части; пункт из сегодняшнего рецепта подсвечен
+const TR={gramatyka:[['kotel.html','Темы грамматики','падежи, времена, вид глагола, условное наклонение'],['zadanie.html?t=mix','Смешанная тренировка','все темы вперемешку, как на экзамене'],['tekst.html','Грамматика в тексте','текст с пропусками, перефраз, словообразование'],['ortografia.html','Орфография','ó/u, rz/ż, ch/h, слитно и раздельно'],['povtorenie.html','Повторение ошибок','ошибки возвращаются по кривой забывания'],['teoria.html','Правила','короткие объяснения с примерами']],
+ czytanie:[['czytanie.html','Тексты с вопросами','объявления, письма, статьи; правда/ложь и выбор ответа']],
+ sluchanie:[['sluchanie.html','Аудирование','5 заданий экзамена: диалоги, сообщения, интервью'],['diktant.html','Диктант','слушаете фразу и пишете её']],
+ pisanie:[['gatunki.html','Жанры экзамена','письмо, объявление, жалоба, эссе, статья — с образцами'],['pismo.html','Короткий текст','свободный текст с проверкой']],
+ mowienie:[['mowienie.html','Задания на говорение','описание картинки, монолог, ситуация, мнение'],['wymowa.html','Произношение','звуки, которые путают русскоговорящие']]};
+const ART={gramatyka:'art-1',czytanie:'art-2',sluchanie:'art-3',pisanie:'art-4',mowienie:'art-5'};
+const REC=Recipe.kinds().filter(x=>!x.done).map(x=>x.href.split('?')[0]);
+function openPart(k){const v=pp[k];tsi.src='img/'+ART[k]+'.webp';tsh.textContent=UI.PARTS[k];tss.textContent=v==null?'ещё нет данных · порог 50%':'готовность '+v+'% · порог 50%';
+ tsl.innerHTML=TR[k].map(([h,b,d])=>`<a href="${h}"${REC.includes(h.split('?')[0])?' class="rec"':''}>${REC.includes(h.split('?')[0])?'<em>в рецепте</em>':''}<b>${b}</b><span>${d}</span></a>`).join('');
+ shade.classList.add('on');ts.classList.add('on')}
+const closeSheet=()=>{shade.classList.remove('on');ts.classList.remove('on')};shade.onclick=closeSheet;tsx.onclick=closeSheet;
 document.querySelectorAll('.grid .card').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc)pc.innerHTML=v==null?'—':v+'<small>%</small>';
  const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
- c.onclick=()=>LINK[k]?location.href=LINK[k]:UI.toast(UI.PARTS[k]+': задания скоро появятся')});
+ c.onclick=()=>openPart(k)});
 const w=Store.weakest();wk.innerHTML=UI.PARTS[w.part]+' <span>'+(w.pct==null?'не начато':w.pct+'% из 50%')+'</span>';
-wkgo.onclick=()=>LINK[w.part]?location.href=LINK[w.part]:UI.toast(UI.PARTS[w.part]+': задания скоро появятся');
+wkgo.onclick=()=>openPart(w.part);
 </script>
 </body>
 </html>

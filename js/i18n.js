@@ -37,7 +37,7 @@
   'заданий':'zadań','верных ответов':'poprawnych odpowiedzi','Что сделано':'Co zrobiono','На главную':'Na start','Завтра.':'Jutro.','Пока пусто':'Na razie pusto',
   'Страдательный залог':'Strona bierna','Причастия и деепричастия':'Imiesłowy',
   // меню и общие
-  'Главная':'Start','Прогресс':'Postępy','Экзамен':'Egzamin','Награды':'Nagrody','Настройки':'Ustawienia','Назад':'Wstecz','Закрыть':'Zamknij',
+  'Главная':'Start','Прогресс':'Postępy','Сегодня':'Dziś','Тренировки':'Trening','Экзамен':'Egzamin','Награды':'Nagrody','Настройки':'Ustawienia','Назад':'Wstecz','Закрыть':'Zamknij',
   'Мастерская':'Pracownia','Эликсир':'Eliksir','Эликсир B2':'Eliksir B2','Рецепт дня':'Przepis dnia','Начать':'Zacznij','Продолжить':'Kontynuuj','Готово!':'Gotowe!','Готово':'Gotowe',
   'Мой прогресс →':'Moje postępy →','Начните серию':'Zacznij serię','мин':'min','Сегодня вы уже варили эликсир':'Dziś eliksir już warzony','Без занятий эликсир выдыхается':'Bez nauki eliksir wietrzeje',
   'Рецепт на сегодня сварен! ✦':'Dzisiejszy przepis gotowy! ✦','Диктант по аудио':'Dyktando ze słuchu','Повторение ошибок':'Powtórka błędów','Короткий текст':'Krótki tekst','Грамматика':'Gramatyka',

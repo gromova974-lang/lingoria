@@ -116,7 +116,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
 <body>
-<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
 <div class="note">Главный экран в новом визуале под наш макет: без «Привет» и даты, шкала до B2 с отметкой B1. Колба, фонарь, огонь, кнопка и светлячки анимированы. Ползунок меняет ширину телефона, чтобы проверить, как экран тянется.</div>
 <div class="ctrl">Ширина <input type="range" min="340" max="440" value="390" id="w"> <b id="wv">390</b> px · Прогресс <input type="range" min="0" max="100" value="35" id="p"> <b id="pv">35</b>%</div>
 
@@ -130,7 +130,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   <i class="fly" style="left:92%;top:55%;--x:-15px;--y:-70px;--d:9s;animation-delay:3s"></i>
 
   <div class="screen">
-    <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a><a class="gear dict" href="slownik.html" aria-label="Словарь"></a><a class="gear rules" href="teoria.html" aria-label="Правила"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt=""><b>12</b></a></div>
+    <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt=""><b>12</b></a></div>
 
     <div class="fr-green elix">
       <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>
@@ -141,7 +141,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
       </div>
       <div class="marks"><span style="left:calc(15.62% + 68.85% * .6)">B1</span><span style="left:calc(15.62% + 68.85%)">B2</span></div>
       <div class="sub">✦ Сегодняшний рецепт добавит <b>+2%</b> ✦</div>
-      <a class="pill" href="masterskaya.html" style="text-decoration:none">Мой прогресс →</a>
+      <a class="pill" href="ekzamen.html" style="text-decoration:none">Моя готовность →</a>
     </div>
 
     <div class="fr-parch recipe">
@@ -155,8 +155,8 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
     <button class="start" id="go">Начать</button>
 
     <nav class="nav">
-      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
-      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
+      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
       <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
       <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
     </nav>
@@ -174,27 +174,12 @@ const st=Store.streak();
 // эликсир
 const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').style.setProperty('--p',el+'%');
 document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':'✦ Без занятий эликсир выдыхается ✦';
-// рецепт дня меняется каждый день: 1) грамматика, 2) самая слабая часть экзамена, 3) повторение или слова, 4) короткий навык по кругу.
-// Состав фиксируется на весь день, чтобы отметки «сделано» не съезжали.
-const wt=Store.recipeTopic(),due=Store.due().length,DAY=Math.floor(Date.now()/864e5);
-const KIND={gram:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],mix:['Грамматика: всё вперемешку','zadanie.html?t=mix'],tekst:['Грамматика в тексте','tekst.html'],
- sluchanie:['Аудирование: диалоги','sluchanie.html'],diktant:['Диктант по аудио','diktant.html'],czytanie:['Чтение: текст с вопросами','czytanie.html'],
- pisanie:['Письмо: жанр экзамена','gatunki.html'],mowienie:['Говорение: монолог','mowienie.html'],
- povt:['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],slowa:['Слова: карточки','slowa.html'],orto:['Орфография: ó/u, rz/ż','ortografia.html'],wymowa:['Произношение','wymowa.html']};
-let K=Store.recipeKinds();
-if(!K||K.some(k=>!KIND[k])){
- const g=DAY%3===2?(DAY%2?'tekst':'mix'):'gram';
- // части экзамена от слабой к сильной; непройденные — первыми. Через день берём вторую по слабости, чтобы не застревать на одной
- const pp=Store.parts(),SK=['sluchanie','czytanie','pisanie','mowienie'].map(k=>[k,pp[k]==null?-1:pp[k]]).sort((a,b)=>a[1]-b[1]);
- let sk=SK[DAY%2&&SK[1][1]-SK[0][1]<25?1:0][0];if(sk==='sluchanie'&&DAY%3===1)sk='diktant';
- const third=due?'povt':'slowa',SMALL=['orto','wymowa','slowa'].filter(k=>k!==third);
- K=[g,sk,third,SMALL[DAY%SMALL.length]];Store.recipeSet(K)}
-const R=K.map(k=>KIND[k]);
+// рецепт дня: состав — в js/recipe.js (общий с подсказкой «что дальше» в разделах)
+const RL=Recipe.kinds(),K=RL.map(x=>x.k),R=RL.map(x=>[x.label,x.href]);
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
 const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.5,.17,.17,.16];
 rows.forEach((r,i)=>{r.dataset.t=Math.max(2,Math.round(MIN*SPLIT[i]))+' мин'});document.querySelector('.time').textContent='⏱ '+MIN+' мин';
-const ICO={gram:'book',mix:'book',tekst:'book',czytanie:'book',sluchanie:'audio',diktant:'audio',wymowa:'audio',mowienie:'audio',povt:'repeat',slowa:'repeat',pisanie:'text',orto:'text'};
-rows.forEach((r,i)=>{r.querySelector('img').src='img/ico-'+ICO[K[i]]+'.webp';r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
+rows.forEach((r,i)=>{r.querySelector('img').src=RL[i].ico;r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
 const go=document.getElementById('go');
 function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;
  rows.forEach(r=>{r.classList.remove('next');r.querySelector('em').textContent=r.classList.contains('done')?'✓':r.dataset.t});
@@ -202,6 +187,31 @@ function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;
  go.textContent=d==0?'Начать':d==rows.length?'Готово!':'Продолжить';
  go.onclick=()=>{if(n)location.href=R[rows.indexOf(n)][1];else location.href='itog.html'}}
 upd();
+// знакомство при первом запуске: три подсказки — рецепт, тренировки, экзамен
+(function(){if(window.self!==window.top||Store.setting('tour'))return;
+ const ph=document.querySelector('.phone'),nav=[...document.querySelectorAll('.nav a')];
+ const S=[[document.querySelector('.recipe'),'Рецепт дня','План на сегодня. Он меняется каждый день и подстраивается под слабые места. Просто идите по пунктам сверху вниз — после каждого занятия подскажем, что дальше.'],
+  [nav[1],'Тренировки','Все разделы по частям экзамена, а ещё слова, словарь и правила. Сюда — если хочется позаниматься чем-то конкретным.'],
+  [nav[2],'Экзамен','Готовность по пяти частям, дата экзамена и пробный экзамен целиком.']];
+ const st=document.createElement('style');st.textContent=`.tour{position:absolute;inset:0;z-index:50}
+.tour .hole{position:absolute;border-radius:18px;box-shadow:0 0 0 2px #F3D28B,0 0 0 2000px #05030cd0;transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tour .tip{position:absolute;left:16px;right:16px;padding:16px;border-radius:18px;background:linear-gradient(#241a3c,#160f28);box-shadow:inset 0 0 0 1.5px #c9973f99,0 12px 30px #000c;color:#efe6ff;font:500 15px/1.5 Lora,serif;transition:top .35s}
+.tour h3{font:700 24px/1.1 "Cormorant Garamond",serif;color:#F3D28B;margin-bottom:8px}
+.tour .bs{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.tour .bs small{font:600 13px Lora,serif;color:#b8a9e6}
+.tour button{min-height:44px;padding:0 16px;border-radius:14px;border:0;font:700 15px Lora,serif;cursor:pointer}
+.tour .sk{background:none;color:#b8a9e6}.tour .nx{background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414}`;document.head.appendChild(st);
+ const T=document.createElement('div');T.className='tour';T.innerHTML='<div class="hole"></div><div class="tip"><h3></h3><p></p><div class="bs"><button class="sk">Пропустить</button><small></small><button class="nx"></button></div></div>';ph.appendChild(T);
+ const hole=T.querySelector('.hole'),tip=T.querySelector('.tip');let i=0;
+ const end=()=>{Store.setting('tour',1);T.remove()};T.querySelector('.sk').onclick=end;
+ function show(){const [el,h,p]=S[i];el.scrollIntoView({block:'nearest'});const P=ph.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=6;
+  Object.assign(hole.style,{left:r.left-P.left-pad+'px',top:r.top-P.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  tip.querySelector('h3').textContent=h;tip.querySelector('p').textContent=p;tip.querySelector('small').textContent=(i+1)+' из '+S.length;
+  T.querySelector('.nx').textContent=i<S.length-1?'Дальше':'Понятно';
+  const below=P.bottom-r.bottom>=r.top-P.top;tip.style.top='';tip.style.bottom='';
+  if(below)tip.style.top=r.bottom-P.top+pad+16+'px';else tip.style.bottom=P.bottom-r.top+pad+16+'px'}
+ T.querySelector('.nx').onclick=()=>{if(++i<S.length)show();else end()};
+ setTimeout(show,500)})();
 </script>
 </body>
 </html>

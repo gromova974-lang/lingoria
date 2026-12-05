@@ -87,7 +87,7 @@
     // рецепт меняется по дням: какие разделы сегодня в рецепте; раздел, завершив занятие, отмечает свой пункт
     recipeSet(kinds){S.rkinds=S.rkinds||{};S.rkinds[dayKey()]=kinds;save()},
     recipeKinds:()=>(S.rkinds||{})[dayKey()],
-    recipeHit(kind){const k=(S.rkinds||{})[dayKey()];if(!k)return;const i=k.indexOf(kind);if(i>=0)Store.recipeDone(i)},
+    recipeHit(kind){try{window.dispatchEvent(new CustomEvent('lessondone',{detail:kind}))}catch(e){}const k=(S.rkinds||{})[dayKey()];if(!k)return;const i=k.indexOf(kind);if(i>=0)Store.recipeDone(i)},
     recipeToday:()=>S.recipe[dayKey()]||[],
     recipeTopic(){S.rtopic=S.rtopic||{};const k=dayKey();if(!S.rtopic[k]){S.rtopic[k]=Store.weakestTopic();save()}return S.rtopic[k]},
     // экзамены
