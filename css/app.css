@@ -64,7 +64,7 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 .play svg{display:none!important}
 .play.on::before,.play.on::after{border-radius:50%}
 /* Списки занимают всё место; экран без меню (знакомство) — по центру */
-html:has(link[href$="night.css"]) .screen:has(.list)::after,html:has(link[href$="night.css"]) .screen:has(.list)::before{flex-grow:0}
+html:has(link[href$="night.css"]) .screen:has(.list:not([hidden]))::after,html:has(link[href$="night.css"]) .screen:has(.list:not([hidden]))::before{flex-grow:0}
 html:has(link[href$="night.css"]) .screen:not(:has(.nav))::before{max-height:none}
 html:has(link[href$="night.css"]) .screen:not(:has(.nav))::after{flex-grow:1}
 

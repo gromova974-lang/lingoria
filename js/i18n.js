@@ -266,7 +266,7 @@
   // рецепт дня и «что дальше»
   '← Все экраны':'← Wszystkie ekrany','Грамматика: всё вперемешку':'Gramatyka: wszystko razem','Аудирование: диалоги':'Słuchanie: dialogi','Чтение: текст с вопросами':'Czytanie: tekst z pytaniami',
   'Письмо: жанр экзамена':'Pisanie: forma egzaminacyjna','Говорение: монолог':'Mówienie: monolog','Слова: карточки':'Słowa: fiszki','Орфография: ó/u, rz/ż':'Ortografia: ó/u, rz/ż','Перейти':'Przejdź',
-  'Эликсир на сегодня сварен ✦':'Eliksir na dziś uwarzony ✦','Рецепт дня ·':'Przepis dnia ·','Дальше:':'Dalej:','Итог дня':'Podsumowanie dnia','Тренировки':'Trening','Сегодня':'Dziś','Писать текст':'Pisz tekst','Продолжить текст':'Kontynuuj tekst','Черновик:':'Szkic:','шаг':'krok','шага':'kroki','шагов':'kroków','Фраза добавлена в текст':'Zwrot dodany do tekstu','Нажмите на фразу — она встанет в текст':'Naciśnij zwrot — wstawi się do tekstu','Задание':'Zadanie','в рецепте':'w przepisie','задание':'zadanie','задания':'zadania','заданий':'zadań',
+  'Эликсир на сегодня сварен ✦':'Eliksir na dziś uwarzony ✦','Рецепт дня ·':'Przepis dnia ·','Дальше:':'Dalej:','Итог дня':'Podsumowanie dnia','Тренировки':'Trening','Сегодня':'Dziś','К вопросам':'Do pytań','Вопросы':'Pytania','К ответу':'Do odpowiedzi','Записать заново':'Nagraj ponownie','Писать текст':'Pisz tekst','Продолжить текст':'Kontynuuj tekst','Черновик:':'Szkic:','шаг':'krok','шага':'kroki','шагов':'kroków','Фраза добавлена в текст':'Zwrot dodany do tekstu','Нажмите на фразу — она встанет в текст':'Naciśnij zwrot — wstawi się do tekstu','Задание':'Zadanie','в рецепте':'w przepisie','задание':'zadanie','задания':'zadania','заданий':'zadań',
   'Повторение ошибок':'Powtórka błędów','Диктант по аудио':'Dyktando ze słuchu','Грамматика:':'Gramatyka:',
   'Это не файл прогресса Lingoria':'To nie jest plik postępów Lingorii',
   // проверка текста (pisz.js)
@@ -290,7 +290,7 @@
   'NIE слитно или раздельно':'NIE łącznie czy osobno','Заглавные буквы':'Wielkie litery','Один голос (женский или мужской).':'Jeden głos (kobiecy albo męski).','Четыре коротких мнения на одну тему.':'Cztery krótkie opinie na jeden temat.'
   };
   const MONTH_RE=/(\d{1,2}) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)/g;
-  const RULES=[
+  const RULES=[[/^Вопросы · (\d+)\/(\d+)$/,"Pytania · $1/$2"],
     [/^(\d+) (день|дня|дней) подряд$/,(m,n)=>n+' '+(n==1?'dzień':'dni')+' z rzędu'],
     [/^Задание (\d+) · запись (\d+) из (\d+)$/,'Zadanie $1 · nagranie $2 z $3'],[/^фраза (\d+) из (\d+)$/,'zdanie $1 z $2'],[/^(\d+) из (\d+)$/,'$1 z $2'],
     [/^сегодня (\d+)$/,'dziś $1'],[/^завтра (\d+)$/,'jutro $1'],[/^через 3 дня (\d+)$/,'za 3 dni $1'],

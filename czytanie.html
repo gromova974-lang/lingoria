@@ -13,6 +13,14 @@
 .words button small{display:block;font:500 13px Lora;color:#cfc4ea}
 .words button.on{background:#3fd49a33;box-shadow:inset 0 0 0 1px #3fd49a}
 .done-mark{font:700 14px Lora;color:#5BE39B}
+/* текст и вопросы — на разных вкладках: текст целиком и крупно, без маленького окошка с прокруткой */
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:#120e22e6;box-shadow:inset 0 0 0 1px #c9973f77}
+.seg2 button{min-height:44px;border:0;border-radius:99px;background:none;font:700 16px Lora;color:#cfc4ea;cursor:pointer}
+.seg2 button.on{background:linear-gradient(#ffe7a0,#d9a441);color:#3b2414}
+#bk .txt{max-height:none;overflow:visible;padding-right:8px;font-size:18px;line-height:1.65}
+#bk .exp{display:none}
+#bk h3{font-size:26px;padding:0 8px}
+.q{font-size:19px!important}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/train.css">
@@ -33,7 +41,9 @@
 
     <!-- чтение -->
     <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку текстов"></button><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
-    <div class="book" id="bk" hidden><button class="exp" id="ex" aria-label="Читать крупно"></button><h3 id="tt"></h3><div class="src" id="sr"></div><div class="txt" id="tx" data-scroll></div></div>
+    <div class="seg2" id="sg" hidden><button data-t="t" class="on">Текст</button><button data-t="q" id="sgq">Вопросы</button></div>
+    <div class="book" id="bk" hidden><button class="exp" id="ex" aria-label="Читать крупно"></button><h3 id="tt"></h3><div class="src" id="sr"></div><div class="txt" id="tx"></div></div>
+    <button class="go" id="toQ" hidden>К вопросам</button>
     <div class="qbox" id="qb" hidden><div class="q" id="q"></div><div id="ans"></div><div class="rule" id="rl" hidden></div><button class="go" id="nx" disabled>Проверить</button></div>
 
     <nav class="nav">
@@ -52,7 +62,9 @@
 let D=null,T=null,qi=0,ok=0,pick=null,checked=false,LV='';
 const done=()=>Store.setting('readDone')||[];
 const $=id=>document.getElementById(id);
-function mode(read){['hd','ld','lv','ls'].forEach(i=>$(i).hidden=read);['tp','bk','qb'].forEach(i=>$(i).hidden=!read);$('scr').scrollTop=0}
+function mode(read){['hd','ld','lv','ls'].forEach(i=>$(i).hidden=read);['tp','sg'].forEach(i=>$(i).hidden=!read);if(read)tab('t');else['bk','toQ','qb'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
+function tab(t){$('bk').hidden=$('toQ').hidden=t!=='t';$('qb').hidden=t!=='q';$('sg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('scr').scrollTop=0}
+$('sg').querySelectorAll('button').forEach(b=>b.onclick=()=>tab(b.dataset.t));$('toQ').onclick=()=>tab('q');
 function list(){mode(false);const dn=done();
  $('ls').innerHTML=D.texts.filter(t=>!LV||t.lvl===LV).map(t=>`<a class="li" data-id="${t.id}"><img src="img/ico-book.webp" alt=""><div class="m"><b>${t.title}</b><small>${t.kind} · ${t.text.join(' ').split(/\s+/).length} слов${dn.includes(t.id)?' · <span class="done-mark">✓ прочитан</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
@@ -60,7 +72,7 @@ $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{LV=b.dataset.l;$('l
 function open(id){T=D.texts.find(t=>t.id===id);qi=0;ok=0;mode(true);
  $('tt').textContent=T.title;$('sr').textContent=T.src+' · '+T.lvl;$('tx').innerHTML=T.text.map(p=>`<p>${p}</p>`).join('');$('tx').scrollTop=0;$('pts').textContent='0 ✦';q()}
 function q(){const Q=T.qs[qi];pick=null;checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';
- $('cnt').textContent=`вопрос ${qi+1} из ${T.qs.length}`;$('q').textContent=Q.q;
+ $('cnt').textContent=`вопрос ${qi+1} из ${T.qs.length}`;$('sgq').textContent=`Вопросы · ${qi+1}/${T.qs.length}`;$('q').textContent=Q.q;
  if(Q.type==='tf'){$('ans').innerHTML='<div class="tf"><button data-v="1">Prawda</button><button data-v="0">Fałsz</button></div>';
   $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));$('nx').disabled=false})}
  else{$('ans').innerHTML='<div class="opts">'+Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABCDE'[i]}</i><span>${o}</span></button>`).join('')+'</div>';

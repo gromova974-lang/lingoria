@@ -21,14 +21,25 @@
 .zoom.big img{width:200%}
 .zoom .exp{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3D28B' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#5a3a1e,#2a170c 70%)}
 .zoom .zh{margin-top:12px;text-align:center;font:500 14px Lora;color:#cfc4ea}
-.role{font:600 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
-.plan{margin:0;padding-left:22px;font:500 15px/1.5 Lora;color:#eee6ff}
+.role{font:600 16px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
+.plan{margin:0;padding-left:24px;font:500 17px/1.55 Lora;color:#eee6ff}
 .plan li+li{margin-top:4px}
 details.ph{border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
-details.ph summary{min-height:44px;display:flex;align-items:center;font:600 15px Lora;color:var(--gold);cursor:pointer;list-style:none}
+details.ph summary{min-height:52px;display:flex;align-items:center;font:700 17px Lora;color:var(--gold);cursor:pointer;list-style:none}
 details.ph summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
 details.ph[open] summary::after{transform:rotate(90deg)}
-details.ph ul{margin:0 0 12px;padding-left:18px;font:500 15px/1.5 Lora;color:#fff3d6}
+details.ph ul{margin:0 0 12px;padding-left:20px;font:500 16px/1.55 Lora;color:#fff3d6}
+/* шаги: подготовка → ответ → разбор */
+.prep{display:flex;align-items:center;gap:12px}
+.prep .tm{flex-shrink:0;min-width:72px;text-align:center;line-height:1}
+.prep .tm small{display:block;font:600 12px Lora;color:#cfc4ea;margin-top:4px}
+.prep .go{flex:1}
+#scr .pic{aspect-ratio:16/9}
+#scr.rec .pic{aspect-ratio:auto;height:112px}
+#scr.rec .eyebrow{display:none}
+#scr.rec .rec{flex-direction:row;justify-content:center;gap:24px}
+#scr.rec .mic{width:96px;height:96px}
+.ghostb{display:block;width:100%;min-height:48px;border:0;border-radius:99px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f;font:700 16px Lora;color:var(--gold);cursor:pointer}
 .rec{display:flex;flex-direction:column;align-items:center;gap:8px}
 .mic{width:128px;height:128px;border:0;padding:0;cursor:pointer;position:relative;background:url(img/mic.webp) center/contain no-repeat;filter:drop-shadow(0 8px 14px #000c) drop-shadow(0 0 18px #ffcf6a55);transition:transform .15s}
 .mic:active{transform:scale(.94)}
@@ -36,16 +47,16 @@ details.ph ul{margin:0 0 12px;padding-left:18px;font:500 15px/1.5 Lora;color:#ff
 .mic.on{filter:drop-shadow(0 8px 14px #000c) drop-shadow(0 0 22px #ff6b6bcc)}
 .mic.on::before{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid #ff8f86;animation:ring 1.4s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
-.tm{font:700 28px "Cormorant Garamond",serif;color:var(--gold)}
+.tm{font:700 34px Lora;color:var(--gold)}
 audio{width:100%;height:44px}
-.said{font:500 15px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006}
+.said{font:500 16px/1.55 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006}
 .said mark{background:#e0a44333;color:#FFE7A0;border-radius:4px;padding:0 2px}.said mark.c{background:#5BE39B22;color:#9ff5c6}
 .said h4{margin:12px 0 6px;font:700 17px/1.2 "Cormorant Garamond",serif;color:var(--gold)}.said h4:first-child{margin-top:0}
 .said .pl{display:flex;gap:8px;font:500 14px/1.4 Lora;margin-top:4px}.said .pl i{flex-shrink:0;font-style:normal;font-weight:700;width:18px}
 .said .pl.y i{color:#5BE39B}.said .pl.n{color:#cfc4ea}.said .pl.n i{color:#ff8f86}
 .said .st{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.said .st span{padding:4px 10px;border-radius:99px;background:#ffffff12;font:600 13px Lora}
 .crit{display:flex;flex-direction:column;gap:8px}
-.crit label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;font:600 15px/1.4 Lora;color:#eee6ff;cursor:pointer}
+.crit label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;font:600 16px/1.4 Lora;color:#eee6ff;cursor:pointer}
 .crit input{width:22px;height:22px;accent-color:#d9a441;flex-shrink:0}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -72,6 +83,7 @@ audio{width:100%;height:44px}
       <ol class="plan" id="plan"></ol>
       <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details>
     </div>
+    <div class="prep" id="pb" hidden><div class="tm" id="tm2">1:00<small>подготовка</small></div><button class="go" id="toRec">К ответу</button></div>
     <div class="rec" id="rc" hidden>
       <div class="tm" id="tm">1:00</div>
       <button class="mic" id="mic" aria-label="Начать запись"></button>
@@ -80,6 +92,7 @@ audio{width:100%;height:44px}
     <div class="said" id="said" hidden></div>
     <div class="crit" id="cr" hidden></div>
     <button class="go" id="sv" hidden>Сохранить</button>
+    <button class="ghostb" id="rr" hidden>Записать заново</button>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
@@ -94,7 +107,13 @@ audio{width:100%;height:44px}
 const $=id=>document.getElementById(id);
 let D=null,T=null,K='',rec=null,chunks=[],sr=null,heard='',left=60,tick=null,phase='prep';
 const doneM=()=>Store.setting('speakDone')||[];
-function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);['tp','cd','rc'].forEach(i=>$(i).hidden=!on);['au','said','cr','sv'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
+function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);$('tp').hidden=!on;if(on)step('prep');else['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
+// шаги на одном экране, чтобы не листать: подготовка (задание, план, фразы) → ответ (план и микрофон) → разбор (запись, что услышал телефон, самооценка)
+function step(s){const V={prep:['cd','pb'],rec:['cd','rc'],done:['au','said','cr','sv','rr']}[s];
+ ['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=!V.includes(i));$('scr').classList.toggle('rec',s==='rec');$('scr').scrollTop=0;
+ if(s!=='done'){$('said').innerHTML='';$('au').removeAttribute('src')}}
+$('toRec').onclick=()=>{clearInterval(tick);left=0;show();step('rec')};
+$('rr').onclick=()=>{phase='prep';left=0;show();step('rec')};
 function list(){stopAll();mode(false);const dn=doneM();
  const TR=(Store.profile()||{}).track;$('ls').innerHTML=(K?'':'<a class="li" href="wymowa.html"><img src="img/mic.webp" alt=""><div class="m"><b>Произношение</b><small>ś / sz, ć / cz, ą / ę, ł — слушать и говорить</small></div><span class="ar">›</span></a>')+D.tasks.filter(t=>t.tr&&t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
@@ -103,13 +122,13 @@ function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
  $('plan').innerHTML=T.plan.map(p=>`<li>${p}</li>`).join('');$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
  $('mic').classList.remove('on');
- left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick)}},1000)}
+ left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);step('rec')}},1000)}
 // крупный просмотр картинки
 const zoomOpen=()=>{$('zi').src=T.img;$('zm').classList.remove('big');document.querySelector('.phone').classList.add('dim');$('zm').classList.add('on')};
 $('px').onclick=zoomOpen;$('pic').onclick=zoomOpen;
 $('zx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('zm').classList.remove('on')};
 $('zi').ondblclick=e=>{const z=$('zm'),v=$('zv'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.classList.toggle('big');setTimeout(()=>{v.scrollLeft=fx*v.scrollWidth-v.clientWidth/2;v.scrollTop=fy*v.scrollHeight-v.clientHeight/2},260)};
-const show=()=>$('tm').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+const show=()=>{const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tm').textContent=t;$('tm2').innerHTML=t+'<small>подготовка</small>'};
 async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];heard='';
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));$('au').src=url;$('au').hidden=false};rec.start()}
@@ -120,8 +139,8 @@ async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];h
  tick=setInterval(()=>{left++;show();if(left>=180)stop()},1000)}
 function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
  $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');if(left<45)UI.toast('Меньше 45 секунд — на экзамене этого мало. Можно записать заново',3500);
- setTimeout(feedback,700);
- $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');$('cr').hidden=false;$('sv').hidden=false}
+ $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');step('done');if(rec)$('au').hidden=false;
+ setTimeout(feedback,700)}
 // разбор сказанного: что распознал телефон, какие пункты плана и фразы прозвучали, связки, темп
 const QW=new Set('co jak jaki jaka jakie jakim czy kto gdzie kiedy dlaczego czym kogo komu ile twoim twoja twój twoje zdaniem twojej opisz powiedz według może można jest są się nie tak ten ta to tym tego tej lub albo oraz który która które'.split(' '));
 const CONN=['że','bo','ponieważ','dlatego','więc','ale','jednak','natomiast','chociaż','mimo że','żeby','jeśli','gdyby','kiedy','potem','najpierw','moim zdaniem','wydaje mi się','na przykład','poza tym','który','która','które'];
