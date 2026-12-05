@@ -100,7 +100,7 @@ function answer(b){if(done)return;done=true;const x=Q[k],good=b.textContent===x.
  if(!good)Store.addError({t:'or',s:x.s.replace(/_+/,'___'),hint:x.opts.join(' / '),a:x.a,wrote:b.textContent,why:x.why||''});
  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false}
 nx.onclick=()=>{if(k<Q.length-1){k++;q();return}finish()};
-function finish(){Store.log('or',ok,Q.length);if(T.id!=='mix'){const st=stat();st[T.id]=Math.round(ok/Q.length*100);Store.setting('orto',st)}
+function finish(){Store.log('or',ok,Q.length);Store.recipeHit('orto');if(T.id!=='mix'){const st=stat();st[T.id]=Math.round(ok/Q.length*100);Store.setting('orto',st)}
  pr.textContent=ok+' / '+Q.length;pp.textContent=ok===Q.length?'Без ошибок!':ok/Q.length>=.75?'Хорошо. Ошибки попали в «Повторение».':'Перечитайте правило и попробуйте ещё раз.';
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};

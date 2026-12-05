@@ -72,7 +72,7 @@ $('nx').onclick=()=>{const Q=T.qs[qi];
   $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> ')+Q.why;$('rl').hidden=false;
   $('nx').textContent=qi<T.qs.length-1?'Дальше':'Завершить';return}
  qi++;if(qi<T.qs.length){q();return}finish()};
-function finish(){Store.recordPart('czytanie',ok,T.qs.length);const dn=done();if(!dn.includes(T.id))Store.setting('readDone',dn.concat(T.id));
+function finish(){Store.recordPart('czytanie',ok,T.qs.length);Store.recipeHit('czytanie');const dn=done();if(!dn.includes(T.id))Store.setting('readDone',dn.concat(T.id));
  $('pr').textContent=ok+' / '+T.qs.length;$('pp').textContent=ok===T.qs.length?'Без ошибок! Чтение в эликсире растёт.':ok>=T.qs.length/2?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Перечитайте текст и попробуйте ещё раз.';
  $('wd').innerHTML=T.words.map(([pl,ru])=>`<button data-pl="${pl}" data-ru="${ru}" class="${Store.hasWord(pl)?'on':''}">${pl}<small>${ru}</small></button>`).join('');
  $('wd').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on')){Store.removeWord(b.dataset.pl);b.classList.remove('on')}else{Store.addWord(b.dataset.pl,b.dataset.ru,T.title);b.classList.add('on')}});

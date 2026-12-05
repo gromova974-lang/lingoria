@@ -378,6 +378,66 @@
    ]
   },
   {
+   "id": "artykul",
+   "lvl": "B2",
+   "name": "Artykuł / relacja",
+   "ru": "Статья / репортаж о событии",
+   "ico": "img/ico-book.webp",
+   "len": [
+    180,
+    230
+   ],
+   "task": "W Twoim mieście odbyła się Noc Muzeów. Napisz relację na lokalny portal internetowy: co się działo, co było najciekawsze, jakie są Twoje wrażenia i czy warto wybrać się tam za rok.",
+   "parts": [
+    "Tytuł, który przyciąga uwagę",
+    "Wstęp: co, gdzie i kiedy się odbyło",
+    "Przebieg: 2–3 najciekawsze punkty programu",
+    "Twoja ocena: co się podobało, a co nie",
+    "Zakończenie: zachęta dla czytelników"
+   ],
+   "phrases": [
+    "W miniony weekend w … odbył(a) się…",
+    "Na imprezę przyszło ponad…",
+    "Organizatorzy przygotowali…",
+    "Największe wrażenie zrobił(a) na mnie…",
+    "Szkoda tylko, że…",
+    "Warto wybrać się tam za rok, bo…"
+   ],
+   "check": [
+    [
+     "Заголовок",
+     "^[^\\n]{3,70}\\n\\s*\\n"
+    ],
+    [
+     "Когда",
+     "(w (sobotę|niedzielę|piątek|zeszł|ubiegł|minion)|\\d{1,2} (stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia)|w (styczniu|lutym|marcu|kwietniu|maju|czerwcu|lipcu|sierpniu|wrześniu|październiku|listopadzie|grudniu))"
+    ],
+    [
+     "Что произошло (прошедшее время)",
+     "(odbył|odbyła|odbyło|odbyły|zorganizowa|wzięł|wziął|przyszł|zebra)"
+    ],
+    [
+     "Оценка, впечатления",
+     "(moim zdaniem|uważam|największe wrażenie|najbardziej|szkoda, że|szkoda tylko|muszę przyznać)"
+    ],
+    [
+     "Обращение к читателю",
+     "(warto|zachęcam|polecam|za rok|w przyszłym roku)"
+    ]
+   ],
+   "sample": "Noc Muzeów w Krakowie: kolejki do północy\n\nW sobotę, 17 maja, w Krakowie odbyła się kolejna Noc Muzeów. Od 19:00 do 1:00 w nocy ponad czterdzieści muzeów i galerii otworzyło drzwi za darmo, a mieszkańcy i turyści mogli zwiedzać je do późna.\n\nNajwiększą popularnością cieszyło się Muzeum Książąt Czartoryskich, w którym można zobaczyć „Damę z gronostajem” Leonarda da Vinci. Kolejka ciągnęła się aż do skrzyżowania, ale ludzie czekali cierpliwie, rozmawiali i jedli obwarzanki. Dużo osób wybrało też Podziemia Rynku, gdzie organizatorzy przygotowali zwiedzanie z przewodnikiem przy latarkach. Między muzeami jeździły zabytkowe tramwaje, którymi można było podróżować bezpłatnie.\n\nMuszę przyznać, że największe wrażenie zrobiła na mnie atmosfera: o północy na ulicach było pełno rodzin z dziećmi, studentów i seniorów. Szkoda tylko, że w niektórych miejscach trzeba było czekać ponad godzinę, a informacja o godzinach wejść była dostępna tylko na stronie internetowej.\n\nMimo to uważam, że Noc Muzeów to jedno z najlepszych wydarzeń w roku. Warto przyjść za rok, najlepiej wcześniej, i zaplanować trasę z mapą, żeby zobaczyć jak najwięcej.",
+   "more": [
+    {
+     "task": "W styczniu w Twoim mieście odbył się finał Wielkiej Orkiestry Świątecznej Pomocy. Napisz relację na lokalny portal: co się działo, kto brał udział, jakie są Twoje wrażenia.",
+     "sample": "Finał WOŚP w Lublinie: serduszka na każdej kurtce\n\nW niedzielę, 26 stycznia, w Lublinie zagrała Wielka Orkiestra Świątecznej Pomocy. Już od rana na ulicach można było spotkać wolontariuszy z puszkami, a prawie każdy przechodzień miał na kurtce czerwone serduszko.\n\nNa placu Litewskim organizatorzy przygotowali scenę, na której przez cały dzień występowały lokalne zespoły i szkolne chóry. Dużo osób wzięło udział w licytacjach: można było kupić między innymi koszulkę piłkarzy Motoru Lublin i tort upieczony przez znaną cukiernię. Dzieci malowały twarze, a strażacy pokazywali, jak udzielać pierwszej pomocy. O 20:00, jak co roku, nad miastem rozbłysło „Światełko do nieba”.\n\nNajbardziej poruszyło mnie to, że wolontariuszami byli głównie nastolatkowie, którzy mimo mrozu stali na ulicy po kilka godzin. Szkoda tylko, że koncert na placu skończył się dość wcześnie, a po pokazie trudno było wrócić do domu komunikacją miejską.\n\nMoim zdaniem finał WOŚP to wyjątkowy dzień, kiedy całe miasto robi coś razem. Zachęcam wszystkich, żeby za rok dołączyć jako wolontariusz albo choćby wrzucić kilka złotych do puszki."
+    },
+    {
+     "task": "Szkoła językowa, w której się uczysz, wydaje gazetkę. Napisz artykuł o spotkaniu wigilijnym dla kursantów: jak przebiegło, czego dowiedzieliście się o polskich tradycjach, co Ci się podobało.",
+     "sample": "Nasza pierwsza Wigilia po polsku\n\nW piątek, 19 grudnia, w naszej szkole odbyło się spotkanie wigilijne dla wszystkich grup. Przyszło prawie sześćdziesiąt osób z kilkunastu krajów, a lektorki przygotowały salę jak prawdziwy polski dom: z choinką, sianem pod obrusem i dodatkowym nakryciem dla niespodziewanego gościa.\n\nSpotkanie zaczęło się od dzielenia się opłatkiem. Dla wielu kursantów był to pierwszy raz i na początku nie wiedzieliśmy, co mówić, ale pani Monika nauczyła nas kilku życzeń. Potem każdy spróbował barszczu z uszkami, pierogów z kapustą i grzybami oraz kutii. Na koniec śpiewaliśmy kolędy, a grupa B2 przygotowała krótkie przedstawienie o tym, dlaczego w Wigilię tradycyjnie nie je się mięsa.\n\nNajwiększe wrażenie zrobiła na mnie tradycja pustego talerza. Uważam, że to piękny symbol gościnności, szczególnie dla nas, cudzoziemców, którzy spędzają święta daleko od rodzin. Szkoda tylko, że karpia zabrakło już po pół godzinie!\n\nTakie spotkania pomagają nie tylko poznać kulturę, ale też ćwiczyć język w naturalnej sytuacji. Polecam je wszystkim nowym kursantom — warto przyjść w przyszłym roku."
+    }
+   ]
+  },
+  {
    "id": "tg_oferta_m",
    "tr": "media",
    "lvl": "B1",
@@ -422,7 +482,17 @@
      "(z poważaniem|pozdrawiam)"
     ]
    ],
-   "sample": "Dzień dobry,\n\ndziękuję za zainteresowanie naszą ofertą. Proponujemy pakiet czterech krótkich filmów w formacie pionowym, które pokażą atmosferę restauracji i Państwa najpopularniejsze dania. Każdy film będzie trwał od 15 do 30 sekund, idealnie pod Reels i TikToka.\n\nNagranie zajmie jedno przedpołudnie, najlepiej przed otwarciem lokalu, żeby nie przeszkadzać gościom. Gotowe filmy prześlemy w ciągu pięciu dni roboczych. W cenie są dwie rundy poprawek, napisy oraz muzyka z licencją. Cena pakietu wynosi 1800 zł netto. Jeśli pakiet się sprawdzi, możemy przygotowywać filmy co miesiąc w niższej cenie.\n\nChętnie spotkam się w przyszłym tygodniu w restauracji, żeby omówić szczegóły i zobaczyć wnętrze. Pasuje mi wtorek albo czwartek przed południem.\n\nZ poważaniem,\nOla"
+   "sample": "Dzień dobry,\n\ndziękuję za zainteresowanie naszą ofertą. Proponujemy pakiet czterech krótkich filmów w formacie pionowym, które pokażą atmosferę restauracji i Państwa najpopularniejsze dania. Każdy film będzie trwał od 15 do 30 sekund, idealnie pod Reels i TikToka.\n\nNagranie zajmie jedno przedpołudnie, najlepiej przed otwarciem lokalu, żeby nie przeszkadzać gościom. Gotowe filmy prześlemy w ciągu pięciu dni roboczych. W cenie są dwie rundy poprawek, napisy oraz muzyka z licencją. Cena pakietu wynosi 1800 zł netto. Jeśli pakiet się sprawdzi, możemy przygotowywać filmy co miesiąc w niższej cenie.\n\nChętnie spotkam się w przyszłym tygodniu w restauracji, żeby omówić szczegóły i zobaczyć wnętrze. Pasuje mi wtorek albo czwartek przed południem.\n\nZ poważaniem,\nOla",
+   "more": [
+    {
+     "task": "Szkoła tańca chce prowadzić profil na Facebooku i Instagramie. Napisz e-mail z propozycją miesięcznej obsługi: ile postów, jakie formaty, cena, od kiedy możesz zacząć. Zaproś na rozmowę online.",
+     "sample": "Dzień dobry,\n\ndziękuję za wiadomość i zainteresowanie obsługą Państwa profili. Proponuję pakiet miesięczny, który obejmuje dwanaście postów, cztery krótkie filmy z zajęć i codzienne relacje w tygodniu pokazów. Wszystkie materiały przygotuję w jednym stylu, w kolorach szkoły, a raz w miesiącu prześlę krótki raport: ile osób zobaczyło posty i ile zapisało się przez formularz.\n\nCena pakietu wynosi 2200 zł netto miesięcznie. W cenie jest także odpowiadanie na komentarze i wiadomości w dni robocze. Mogę zacząć od 1 marca, a pierwsze posty przygotuję w ciągu siedmiu dni od podpisania umowy.\n\nChętnie porozmawiam o szczegółach podczas krótkiego spotkania online. Pasuje mi środa lub piątek po 15:00.\n\nPozdrawiam serdecznie,\nOla"
+    },
+    {
+     "task": "Sieć piekarni prosi o kampanię w mediach społecznościowych przed Tłustym Czwartkiem. Napisz e-mail z propozycją: co przygotujesz (posty, filmy, konkurs), harmonogram i budżet. Zaproponuj spotkanie.",
+     "sample": "Szanowna Pani,\n\ndziękuję za zaproszenie do współpracy przy kampanii na Tłusty Czwartek. Proponuję, żeby zacząć tydzień wcześniej. Przez pierwsze dni opublikujemy krótkie filmy z piekarni: jak powstają pączki z różą i faworki. W poniedziałek ogłosimy konkurs „Ile pączków zjesz w Tłusty Czwartek?”, a zwycięzcy dostaną bony na słodkie zakupy. W sam czwartek przygotujemy relacje na żywo z kolejek przed sklepami.\n\nKoszt całej kampanii to 3500 zł netto, w tym nagranie filmów, grafiki i obsługa konkursu. Materiały do akceptacji prześlę najpóźniej pięć dni przed startem.\n\nCzy możemy spotkać się w przyszłym tygodniu, żeby omówić szczegóły?\n\nZ poważaniem,\nOla"
+    }
+   ]
   },
   {
    "id": "tg_post",
@@ -464,7 +534,17 @@
      "#"
     ]
    ],
-   "sample": "Zapomniałeś o rocznicy? Spokojnie, zdążymy! 🌷\n\nOd soboty dostarczamy kwiaty w ciągu dwóch godzin na terenie całego Wrocławia. Wystarczy wybrać bukiet na naszej stronie, podać adres i dodać kilka słów na bileciku — resztą zajmiemy się my.\n\nDostawa kosztuje 15 zł, a przy zamówieniu powyżej 150 zł jest gratis. Zamówienia przyjmujemy codziennie od 8:00 do 20:00.\n\nZamów już dziś — link w opisie profilu!\n\n#kwiaty #wrocław #dostawakwiatów"
+   "sample": "Zapomniałeś o rocznicy? Spokojnie, zdążymy! 🌷\n\nOd soboty dostarczamy kwiaty w ciągu dwóch godzin na terenie całego Wrocławia. Wystarczy wybrać bukiet na naszej stronie, podać adres i dodać kilka słów na bileciku — resztą zajmiemy się my.\n\nDostawa kosztuje 15 zł, a przy zamówieniu powyżej 150 zł jest gratis. Zamówienia przyjmujemy codziennie od 8:00 do 20:00.\n\nZamów już dziś — link w opisie profilu!\n\n#kwiaty #wrocław #dostawakwiatów",
+   "more": [
+    {
+     "task": "Napisz opis posta na profil kawiarni, która w Tłusty Czwartek sprzedaje pączki z nietypowym nadzieniem i otwiera się już o 6:00. Zachęć do przyjścia.",
+     "sample": "Pączek z pistacją czy z różą? W Tłusty Czwartek nie musisz wybierać! 🍩\n\nW ten czwartek otwieramy kawiarnię wyjątkowo o 6:00, żeby każdy zdążył przed pracą. Oprócz klasycznych pączków z różą przygotowaliśmy trzy nowe smaki: pistacjowy, słony karmel i malinowy z białą czekoladą. Do każdych czterech pączków kawa gratis.\n\nPamiętaj: najlepsze znikają przed dziewiątą! Sprawdź menu w relacjach i zarezerwuj pudełko w wiadomości prywatnej.\n\n#tłustyczwartek #pączki #kawiarnia"
+    },
+    {
+     "task": "Napisz opis posta dla siłowni, która rusza z nowymi zajęciami dla seniorów (60+). Podaj dni, godziny i cenę, zachęć do zapisów.",
+     "sample": "Kto powiedział, że po sześćdziesiątce nie można zacząć? 💪\n\nOd 1 października zapraszamy na nowe zajęcia „Aktywny senior”: spokojny trening siły, równowagi i rozciągania pod okiem fizjoterapeuty. Spotykamy się we wtorki i czwartki o 10:00, w małych grupach do ośmiu osób.\n\nKarnet na miesiąc kosztuje 120 zł, a pierwsze zajęcia są bezpłatne. Zabierz wygodne buty, butelkę wody i dobry humor!\n\nZadzwoń lub napisz do nas — liczba miejsc jest ograniczona.\n\n#aktywnysenior #zdrowie #siłownia"
+    }
+   ]
   },
   {
    "id": "tg_oferta_b",
@@ -511,7 +591,17 @@
      "(z poważaniem|pozdrawiam)"
     ]
    ],
-   "sample": "Dzień dobry,\n\ndziękuję za zapytanie dotyczące wykonania mikrocementu w łazience.\n\nZakres prac obejmuje przygotowanie i zagruntowanie podłoża, położenie siatki, dwie warstwy mikrocementu oraz zabezpieczenie powierzchni lakierem poliuretanowym, który chroni przed wilgocią i plamami. Przy 18 m² łączny koszt wyniesie około 7200 zł brutto razem z materiałem. Kolor dobierzemy z Panem na podstawie próbek.\n\nPrace potrwają siedem dni roboczych, a z łazienki można korzystać po kolejnych trzech dniach. Przed rozpoczęciem prosimy o zaliczkę w wysokości 30%, resztę płaci się po odbiorze prac. Na wykonanie dajemy dwa lata gwarancji. Mikrocement można położyć na stare płytki po odpowiednim przygotowaniu, więc zwykle nie trzeba ich skuwać.\n\nProponuję pomiar w czwartek o 10:00 lub w piątek po południu.\n\nZ poważaniem,\nAndrzej"
+   "sample": "Dzień dobry,\n\ndziękuję za zapytanie dotyczące wykonania mikrocementu w łazience.\n\nZakres prac obejmuje przygotowanie i zagruntowanie podłoża, położenie siatki, dwie warstwy mikrocementu oraz zabezpieczenie powierzchni lakierem poliuretanowym, który chroni przed wilgocią i plamami. Przy 18 m² łączny koszt wyniesie około 7200 zł brutto razem z materiałem. Kolor dobierzemy z Panem na podstawie próbek.\n\nPrace potrwają siedem dni roboczych, a z łazienki można korzystać po kolejnych trzech dniach. Przed rozpoczęciem prosimy o zaliczkę w wysokości 30%, resztę płaci się po odbiorze prac. Na wykonanie dajemy dwa lata gwarancji. Mikrocement można położyć na stare płytki po odpowiednim przygotowaniu, więc zwykle nie trzeba ich skuwać.\n\nProponuję pomiar w czwartek o 10:00 lub w piątek po południu.\n\nZ poważaniem,\nAndrzej",
+   "more": [
+    {
+     "task": "Klientka chce przed zimą wymienić pięć okien w mieszkaniu w bloku. Napisz e-mail z ofertą: rodzaj okien, zakres montażu, cena, termin i gwarancja. Zaproponuj pomiar.",
+     "sample": "Dzień dobry,\n\ndziękuję za zapytanie dotyczące wymiany okien. Proponujemy okna PCV z trzema szybami, które dobrze trzymają ciepło i wyciszają hałas z ulicy. Zakres prac obejmuje demontaż starych okien, montaż nowych w technologii ciepłego montażu, obróbkę parapetów i wywóz starych ram.\n\nŁączny koszt pięciu okien z montażem wynosi około 9800 zł brutto. Przy zamówieniu do końca września otrzyma Pani rabat 5%. Okna produkujemy w ciągu trzech tygodni, a sam montaż trwa jeden dzień. Prosimy o zaliczkę w wysokości 30%, a na okna i montaż dajemy pięć lat gwarancji.\n\nBezpłatny pomiar możemy wykonać w poniedziałek o 16:00 lub w sobotę rano.\n\nZ poważaniem,\nAndrzej"
+    },
+    {
+     "task": "Wspólnota mieszkaniowa pyta o remont klatki schodowej w czteropiętrowym bloku. Napisz e-mail z ofertą: zakres prac, cena, czas trwania i jak ograniczycie utrudnienia dla mieszkańców.",
+     "sample": "Szanowni Państwo,\n\ndziękuję za zaproszenie do złożenia oferty na remont klatki schodowej. Zakres prac obejmuje naprawę pęknięć, gruntowanie i malowanie ścian farbą zmywalną, odnowienie balustrad oraz wymianę oświetlenia na lampy LED z czujnikiem ruchu.\n\nŁączny koszt wyniesie 26 500 zł brutto razem z materiałem. Prace potrwają około trzech tygodni. Będziemy pracować piętro po piętrze, od 8:00 do 16:00, a schody codziennie zostawimy czyste i bezpieczne. Mieszkańców poinformujemy o planie prac ogłoszeniem na tablicy tydzień wcześniej. Płatność proponujemy w dwóch częściach: połowę po pierwszym tygodniu, resztę po odbiorze.\n\nChętnie przedstawię ofertę na zebraniu wspólnoty.\n\nZ poważaniem,\nAndrzej"
+    }
+   ]
   },
   {
    "id": "tg_followup",
@@ -558,7 +648,17 @@
      "(z poważaniem|pozdrawiam)"
     ]
    ],
-   "sample": "Szanowny Panie,\n\ndziękuję za wczorajsze spotkanie i poświęcony czas.\n\nJak wspominałem, aplikacja pozwala zobaczyć wszystkie zlecenia i ekipy w jednym kalendarzu, a klienci dostają automatyczne zdjęcia postępu prac. Dzięki temu znika większość telefonów typu „kiedy przyjedziecie?”. Kierownicy ekip mogą też od razu zgłaszać brakujące materiały, więc nikt nie traci czasu na dodatkowe wyjazdy do hurtowni.\n\nRozumiem Pana obawy dotyczące ceny. W praktyce jednak już jedna zaoszczędzona godzina tygodniowo na każdą ekipę pokrywa koszt abonamentu, a nasi klienci zwykle oszczędzają znacznie więcej.\n\nDlatego proponuję czternastodniowy bezpłatny okres próbny, bez żadnych zobowiązań. Mogę skonfigurować konto razem z Panem w piętnaście minut, na przykład w poniedziałek rano.\n\nPozostaję do dyspozycji.\n\nZ poważaniem,\nAndrzej"
+   "sample": "Szanowny Panie,\n\ndziękuję za wczorajsze spotkanie i poświęcony czas.\n\nJak wspominałem, aplikacja pozwala zobaczyć wszystkie zlecenia i ekipy w jednym kalendarzu, a klienci dostają automatyczne zdjęcia postępu prac. Dzięki temu znika większość telefonów typu „kiedy przyjedziecie?”. Kierownicy ekip mogą też od razu zgłaszać brakujące materiały, więc nikt nie traci czasu na dodatkowe wyjazdy do hurtowni.\n\nRozumiem Pana obawy dotyczące ceny. W praktyce jednak już jedna zaoszczędzona godzina tygodniowo na każdą ekipę pokrywa koszt abonamentu, a nasi klienci zwykle oszczędzają znacznie więcej.\n\nDlatego proponuję czternastodniowy bezpłatny okres próbny, bez żadnych zobowiązań. Mogę skonfigurować konto razem z Panem w piętnaście minut, na przykład w poniedziałek rano.\n\nPozostaję do dyspozycji.\n\nZ poważaniem,\nAndrzej",
+   "more": [
+    {
+     "task": "Rozmawiałeś z inwestorem, który waha się, czy zlecić Waszej firmie budowę domu. Napisz e-mail: podziękuj, przypomnij korzyści oferty, odpowiedz na jego obawę o terminy i zaproponuj bezpłatną wizytę na jednej z Waszych budów.",
+     "sample": "Szanowny Panie,\n\ndziękuję za piątkowe spotkanie i szczegółowe omówienie projektu.\n\nPrzypominam najważniejsze korzyści naszej oferty: stała cena zapisana w umowie, jeden kierownik budowy przez cały czas trwania prac oraz cotygodniowy raport ze zdjęciami, który pozwala śledzić postęp bez przyjeżdżania na działkę.\n\nRozumiem Pana obawy dotyczące terminów. Dlatego w umowie zapisujemy harmonogram z datami poszczególnych etapów, a za każdy tydzień opóźnienia z naszej winy przysługuje Panu kara umowna. W ubiegłym roku oddaliśmy dziewięć domów, wszystkie w terminie.\n\nZapraszam Pana na bezpłatną wizytę na jednej z naszych budów w Wieliczce, gdzie będzie mógł Pan porozmawiać z inwestorem i zobaczyć jakość prac. Proponuję sobotę, 10:00.\n\nPozostaję do dyspozycji.\n\nZ poważaniem,\nAndrzej"
+    },
+    {
+     "task": "Hurtownia materiałów budowlanych obejrzała demo Waszego sklepu internetowego dla firm. Napisz e-mail: podziękuj, przypomnij korzyści, odpowiedz na obawę, że pracownicy nie poradzą sobie z nowym systemem, i zaproponuj okres próbny ze szkoleniem.",
+     "sample": "Szanowna Pani,\n\ndziękuję za czas poświęcony na wtorkową prezentację.\n\nKrótko przypomnę, co zyska Państwa hurtownia. Stali klienci będą mogli zamawiać materiały przez całą dobę, widzieć swoje ceny i stan magazynu, a faktury przyjdą automatycznie na e-mail. Według naszych klientów pozwala to oszczędzić nawet dziesięć godzin pracy działu sprzedaży tygodniowo.\n\nRozumiem obawę, że pracownicy nie poradzą sobie z nowym systemem. Panel jest bardzo prosty, a w cenie wdrożenia przeprowadzamy dwugodzinne szkolenie na miejscu i przygotowujemy krótkie instrukcje wideo. Przez pierwszy miesiąc nasz konsultant odpowiada na pytania telefonicznie.\n\nProponuję trzydziestodniowy okres próbny bez opłat, żeby zespół mógł spokojnie sprawdzić system w codziennej pracy. Czy pasuje Pani spotkanie w przyszły czwartek?\n\nZ poważaniem,\nAndrzej"
+    }
+   ]
   }
  ]
 }

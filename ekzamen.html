@@ -69,7 +69,7 @@
 
     <div class="count">
       <div><small>до экзамена</small><span class="gold">≈ 200 <small>дней</small></span></div>
-      <div class="r"><small>потом B2</small><b>ноябрь</b></div>
+      <div class="r"><small>следующая цель</small><b>B2</b></div>
     </div>
 
     <div class="ready fr2">
@@ -84,7 +84,7 @@
     <div class="gonote">как настоящий: 5 частей · 2 ч 45 мин</div>
     <button class="go tight" onclick="location.href='probnyj.html'">Пробный экзамен</button>
     <button class="part tight" data-soon>Тренировать одну часть</button>
-    <a class="hist" href="rezultat.html" style="text-decoration:none"><span>14.12 · пробный экзамен ›</span><b>108 / 160</b></a>
+    <a class="hist" href="rezultat.html" style="text-decoration:none"><span>пробный экзамен ›</span><b>—</b></a>
     <div class="hist tight" id="ht"></div>
 
     <nav class="nav">
@@ -109,13 +109,14 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Это�
  const PR=Store.profile()||{},M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
  let ed=PR.date?new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20):new Date(Date.now()+182*864e5);
  document.querySelector('.chip').textContent=(PR.goal==='free'?'Ориентир':(PR.goal||'B1'))+' · '+M[ed.getMonth()]+' '+ed.getFullYear();
- if(PR.goal==='B2')document.querySelector('.count .r').style.display='none';
+ if(PR.goal!=='B1')document.querySelector('.count .r').style.display='none';
  const d=Math.max(0,Math.ceil((ed-Date.now())/864e5));
  document.querySelector('.count .gold').innerHTML='≈ '+d+' <small>'+UI.plural(d,'день','дня','дней')+'</small>';
  const PRf=Store.profile()||{};if(PRf.tested)ht.innerHTML='<span>'+new Date(PRf.tested).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · тест на уровень</span><b>'+(PRf.level==='A0'?'A1':PRf.level)+'</b>';else ht.style.display='none';
  const ex=Store.exams();const H=document.querySelectorAll('.hist');
- if(ex.length){const e=ex[0],r=e.parts.sluchanie;H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';
-  H[0].querySelector('b').textContent=r?Math.round(r[0]/r[1]*30)+' / 30':'—'}else H[0].style.display='none';
+ if(ex.length){const e=ex[0];H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';
+  const M5={sluchanie:30,czytanie:30,gramatyka:30,pisanie:30,mowienie:40};let g=0,m=0;for(const k in M5)if(e.parts[k]){g+=Math.round(e.parts[k][0]/e.parts[k][1]*M5[k]);m+=M5[k]}
+  H[0].querySelector('b').textContent=m?g+' / '+m:'—'}else H[0].style.display='none';
 })();
 </script>
 <script src="js/nav.js"></script>

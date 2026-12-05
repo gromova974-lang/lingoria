@@ -147,7 +147,7 @@ function feedback(){const h=heard.trim(),box=$('said');
  box.hidden=false}
 function stopAll(){clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
 $('mic').onclick=()=>phase==='rec'?stop():start();
-$('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);
+$('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);Store.recipeHit('mowienie');
  const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');setTimeout(list,1200)};
 $('cl').onclick=list;
 UI.data('mowienie').then(d=>{D=d;$('kd').innerHTML='<button class="on" data-k="">Все</button>'+Object.entries(d.kinds).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');

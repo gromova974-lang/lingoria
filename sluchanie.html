@@ -100,7 +100,7 @@ $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
   $('rl').hidden=false;$('nx').textContent=last&&ui===U.length-1?'Завершить':'Дальше';return}
  qi++;if(qi<u.qs.length){q();return}
  ui++;if(ui<U.length){unit();$('scr').scrollTop=0;return}finish()};
-function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part));
+function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);Store.recipeHit('sluchanie');{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part));
  $('pr').textContent=ok+' / '+total;$('pp').textContent=ok/total>=.5?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Послушайте записи ещё раз с текстом.';
  $('more').hidden=P.part===5;document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
 function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}

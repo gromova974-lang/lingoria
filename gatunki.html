@@ -113,7 +113,7 @@ $('ck').onclick=()=>{upd();const t=$('tx').value.trim();if(!t){$('tx').focus();r
  $('rl').innerHTML='<div class="res">'+res.map(([a,b])=>`<div class="${b?'y':'n'}">${b?'✓':'✕'} ${a}</div>`).join('')+'</div><div style="margin-top:8px">'+(n===res.length?'<b class="good">Все элементы жанра на месте.</b> Сравните с образцом: на экзамене ещё оценивают грамматику, словарь и пунктуацию.':n===res.length-1&&!res[res.length-1][1]?'<b class="good">Элементы жанра на месте.</b> Осталось попасть в нужную длину: на экзамене за слишком короткий текст снимают баллы.':'<b class="bad">Не хватает элементов жанра.</b> Загляните в структуру и фразы выше.')+'</div>';
  $('rl').insertAdjacentHTML('beforeend','<div class="sub" style="margin-top:12px">Что нашла проверка</div><div class="an">'+Pisz.analyze(t).map(([c,m])=>`<div class="${c}"><i>${c==='ok'?'✓':'!'}</i><span>${m}</span></div>`).join('')+'</div><div style="margin-top:8px;font:500 12.5px/1.4 Lora;color:#a99cc9">Правила ловят не всё: окончания внутри фраз проверьте сами по критериям ниже.</div><button class="ghostb" id="scb" style="margin-top:12px">Самопроверка и сравнение с образцом</button>');
  $('scb').onclick=()=>selfCheck(t);
- $('rl').hidden=false;Store.recordPart('pisanie',n,res.length);
+ $('rl').hidden=false;Store.recordPart('pisanie',n,res.length);Store.recipeHit('pisanie');
  if(n===res.length){const dn=Store.setting('writeDone')||[];if(!dn.includes(G.id))Store.setting('writeDone',dn.concat(G.id))}
  $('rl').scrollIntoView({behavior:'smooth',block:'center'})};
 // самопроверка по критериям письменной части PKPJ: 0 — нет, 1 — частично, 2 — да

@@ -64,6 +64,33 @@
 .pop .row2 button{flex:1;min-width:0;height:48px;border:0 solid;background:none;font:700 20px "Cormorant Garamond",serif;cursor:pointer;white-space:nowrap}
 .pop .row2 .g{border-width:0 22px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 22px;color:#3b2414}
 .pop .row2 .s{border-width:0 22px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 22px;color:#f3e9ff}
+.parts .done{color:#d9cfee}
+.parts .done img{filter:grayscale(.3) brightness(.85)}
+.rt{margin-top:8px;font:500 15px/1.6 Lora;color:#efe6ff}
+.rt p+p{margin-top:8px}
+.src{font:500 12px Lora;color:#a99cc9;margin-top:8px}
+.qq{margin-top:16px;padding-top:16px;border-top:1px solid #ffffff14}
+.qq .q{margin-top:0;font-size:16px}
+.tfrow{flex-direction:row}
+.tfrow .opt{flex:1}
+.gap{display:inline-block;min-width:56px;border-bottom:2px solid var(--gold);color:var(--gold);text-align:center}
+.inf{font:500 13px Lora;color:#b8a9e6;margin-top:8px}
+.fill{display:block;width:100%;height:48px;margin-top:8px;border-radius:14px;border:0;padding:0 14px;font:600 17px Lora;color:#fff3d6;background:#140f26e6;box-shadow:inset 0 0 0 1px #c9973f88;outline:none}
+.fill:focus,.ta:focus{box-shadow:inset 0 0 0 1.5px #f3d28b}
+.task{font:500 15px/1.5 Lora;color:#efe6ff;margin-top:8px;white-space:pre-line}
+.ta{scrollbar-width:none;display:block;width:100%;height:34dvh;min-height:180px;margin-top:8px;resize:none;border:0;border-radius:14px;padding:8px 12px;background:#140f26e6;box-shadow:inset 0 0 0 1px #c9973f88;font:500 16px/1.5 Lora;color:#fff3d6;outline:none}
+.wc{display:flex;justify-content:space-between;font:500 13px Lora;color:#b8add6;margin-top:8px}
+.wc b{color:var(--gold);font-weight:600}
+.role{font:500 14px/1.5 Lora;color:#e6dcff;margin-top:8px;padding:8px 12px;border-radius:12px;background:#ffffff0d}
+.plan{margin:8px 0 0 20px;font:500 15px/1.5 Lora;color:#efe6ff}
+.plan li+li{margin-top:4px}
+.pic{display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-top:8px}
+.clock{text-align:center;margin-top:16px;font:700 34px Lora;color:var(--gold)}
+.clock small{display:block;font:500 13px Lora;color:#b8add6}
+.crit{margin-top:8px}
+.crit label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font:500 14px/1.4 Lora;color:#efe6ff;cursor:pointer}
+.crit input{accent-color:#f3c969;width:20px;height:20px;flex-shrink:0;margin:0}
+.sub2{font:600 14px Lora;color:var(--gold);margin-top:16px}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -75,7 +102,7 @@
 </head>
 <body class="lib">
 <script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
-<div class="note">Пробный экзамен, часть 1 — аудирование. Нажмите золотую кнопку: диалог прочитает голос браузера по-польски (если его нет — запись имитируется). Каждую запись можно слушать 2 раза, как на настоящем экзамене.</div>
+<div class="note">Пробный экзамен из пяти частей, как в государственном экзамене: аудирование, чтение, грамматика, письмо, говорение. Баллы и порог 50% по каждой части — на экране итога.</div>
 <div class="phone">
   <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
   <div class="screen">
@@ -89,7 +116,7 @@
       <div><img src="img/art-5.webp" alt="">речь</div>
     </div>
 
-    <div class="card fr2">
+    <div class="card fr2" id="c1">
       <div class="eyebrow" id="ey"></div>
       <h2>Диалоги</h2>
       <div class="player" id="pl"><button class="play" id="pb" aria-label="Слушать"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button><div class="wave" id="wv"></div></div>
@@ -99,6 +126,7 @@
       <button class="next" id="nx" disabled>Дальше</button>
       <div class="foot">Ответ можно поменять до конца части</div>
     </div>
+    <div class="card fr2" id="c2" hidden></div>
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
       <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
@@ -107,23 +135,55 @@
     </nav>
   </div>
 
-  <div class="pop" id="popEnd"><img src="img/art-3.webp" alt=""><h3>Аудирование готово</h3><p id="pe"></p><p style="font-size:12.5px;color:#a99cc9">Как на настоящем экзамене, баллы — в самом конце.</p>
-    <div class="row2"><button class="s" onclick="location.href='rezultat.html'">Итог</button><button class="g" id="toRead">К чтению</button></div></div>
-  <div class="pop" id="popExit"><h3>Выйти из экзамена?</h3><p>Эта попытка не сохранится. Время экзамена тоже начнётся заново.</p>
+  <div class="pop" id="popEnd"><img id="pi" src="img/art-3.webp" alt=""><h3 id="ph">Аудирование готово</h3><p id="pe"></p><p style="font-size:12.5px;color:#a99cc9">Как на настоящем экзамене, баллы — в самом конце.</p>
+    <div class="row2"><button class="s" id="toRes">Итог</button><button class="g" id="toNext">Дальше</button></div></div>
+  <div class="pop" id="popExit"><h3>Выйти из экзамена?</h3><p>Пройденные части сохранятся в итоге, остальные останутся непройденными. Таймер начнётся заново.</p>
     <div class="row2"><button class="s" id="stay">Остаться</button><button class="g" onclick="location.href='ekzamen.html'">Выйти</button></div></div>
 </div>
 <script>
+// Пробный экзамен: 5 частей подряд, как в государственном экзамене PKPJ. Порог — 50% в каждой части.
+const $=id=>document.getElementById(id);
+const STEPS=['sluchanie','czytanie','gramatyka','pisanie','mowienie'],ART={sluchanie:'art-3',czytanie:'art-2',gramatyka:'art-1',pisanie:'art-4',mowienie:'art-5'};
+const DONE_T={sluchanie:'Аудирование готово',czytanie:'Чтение готово',gramatyka:'Грамматика готова',pisanie:'Письмо готово',mowienie:'Говорение готово'};
+const NEXT_T={czytanie:'К чтению',gramatyka:'К грамматике',pisanie:'К письму',mowienie:'К речи'};
+const P=Store.profile()||{},GOAL=P.goal==='B2'||(P.goal!=='B1'&&P.level==='B2')?'B2':'B1',TRK=P.track&&P.track!=='none'?P.track:null;
+const LVLS=GOAL==='B2'?['B1','B2']:['A2','B1'];
+const seen=Store.setting('examSeen')||{};
+// сначала то, что в пробном экзамене ещё не встречалось, при равенстве — случайно
+const fresh=(arr,key,n)=>arr.map(x=>[x,(seen[key(x)]||0)+Math.random()*1e5]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0]);
+const mark=keys=>{keys.forEach(k=>seen[k]=Date.now());Store.setting('examSeen',seen)};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let step=0,RES={},saved=false;
+const parts=[...document.querySelectorAll('.parts div')],c1=$('c1'),c2=$('c2');
+function setPart(i){step=i;parts.forEach((p,j)=>{p.classList.toggle('cur',j===i);p.classList.toggle('done',j<i)});document.querySelector('.partn').textContent=(i+1)+' из 5';
+ c1.hidden=i!==0;c2.hidden=i===0;document.querySelector('.screen').scrollTop=0}
+// результат части сохраняется сразу: выход посреди экзамена не теряет пройденное
+function savePart(k,ok,n){RES[k]=[ok,n];if(k!=='gramatyka')Store.recordPart(k,ok,n);
+ const all=STEPS.every(s=>RES[s]),passed=all&&STEPS.every(s=>RES[s][0]/RES[s][1]>=.5);
+ if(!saved){Store.addExam({parts:Object.assign({},RES),passed,lvl:GOAL});saved=true}else Store.updExam({parts:Object.assign({},RES),passed})}
+function partDone(k,text){UI.stop();$('pi').src='img/'+ART[k]+'.webp';$('ph').textContent=DONE_T[k];$('pe').textContent=text;
+ const nk=STEPS[step+1];$('toNext').hidden=!nk;$('toNext').textContent=nk?NEXT_T[nk]:'';$('toRes').textContent=nk?'Итог':'Смотреть итог';
+ $('toRes').className=nk?'s':'g';show(popEnd)}
+$('toRes').onclick=()=>location.href='rezultat.html';
+$('toNext').onclick=()=>{hide(popEnd);const k=STEPS[step+1];setPart(step+1);({czytanie:startRead,gramatyka:startGram,pisanie:startWrite,mowienie:startSpeak})[k]()};
+function show(p){document.querySelector('.phone').classList.add('dim');p.classList.add('on')}
+function hide(p){document.querySelector('.phone').classList.remove('dim');p.classList.remove('on')}
+cl.onclick=()=>show(popExit);stay.onclick=()=>hide(popExit);
+const optsHtml=(arr,sel,cls='')=>`<div class="opts ${cls}">`+arr.map((o,i)=>`<div class="opt${sel===i?' on':''}" data-i="${i}"><i>${'ABCDE'[i]}</i>${esc(o)}</div>`).join('')+'</div>';
+const bindOpts=(root,cb)=>root.querySelectorAll('.opts').forEach(box=>box.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));cb(box,+o.dataset.i)}));
+
+/* ---------- 1. Аудирование: по 5 записей из частей 1 и 2 ---------- */
 const H=[30,55,80,45,95,60,35,70,90,50,40,85,65,30,75,55,95,45,60,35,80,50,70,40,90,55,30,65,48,72];
 let Q=[],n=0,plays=0,ans=[],busy=false,t0=0,tick=null;
 wv.innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join('');
-const bars=[...wv.children],q_=document.getElementById('q'),h2=document.querySelector('.card h2');
-// каждая попытка — новые записи: по 5 из частей 1 и 2, сначала те, что в пробном экзамене ещё не звучали
-UI.data('audio').then(d=>{const seen=Store.setting('examSeen')||{};
- d.sluchanie.filter(p=>p.part<=2).forEach(p=>p.items.map(it=>[it,(seen[it.file]||0)+Math.random()*1e5]).sort((a,b)=>a[1]-b[1]).slice(0,5).forEach(([it])=>Q.push(Object.assign({part:p.part,title:p.title},it))));
- Q.forEach(q=>seen[q.file]=Date.now());Store.setting('examSeen',seen);ans=Array(Q.length).fill(null);load()});
+const bars=[...wv.children],q_=$('q'),h2=c1.querySelector('h2');
+let DATA={};
+Promise.all(['audio','czytanie','zadania','gatunki','mowienie'].map(k=>UI.data(k).then(d=>DATA[k]=d))).then(()=>{
+ DATA.audio.sluchanie.filter(p=>p.part<=2).forEach(p=>fresh(p.items,it=>it.file,5).forEach(it=>Q.push(Object.assign({part:p.part,title:p.title},it))));
+ mark(Q.map(q=>q.file));ans=Array(Q.length).fill(null);setPart(0);load()});
 function load(){const q=Q[n];plays=0;busy=false;
- ey.textContent=`Задание ${q.part} · запись ${n+1} из ${Q.length}`;h2.textContent=q.title;q_.textContent=q.q;
- opts.innerHTML=q.opts.map((o,i)=>`<div class="opt${ans[n]===i?' on':''}" data-i="${i}"><i>${'ABC'[i]}</i>${o}</div>`).join('');
+ ey.textContent=`Аудирование · задание ${q.part} · запись ${n+1} из ${Q.length}`;h2.textContent=q.title;q_.textContent=q.q;
+ opts.innerHTML=q.opts.map((o,i)=>`<div class="opt${ans[n]===i?' on':''}" data-i="${i}"><i>${'ABC'[i]}</i>${esc(o)}</div>`).join('');
  opts.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{ans[n]=+o.dataset.i;opts.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));nx.disabled=false});
  nx.disabled=ans[n]===null;nx.textContent=n<Q.length-1?'Дальше':'Завершить часть';lt.textContent='0:00';lc.textContent='прослушивание 0 из 2';pb.disabled=false;bars.forEach(b=>b.classList.remove('on'))}
 function play(){if(busy||plays>=2)return;busy=true;plays++;lc.textContent=`прослушивание ${plays} из 2`;pl.classList.add('playing');pb.disabled=true;
@@ -133,14 +193,88 @@ function play(){if(busy||plays>=2)return;busy=true;plays++;lc.textContent=`пр�
   if(m==='none')UI.toast('На этом устройстве нет польского голоса — добавьте mp3 или включите голос в настройках.',3500)})}
 pb.onclick=play;
 nx.onclick=()=>{UI.stop();if(n<Q.length-1){n++;load();return}
- const ok=Q.filter((q,i)=>ans[i]===q.a).length;
- Store.recordPart('sluchanie',ok,Q.length);Store.addExam({parts:{sluchanie:[ok,Q.length]},passed:false});
- pe.textContent=`Отвечено ${ans.filter(a=>a!==null).length} из ${Q.length}. Ответы сохранены.`;show(popEnd)};
-function show(p){document.querySelector('.phone').classList.add('dim');p.classList.add('on')}
-function hide(p){document.querySelector('.phone').classList.remove('dim');p.classList.remove('on')}
-cl.onclick=()=>show(popExit);stay.onclick=()=>hide(popExit);
-toRead.onclick=()=>UI.toast('Чтение в пробном экзамене появится в следующей версии');
-let left=2*3600+45*60;setInterval(()=>{left--;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;tm.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`},1000);
+ const ok=Q.filter((q,i)=>ans[i]===q.a).length;savePart('sluchanie',ok,Q.length);
+ partDone('sluchanie',`Отвечено ${ans.filter(a=>a!==null).length} из ${Q.length}. Дальше — чтение: два текста с вопросами.`)};
+
+/* ---------- 2. Чтение: 2 текста своего уровня, все вопросы к ним ---------- */
+let RT=[],ri=0,rok=0,rn=0;
+function startRead(){const T=DATA.czytanie.texts.filter(t=>LVLS.includes(t.lvl)&&(!t.tr||t.tr===TRK));
+ const hi=fresh(T.filter(t=>t.lvl===GOAL),t=>'cz:'+t.id,1),lo=fresh(T.filter(t=>t.lvl!==GOAL),t=>'cz:'+t.id,1);
+ RT=lo.concat(hi);mark(RT.map(t=>'cz:'+t.id));ri=0;rok=0;rn=0;readText()}
+function readText(){const t=RT[ri],A=Array(t.qs.length).fill(null);
+ c2.innerHTML=`<div class="eyebrow">Чтение · текст ${ri+1} из ${RT.length}</div><h2>${esc(t.title)}</h2>
+  <div class="rt">${t.text.map(p=>`<p>${p}</p>`).join('')}</div>${t.src?`<div class="src">${esc(t.src)}</div>`:''}
+  ${t.qs.map((q,i)=>`<div class="qq" data-q="${i}"><div class="q">${i+1}. ${esc(q.q)}</div>${q.type==='tf'?optsHtml(['Prawda','Fałsz'],null,'tfrow'):optsHtml(q.opts,null)}</div>`).join('')}
+  <button class="next" id="rn" disabled>${ri<RT.length-1?'Следующий текст':'Завершить часть'}</button><div class="foot">Ответьте на все вопросы к тексту</div>`;
+ bindOpts(c2,(box,i)=>{A[+box.parentNode.dataset.q]=i;$('rn').disabled=A.includes(null)});
+ $('rn').onclick=()=>{t.qs.forEach((q,i)=>{if(q.type==='tf'?(A[i]===0)===q.a:A[i]===q.a)rok++});rn+=t.qs.length;
+  if(++ri<RT.length){readText();document.querySelector('.screen').scrollTop=0;return}
+  savePart('czytanie',rok,rn);partDone('czytanie',`Прочитано ${RT.length} ${UI.plural(RT.length,'текст','текста','текстов')}, ${rn} ${UI.plural(rn,'вопрос','вопроса','вопросов')}. Дальше — грамматика.`)}}
+
+/* ---------- 3. Грамматика: 12 предложений по разным темам ---------- */
+let GQ=[],gi=0,GA=[];
+function startGram(){const G=Store.gender(),lvOk=x=>x.lvl!=='A1'&&(GOAL==='B2'||x.lvl!=='B2');
+ const items=DATA.zadania.items.filter(x=>(!x.only||x.only===G)&&(!x.tr||x.tr===TRK)&&lvOk(x)).map(x=>{if(G!=='m')return x;const y=Object.assign({},x);for(const k of ['s','a','who','inf','hint','why'])if(x[k+'_m']!=null)y[k]=x[k+'_m'];return y});
+ // по одному предложению на тему, темы — случайные, на B2 половина заданий уровня B2
+ const byT={};UI.shuffle(items.slice()).forEach(x=>(byT[x.t]=byT[x.t]||[]).push(x));
+ const topics=UI.shuffle(Object.keys(byT));GQ=[];
+ for(const t of topics){if(GQ.length>=12)break;const L=byT[t],pick=fresh(GOAL==='B2'&&GQ.length%2===0&&L.some(x=>x.lvl==='B2')?L.filter(x=>x.lvl==='B2'):L,x=>'z:'+x.s,1)[0];if(pick)GQ.push(pick)}
+ mark(GQ.map(x=>'z:'+x.s));GA=Array(GQ.length).fill(null);gi=0;gramItem()}
+function gramItem(){const x=GQ[gi],s=esc(x.s).replace('___','<span class="gap">'+(x.type==='fill'&&GA[gi]?esc(GA[gi]):'&nbsp;')+'</span>');
+ c2.innerHTML=`<div class="eyebrow">Грамматика · задание ${gi+1} из ${GQ.length}</div><h2>${esc(UI.TOPICS[x.t]||'Грамматика')}</h2>
+  <div class="q">${s}</div>${x.inf?`<div class="inf">(${esc(x.inf)})</div>`:''}
+  ${x.type==='choice'?optsHtml(x.opts,GA[gi]==null?null:x.opts.indexOf(GA[gi])):`<input class="fill" id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Впишите форму" value="${esc(GA[gi]||'')}">`}
+  <button class="next" id="gn" ${GA[gi]?'':'disabled'}>${gi<GQ.length-1?'Дальше':'Завершить часть'}</button><div class="foot">Ошибки попадут в «Повторение ошибок»</div>`;
+ const gap=c2.querySelector('.gap');
+ if(x.type==='choice')bindOpts(c2,(b,i)=>{GA[gi]=x.opts[i];gap.textContent=x.opts[i];$('gn').disabled=false});
+ else{const fi=$('fi');fi.oninput=()=>{GA[gi]=fi.value.trim()||null;gap.textContent=fi.value.trim()||' ';$('gn').disabled=!GA[gi]};fi.onkeydown=e=>{if(e.key==='Enter'&&GA[gi])$('gn').click()}}
+ $('gn').onclick=()=>{if(++gi<GQ.length){gramItem();return}
+  let ok=0;const byT={};GQ.forEach((x,i)=>{const r=[].concat(x.a).map(UI.norm).includes(UI.norm(GA[i]||''));if(r)ok++;else Store.addError({t:x.t,s:x.s,hint:x.inf||'выберите вариант',a:[].concat(x.a)[0],wrote:GA[i]||'',why:x.why});const o=byT[x.t]||(byT[x.t]=[0,0]);o[0]+=r;o[1]++});
+  for(const t in byT)Store.recordTopic(t,byT[t][0],byT[t][1]);
+  savePart('gramatyka',ok,GQ.length);partDone('gramatyka',`Готово ${GQ.length} предложений. Ошибки попадут в «Повторение». Дальше — письмо.`)}}
+
+/* ---------- 4. Письмо: жанр своего уровня, проверка обязательных элементов и длины ---------- */
+function startWrite(){const GN=DATA.gatunki.genres.filter(g=>g.lvl===GOAL&&(!g.tr||g.tr===TRK));
+ const V=GN.flatMap(g=>[{task:g.task,sample:g.sample}].concat(g.more||[]).map((v,i)=>({g,v,key:'g:'+g.id+'#'+i})));
+ const {g,v,key}=fresh(V,x=>x.key,1)[0];mark([key]);const [lo,hi]=g.len;
+ c2.innerHTML=`<div class="eyebrow">Письмо · ${esc(g.name)}</div><h2>${esc(g.ru||g.name)}</h2>
+  <div class="task">${esc(v.task)}</div>
+  <textarea class="ta" id="ta" spellcheck="false" autocapitalize="sentences" placeholder="Pisz tutaj…"></textarea>
+  <div class="wc"><span>норма ${lo}–${hi} слов</span><b id="wn">0 слов</b></div>
+  <button class="next" id="wd" disabled>Сдать письмо</button><div class="foot">Проверяются обязательные элементы жанра и длина. Полную оценку текста даст преподаватель.</div>`;
+ const ta=$('ta'),wc=()=>(ta.value.trim().match(/\S+/g)||[]).length,dk='examDraft';ta.value=Store.setting(dk)||'';
+ const upd=()=>{const w=wc();$('wn').textContent=w+' '+UI.plural(w,'слово','слова','слов');$('wn').style.color=w>=lo*.9&&w<=hi*1.15?'':'#ff9f8f';$('wd').disabled=w<10;Store.setting(dk,ta.value)};upd();ta.oninput=upd;
+ $('wd').onclick=()=>{const t=ta.value,w=wc(),hit=g.check.filter(([nm,re])=>new RegExp(re,'imu').test(t)),lenOk=w>=lo*.9&&w<=hi*1.15;
+  const miss=g.check.filter(c=>!hit.includes(c)).map(c=>c[0]);Store.setting(dk,'');
+  savePart('pisanie',hit.length+(lenOk?1:0),g.check.length+1);
+  partDone('pisanie',`${w} ${UI.plural(w,'слово','слова','слов')}${lenOk?'':' — вне нормы'}. Элементы жанра: ${hit.length} из ${g.check.length}${miss.length?' (нет: '+miss.join(', ')+')':''}. Дальше — говорение.`)}}
+
+/* ---------- 5. Говорение: 2 задания, подготовка и ответ по таймеру, самооценка ---------- */
+let ST=[],si=0,sok=0,sn=0,clk=null;
+function startSpeak(){const T=DATA.mowienie.tasks.filter(t=>(!t.tr||t.tr===TRK));
+ const A=GOAL==='B2'?T.filter(t=>t.lvl==='B2'&&(t.kind==='monolog'||t.kind==='sytuacja')):T.filter(t=>t.lvl==='B1'&&(t.kind==='opis'||t.kind==='monolog'));
+ const B=GOAL==='B2'?T.filter(t=>t.kind==='opinia'):T.filter(t=>t.lvl==='B1'&&t.kind==='sytuacja');
+ ST=fresh(A,t=>'m:'+t.id,1).concat(fresh(B,t=>'m:'+t.id,1));mark(ST.map(t=>'m:'+t.id));si=0;sok=0;sn=0;speakTask()}
+function countdown(sec,label,done){clearInterval(clk);let s=sec;const c=$('ck'),f=()=>{c.innerHTML=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'<small>'+label+'</small>'};f();
+ clk=setInterval(()=>{s--;f();if(s<=0){clearInterval(clk);done()}},1000)}
+function speakTask(){const t=ST[si],K=DATA.mowienie.kinds;
+ c2.innerHTML=`<div class="eyebrow">Говорение · задание ${si+1} из ${ST.length} · ${esc(K[t.kind]||'')}</div><h2>${esc(t.title)}</h2>
+  ${t.img?`<img class="pic" src="${t.img}" alt="">`:''}${t.role?`<div class="role">${esc(t.role)}</div>`:''}
+  <ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+  <div class="clock" id="ck"></div>
+  <button class="next" id="sb">Начать отвечать</button>
+  <div id="sc" hidden><div class="sub2">Оцените себя честно</div><div class="crit">${DATA.mowienie.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${esc(c)}</label>`).join('')}</div>
+  <button class="next" id="sd">${si<ST.length-1?'Следующее задание':'Завершить экзамен'}</button></div>
+  <div class="foot" id="sf">На подготовку — минута. Отвечайте вслух, как перед экзаменатором.</div>`;
+ const speak=()=>{$('sb').textContent='Закончить ответ';$('sf').textContent='Говорите вслух по плану. Можно закончить раньше.';$('sb').onclick=stop;countdown(t.kind==='sytuacja'?120:150,'ответ',stop)};
+ const stop=()=>{clearInterval(clk);$('ck').innerHTML='✓<small>ответ закончен</small>';$('sb').hidden=true;$('sf').hidden=true;$('sc').hidden=false};
+ countdown(60,'подготовка',speak);$('sb').onclick=speak;
+ $('sd').onclick=()=>{sok+=c2.querySelectorAll('.crit input:checked').length;sn+=DATA.mowienie.criteria.length;
+  if(++si<ST.length){speakTask();document.querySelector('.screen').scrollTop=0;return}
+  savePart('mowienie',sok,sn);partDone('mowienie','Все пять частей пройдены. Баллы по каждой части и порог 50% — на экране итога.')}}
+
+let left=2*3600+45*60;setInterval(()=>{if(left<=0)return;left--;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;tm.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+ if(!left){UI.toast('Время экзамена вышло',3000);setTimeout(()=>location.href='rezultat.html',1500)}},1000);
 </script>
 <script src="js/nav.js"></script>
 </body>

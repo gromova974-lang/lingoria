@@ -121,7 +121,7 @@ function review(){const t=tx.value,w=words(t);const out=[];
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
 go.onclick=review;
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
-fix.onclick=()=>{close();tx.focus()};ok.onclick=()=>{close();if(window._ok&&!window._saved){window._saved=1;Store.recordPart('pisanie',window._ok[0],window._ok[1]);Store.recipeDone(3);UI.toast('Текст сохранён в прогрессе ✦')}};
+fix.onclick=()=>{close();tx.focus()};ok.onclick=()=>{close();if(window._ok&&!window._saved){window._saved=1;Store.recordPart('pisanie',window._ok[0],window._ok[1]);Store.recipeHit('pisanie');UI.toast('Текст сохранён в прогрессе ✦')}};
 </script>
 <script>if(Store.gender()==="m"){task.textContent="Napisz e-mail do kolegi. Podziękuj za prezent, opisz, jak spędziłeś urodziny, i zaproś go na weekend.";tx.value=tx.value.replace("Kasiu","Marku").replace("spędziłam","spędziłem").replace("poszliśmy z siostrą","poszedłem z bratem")}</script>
 <script src="js/nav.js"></script>

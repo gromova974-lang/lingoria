@@ -174,15 +174,27 @@ const st=Store.streak();
 // эликсир
 const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').style.setProperty('--p',el+'%');
 document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':'✦ Без занятий эликсир выдыхается ✦';
-// рецепт дня: самая слабая тема грамматики, диктант, повторение, текст
-const wt=Store.recipeTopic(),due=Store.due().length;
-// каждый третий день грамматика смешанная — все темы вперемешку
-const MIXDAY=Math.floor(Date.now()/864e5)%3===2;
-const R=[MIXDAY?['Грамматика: всё вперемешку','zadanie.html?t=mix']:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],['Диктант по аудио','diktant.html'],['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],['Короткий текст','pismo.html']];
+// рецепт дня меняется каждый день: 1) грамматика, 2) самая слабая часть экзамена, 3) повторение или слова, 4) короткий навык по кругу.
+// Состав фиксируется на весь день, чтобы отметки «сделано» не съезжали.
+const wt=Store.recipeTopic(),due=Store.due().length,DAY=Math.floor(Date.now()/864e5);
+const KIND={gram:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],mix:['Грамматика: всё вперемешку','zadanie.html?t=mix'],tekst:['Грамматика в тексте','tekst.html'],
+ sluchanie:['Аудирование: диалоги','sluchanie.html'],diktant:['Диктант по аудио','diktant.html'],czytanie:['Чтение: текст с вопросами','czytanie.html'],
+ pisanie:['Письмо: жанр экзамена','gatunki.html'],mowienie:['Говорение: монолог','mowienie.html'],
+ povt:['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],slowa:['Слова: карточки','slowa.html'],orto:['Орфография: ó/u, rz/ż','ortografia.html'],wymowa:['Произношение','wymowa.html']};
+let K=Store.recipeKinds();
+if(!K||K.some(k=>!KIND[k])){
+ const g=DAY%3===2?(DAY%2?'tekst':'mix'):'gram';
+ // части экзамена от слабой к сильной; непройденные — первыми. Через день берём вторую по слабости, чтобы не застревать на одной
+ const pp=Store.parts(),SK=['sluchanie','czytanie','pisanie','mowienie'].map(k=>[k,pp[k]==null?-1:pp[k]]).sort((a,b)=>a[1]-b[1]);
+ let sk=SK[DAY%2&&SK[1][1]-SK[0][1]<25?1:0][0];if(sk==='sluchanie'&&DAY%3===1)sk='diktant';
+ const third=due?'povt':'slowa',SMALL=['orto','wymowa','slowa'].filter(k=>k!==third);
+ K=[g,sk,third,SMALL[DAY%SMALL.length]];Store.recipeSet(K)}
+const R=K.map(k=>KIND[k]);
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
 const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.5,.17,.17,.16];
 rows.forEach((r,i)=>{r.dataset.t=Math.max(2,Math.round(MIN*SPLIT[i]))+' мин'});document.querySelector('.time').textContent='⏱ '+MIN+' мин';
-rows.forEach((r,i)=>{r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
+const ICO={gram:'book',mix:'book',tekst:'book',czytanie:'book',sluchanie:'audio',diktant:'audio',wymowa:'audio',mowienie:'audio',povt:'repeat',slowa:'repeat',pisanie:'text',orto:'text'};
+rows.forEach((r,i)=>{r.querySelector('img').src='img/ico-'+ICO[K[i]]+'.webp';r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
 const go=document.getElementById('go');
 function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;
  rows.forEach(r=>{r.classList.remove('next');r.querySelector('em').textContent=r.classList.contains('done')?'✓':r.dataset.t});

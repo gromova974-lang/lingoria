@@ -140,10 +140,10 @@ card.addEventListener('pointerdown',e=>{if(e.target.closest('input,button'))retu
 card.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
 const up=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90&&Q.length>1){fly(Math.sign(dx),()=>{Q.push(Q.shift());load();UI.toast('Карта отложена в конец колоды')})}else{card.classList.add('anim');card.style.transform=''}};
 card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
-function finish(){Store.recipeDone(2);tube.style.setProperty('--p','100%');cnt.innerHTML=`${TOTAL}<small> / ${TOTAL}</small>`;today.textContent='сегодня 0';
+function finish(){Store.recipeHit('povt');tube.style.setProperty('--p','100%');cnt.innerHTML=`${TOTAL}<small> / ${TOTAL}</small>`;today.textContent='сегодня 0';
  pd.textContent=TOTAL+' / '+TOTAL;pt.innerHTML=`Карточек «легко»: ${easy}. ${again?`Ещё раз сегодня: ${again}.`:'Сегодня всё повторено.'}<br>Остальные вернутся по расписанию.`;
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
-if(Q.length)load();else{document.getElementById('deck').innerHTML='<div class="card"><div class="sent" style="text-align:center">Сегодня повторять нечего ✦</div><p class="hint" style="text-align:center">Новые ошибки из заданий и диктанта появятся здесь.</p></div>';cnt.innerHTML='0';today.textContent='сегодня 0';Store.recipeDone(2)}
+if(Q.length)load();else{document.getElementById('deck').innerHTML='<div class="card"><div class="sent" style="text-align:center">Сегодня повторять нечего ✦</div><p class="hint" style="text-align:center">Новые ошибки из заданий и диктанта появятся здесь.</p></div>';cnt.innerHTML='0';today.textContent='сегодня 0';Store.recipeHit('povt')}
 </script>
 <script src="js/nav.js"></script>
 </body>

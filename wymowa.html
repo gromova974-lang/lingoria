@@ -145,7 +145,7 @@ function listen(w){const R=window.SpeechRecognition||window.webkitSpeechRecognit
  try{rec.start()}catch(e){rec=null;mb.classList.remove('on')}}
 nx.onclick=()=>{stopRec();if(k<Q.length-1){k++;q();return}finish()};
 sk.onclick=()=>{stopRec();if(k<Q.length-1){k++;q();return}finish()};
-function finish(){UI.stop();Store.log('wymowa',ok,Q.length);const st=stat();if(mode==='hear'){st[g.id]=Math.round(ok/Q.length*100);Store.setting('wymowa',st)}
+function finish(){UI.stop();Store.log('wymowa',ok,Q.length);Store.recipeHit('wymowa');const st=stat();if(mode==='hear'){st[g.id]=Math.round(ok/Q.length*100);Store.setting('wymowa',st)}
  pr.textContent=ok+' / '+Q.length;pp.textContent=mode==='hear'?(ok===Q.length?'Вы различаете эти звуки на слух!':'Послушайте пары ещё раз — ухо привыкает за несколько дней.'):(ok>=Q.length-1?'Телефон понял почти всё — хорошее произношение.':'Слушайте образец и повторяйте медленно. Распознавание строже живого собеседника.');
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};

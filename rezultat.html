@@ -50,35 +50,29 @@
 </head>
 <body class="lib">
 <script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
-<div class="note">Результат пробного экзамена. Сразу видно, какая часть не дотянула до порога 50%, и как приложение меняет рецепт дня. Тап по части — сколько не хватило.</div>
+<div class="note">Результат последнего пробного экзамена: баллы по пяти частям и порог 50%. Тап по части — сколько не хватило.</div>
 <div class="phone">
   <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
   <i class="fly" style="left:10%;top:40%;--x:30px;--y:-50px;--d:8s"></i>
   <i class="fly" style="left:90%;top:28%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
 
   <div class="screen">
-    <div class="head cm-top"><a class="back" href="ekzamen.html" aria-label="Назад"></a><div class="title">Пробный экзамен · 14 декабря</div><span style="width:42px"></span></div>
+    <div class="head cm-top"><a class="back" href="ekzamen.html" aria-label="Назад"></a><div class="title">Пробный экзамен</div><span style="width:42px"></span></div>
 
     <div class="verdict">
-      <h2>Почти сдали</h2>
-      <span class="gold">108<small> / 160</small></span>
-      <p>не хватило одной части: письмо ниже 50%</p>
+      <h2 style="color:var(--gold)">Попыток пока нет</h2>
+      <span class="gold" hidden></span>
+      <p>5 частей, около 2 ч 45 мин, порог — 50% в каждой</p>
     </div>
 
-    <div class="parts fr2">
-      <div class="pt" data-d="Аудирование: 23 из 30, порог 15. С запасом."><img src="img/art-3.webp" alt=""><div class="m"><div class="n">Аудирование<b>23<small> / 30</small></b></div><div class="thr" style="--p:77%;--c:#B79BFF"><i></i></div></div><span class="seal ok">✓</span></div>
-      <div class="pt" data-d="Чтение: 25 из 30, порог 15. Ваша сильная часть."><img src="img/art-2.webp" alt=""><div class="m"><div class="n">Чтение<b>25<small> / 30</small></b></div><div class="thr" style="--p:83%;--c:#FFB547"><i></i></div></div><span class="seal ok">✓</span></div>
-      <div class="pt" data-d="Грамматика: 19 из 30, порог 15. Запас 4 балла — держим."><img src="img/art-1.webp" alt=""><div class="m"><div class="n">Грамматика<b>19<small> / 30</small></b></div><div class="thr" style="--p:63%;--c:#3FD49A"><i></i></div></div><span class="seal ok">✓</span></div>
-      <div class="pt bad" data-d="Письмо: 11 из 30, порог 15. Не хватило 4 баллов."><img src="img/art-4.webp" alt=""><div class="m"><div class="n">Письмо<b>11<small> / 30</small></b></div><div class="thr" style="--p:37%;--c:#FF5C7A"><i></i></div></div><span class="seal no">✕</span></div>
-      <div class="pt" data-d="Говорение: 30 из 40, порог 20."><img src="img/art-5.webp" alt=""><div class="m"><div class="n">Говорение<b>30<small> / 40</small></b></div><div class="thr" style="--p:75%;--c:#6EC8FF"><i></i></div></div><span class="seal ok">✓</span></div>
-    </div>
+    <div class="parts fr2"></div>
 
     <div class="next">
       <h3>Что дальше</h3>
-      <p>Письму не хватило <b>4 баллов</b>. На 2 недели в рецепт дня добавлено <b>20 минут письма</b>, грамматика — 20 минут вместо 30.</p>
+      <p>Пройдите пробный экзамен целиком: аудирование, чтение, грамматику, письмо и говорение. Здесь появятся баллы по каждой части, а слабая часть чаще попадёт в рецепт дня.</p>
     </div>
 
-    <button class="go cm-bot" onclick="location.href='povtorenie.html'">Разобрать ошибки</button>
+    <button class="go cm-bot" id="go">Начать пробный экзамен</button>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
@@ -89,25 +83,25 @@
   </div>
 </div>
 <script>
-function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
- t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
-document.querySelectorAll('.pt').forEach(p=>p.onclick=()=>toast(p.dataset.d));
-document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Этот экран ещё в работе'));
-</script>
-<script>
-(function(){const ex=Store.exams()[0];if(!ex)return; // без попыток остаётся пример
+(function(){const ex=Store.exams()[0];
  const ORDER=[['sluchanie','art-3','#B79BFF',30],['czytanie','art-2','#FFB547',30],['gramatyka','art-1','#3FD49A',30],['pisanie','art-4','#FF5C7A',30],['mowienie','art-5','#6EC8FF',40]];
+ const go=document.getElementById('go');go.onclick=()=>location.href='probnyj.html';
+ const empty=(k,img,c,txt)=>`<div class="pt" style="opacity:.55"><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b style="color:#9d93b8;font-size:14px;white-space:nowrap">${txt}</b></div><div class="thr" style="--p:0%;--c:${c}"><i></i></div></div><span class="seal" style="background:#444">?</span></div>`;
+ const box=document.querySelector('.parts');
+ if(!ex){box.innerHTML=ORDER.map(([k,img,c,M])=>empty(k,img,c,'—<small> / '+M+'</small>')).join('');return}
  let got=0,max=0,miss=0,fail=[];
- document.querySelector('.parts').innerHTML=ORDER.map(([k,img,c,M])=>{const r=ex.parts[k];
-  if(!r){miss++;return`<div class="pt" style="opacity:.55"><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b style="color:#9d93b8;font-size:14px">не проходили</b></div><div class="thr" style="--p:0%;--c:${c}"><i></i></div></div><span class="seal" style="background:#444">?</span></div>`}
+ box.innerHTML=ORDER.map(([k,img,c,M])=>{const r=ex.parts[k];
+  if(!r){miss++;return empty(k,img,c,'не проходили')}
   const sc=Math.round(r[0]/r[1]*M),pc=Math.round(r[0]/r[1]*100),ok=pc>=50;got+=sc;max+=M;if(!ok)fail.push([k,Math.ceil(M/2)-sc]);
-  return`<div class="pt${ok?'':' bad'}" data-d="${UI.PARTS[k]}: ${sc} из ${M}, порог ${M/2}."><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b>${sc}<small> / ${M}</small></b></div><div class="thr" style="--p:${pc}%;--c:${c}"><i></i></div></div><span class="seal ${ok?'ok':'no'}">${ok?'✓':'✕'}</span></div>`}).join('');
- document.querySelector('.title').textContent='Пробный экзамен · '+new Date(ex.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
- const v=document.querySelector('.verdict');
- v.querySelector('h2').textContent=miss?'Пройдена часть экзамена':fail.length?'Почти сдали':'Сдали!';
- v.querySelector('.gold').innerHTML=got+'<small> / '+max+'</small>';
- v.querySelector('p').textContent=fail.length?'ниже порога: '+fail.map(f=>UI.PARTS[f[0]].toLowerCase()).join(', '):miss?'остальные части появятся в следующих версиях':'все части выше 50%';
- document.querySelector('.next p').innerHTML=fail.length?`${UI.PARTS[fail[0][0]]}: не хватило <b>${fail[0][1]} ${UI.plural(fail[0][1],'балла','баллов','баллов')}</b>. Эта часть будет чаще появляться в рецепте дня.`:'Держите темп: повторяйте ошибки и занимайтесь каждый день, чтобы эликсир не выдыхался.';
+  return`<div class="pt${ok?'':' bad'}" data-d="${UI.PARTS[k]}: ${sc} из ${M}, порог ${M/2}.${ok?'':' Не хватило '+(Math.ceil(M/2)-sc)+'.'}"><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b>${sc}<small> / ${M}</small></b></div><div class="thr" style="--p:${pc}%;--c:${c}"><i></i></div></div><span class="seal ${ok?'ok':'no'}">${ok?'✓':'✕'}</span></div>`}).join('');
+ document.querySelector('.title').textContent='Пробный экзамен'+(ex.lvl?' '+ex.lvl:'')+' · '+new Date(ex.date).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+ const v=document.querySelector('.verdict'),h=v.querySelector('h2'),g=v.querySelector('.gold');h.style.color='';g.hidden=false;
+ h.textContent=miss?'Пройдено частей: '+(5-miss)+' из 5':fail.length?'Почти сдали':'Сдали!';
+ g.innerHTML=got+'<small> / '+max+'</small>';
+ v.querySelector('p').textContent=fail.length?'ниже порога: '+fail.map(f=>UI.PARTS[f[0]].toLowerCase()).join(', '):miss?'остальные части не пройдены — экзамен прервали':'все части выше 50%';
+ const due=Store.due().length;
+ document.querySelector('.next p').innerHTML=fail.length?`${UI.PARTS[fail[0][0]]}: не хватило <b>${fail[0][1]} ${UI.plural(fail[0][1],'балла','баллов','баллов')}</b>. Слабая часть экзамена теперь чаще попадает в рецепт дня.`:miss?'Пробный экзамен засчитывается полностью, только когда пройдены все пять частей. Попробуйте ещё раз, когда будет 3 свободных часа.':'Держите темп: повторяйте ошибки и занимайтесь каждый день, чтобы эликсир не выдыхался.';
+ if(due){go.textContent='Разобрать ошибки · '+due;go.onclick=()=>location.href='povtorenie.html'}else go.textContent='Пройти ещё раз';
  document.querySelectorAll('.pt[data-d]').forEach(p=>p.onclick=()=>UI.toast(p.dataset.d));
 })();
 </script>

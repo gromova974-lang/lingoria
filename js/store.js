@@ -84,10 +84,15 @@
     removeWord(pl){S.words=(S.words||[]).filter(w=>w.pl!==pl);save()},
     // рецепт дня
     recipeDone(i){const k=dayKey();const r=S.recipe[k]||(S.recipe[k]=[]);if(!r.includes(i))r.push(i);if(r.length===4)S.stats.recipesDone++;Store.touch();save()},
+    // рецепт меняется по дням: какие разделы сегодня в рецепте; раздел, завершив занятие, отмечает свой пункт
+    recipeSet(kinds){S.rkinds=S.rkinds||{};S.rkinds[dayKey()]=kinds;save()},
+    recipeKinds:()=>(S.rkinds||{})[dayKey()],
+    recipeHit(kind){const k=(S.rkinds||{})[dayKey()];if(!k)return;const i=k.indexOf(kind);if(i>=0)Store.recipeDone(i)},
     recipeToday:()=>S.recipe[dayKey()]||[],
     recipeTopic(){S.rtopic=S.rtopic||{};const k=dayKey();if(!S.rtopic[k]){S.rtopic[k]=Store.weakestTopic();save()}return S.rtopic[k]},
     // экзамены
     addExam(r){S.exams.unshift(Object.assign({date:now()},r));save()},
+    updExam(r){if(S.exams[0])Object.assign(S.exams[0],r);save()},
     exams:()=>S.exams,
     // награды
     badges(){const st=Store.streak();return{
