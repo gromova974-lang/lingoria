@@ -52,7 +52,20 @@
   if(window.top===window&&/\/app\/[^/]*$/.test(location.pathname)){const go=()=>{const a=document.createElement('a');a.href='../index.html';a.textContent='← Все экраны';
     a.style.cssText='position:fixed;z-index:999;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);padding:10px 16px;border-radius:24px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 15px Lora,serif;text-decoration:none;box-shadow:0 4px 14px #0009';
     document.body.appendChild(a)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()}
-  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick};
+
+  // Свой ползунок прокрутки (картинка-рейка с золотым бегунком) для полей текста и длинных блоков.
+  function scroller(el){if(el._sc)return;el._sc=1;const host=el.parentNode;if(getComputedStyle(host).position==='static')host.style.position='relative';
+    el.classList.add('sc-hide');const bar=document.createElement('div');bar.className='sbar';bar.hidden=true;bar.innerHTML='<i class="up" aria-label="Вверх"></i><b></b><i class="dn" aria-label="Вниз"></i>';host.appendChild(bar);
+    const th=bar.querySelector('b'),W=20,CAP=19,pad0=parseFloat(getComputedStyle(el).paddingRight)||0;
+    function upd(){const sh=el.scrollHeight,ch=el.clientHeight,show=sh>ch+2;bar.hidden=!show;el.style.paddingRight=show?Math.max(pad0,W+10)+'px':'';if(!show)return;
+      const h=Math.max(70,ch-8);bar.style.cssText=`top:${el.offsetTop+4}px;left:${el.offsetLeft+el.offsetWidth-W-6}px;height:${h}px`;
+      const tr=h-2*CAP,t=Math.max(30,tr*ch/sh);th.style.height=t+'px';th.style.top=(CAP+(tr-t)*el.scrollTop/Math.max(1,sh-ch))+'px'}
+    el.addEventListener('scroll',upd);el.addEventListener('input',upd);new ResizeObserver(upd).observe(el);
+    bar.querySelector('.up').onclick=()=>el.scrollBy({top:-48,behavior:'smooth'});bar.querySelector('.dn').onclick=()=>el.scrollBy({top:48,behavior:'smooth'});
+    th.onpointerdown=e=>{e.preventDefault();th.setPointerCapture(e.pointerId);const y0=e.clientY,s0=el.scrollTop,tr=bar.clientHeight-2*CAP-th.offsetHeight,k=(el.scrollHeight-el.clientHeight)/Math.max(1,tr);
+      th.onpointermove=m=>{el.scrollTop=s0+(m.clientY-y0)*k};th.onpointerup=()=>{th.onpointermove=th.onpointerup=null}};upd()}
+  const scInit=()=>document.querySelectorAll('textarea,[data-scroll]').forEach(scroller);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',scInit):scInit();
+  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick,scroller};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях

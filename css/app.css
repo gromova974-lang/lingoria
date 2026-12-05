@@ -83,3 +83,12 @@ html:has(link[href$="night.css"]) .screen{container-type:inline-size}
 .lib .phone,.phone.lib{background:linear-gradient(#0b0a12aa,#0b0a1255 35%,#0b0a1266),url(../img/bg-library.webp) center/cover,#0b0a12!important}
 html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .parts.fr2{padding-right:19cqw!important}
+
+/* Ползунок прокрутки */
+.sc-hide{scrollbar-width:none!important}.sc-hide::-webkit-scrollbar{display:none}
+.sbar{position:absolute;z-index:4;width:20px;background:url(../img/sb-mid.webp) center/100% auto repeat-y;border-radius:10px}
+.sbar[hidden]{display:none}
+.sbar i{position:absolute;left:0;right:0;height:19px;cursor:pointer}
+.sbar .up{top:0;background:url(../img/sb-top.webp) center top/100% 100% no-repeat}
+.sbar .dn{bottom:0;background:url(../img/sb-bot.webp) center bottom/100% 100% no-repeat}
+.sbar b{position:absolute;left:2.5px;right:2.5px;background:url(../img/sb-thumb.webp) center/100% 100% no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}

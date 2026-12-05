@@ -59,6 +59,7 @@
 .splash{position:fixed;inset:0;z-index:20;overflow:hidden;background:#0b0a12}
 .splash .art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .splash img{width:100%;height:100%;display:block}
+.splash .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .splash .hit{position:absolute;left:23%;top:72.4%;width:54%;height:9.6%;border:0;border-radius:40px;background:transparent;cursor:pointer;transition:filter .2s,transform .15s}
 .splash .hit:active{transform:scale(.97);background:#fff2}
 .splash .hit:focus-visible{outline:2px solid #ffe7a0}
@@ -85,6 +86,23 @@ const P={};let step=0;
 const STEPS=['hello','name','gender','goal','date','minutes','intro'];
 const v=document.getElementById('v');
 const dots=()=>`<div class="dots">${STEPS.slice(1,6).map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>`;
+
+/* Волшебная дымка над книгой: искры и клубы поднимаются, бледнеют и рассеиваются */
+function magic(cv,box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return()=>{};
+  const c=cv.getContext('2d');let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),run=true,P=[],last=performance.now();
+  const size=()=>{W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)};size();const ro=new ResizeObserver(size);ro.observe(box);
+  const SRC={x:.5,y:.47,w:.22},TOP=.28;   // откуда идёт свечение (центр разворота книги) и докуда тает
+  function spawn(kind){const x=SRC.x+(Math.random()-.5)*SRC.w;return{k:kind,x,y:SRC.y+Math.random()*.03,vx:(Math.random()-.5)*.012,vy:-(kind?.05+Math.random()*.05:.07+Math.random()*.08),
+    r:kind?.035+Math.random()*.03:.003+Math.random()*.005,ph:Math.random()*6.28,sw:.02+Math.random()*.04,hue:265+Math.random()*30}}
+  function frame(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;c.clearRect(0,0,W,H);
+    if(P.length<140&&Math.random()<.9)P.push(spawn(0));if(Math.random()<.18)P.push(spawn(1));
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.y+=p.vy*dt;p.ph+=dt*(p.k?1:2.4);p.x+=p.vx*dt+Math.sin(p.ph)*p.sw*dt;
+      const life=(SRC.y-p.y)/(SRC.y-TOP);if(life>=1){P.splice(i,1);continue}
+      const a=(p.k?.3:1)*Math.min(1,life*6)*Math.pow(1-life,1.6),r=(p.r*(1+life*(p.k?2.2:1.2)))*W,x=p.x*W,y=p.y*H;
+      const g=c.createRadialGradient(x,y,0,x,y,r*(p.k?1:3));g.addColorStop(0,`hsla(${p.hue},100%,${p.k?70:88}%,${a})`);g.addColorStop(.4,`hsla(${p.hue},95%,62%,${a*.45})`);g.addColorStop(1,`hsla(${p.hue},90%,50%,0)`);
+      c.fillStyle=g;c.beginPath();c.arc(x,y,r*(p.k?1:3),0,6.29);c.fill()}
+    requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);return()=>{run=false;ro.disconnect()}}
 function choose(title,sub,opts,key,next){
   v.innerHTML=`${dots()}<div class="card fr2"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<div class="optw"><button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}</span></button>${o[1]?`<small class="cap">${o[1]}</small>`:''}</div>`).join('')}</div></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('on');P[key]=opts[+b.dataset.i][2];setTimeout(next,220)})}
@@ -92,9 +110,10 @@ function back(show){sback.hidden=!show}
 sback.onclick=e=>{e.preventDefault();e.stopPropagation();if(inTest){UI.stop();if(k>0){k--;showQ()}else{inTest=false;step=STEPS.indexOf('intro');go()}}else if(step>0){step--;if(STEPS[step]==='date'&&P.goal==='free')step--;go()}};
 function go(){const s=STEPS[step];back(step>0);
   document.querySelector('.phone').classList.toggle('splashing',s==='hello');
-  if(s==='hello'){v.innerHTML=`<div class="splash" id="spl"><div class="art" id="art"><img src="img/splash.webp" alt="Lingoria — мир польского языка в формате игры"><button class="hit" id="n" aria-label="Начать"></button></div></div>`;
+  if(s==='hello'){v.innerHTML=`<div class="splash" id="spl"><div class="art" id="art"><img src="img/splash.webp" alt="Lingoria — мир польского языка в формате игры"><canvas class="fx" id="fx"></canvas><button class="hit" id="n" aria-label="Начать"></button></div></div>`;
     const fit=()=>{const W=spl.clientWidth,H=spl.clientHeight,k=W/H>999/1575?H/1575:Math.max(W/999,H/1575);art.style.width=999*k+'px';art.style.height=1575*k+'px'};fit();addEventListener('resize',fit);
-    n.onclick=()=>{removeEventListener('resize',fit);step++;go()}}
+    const stopFx=magic(fx,art);
+    n.onclick=()=>{removeEventListener('resize',fit);stopFx();step++;go()}}
   else if(s==='name'){v.innerHTML=`${dots()}<p class="lead">Сначала познакомимся и узнаем ваш уровень — это займёт около 10 минут.</p><div class="card fr2"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;
     nm.onkeydown=e=>{if(e.key==='Enter')n.click()};n.onclick=()=>{P.name=nm.value.trim();step++;go()}}
   else if(s==='gender')choose('Как о вас говорить?','В польском прошедшее время зависит от рода: «zrobiłam» — так говорит женщина, «zrobiłem» — мужчина. Задания будут под вас.',[['Я — женщина','zrobiłam, byłam, poszłam','f'],['Я — мужчина','zrobiłem, byłem, poszedłem','m']],'gender',()=>{step++;go()});
