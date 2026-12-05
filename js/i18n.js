@@ -44,7 +44,7 @@
   'день':'dzień','дня':'dni','дней':'dni','подряд':'z rzędu','Этот экран ещё в работе':'Ten ekran jest jeszcze w przygotowaniu','Сохранено':'Zapisano',
   'Дальше':'Dalej','Проверить':'Sprawdź','Подсказка':'Podpowiedź','Пример':'Przykład','Верно!':'Dobrze!','Почти получилось':'Prawie się udało','ловушка':'pułapka','ваш ответ':'twoja odpowiedź','верно':'poprawnie',
   'Задание вернётся в «Повторение ошибок»':'Zadanie wróci do „Powtórki błędów”','Зелье сварено!':'Eliksir uwarzony!','На главную':'Na start','Вы получили':'Zdobywasz','Ошибки попали в «Повторение ошибок».':'Błędy trafiły do „Powtórki błędów”.','Без единой ошибки!':'Bez ani jednego błędu!',
-  'Польских букв нет на клавиатуре телефона — они здесь':'Polskich liter nie ma na klawiaturze telefonu — są tutaj','Подсказка забирает половину ✦, но не выдаёт ответ':'Podpowiedź zabiera połowę ✦, ale nie zdradza odpowiedzi',
+  'Польских букв нет на клавиатуре телефона — они здесь':'Polskich liter nie ma na klawiaturze telefonu — są tutaj','Подсказка — это правило, а не ответ. С ней верный ответ даёт 5 ✦ вместо 10':'Podpowiedź to reguła, nie odpowiedź. Z nią poprawna odpowiedź daje 5 ✦ zamiast 10',
   'Выберите вариант':'Wybierz odpowiedź','Впишите ответ':'Wpisz odpowiedź','из':'z','Задание':'Zadanie',
   // части
   'Чтение':'Czytanie','Аудирование':'Słuchanie','Письмо':'Pisanie','Говорение':'Mówienie','слушание':'słuchanie','чтение':'czytanie','грамматика':'gramatyka','письмо':'pisanie','речь':'mówienie',
