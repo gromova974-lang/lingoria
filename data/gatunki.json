@@ -45,7 +45,7 @@
      "(zaprasz|przyjedź|przyjedzi|przyjeżdżaj|odwiedź|odwiedzi|wpadnij)"
     ]
    ],
-   "sample": "Droga Aniu!\n\nDziękuję za Twój ostatni list. Przepraszam, że odpisuję dopiero teraz, ale w sierpniu byłam na wakacjach nad morzem.\n\nPojechałam z siostrą do Sopotu. Codziennie chodziłyśmy na plażę, a wieczorem spacerowałyśmy po molo. Najbardziej podobała mi się wycieczka statkiem na Hel.\n\nMoże przyjedziesz do mnie w październiku? Pokażę Ci moje miasto. Napisz, co u Ciebie słychać!\n\nŚciskam,\nOla",
+   "sample": "Droga Aniu!\n\nDziękuję za Twój ostatni list. Jak się czujesz? Przepraszam, że odpisuję dopiero teraz, ale w sierpniu byłam na wakacjach nad morzem.\n\nPojechałam z siostrą do Sopotu na dwa tygodnie. Codziennie chodziłyśmy na plażę, a wieczorem spacerowałyśmy po molo i jadłyśmy gofry z bitą śmietaną. Raz trochę padało, więc poszłyśmy do muzeum w Gdańsku.\n\nNajbardziej podobała mi się wycieczka statkiem na Hel. Widziałyśmy tam foki i piękny zachód słońca.\n\nMoże przyjedziesz do mnie w październiku? Pokażę Ci moje miasto i zabiorę Cię do mojej ulubionej kawiarni. Napisz, co u Ciebie słychać!\n\nŚciskam,\nOla",
    "more": [
     {
      "task": "Napisz list do koleżanki z Polski. Opisz, jak spędziłaś / spędziłeś pierwsze polskie święta Bożego Narodzenia, co cię zaskoczyło, i zaproś ją do siebie na białoruską kolację.",
@@ -99,7 +99,7 @@
      "(potwierd|daj(cie)? znać|odpowiedz)"
     ]
    ],
-   "sample": "Kochani!\n\nSerdecznie zapraszam Was na pożegnalną kolację z okazji końca kursu. Spotykamy się w sobotę, 14 czerwca, o 19:00 u mnie w domu, ul. Długa 5/12. Każdy przynosi jedną potrawę ze swojego kraju.\n\nProszę o potwierdzenie do czwartku.\n\nDo zobaczenia!\nOla",
+   "sample": "Kochani!\n\nSerdecznie zapraszam Was na pożegnalną kolację z okazji końca kursu. Spotykamy się w sobotę, 14 czerwca, o 19:00 u mnie w domu, ul. Długa 5/12 (domofon 12). Każdy przynosi jedną potrawę ze swojego kraju, a ja przygotuję deser i napoje.\n\nProszę o potwierdzenie do czwartku, żebym wiedziała, ile krzeseł pożyczyć od sąsiadów.\n\nDo zobaczenia!\nOla",
    "more": [
     {
      "task": "Zaproś znajomych na swoje imieniny. Napisz, kiedy i gdzie będzie przyjęcie, co planujesz i do kiedy trzeba potwierdzić obecność.",
@@ -148,7 +148,7 @@
      "(tel|telefon|numer|kontakt|e-?mail|@)"
     ]
    ],
-   "sample": "ZGUBIONO PLECAK\n\nW poniedziałek, 3 marca, około 8:00 zgubiłam w autobusie linii 175 granatowy plecak z czerwonym breloczkiem. W środku były dokumenty, laptop i książki do polskiego.\n\nDla znalazcy nagroda! Proszę o kontakt: tel. 600 123 456.",
+   "sample": "ZGUBIONO PLECAK\n\nW poniedziałek, 3 marca, około 8:00 zgubiłam w autobusie linii 175 (z Ochoty do centrum) granatowy plecak z czerwonym breloczkiem. W środku były dokumenty, laptop w szarym etui i książki do polskiego.\n\nDla znalazcy nagroda! Proszę o kontakt: tel. 600 123 456.",
    "more": [
     {
      "task": "1 listopada na cmentarzu znalazłaś / znalazłeś portfel. Napisz ogłoszenie: co znalazłaś / znalazłeś, gdzie i kiedy, i jak się z tobą skontaktować.",
@@ -197,11 +197,11 @@
      "^(drog|kochan|szanown|cześć|hej)"
     ]
    ],
-   "sample": "Droga Kasiu!\n\nZ całego serca gratuluję Ci awansu! To zasłużony sukces, bo od lat pracujesz z ogromnym zaangażowaniem. Życzę Ci wielu ciekawych projektów i satysfakcji z nowego stanowiska.\n\nŚciskam,\nOla",
+   "sample": "Droga Kasiu!\n\nZ całego serca gratuluję Ci awansu na kierowniczkę działu! To zasłużony sukces, bo od lat pracujesz z ogromnym zaangażowaniem i zawsze można na Ciebie liczyć. Życzę Ci wielu ciekawych projektów, zgranego zespołu i satysfakcji z nowego stanowiska. Koniecznie musimy to uczcić!\n\nŚciskam,\nOla",
    "more": [
     {
      "task": "Twoja młodsza koleżanka zdała maturę i dostała się na wymarzone studia. Napisz krótką wiadomość z gratulacjami i życzeniami.",
-     "sample": "Droga Zosiu!\n\nSerdecznie gratuluję zdanej matury i dostania się na medycynę! Wiem, ile godzin spędziłaś nad książkami, więc to w pełni zasłużony sukces. Życzę Ci, żeby studia były ciekawe, a sesje — łatwe. Trzymam kciuki za każdy egzamin!\n\nŚciskam,\nOla"
+     "sample": "Droga Zosiu!\n\nSerdecznie gratuluję zdanej matury i dostania się na medycynę! Wiem, ile godzin spędziłaś nad książkami, więc to w pełni zasłużony sukces. Życzę Ci, żeby studia były ciekawe, a sesje — łatwe. Trzymam kciuki za każdy egzamin i czekam na wspólne świętowanie!\n\nŚciskam,\nOla"
     },
     {
      "task": "Twoi znajomi biorą ślub. Napisz kartkę z gratulacjami i życzeniami dla młodej pary.",
@@ -249,7 +249,7 @@
      "(z poważaniem|z wyrazami szacunku|łączę wyrazy)"
     ]
    ],
-   "sample": "Warszawa, 10 października 2027 r.\n\nSzanowna Pani Dyrektor,\n\nzwracam się z uprzejmą prośbą o przeniesienie mnie z grupy porannej B2 do grupy wieczornej. Od listopada zmieniają się moje godziny pracy i nie będę mogła uczestniczyć w zajęciach o 9:00.\n\nZależy mi na kontynuowaniu nauki, ponieważ w listopadzie przystępuję do egzaminu certyfikatowego. Jeśli w grupie wieczornej nie ma wolnych miejsc, chętnie skorzystam z zajęć w soboty.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby.\n\nZ poważaniem\nOlga Kowalewska",
+   "sample": "Warszawa, 10 października 2027 r.\n\nSzanowna Pani Dyrektor,\n\nzwracam się z uprzejmą prośbą o przeniesienie mnie z grupy porannej B2 do grupy wieczornej. Od listopada zmieniają się moje godziny pracy i nie będę mogła uczestniczyć w zajęciach o 9:00.\n\nUczę się w Państwa szkole od roku i jestem bardzo zadowolona z zajęć oraz z pracy lektorki, pani Moniki. Zależy mi na kontynuowaniu nauki, ponieważ w grudniu przystępuję do państwowego egzaminu certyfikatowego na poziomie B2, a certyfikat jest mi potrzebny w pracy.\n\nWiem, że grupy wieczorne są zwykle pełne. Jeśli nie ma w nich wolnych miejsc, chętnie skorzystam z zajęć w soboty albo z kilku lekcji indywidualnych, za które jestem gotowa dopłacić. Mogę też dołączyć do grupy na listę rezerwową. Moje nowe godziny pracy to od 8:00 do 16:00, więc mogę przychodzić na zajęcia od poniedziałku do czwartku po 17:00. Nie chciałabym przerywać nauki na kilka miesięcy przed egzaminem.\n\nBędę wdzięczna za pozytywne rozpatrzenie mojej prośby i informację o możliwych terminach.\n\nZ poważaniem\nOlga Kowalewska",
    "more": [
     {
      "task": "Napisz list do administracji osiedla. Zgłoś, że pojemniki na odpady segregowane są za małe i często przepełnione. Opisz problem i zaproponuj rozwiązanie.",
@@ -305,15 +305,15 @@
      "(z poważaniem|z wyrazami szacunku)"
     ]
    ],
-   "sample": "Kraków, 5 marca 2027 r.\n\nSzanowni Państwo,\n\nskładam reklamację dotyczącą ekspresu do kawy, zamówienie nr 45812, zakupionego w Państwa sklepie internetowym 20 lutego.\n\nPo tygodniu użytkowania urządzenie przestało podgrzewać wodę, a na wyświetlaczu pojawia się komunikat o błędzie. Ekspres był używany zgodnie z instrukcją.\n\nNa podstawie przepisów o rękojmi żądam wymiany produktu na nowy, a jeśli to niemożliwe — zwrotu pieniędzy. Oczekuję odpowiedzi w ciągu 14 dni.\n\nZ poważaniem\nOlga Kowalewska",
+   "sample": "Kraków, 5 marca 2027 r.\n\nSzanowni Państwo,\n\nskładam reklamację dotyczącą ekspresu do kawy, zamówienie nr 45812, zakupionego w Państwa sklepie internetowym 20 lutego. Ekspres został dostarczony kurierem 22 lutego.\n\nPo tygodniu użytkowania urządzenie przestało podgrzewać wodę, a na wyświetlaczu pojawia się komunikat o błędzie E4. Próbowałam wyłączyć ekspres na kilka godzin i oczyścić go zgodnie z instrukcją, ale problem nie zniknął. Urządzenie było używane prawidłowo, tylko do przygotowania kawy, i nie zostało uszkodzone mechanicznie.\n\nNa podstawie przepisów o odpowiedzialności sprzedawcy za zgodność towaru z umową żądam wymiany produktu na nowy, a jeśli to niemożliwe — zwrotu pieniędzy w kwocie 1299 zł na konto, z którego dokonałam płatności. Do reklamacji dołączam dowód zakupu oraz zdjęcie wyświetlacza z komunikatem o błędzie. Chciałabym podkreślić, że wybrałam ten model, ponieważ w opisie na Państwa stronie zwracano uwagę na jego niezawodność. Niestety, po tak krótkim czasie nie mogę z niego korzystać.\n\nProszę o informację, w jaki sposób mam odesłać urządzenie. Oczekuję odpowiedzi w ciągu 14 dni.\n\nZ poważaniem\nOlga Kowalewska",
    "more": [
     {
      "task": "Paczka z prezentami świątecznymi, zamówiona do Paczkomatu, przyszła uszkodzona i niekompletna. Napisz reklamację do sklepu internetowego.",
-     "sample": "Szanowni Państwo,\n\nskładam reklamację dotyczącą zamówienia nr 77341, które zakupiłam w Państwa sklepie internetowym 10 grudnia.\n\nZamówienie zawierało zestaw bombek choinkowych, dwa kubki ze świątecznym motywem oraz kalendarz adwentowy. Paczka miała zostać dostarczona do Paczkomatu przy ulicy Słonecznej 5. Odebrałam ją 14 grudnia i od razu zauważyłam, że karton jest zgnieciony. Po otwarciu okazało się, że trzy bombki są stłuczone, a w paczce brakuje jednego kubka. Zdjęcia uszkodzeń oraz potwierdzenie zamówienia przesyłam w załączniku. Kurier nie zostawił żadnej informacji o uszkodzeniu przesyłki, a kartonu nie dało się wcześniej sprawdzić, ponieważ Paczkomat wydaje paczki bez obecności pracownika.\n\nPonieważ były to prezenty na święta, sytuacja jest dla mnie szczególnie przykra. Proszę o wymianę uszkodzonych bombek i dosłanie brakującego kubka najpóźniej do 20 grudnia. Jeśli nie będzie to możliwe, oczekuję zwrotu pieniędzy za brakujące i uszkodzone produkty w kwocie 89 zł.\n\nProszę o odpowiedź w ciągu 14 dni, zgodnie z przepisami.\n\nZ poważaniem\nOlga Nowik"
+     "sample": "Szanowni Państwo,\n\nskładam reklamację dotyczącą zamówienia nr 77341, które zakupiłam w Państwa sklepie internetowym 10 grudnia.\n\nZamówienie zawierało zestaw bombek choinkowych, dwa kubki ze świątecznym motywem oraz kalendarz adwentowy. Paczka miała zostać dostarczona do Paczkomatu przy ulicy Słonecznej 5. Odebrałam ją 14 grudnia i od razu zauważyłam, że karton jest zgnieciony. Po otwarciu okazało się, że trzy bombki są stłuczone, a w paczce brakuje jednego kubka. Zdjęcia uszkodzeń oraz potwierdzenie zamówienia przesyłam w załączniku. Kurier nie zostawił żadnej informacji o uszkodzeniu przesyłki, a kartonu nie dało się wcześniej sprawdzić, ponieważ Paczkomat wydaje paczki bez obecności pracownika. Mam nadzieję, że sprawa zostanie rozwiązana szybko i polubownie, ponieważ do tej pory byłam zadowolona z zakupów w Państwa sklepie.\n\nPonieważ były to prezenty na święta, sytuacja jest dla mnie szczególnie przykra. Proszę o wymianę uszkodzonych bombek i dosłanie brakującego kubka najpóźniej do 20 grudnia. Jeśli nie będzie to możliwe, oczekuję zwrotu pieniędzy za brakujące i uszkodzone produkty w kwocie 89 zł.\n\nProszę o odpowiedź w ciągu 14 dni, zgodnie z przepisami.\n\nZ poważaniem\nOlga Nowik"
     },
     {
      "task": "W cukierni zamówiłaś / zamówiłeś tort na imieniny mamy. Tort był inny niż zamówiony i nieświeży. Napisz reklamację.",
-     "sample": "Szanowni Państwo,\n\npiszę, aby złożyć reklamację tortu, który zamówiłam w Państwa cukierni przy ulicy Długiej i kupiłam w sobotę 26 lipca.\n\nTort był przeznaczony na imieniny mojej mamy. Tydzień wcześniej zamówiłam tort czekoladowy z malinami i napisem „Sto lat, Aniu!”. Przy odbiorze w pośpiechu nie sprawdziłam zawartości pudełka. Dopiero w domu okazało się, że to tort śmietankowy z truskawkami, a napis brzmi „Sto lat, Ani!”. Co gorsza, krem miał kwaśny smak i kilku gości źle się poczuło. Na szczęście nic poważnego się nie stało, ale przyjęcie było zepsute.\n\nZałączam paragon oraz zdjęcia tortu. Oczekuję zwrotu pełnej kwoty, czyli 180 zł, na moje konto bankowe. Mam też nadzieję, że w przyszłości pracownicy będą dokładniej sprawdzać zamówienia przed wydaniem. Do tej pory byłam zadowoloną klientką Państwa cukierni i co roku zamawiałam u Państwa ciasta na święta, dlatego tym bardziej jestem rozczarowana.\n\nLiczę na szybką odpowiedź.\n\nZ poważaniem\nOlga Nowik"
+     "sample": "Szanowni Państwo,\n\npiszę, aby złożyć reklamację tortu, który zamówiłam w Państwa cukierni przy ulicy Długiej i kupiłam w sobotę 26 lipca.\n\nTort był przeznaczony na imieniny mojej mamy. Tydzień wcześniej zamówiłam tort czekoladowy z malinami i napisem „Sto lat, Aniu!”. Przy odbiorze w pośpiechu nie sprawdziłam zawartości pudełka. Dopiero w domu okazało się, że to tort śmietankowy z truskawkami, a napis brzmi „Sto lat, Ani!”. Co gorsza, krem miał kwaśny smak i kilku gości źle się poczuło. Na szczęście nic poważnego się nie stało, ale przyjęcie było zepsute.\n\nZałączam paragon oraz zdjęcia tortu. Oczekuję zwrotu pełnej kwoty, czyli 180 zł, na moje konto bankowe. Mam też nadzieję, że w przyszłości pracownicy będą dokładniej sprawdzać zamówienia przed wydaniem. Do tej pory byłam zadowoloną klientką Państwa cukierni i co roku zamawiałam u Państwa ciasta na święta, dlatego tym bardziej jestem rozczarowana. Liczę na to, że potraktują Państwo moją reklamację poważnie.\n\nLiczę na szybką odpowiedź.\n\nZ poważaniem\nOlga Nowik"
     }
    ]
   },
@@ -365,7 +365,7 @@
      "(podsumowując|reasumując|w związku z tym|dlatego)"
     ]
    ],
-   "sample": "Wiele osób zastanawia się, czy media społecznościowe zbliżają ludzi, czy raczej ich od siebie oddalają. Moim zdaniem bardziej łączą, pod warunkiem że korzystamy z nich rozsądnie.\n\nPo pierwsze, pozwalają utrzymywać kontakt z rodziną i przyjaciółmi, którzy mieszkają daleko. Przykładem mogą być osoby pracujące za granicą, które codziennie rozmawiają z bliskimi.\n\nPonadto dzięki grupom tematycznym łatwo znaleźć ludzi o podobnych zainteresowaniach.\n\nPrzeciwnicy twierdzą, że portale zastępują prawdziwe spotkania. Trudno jednak zgodzić się z tym całkowicie, ponieważ wiele znajomości zaczyna się w internecie, a kontynuuje w realnym świecie.\n\nPodsumowując, uważam, że media społecznościowe są narzędziem, które łączy ludzi, jeśli nie zastępują one bezpośrednich relacji.",
+   "sample": "Wiele osób zastanawia się, czy media społecznościowe zbliżają ludzi, czy raczej ich od siebie oddalają. Moim zdaniem bardziej łączą, pod warunkiem że korzystamy z nich rozsądnie.\n\nPo pierwsze, pozwalają utrzymywać kontakt z rodziną i przyjaciółmi, którzy mieszkają daleko. Przykładem mogą być osoby pracujące za granicą, które codziennie rozmawiają z bliskimi, wysyłają im zdjęcia i uczestniczą w ich życiu, mimo że dzielą ich setki kilometrów.\n\nPonadto dzięki grupom tematycznym łatwo znaleźć ludzi o podobnych zainteresowaniach. Co więcej, dla obcokrajowców takie grupy są często pierwszym miejscem, w którym znajdą pomoc w nowym kraju: radę, jak załatwić sprawę w urzędzie, albo informację o kursie języka.\n\nPrzeciwnicy twierdzą, że portale zastępują prawdziwe spotkania i sprawiają, że ludzie, nawet siedząc razem przy stole, patrzą w telefony. Trudno się z tym nie zgodzić, jednak wina leży raczej po stronie użytkowników niż samych mediów. Media społecznościowe same w sobie nie są ani dobre, ani złe — wszystko zależy od tego, jak z nich korzystamy. Poza tym wiele znajomości zaczyna się w internecie, a kontynuuje w realnym świecie.\n\nPodsumowując, uważam, że media społecznościowe są narzędziem, które łączy ludzi, jeśli tylko nie zastępują one bezpośrednich relacji.",
    "more": [
     {
      "task": "Czy niedziele niehandlowe to dobre rozwiązanie? Napisz rozprawkę i przedstaw swoje zdanie.",
@@ -422,7 +422,7 @@
      "(z poważaniem|pozdrawiam)"
     ]
    ],
-   "sample": "Dzień dobry,\n\ndziękuję za zainteresowanie naszą ofertą. Proponujemy pakiet czterech krótkich filmów w formacie pionowym, które pokażą atmosferę restauracji i Państwa najpopularniejsze dania.\n\nNagranie zajmie jedno przedpołudnie, a gotowe filmy prześlemy w ciągu pięciu dni roboczych. W cenie są dwie rundy poprawek oraz napisy. Cena pakietu wynosi 1800 zł netto.\n\nChętnie spotkam się w przyszłym tygodniu, żeby omówić szczegóły.\n\nZ poważaniem,\nOla"
+   "sample": "Dzień dobry,\n\ndziękuję za zainteresowanie naszą ofertą. Proponujemy pakiet czterech krótkich filmów w formacie pionowym, które pokażą atmosferę restauracji i Państwa najpopularniejsze dania. Każdy film będzie trwał od 15 do 30 sekund, idealnie pod Reels i TikToka.\n\nNagranie zajmie jedno przedpołudnie, najlepiej przed otwarciem lokalu, żeby nie przeszkadzać gościom. Gotowe filmy prześlemy w ciągu pięciu dni roboczych. W cenie są dwie rundy poprawek, napisy oraz muzyka z licencją. Cena pakietu wynosi 1800 zł netto. Jeśli pakiet się sprawdzi, możemy przygotowywać filmy co miesiąc w niższej cenie.\n\nChętnie spotkam się w przyszłym tygodniu w restauracji, żeby omówić szczegóły i zobaczyć wnętrze. Pasuje mi wtorek albo czwartek przed południem.\n\nZ poważaniem,\nOla"
   },
   {
    "id": "tg_post",
@@ -464,7 +464,7 @@
      "#"
     ]
    ],
-   "sample": "Zapomniałeś o rocznicy? Spokojnie, zdążymy! 🌷\n\nOd soboty dostarczamy kwiaty w ciągu dwóch godzin na terenie całego Wrocławia. Wystarczy wybrać bukiet na naszej stronie i podać adres.\n\nDostawa kosztuje 15 zł, a przy zamówieniu powyżej 150 zł jest gratis.\n\nZamów już dziś — link w opisie profilu!\n\n#kwiaty #wrocław #dostawakwiatów"
+   "sample": "Zapomniałeś o rocznicy? Spokojnie, zdążymy! 🌷\n\nOd soboty dostarczamy kwiaty w ciągu dwóch godzin na terenie całego Wrocławia. Wystarczy wybrać bukiet na naszej stronie, podać adres i dodać kilka słów na bileciku — resztą zajmiemy się my.\n\nDostawa kosztuje 15 zł, a przy zamówieniu powyżej 150 zł jest gratis. Zamówienia przyjmujemy codziennie od 8:00 do 20:00.\n\nZamów już dziś — link w opisie profilu!\n\n#kwiaty #wrocław #dostawakwiatów"
   },
   {
    "id": "tg_oferta_b",
@@ -511,7 +511,7 @@
      "(z poważaniem|pozdrawiam)"
     ]
    ],
-   "sample": "Dzień dobry,\n\ndziękuję za zapytanie dotyczące wykonania mikrocementu w łazience.\n\nZakres prac obejmuje przygotowanie i zagruntowanie podłoża, położenie siatki, dwie warstwy mikrocementu oraz zabezpieczenie powierzchni lakierem poliuretanowym. Przy 18 m² łączny koszt wyniesie około 7200 zł brutto razem z materiałem.\n\nPrace potrwają siedem dni roboczych. Przed rozpoczęciem prosimy o zaliczkę w wysokości 30%.\n\nProponuję pomiar w czwartek o 10:00 lub w piątek po południu.\n\nZ poważaniem,\nAndrzej"
+   "sample": "Dzień dobry,\n\ndziękuję za zapytanie dotyczące wykonania mikrocementu w łazience.\n\nZakres prac obejmuje przygotowanie i zagruntowanie podłoża, położenie siatki, dwie warstwy mikrocementu oraz zabezpieczenie powierzchni lakierem poliuretanowym, który chroni przed wilgocią i plamami. Przy 18 m² łączny koszt wyniesie około 7200 zł brutto razem z materiałem. Kolor dobierzemy z Panem na podstawie próbek.\n\nPrace potrwają siedem dni roboczych, a z łazienki można korzystać po kolejnych trzech dniach. Przed rozpoczęciem prosimy o zaliczkę w wysokości 30%, resztę płaci się po odbiorze prac. Na wykonanie dajemy dwa lata gwarancji. Mikrocement można położyć na stare płytki po odpowiednim przygotowaniu, więc zwykle nie trzeba ich skuwać.\n\nProponuję pomiar w czwartek o 10:00 lub w piątek po południu.\n\nZ poważaniem,\nAndrzej"
   },
   {
    "id": "tg_followup",
@@ -558,7 +558,7 @@
      "(z poważaniem|pozdrawiam)"
     ]
    ],
-   "sample": "Szanowny Panie,\n\ndziękuję za wczorajsze spotkanie i poświęcony czas.\n\nJak wspominałem, aplikacja pozwala zobaczyć wszystkie zlecenia i ekipy w jednym kalendarzu, a klienci dostają automatyczne zdjęcia postępu prac. Dzięki temu znika większość telefonów typu „kiedy przyjedziecie?”.\n\nRozumiem Pana obawy dotyczące ceny. W praktyce jednak już jedna zaoszczędzona godzina tygodniowo na każdą ekipę pokrywa koszt abonamentu.\n\nDlatego proponuję czternastodniowy bezpłatny okres próbny. Mogę skonfigurować konto razem z Panem w piętnaście minut.\n\nPozostaję do dyspozycji.\n\nZ poważaniem,\nAndrzej"
+   "sample": "Szanowny Panie,\n\ndziękuję za wczorajsze spotkanie i poświęcony czas.\n\nJak wspominałem, aplikacja pozwala zobaczyć wszystkie zlecenia i ekipy w jednym kalendarzu, a klienci dostają automatyczne zdjęcia postępu prac. Dzięki temu znika większość telefonów typu „kiedy przyjedziecie?”. Kierownicy ekip mogą też od razu zgłaszać brakujące materiały, więc nikt nie traci czasu na dodatkowe wyjazdy do hurtowni.\n\nRozumiem Pana obawy dotyczące ceny. W praktyce jednak już jedna zaoszczędzona godzina tygodniowo na każdą ekipę pokrywa koszt abonamentu, a nasi klienci zwykle oszczędzają znacznie więcej.\n\nDlatego proponuję czternastodniowy bezpłatny okres próbny, bez żadnych zobowiązań. Mogę skonfigurować konto razem z Panem w piętnaście minut, na przykład w poniedziałek rano.\n\nPozostaję do dyspozycji.\n\nZ poważaniem,\nAndrzej"
   }
  ]
 }
