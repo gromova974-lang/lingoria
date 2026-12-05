@@ -40,3 +40,29 @@
   window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+/* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях
+   (с плавным переходом), орнамент по центру и растянутую середину под ними. */
+(function(){
+  const DIM={'t-btn-gold':[244,140],'t-plate2':[216,120],'t-plate':[155,150],'t-pill':[118,100],'pill-red':[85,110],'pill-green':[123,110],'plate-title':[154,140],'n-btn':[150,180],'btn-gold':[195,160]};
+  const P=Object.keys(DIM);
+  const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));
+  function size(el){const n=el.dataset.plate;if(!DIM[n])return;const h=el.getBoundingClientRect().height;if(!h)return;const [H,s]=DIM[n],f=Math.floor(s*.45),cw=h*(s+f)/H,ins=cw*(s/(s+f))*.55;
+    el.style.backgroundSize=`auto 100%,auto 100%,auto 100%,calc(100% - ${2*ins}px) 100%`;
+    const pad=Math.max(+el.dataset.pad||0,h*(SAFE[n]||.6));el.style.paddingLeft=el.style.paddingRight=pad+'px'}
+  const SAFE={'t-pill':.95,'t-plate':.62,'t-plate2':.5,'t-btn-gold':.5,'pill-red':1.0,'pill-green':.85,'plate-title':.75,'n-btn':.8,'btn-gold':.6};
+  const FRAMES=['t-panel'];
+  function fix(el){if(el.dataset.plate)return;const cs=getComputedStyle(el),src=cs.borderImageSource;if(!src||src==='none')return;
+    const m=src.match(/img\/([a-z0-9-]+)\.webp/);if(!m)return;const n=m[1];
+    const isP=P.includes(n)&&parseFloat(cs.borderTopWidth)===0,isF=FRAMES.includes(n);if(!isP&&!isF)return;
+    el.dataset.plate=n;const bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,bt=parseFloat(cs.borderTopWidth)||0,bb=parseFloat(cs.borderBottomWidth)||0;
+    const st=el.style;st.borderImage='none';st.borderWidth='0';
+    el.dataset.pad=parseFloat(cs.paddingLeft)+bl*.5;st.paddingLeft=(parseFloat(cs.paddingLeft)+bl)+'px';st.paddingRight=(parseFloat(cs.paddingRight)+br)+'px';
+    st.paddingTop=(parseFloat(cs.paddingTop)+bt)+'px';st.paddingBottom=(parseFloat(cs.paddingBottom)+bb)+'px';
+    st.backgroundImage=isF?`url(img/${n}.webp)`:`url(img/p/${n}-l.webp),url(img/p/${n}-r.webp),url(img/p/${n}-c.webp),url(img/p/${n}-m.webp)`;
+    st.backgroundSize=isF?'100% 100%':'auto 100%,auto 100%,auto 100%,100% 100%';
+    st.backgroundPosition=isF?'center':'left center,right center,center,center';
+    st.backgroundRepeat='no-repeat';st.backgroundColor='transparent';if(isP){size(el);ro.observe(el)}}
+  function scan(root){(root.querySelectorAll?root.querySelectorAll('*'):[]).forEach(fix);if(root.nodeType===1)fix(root)}
+  function start(){scan(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
