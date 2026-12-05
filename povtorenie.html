@@ -17,10 +17,11 @@
 .chip{height:30px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 18px;border-image:url(img/t-pill.webp) 0 100 fill / 0 18px;font:600 12.5px Lora;color:#cfc4ea;white-space:nowrap}
 .chip.on{color:var(--gold);font-weight:700}
 
-.card{position:relative;z-index:5;touch-action:pan-y;user-select:none;border:solid 26px;border-image:url(img/n-frame.webp) 90 fill / 26px;padding:0 4px;transition:transform .35s,opacity .35s}
-.deck{position:relative;margin-top:16px;padding-bottom:58px}
-.ghost{position:absolute;left:0;right:0;top:0;bottom:58px;border:solid 26px;border-image:url(img/n-frame.webp) 90 fill / 26px;pointer-events:none;
-  transform:translateY(calc(var(--i)*20px)) scale(calc(1 - var(--i)*.035));opacity:calc(1 - var(--i)*.28);filter:brightness(.7);z-index:calc(4 - var(--i));transition:transform .35s,opacity .35s}
+.card{position:relative;z-index:5;min-height:440px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;border:solid 34px;border-image:url(img/card-frame.webp) 130 fill / 34px;padding:6px 4px 2px;transition:transform .35s,opacity .35s}
+.deck{position:relative;margin:auto 0;padding:14px 0 80px;display:flex;flex-direction:column}
+.card .acts{margin-top:auto!important}.card.shown .ask{margin-top:auto}
+.ghost{position:absolute;left:0;right:0;top:0;top:14px;bottom:80px;border:solid 34px;border-image:url(img/card-frame.webp) 130 fill / 34px;pointer-events:none;transform-origin:50% 100%;
+  transform:translateY(calc(var(--i)*22px)) scale(calc(1 - var(--i)*.06));opacity:1;filter:brightness(calc(.75 - var(--i)*.15));z-index:calc(4 - var(--i));transition:transform .35s,opacity .35s}
 .ghost.none{opacity:0}
 .card.anim{transition:transform .35s cubic-bezier(.3,.7,.3,1),opacity .35s}
 .card.fly-l{transform:translateX(-130%) rotate(-16deg);opacity:0}
@@ -77,18 +78,18 @@
 <link rel="icon" type="image/png" href="img/icon-32.png">
 </head>
 <body>
-<script src="js/store.js"></script><script src="js/ui.js"></script>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
 <div class="note">Повторение ошибок из диагностики. Впишите ответ и нажмите «Проверить» (или «Не помню»), потом оцените, как далось: от оценки зависит, когда карточка вернётся.</div>
 <div class="phone">
   <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
   <i class="fly" style="left:12%;top:35%;--x:30px;--y:-50px;--d:8s"></i>
   <i class="fly" style="left:85%;top:62%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
   <div class="screen">
-    <div class="head cm-top"><a class="back" href="index.html" aria-label="Назад"></a><h1>Повторение</h1><span class="gold" id="cnt"></span></div>
+    <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Повторение</h1><span class="gold" id="cnt"></span></div>
     <div class="tube" id="tube" style="--p:0%"><img src="img/t2-empty.webp" alt=""><div class="liq"><img src="img/t2-liquid.webp" alt=""></div></div>
     <div class="chips"><span class="chip on" id="today"></span><span class="chip" id="tmr">завтра 5</span><span class="chip">через 3 дня 8</span></div>
 
-    <div class="deck cm-bot" id="deck"><div class="ghost" style="--i:2"></div><div class="ghost" style="--i:1"></div>
+    <div class="deck" id="deck"><div class="ghost" style="--i:2"></div><div class="ghost" style="--i:1"></div>
     <div class="card" id="card">
       <div class="eyebrow"><span id="topic"></span><b>ошибка от 30.11</b></div>
       <div class="sent" id="sent"></div>
