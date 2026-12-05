@@ -12,21 +12,21 @@
 .screen{padding:4px 16px 0}
 .top{display:flex;align-items:center;gap:8px}
 .close{width:44px;height:44px;background:url(img/t-close.webp) center/contain no-repeat;border:0;cursor:pointer;flex-shrink:0}
-.timer{flex:1;height:40px;display:grid;place-items:center;border:0 solid;border-width:0 34px;border-image:url(img/t-plate.webp) 0 150 fill / 0 34px;font:700 21px "Cormorant Garamond",serif;letter-spacing:.03em}
-.timer small{font:500 11px Lora;color:#c8bde8;letter-spacing:0;margin-right:4px}
-.partn{height:38px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 24px;border-image:url(img/t-pill.webp) 0 100 fill / 0 24px;font:700 17px "Cormorant Garamond",serif;color:var(--gold)}
+.timer{flex:1;height:40px;display:grid;place-items:center;border:0 solid;border-width:0 34px;border-image:url(img/t-plate.webp) 0 150 fill / 0 34px;font:700 20px "Cormorant Garamond",serif;letter-spacing:.03em}
+.timer small{font:500 13px Lora;color:#c8bde8;letter-spacing:0;margin-right:4px}
+.partn{height:38px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 24px;border-image:url(img/t-pill.webp) 0 100 fill / 0 24px;font:700 17px Lora;color:var(--gold)}
 
 /* 5 частей экзамена — 5 артефактов */
 .parts{display:flex;justify-content:space-between;align-items:flex-end;margin:12px 6px 0}
-.parts div{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10.5px Lora;color:#8f86a8;width:58px}
+.parts div{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 13px Lora;color:#8f86a8;width:58px}
 .parts img{height:34px;max-width:46px;object-fit:contain;filter:grayscale(1) brightness(.45);transition:.3s}
 .parts .cur{color:var(--gold)}
 .parts .cur img{filter:drop-shadow(0 0 10px #b79bffcc);transform:scale(1.15)}
 .parts .cur::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px #ffcf6a}
 
 .card{margin-top:10px;border:solid 30px;border-image:url(img/card-frame.webp) 120 fill / 30px;padding:0 2px}
-.eyebrow{font:600 12px Lora;color:#b8a9e6;letter-spacing:.04em}
-.card h2{font:700 25px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin-top:2px}
+.eyebrow{font:600 13px Lora;color:#b8a9e6;letter-spacing:.04em}
+.card h2{font:700 24px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin-top:2px}
 .player{display:flex;align-items:center;gap:12px;margin-top:10px}
 .play{width:50px;height:46px;background:url(img/play.webp) center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 3px 5px #000a);border-radius:50%;border:0;flex-shrink:0;cursor:pointer;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 5px #e6c27a,0 4px 12px #000,0 0 18px #ffcf6a66;transition:transform .15s}
@@ -38,19 +38,19 @@
 .wave i.on{background:linear-gradient(#e7dcff,#9b7bff);box-shadow:0 0 6px #9b7bff}
 .playing .wave i{animation:wv .9s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes wv{50%{transform:scaleY(.45)}}
-.meta{display:flex;justify-content:space-between;font:500 12.5px Lora;color:#b8add6;margin-top:6px}
+.meta{display:flex;justify-content:space-between;font:500 13px Lora;color:#b8add6;margin-top:6px}
 .meta b{color:var(--gold);font-weight:600}
 .q{font:700 18px/1.35 Lora;margin-top:14px;color:#fff3d6}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.opt{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;cursor:pointer;font:600 15px Lora;color:#efe6ff;
+.opt{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;cursor:pointer;font:600 16px Lora;color:#efe6ff;
   background:linear-gradient(90deg,#1d1633e6,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f55,0 3px 8px #0007;transition:box-shadow .2s,transform .1s}
 .opt:active{transform:scale(.98)}
-.opt i{width:22px;height:22px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 2px #8f7240;font:700 12px Lora;font-style:normal;display:grid;place-items:center;color:#8f7240}
+.opt i{width:22px;height:22px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 2px #8f7240;font:700 13px Lora;font-style:normal;display:grid;place-items:center;color:#8f7240}
 .opt.on{box-shadow:inset 0 0 0 1.5px #f3d28b,0 0 14px #ffcf6a44}
 .opt.on i{background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 50%,#a8741f);color:#3b2414;box-shadow:none}
-.next{display:block;width:100%;height:52px;margin-top:14px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 22px "Cormorant Garamond",serif;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
+.next{display:block;width:100%;height:52px;margin-top:14px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 24px "Cormorant Garamond",serif;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
 .next:disabled{filter:grayscale(.8) brightness(.55);animation:none;cursor:default}
-.foot{text-align:center;font:500 12.5px Lora;color:#b8add6;margin-top:10px}
+.foot{text-align:center;font:500 13px Lora;color:#b8add6;margin-top:10px}
 
 .phone::after{content:"";position:absolute;inset:0;background:#05030ccc;opacity:0;pointer-events:none;transition:opacity .3s;z-index:7}
 .phone.dim::after{opacity:1}
@@ -58,7 +58,7 @@
   transform:translateY(-46%) scale(.92);opacity:0;visibility:hidden;transition:.3s;text-align:center}
 .pop.on{transform:translateY(-50%) scale(1);opacity:1;visibility:visible}
 .pop img{height:70px;filter:drop-shadow(0 0 14px #b79bff)}
-.pop h3{font:700 26px "Cormorant Garamond",serif;color:var(--gold);margin-top:4px}
+.pop h3{font:700 28px "Cormorant Garamond",serif;color:var(--gold);margin-top:4px}
 .pop p{font:500 14px/1.5 Lora;color:#ddd3f5;margin:6px 0 4px}
 .pop .row2{display:flex;gap:8px;margin-top:12px}
 .pop .row2 button{flex:1;min-width:0;height:48px;border:0 solid;background:none;font:700 20px "Cormorant Garamond",serif;cursor:pointer;white-space:nowrap}

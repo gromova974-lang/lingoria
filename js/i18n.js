@@ -73,9 +73,9 @@
   'Прилежный ученик: занимались 5 дней подряд.':'Pilny uczeń: nauka 5 dni z rzędu.','Укротитель окончаний: 50 верных окончаний.':'Pogromca końcówek: 50 poprawnych końcówek.','Первая варка: прошли первый рецепт дня.':'Pierwsze warzenie: pierwszy przepis dnia ukończony.',
   'Появляется неожиданно. Что внутри — сюрприз.':'Pojawia się niespodziewanie. Co w środku — niespodzianka.','Главная награда: сдайте экзамен B1.':'Główna nagroda: zdaj egzamin B1.',
   // настройки
-  'Профиль':'Profil','Имя':'Imię','Как о вас говорить':'Jak się do ciebie zwracać','Женщина':'Kobieta','Мужчина':'Mężczyzna','Цель':'Cel','Экзамен B1':'Egzamin B1','Экзамен B2':'Egzamin B2','Без экзамена':'Bez egzaminu',
+  'Профиль':'Profil','Имя':'Imię','Как о вас говорить':'Jak się do ciebie zwracać','Женщина':'Kobieta','Мужчина':'Mężczyzna','Цель':'Cel','Цель: экзамен или без него':'Cel: egzamin albo bez','Экзамен B1':'Egzamin B1','Экзамен B2':'Egzamin B2','Без экзамена':'Bez egzaminu',
   'Месяц экзамена':'Miesiąc egzaminu','Пока не знаю':'Jeszcze nie wiem','Время в день':'Czas dziennie','Язык приложения':'Język aplikacji','Меняет язык меню, кнопок и пояснений. Задания всегда на польском.':'Zmienia język menu, przycisków i wyjaśnień. Zadania są zawsze po polsku.',
-  'Напоминание':'Przypomnienie','Напоминать в 19:00':'Przypominaj o 19:00','если сегодня ещё не занимались':'jeśli dziś jeszcze nie było nauki','Напомню в 19:00':'Przypomnę o 19:00','Напоминание выключено':'Przypomnienie wyłączone',
+  'Напоминание':'Przypomnienie','Напоминать':'Przypominaj','Во сколько':'O której','Напоминать в 19:00':'Przypominaj o 19:00','если сегодня ещё не занимались':'jeśli dziś jeszcze nie było nauki','Напомню в 19:00':'Przypomnę o 19:00','Напоминание выключено':'Przypomnienie wyłączone',
   'Сохранить копию прогресса':'Zapisz kopię postępów','Загрузить копию':'Wczytaj kopię','Пройти тест на уровень заново':'Zrób test poziomujący od nowa','Прогресс хранится только на этом телефоне. Копия поможет перенести его на новый.':'Postępy są zapisane tylko na tym telefonie. Kopia pomoże przenieść je na nowy.',
   'Копия сохранена в загрузки':'Kopia zapisana w pobranych','Прогресс загружен':'Postępy wczytane','Пройти тест заново?':'Zrobić test od nowa?','Отмена':'Anuluj','Начать заново':'Zacznij od nowa',
   'Прогресс, серия и ошибки начнутся с нуля. Если хотите их сохранить, сначала нажмите «Сохранить копию прогресса».':'Postępy, seria i błędy zaczną się od zera. Jeśli chcesz je zachować, najpierw naciśnij „Zapisz kopię postępów”.',
@@ -130,7 +130,7 @@
     [/^фраза (\d+) из (\d+)$/,'zdanie $1 z $2'],[/^(\d+) из (\d+)$/,'$1 z $2'],
     [/^сегодня (\d+)$/,'dziś $1'],[/^завтра (\d+)$/,'jutro $1'],[/^через 3 дня (\d+)$/,'za 3 dni $1'],
     [/^прослушивание (\d+) из (\d+)$/,'odsłuchanie $1 z $2'],[/^≈ (\d+) (день|дня|дней)$/,'≈ $1 dni'],[/^(\d+) мин$/,'$1 min'],[/^⏱ (\d+) мин$/,'⏱ $1 min'],
-    [/^ещё (\d+)$/,'jeszcze $1'],[/^лишних (\d+)$/,'za dużo $1'],[/^Эликсир · (\d+)%$/,'Eliksir · $1%']
+    [/^ещё (\d+)$/,'jeszcze $1'],[/^лишних (\d+)$/,'za dużo $1'],[/^Эликсир · (\d+)%$/,'Eliksir · $1%'],[/^Напомню в (\d+:\d+)$/,'Przypomnę o $1']
   ];
   const KEYS=Object.keys(D).sort((a,b)=>b.length-a.length);
   const CY=/[А-Яа-яЁё]/;

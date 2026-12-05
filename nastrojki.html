@@ -15,29 +15,31 @@
 <link rel="icon" type="image/png" href="img/icon-32.png">
 <style>
 .screen{padding:6px 16px 0}
-.sec{margin-top:10px;border:solid 22px;border-image:url(img/n-frame.webp) 90 fill / 22px;padding:0 4px}
-.sec h3{font:700 21px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:6px}
-.fld{margin-top:10px}
-.fld>span{display:block;font:600 13px Lora;color:#cfc4ea;margin-bottom:5px}
-.inp,.sel{width:100%;padding:11px 12px;border-radius:12px;border:0;outline:none;font:600 16px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77}
+.sec{border:solid 30px;border-image:url(img/card-frame.webp) 130 fill / 30px;padding:2px 2px 4px}
+.sec h3{font:700 24px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin:0 0 4px}
+.fld{display:block;margin-top:16px}.sec h3+.fld{margin-top:8px}
+.fld>span{display:block;font:600 14px/1.4 Lora;color:#cfc4ea;margin-bottom:8px}
+.inp,.sel{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:0;outline:none;font:600 16px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77}
 .sel option{background:#1a1430;color:#fff3d6}
-.seg{display:flex;gap:6px}
-.seg button{flex:1;min-width:0;padding:10px 4px;border-radius:12px;border:0;cursor:pointer;font:600 14px Lora;color:#e6dcff;background:#0009;box-shadow:inset 0 0 0 1px #c9973f55;white-space:nowrap}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-width:0;min-height:44px;padding:10px 4px;border-radius:12px;border:0;cursor:pointer;font:600 14px Lora;color:#e6dcff;background:#0009;box-shadow:inset 0 0 0 1px #c9973f55;white-space:nowrap}
 .seg button.on{color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 10px #ffcf6a66}
 .line{display:flex;align-items:center;gap:10px}
 .line .t{flex:1}
-.line b{display:block;font:700 17px Lora;color:#fff3d6}
-.line small{font:500 12.5px Lora;color:#cfc4ea}
+.line b{display:block;font:700 18px/1.3 Lora;color:#fff3d6}
+.tm{margin-top:8px;min-height:44px;padding:8px 14px;border:0;border-radius:12px;font:700 18px Lora;color:#ffe7a0;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77;color-scheme:dark}
+.tm:disabled{opacity:.45}
+.line small{display:block;margin-top:2px;font:500 13px/1.4 Lora;color:#b3a7d4}
 .sw{position:relative;width:68px;height:35px;flex-shrink:0;cursor:pointer;background:url(img/toggle-track.webp) center/100% 100% no-repeat;filter:grayscale(.9) brightness(.55);transition:filter .3s}
 .sw::after{content:"";position:absolute;top:11%;height:77.5%;width:40%;left:6%;background:url(img/toggle-knob.webp) center/100% 100% no-repeat;transition:left .3s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 2px 2px #0008)}
 .sw.on{filter:drop-shadow(0 0 8px #ffcf6a88)}.sw.on::after{left:54%}
 .btns{display:flex;flex-direction:column;gap:8px}
-.btns button{padding:11px;border-radius:12px;border:0;cursor:pointer;font:600 14px Lora;color:#e6dcff;background:#0009;box-shadow:inset 0 0 0 1px #c9973f66}
+.btns button{min-height:48px;padding:11px;border-radius:12px;border:0;cursor:pointer;font:600 14px Lora;color:#e6dcff;background:#0009;box-shadow:inset 0 0 0 1px #c9973f66}
 .btns .danger{color:#ffb8a8;box-shadow:inset 0 0 0 1px #ff8a7a66}
-.note2{font:500 12px/1.45 Lora;color:#a99cc9;margin-top:6px}
+.note2{font:500 13px/1.5 Lora;color:#b3a7d4;margin-top:12px}
 .pop2{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);z-index:30;border:solid 24px;border-image:url(img/n-frame.webp) 90 fill / 24px;padding:0 4px;text-align:center;font:500 14px/1.5 Lora;color:#e6dcff}
 .pop2 h3{font:700 24px "Cormorant Garamond",serif;color:var(--gold)}
-.pop2 .r2{display:flex;gap:8px;margin-top:12px}.pop2 .r2 button{flex:1;padding:11px;border-radius:12px;border:0;font:700 15px Lora;cursor:pointer}
+.pop2 .r2{display:flex;gap:8px;margin-top:12px}.pop2 .r2 button{flex:1;padding:11px;border-radius:12px;border:0;font:700 16px Lora;cursor:pointer}
 </style>
 </head>
 <body>
@@ -50,7 +52,7 @@
       <h3>Профиль</h3>
       <label class="fld"><span>Имя</span><input class="inp" id="fName" maxlength="30" placeholder="Имя"></label>
       <div class="fld"><span>Как о вас говорить</span><div class="seg" id="fGender"><button data-v="f">Женщина</button><button data-v="m">Мужчина</button></div></div>
-      <div class="fld"><span>Цель</span><div class="seg" id="fGoal"><button data-v="B1">Экзамен B1</button><button data-v="B2">Экзамен B2</button><button data-v="free">Без экзамена</button></div></div>
+      <div class="fld"><span>Цель: экзамен или без него</span><div class="seg" id="fGoal"><button data-v="B1">B1</button><button data-v="B2">B2</button><button data-v="free">Без экзамена</button></div></div>
       <label class="fld"><span>Месяц экзамена</span><select class="sel" id="fDate"></select></label>
       <div class="fld"><span>Время в день</span><div class="seg" id="fMin"><button data-v="15">15 мин</button><button data-v="30">30 мин</button><button data-v="60">60 мин</button></div></div>
     </div>
@@ -63,7 +65,8 @@
 
     <div class="sec">
       <h3>Напоминание</h3>
-      <div class="line"><div class="t"><b>Напоминать в 19:00</b><small>если сегодня ещё не занимались</small></div><div class="sw" id="sw" role="switch"></div></div>
+      <div class="line"><div class="t"><b>Напоминать</b><small>если сегодня ещё не занимались</small></div><div class="sw" id="sw" role="switch" aria-label="Напоминание"></div></div>
+      <label class="fld"><span>Во сколько</span><input type="time" class="tm" id="tm" step="300"></label>
     </div>
 
     <div class="sec">
@@ -76,8 +79,7 @@
       <input type="file" id="fImp" accept=".json,application/json" hidden>
       <div class="note2">Прогресс хранится только на этом телефоне. Копия поможет перенести его на новый.</div>
     </div>
-    <div style="height:14px"></div>
-
+    
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
       <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Прогресс</a>
@@ -101,7 +103,8 @@ let o='<option value="">Пока не знаю</option>';const d=new Date();for(
 fDate.innerHTML=o;fDate.value=P.date||'';fDate.onchange=()=>{Store.setProfile({date:fDate.value||null});saved()};
 seg(fLang,Store.setting('lang')||'ru',v=>{Store.setting('lang',v);location.reload()});
 const on=Store.setting('remind');sw.classList.toggle('on',!!on);sw.setAttribute('aria-checked',!!on);
-sw.onclick=()=>{const v=!sw.classList.contains('on');sw.classList.toggle('on',v);sw.setAttribute('aria-checked',v);Store.setting('remind',v);UI.toast(v?'Напомню в 19:00':'Напоминание выключено')};
+tm.value=Store.setting('remindAt')||'19:00';tm.disabled=!on;tm.onchange=()=>{if(!tm.value)return;Store.setting('remindAt',tm.value);UI.toast('Напомню в '+tm.value)};
+sw.onclick=()=>{const v=!sw.classList.contains('on');sw.classList.toggle('on',v);sw.setAttribute('aria-checked',v);Store.setting('remind',v);tm.disabled=!v;UI.toast(v?'Напомню в '+tm.value:'Напоминание выключено')};
 bExp.onclick=()=>{const blob=new Blob([Store.exportJSON()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eliksir-progress-'+Store.dayKey()+'.json';a.click();UI.toast('Копия сохранена в загрузки')};
 bImp.onclick=()=>fImp.click();
 fImp.onchange=()=>{const f=fImp.files[0];if(!f)return;f.text().then(t=>{try{Store.importJSON(t);UI.toast('Прогресс загружен');setTimeout(()=>location.reload(),800)}catch(e){UI.toast(e.message)}})};
