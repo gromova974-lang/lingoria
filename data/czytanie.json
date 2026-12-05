@@ -789,7 +789,7 @@
    "title": "Polska Wigilia",
    "src": "Artykuł z portalu o kulturze",
    "text": [
-    "Wigilia, czyli wieczór 24 grudnia, to dla wielu Polaków najważniejszy dzień świąt Bożego Narodzenia. Choć oficjalnie nie jest to dzień wolny od pracy, większość sklepów zamyka się wcześniej, a ludzie wracają do domów rodzinnych nawet z drugiego końca kraju.",
+    "Wigilia, czyli wieczór 24 grudnia, to dla wielu Polaków najważniejszy dzień świąt Bożego Narodzenia. Od 2025 roku jest to także oficjalnie dzień wolny od pracy, więc ludzie spokojnie wracają do domów rodzinnych nawet z drugiego końca kraju.",
     "Kolację zaczyna się, kiedy na niebie pojawi się pierwsza gwiazdka. Przed jedzeniem wszyscy dzielą się opłatkiem i składają sobie życzenia. Na stole powinno być dwanaście potraw, ale bez mięsa: barszcz z uszkami, pierogi z kapustą i grzybami, karp, kompot z suszonych owoców. Pod obrusem kładzie się trochę siana, które przypomina, że Jezus urodził się w stajni.",
     "Ciekawym zwyczajem jest dodatkowe nakrycie dla niespodziewanego gościa. Symbolizuje ono gościnność i pamięć o bliskich, których nie ma z nami. Po kolacji rodziny śpiewają kolędy i otwierają prezenty, a część z nich idzie o północy na pasterkę, czyli mszę w kościele."
    ],
@@ -797,8 +797,8 @@
     {
      "type": "tf",
      "q": "24 grudnia jest w Polsce dniem wolnym od pracy.",
-     "a": false,
-     "why": "«oficjalnie nie jest to dzień wolny od pracy»."
+     "a": true,
+     "why": "«Od 2025 roku jest to także oficjalnie dzień wolny od pracy»."
     },
     {
      "type": "choice",

@@ -120,6 +120,6 @@ go.onclick=check;
 tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>start(b.dataset.m));
 fetch('data/poprawnosc.json').then(r=>r.json()).then(d=>{D=d;start(new URLSearchParams(location.search).get('m')||'cloze')});
 </script>
-<script src="js/nav.js"></script>
+<script src="js/przypisy.js"></script><script src="js/nav.js"></script>
 </body>
 </html>
