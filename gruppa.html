@@ -21,6 +21,8 @@
 .row.open{border-radius:16px 16px 0 0;box-shadow:inset 0 0 0 1px #f3d28b99,0 0 14px #ffcf6a33}
 .row.open+.more{display:block;background:#120e22d9;border-radius:0 0 16px 16px;box-shadow:inset 0 0 0 1px #f3d28b99;margin-top:-1px}
 .more p{font-size:13.5px;line-height:1.45;color:#eee6ff;margin:6px 0 10px}
+.row{text-decoration:none;color:inherit}.row:active{transform:scale(.98)}
+.chev{font:400 26px/1 Lora;font-style:normal;color:#c9973f;margin-left:-4px}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -32,7 +34,7 @@
 </head>
 <body>
 <script src="js/store.js"></script><script src="js/ui.js"></script>
-<div class="note">Темы группы списком: слабые наверху. Тап по строке раскрывает, что хромает, и кнопку «Тренировать». Сверху можно переключать группы.</div>
+<div class="note">Темы группы списком: слабые наверху. Тап по строке открывает тренировку. Сверху можно переключать группы.</div>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".5" stop-color="#F5BE4E"/><stop offset="1" stop-color="#FFE08A"/></linearGradient></defs></svg>
 
 <div class="phone">
@@ -55,12 +57,9 @@ function show(){const id=location.hash.slice(1)||'padezhi';const g=GRAM.find(x=>
  gt.textContent=g.name;gp.innerHTML=avg(g)+'<small>%</small>';
  tabs.innerHTML=GRAM.map(x=>`<a href="#${x.id}" class="${x.id==g.id?'on':''}">${x.name}</a>`).join('');
  const it=[...g.items].sort((a,b)=>a[4]-b[4]);
- list.innerHTML=it.map((d,k)=>`<div class="row${d[4]<40?' weak':''}${d[4]>=80?' done':''}${k==0?' open':''}">
+ list.innerHTML=it.map(d=>`<a class="row${d[4]<40?' weak':''}${d[4]>=80?' done':''}" href="zadanie.html?t=${d.id}">
    <div class="ring">${ringSVG(d[4])}<img src="${d[0]}" alt=""></div>
-   <div class="t"><b>${d[1]}</b><span>${d[2]} · ${d[3]}</span></div><span class="gold">${d[4]}<small>%</small></span></div>
-   <div class="more"><p>${d[5]}</p><button class="train" data-t="${d.id}">Тренировать</button></div>`).join('');
- list.querySelectorAll('.row').forEach(r=>r.onclick=()=>{const o=r.classList.contains('open');list.querySelectorAll('.row.open').forEach(x=>x.classList.remove('open'));if(!o)r.classList.add('open')});
- list.querySelectorAll('.train').forEach(b=>b.onclick=e=>{e.stopPropagation();location.href='zadanie.html?t='+b.dataset.t})}
+   <div class="t"><b>${d[1]}</b><span>${d[2]} · ${d[3]}</span></div><span class="gold">${d[4]}<small>%</small></span><i class="chev">›</i></a>`).join('')}
 function toast(e){if(e&&e.preventDefault)e.preventDefault();let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent='Этот экран ещё в работе';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',toast));

@@ -31,3 +31,8 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .verdict .gold{font-size:44px!important}
 .final .gold,.pop .gold{font-size:40px!important}
 .panel .gold{font-size:26px!important}
+
+/* Короткие экраны: основной блок по центру между шапкой и меню */
+.cm-top{margin-top:auto!important}.cm-bot{margin-bottom:auto!important}
+.screen:has(.cm-top) .nav{margin-top:0!important}
+.screen:has(.cm-top){padding-bottom:0!important}

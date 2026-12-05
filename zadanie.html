@@ -47,8 +47,8 @@
 .check{border-width:0 20px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 20px;color:#3b2414;animation:pulse 2.4s infinite}
 .btn:disabled{opacity:.45;animation:none}
 .note2{text-align:left;font:500 12.5px/1.35 Lora;color:#6b4e30;margin:8px 70px 0 4px}
-.table{flex:1;position:relative;min-height:70px}
-.quill{position:absolute;right:-20px;bottom:22px;width:156px;pointer-events:none;filter:drop-shadow(0 8px 6px #000);z-index:3;animation:qf 5s ease-in-out infinite;transform-origin:50% 100%}
+.table{flex:0 0 0;position:static}
+.quill{position:absolute;right:-20px;bottom:96px;width:156px;pointer-events:none;filter:drop-shadow(0 8px 6px #000);z-index:3;animation:qf 5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes qf{50%{transform:rotate(-2deg)}}
 .hintbox{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#5a3a8a1a;border:1px dashed #8a6ab8;font:500 14px/1.4 Lora;color:#3d2a5a}
 .hintbox.on{display:block}
@@ -153,7 +153,7 @@
     <div class="instr"><b>Пример:</b> Ona wczoraj <u>czytała</u> książkę. <i>(czytać)</i></div>
     <div class="div"></div>
 
-    <div class="book">
+    <div class="book cm-top cm-bot">
       <div class="who" id="who"></div>
       <div class="sent" id="sent"></div>
       <div class="inf" id="inf"></div>

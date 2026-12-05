@@ -44,6 +44,8 @@
 .part{display:block;width:100%;height:46px;margin-top:8px;border:0 solid;border-width:0 24px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 24px;background:none;font:700 19px "Cormorant Garamond",serif;color:#f3e9ff;cursor:pointer}
 .hist{display:flex;justify-content:space-between;font:500 12.5px Lora;color:#b8add6;margin-top:10px;padding:0 4px}
 .hist b{color:var(--gold);font:700 16px "Cormorant Garamond",serif}
+.gonote{text-align:center;font:500 12.5px Lora;color:#cfc4ea;margin-top:12px}
+.go{margin-top:4px!important;font:700 23px "Cormorant Garamond",serif!important;color:#3b2414}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -65,7 +67,7 @@
     <div class="title"><img src="img/a-laurel.webp" alt=""><h1>Экзамен</h1><img class="r" src="img/a-laurel.webp" alt=""></div>
     <div class="chip">B1 · июнь 2027</div>
 
-    <div class="count">
+    <div class="count cm-top">
       <div><small>до экзамена</small><span class="gold">≈ 200 <small>дней</small></span></div>
       <div class="r"><small>потом B2</small><b>ноябрь</b></div>
     </div>
@@ -79,10 +81,11 @@
       <div class="pt none" data-d="Говорение: монолог, диалог, мнение. 40 баллов. Ещё не проверяли."><img src="img/art-5.webp" alt=""><div class="m"><div class="n">Говорение<em>нет данных</em></div><div class="thr" style="--p:0%;--c:#6EC8FF"><i></i></div></div></div>
     </div>
 
-    <button class="go" onclick="location.href='probnyj.html'"><b>Пробный экзамен</b><span>5 частей · 2 ч 45 мин</span></button>
+    <div class="gonote">как настоящий: 5 частей · 2 ч 45 мин</div>
+    <button class="go" onclick="location.href='probnyj.html'">Пробный экзамен</button>
     <button class="part" data-soon>Тренировать одну часть</button>
     <a class="hist" href="rezultat.html" style="text-decoration:none"><span>14.12 · пробный экзамен ›</span><b>108 / 160</b></a>
-    <div class="hist" style="margin-top:4px"><span>30.11 · диагностика (июнь 2024)</span><b>65 / 90</b></div>
+    <div class="hist cm-bot" id="ht" style="margin-top:4px"></div>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Главная</a>
@@ -109,6 +112,7 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Это�
  if(PR.goal==='B2')document.querySelector('.count .r').style.display='none';
  const d=Math.max(0,Math.ceil((ed-Date.now())/864e5));
  document.querySelector('.count .gold').innerHTML='≈ '+d+' <small>'+UI.plural(d,'день','дня','дней')+'</small>';
+ const PRf=Store.profile()||{};if(PRf.tested)ht.innerHTML='<span>'+new Date(PRf.tested).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · тест на уровень</span><b>'+(PRf.level==='A0'?'A1':PRf.level)+'</b>';else ht.style.display='none';
  const ex=Store.exams();const H=document.querySelectorAll('.hist');
  if(ex.length){const e=ex[0],r=e.parts.sluchanie;H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';
   H[0].querySelector('b').textContent=r?Math.round(r[0]/r[1]*30)+' / 30':'—'}else H[0].style.display='none';
