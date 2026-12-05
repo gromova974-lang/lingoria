@@ -17,6 +17,13 @@
 .grp b{font:700 24px/1.1 "Cormorant Garamond",serif;margin-top:4px}
 .grp .gold{font-size:30px;padding-bottom:0}
 .grp small.cnt{font:600 13px Lora;color:#c8bde8}
+/* смешанная тренировка: все темы вперемешку */
+.mixb{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:0 4px;transition:transform .15s}
+.mixb:active{transform:scale(.98)}
+.mixb img{width:52px;height:52px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 4px #000)}
+.mixb b{display:block;font:700 22px/1.15 "Cormorant Garamond",serif;color:var(--gold)}
+.mixb small{display:block;font:500 14px/1.4 Lora;color:#cfc4ea;margin-top:2px}
+.mixb .ar{margin-left:auto;font:700 22px Lora;color:#c9973f}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -57,7 +64,7 @@
 groups.innerHTML=GRAM.map(g=>{const p=avg(g),ok=g.items.filter(i=>i[4]>=70).length,weak=g.items.some(i=>i[4]<40);
  return `<a class="grp frame${weak?' weak':''}" href="gruppa.html#${g.id}">
   <div class="ring">${ringSVG(p)}<img src="${g.ico}" alt=""></div>
-  <b>${g.name}</b><span class="gold">${p}<small>%</small></span><small class="cnt">освоено ${ok} из ${g.items.length}</small></a>`}).join('');
+  <b>${g.name}</b><span class="gold">${p}<small>%</small></span><small class="cnt">освоено ${ok} из ${g.items.length}</small></a>`}).join('')+`<a class="mixb frame" href="zadanie.html?t=mix"><img src="img/b-flask.webp" alt=""><div><b>Смешанная тренировка</b><small>Все темы вперемешку, как на экзамене</small></div><span class="ar">›</span></a>`;
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent='Этот экран ещё в работе';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}));
 </script>

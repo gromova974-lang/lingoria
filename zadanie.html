@@ -177,8 +177,8 @@
 
 <script>
 const GROUP={g01:'padezhi',g02:'padezhi',g03:'padezhi',g04:'padezhi',g05:'padezhi',g06:'padezhi',g07:'padezhi',g08:'vremya',g09:'vremya',g10:'vremya',g11:'glagol',g12:'glagol',g13:'glagol',g14:'svyazki',g15:'svyazki',g16:'svyazki',g17:'svyazki',g18:'svyazki'};
-const qs=new URLSearchParams(location.search),T=qs.get('t')||Store.weakestTopic();
-document.querySelector('.close').href='gruppa.html#'+GROUP[T];
+const qs=new URLSearchParams(location.search),T=qs.get('t')||Store.weakestTopic(),MIX=T==='mix';
+document.querySelector('.close').href=MIX?'kotel.html':'gruppa.html#'+GROUP[T];
 const PL='ąćęłńóśźż'.split('');let Q=[],n=0,score=0,right=0,hinted=false,checked=false;const res={};
 keys.innerHTML=PL.map(k=>`<button class="key">${k}</button>`).join('');
 const inp=()=>document.getElementById('ans');
@@ -201,10 +201,19 @@ UI.data('zadania').then(d=>{EX=d.examples;
     const rank=L=>L.map(x=>[x,Math.abs(dif(x)-tg)+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
     const all=d.items.filter(x=>x.t===k),pro=rank(all.filter(x=>x.tr)).slice(0,Math.round(n*SHARE)),gen=rank(all.filter(x=>!x.tr));
     const out=pro.concat(gen.slice(0,n-pro.length));return out.length<n?out.concat(rank(all.filter(x=>x.tr&&!pro.includes(x))).slice(0,n-out.length)):out};
-  let mine=pick(T,10);
-  if(mine.length<10){const others=Object.keys(d.topics).filter(k=>k!==T&&!['g19','g20'].includes(k)).sort((a,b)=>(Store.topicPct(a)||0)-(Store.topicPct(b)||0));
-    for(const k of others){if(mine.length>=10)break;mine=mine.concat(pick(k,10-mine.length))}}
-  Q=UI.shuffle(mine.slice(0,10)).sort((a,b)=>dif(a)-dif(b));
+  // Темы не учатся по отдельности: в смешанной тренировке — 12 заданий из разных тем (слабые чаще, не больше двух из одной),
+  // в тренировке темы — 8 заданий по теме и 2 из других слабых тем вперемешку, как на экзамене.
+  const HI=PRF.goal==='B2'||PRF.level==='B1'||PRF.level==='B2';
+  const TOPS=Object.keys(d.topics).filter(k=>HI||!['g19','g20'].includes(k));
+  const wpick=(tops,n,have)=>{const cnt={},out=[];let guard=0;
+    while(out.length<n&&guard++<300){const w=tops.map(k=>(cnt[k]||0)>=2?0:105-(Store.topicPct(k)??30)),sum=w.reduce((a,b)=>a+b,0);if(!sum)break;
+      let r=Math.random()*sum,i=0;while(r>w[i]){r-=w[i];i++}const k=tops[i];cnt[k]=(cnt[k]||0)+1;
+      const c=pick(k,cnt[k]+2).find(x=>!out.includes(x)&&!have.includes(x));if(c)out.push(c)}return out};
+  const N=MIX?12:10;
+  let mine=MIX?wpick(TOPS,N,[]):pick(T,8);
+  if(!MIX)mine=mine.concat(wpick(TOPS.filter(k=>k!==T),N-mine.length,mine));
+  if(mine.length<N){for(const k of TOPS){if(mine.length>=N)break;mine=mine.concat(pick(k,N).filter(x=>!mine.includes(x)).slice(0,N-mine.length))}}
+  Q=UI.shuffle(mine.slice(0,N)).sort((a,b)=>dif(a)-dif(b));
   // отметить показанные; старше 30 дней — забыть
   for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
   load()});

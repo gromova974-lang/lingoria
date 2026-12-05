@@ -172,7 +172,9 @@ const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').s
 document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':'✦ Без занятий эликсир выдыхается ✦';
 // рецепт дня: самая слабая тема грамматики, диктант, повторение, текст
 const wt=Store.recipeTopic(),due=Store.due().length;
-const R=[['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],['Диктант по аудио','diktant.html'],['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],['Короткий текст','pismo.html']];
+// каждый третий день грамматика смешанная — все темы вперемешку
+const MIXDAY=Math.floor(Date.now()/864e5)%3===2;
+const R=[MIXDAY?['Грамматика: всё вперемешку','zadanie.html?t=mix']:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],['Диктант по аудио','diktant.html'],['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],['Короткий текст','pismo.html']];
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
 const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.5,.17,.17,.16];
 rows.forEach((r,i)=>{r.dataset.t=Math.max(2,Math.round(MIN*SPLIT[i]))+' мин'});document.querySelector('.time').textContent='⏱ '+MIN+' мин';
