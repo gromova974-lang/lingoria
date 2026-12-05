@@ -31,10 +31,13 @@ body{background:#0c140f;font-family:Lora,serif;color:var(--cream);display:flex;f
 .fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 8px 2px #ffd36a;animation:fly var(--d,9s) ease-in-out infinite;opacity:0}
 @keyframes fly{0%,100%{opacity:0;transform:translate(0,0)}20%,80%{opacity:1}50%{transform:translate(var(--x,20px),var(--y,-40px))}}
 
-/* серия: красная плашка */
-.streak{align-self:flex-end;display:flex;align-items:center;gap:6px;height:42px;padding:0 4px;margin-top:2px;
-  border:0 solid;border-width:0 34px;border-image:url(img/pill-red.webp) 0 110 fill / 0 34px;font:700 19px "Cormorant Garamond",serif;color:var(--cream)}
-.streak img{height:26px;animation:flick 1.3s ease-in-out infinite;transform-origin:50% 90%}
+/* серия: красный кружок с огоньком, число — на золотом значке */
+.streak{position:relative;display:block;width:42px;height:42px;flex-shrink:0;border-radius:50%;text-decoration:none;
+  background:radial-gradient(circle at 35% 30%,#d0452f,#7a1410 72%);box-shadow:0 0 0 2px #c9973f,0 0 0 4px #5a3a12,0 3px 8px #000a,0 0 12px #ff5a2a55}
+.streak img{position:absolute;left:50%;top:50%;height:26px;margin:-14px 0 0 -10px;animation:flick 1.3s ease-in-out infinite;transform-origin:50% 90%}
+.streak b{position:absolute;right:-8px;bottom:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;
+  background:linear-gradient(#fff4c2,#f0b84a);box-shadow:0 0 0 1.5px #5a3a12,0 2px 4px #000a;font:700 13px/22px Lora,Georgia,serif;color:#3b1a0c;text-align:center}
+.streak.zero b{display:none}
 @keyframes flick{50%{transform:scale(1.08,.94) rotate(-3deg)}}
 
 /* рамки: 9 частей, углы не растягиваются */
@@ -93,7 +96,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
 @keyframes bob{50%{transform:translateY(-2px)}}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
 .tube{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
-.toprow{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:2px}
+.toprow{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:2px}
 .toprow .streak{align-self:auto;margin-top:0}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -127,7 +130,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   <i class="fly" style="left:92%;top:55%;--x:-15px;--y:-70px;--d:9s;animation-delay:3s"></i>
 
   <div class="screen">
-    <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a><a class="gear dict" href="slownik.html" aria-label="Словарь"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt="">12 дней подряд</a></div>
+    <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a><a class="gear dict" href="slownik.html" aria-label="Словарь"></a><a class="gear rules" href="teoria.html" aria-label="Правила"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt=""><b>12</b></a></div>
 
     <div class="fr-green elix">
       <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>
@@ -166,7 +169,8 @@ if(!Store.profile()||!Store.profile().level){
   else location.replace('start.html')}
 // серия дней
 const st=Store.streak();
-document.querySelector('.streak').innerHTML='<img src="img/flame.webp" alt="">'+(st?st+' '+UI.plural(st,'день','дня','дней')+' подряд':'Начните серию');
+{const e=document.querySelector('.streak');e.innerHTML='<img src="img/flame.webp" alt=""><b>'+st+'</b>';e.classList.toggle('zero',!st);
+ e.setAttribute('aria-label',st?st+' '+UI.plural(st,'день','дня','дней')+' подряд':'Начните серию');e.title=e.getAttribute('aria-label')}
 // эликсир
 const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').style.setProperty('--p',el+'%');
 document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':'✦ Без занятий эликсир выдыхается ✦';
