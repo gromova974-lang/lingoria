@@ -18,7 +18,36 @@
 .zoom .zv{overflow:auto;max-height:100%;border-radius:14px;box-shadow:0 0 0 2px #c9973f,0 20px 30px #000;scrollbar-width:none}
 .zoom .zv::-webkit-scrollbar{display:none}
 .zoom img{display:block;width:100%;height:auto;transition:width .25s}
-.zoom.big img{width:200%}
+.zoom .zw{position:relative;width:100%;transition:width .25s}
+.zoom.big .zw{width:200%}
+.zoom.big img{width:100%}
+/* слова на картинке: золотые точки, по нажатию — плашка со словом */
+.picw .wbtn,.zoom .wtg{position:absolute;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#1b1230e6;box-shadow:inset 0 0 0 1.5px #e0b45a,0 4px 10px #000a;font:700 16px Lora,serif;color:#FFE7A0;cursor:pointer}
+.picw .wbtn{left:8px;bottom:8px}
+.picw .wbtn::before,.zoom .wtg::before{content:"Aa ";color:#e0b45a}
+.zoom .wtg{top:calc(env(safe-area-inset-top,0px) + 14px);left:12px}
+.zoom .wtg.on{background:#e0b45a;color:#2a1a08}.zoom .wtg.on::before{color:#2a1a08}
+.dots{position:absolute;inset:0;pointer-events:none}
+.zoom:not(.w) .dots{display:none}
+.dots button{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#ffe7a0 0 5px,#e0b45acc 6px 8px,#0000 9px),#1b1230aa;box-shadow:0 0 0 2px #ffe7a0,0 0 10px #ffcf6a;pointer-events:auto;cursor:pointer;animation:dp 2.2s infinite}
+.dots button::after{content:"";position:absolute;inset:-9px}
+.dots button.on{background:#ffe7a0;transform:scale(1.25);animation:none;z-index:2}
+.dots button.seen{animation:none;opacity:.85}
+@keyframes dp{50%{box-shadow:0 0 0 2px #ffe7a0,0 0 18px #ffcf6a}}
+.zoom.w .zh{display:none}
+.wl{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.wl::-webkit-scrollbar{display:none}
+.wl button{flex-shrink:0;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:#1b1230e6;box-shadow:inset 0 0 0 1px #c9973f88;font:600 16px Lora;color:#efe6ff;cursor:pointer}
+.wl button.on{box-shadow:inset 0 0 0 2px #ffe7a0;color:#FFE7A0}
+.wp{margin-top:10px;padding:12px 14px;border-radius:16px;background:#1b1230f2;box-shadow:inset 0 0 0 1.5px #e0b45a,0 8px 20px #000c}
+.wp .wt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wp .wt b{font:700 24px Lora,serif;color:#FFE7A0}
+.wp .wt small{font:500 15px Lora;color:#b8a9e6}
+.wp .wr{font:500 18px/1.35 Lora;color:#fff3d6;margin-top:2px}
+.wp .wa{display:flex;gap:10px;margin-top:10px}
+.wp .ws{width:52px;min-height:48px;border:0;border-radius:14px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f88;font-size:22px;cursor:pointer}
+.wp .wadd{flex:1;min-height:48px;border:0;border-radius:14px;background:linear-gradient(#f3d28b,#c9973f);font:700 17px Lora,serif;color:#2a1a08;cursor:pointer}
+.wp .wadd.in{background:#0007;box-shadow:inset 0 0 0 1px #5BE39B;color:#5BE39B}
 .zoom .exp{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3D28B' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"),radial-gradient(circle at 35% 30%,#5a3a1e,#2a170c 70%)}
 .zoom .zh{margin-top:12px;text-align:center;font:500 15px Lora;color:#cfc4ea}
 .role{font:600 16px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
@@ -100,7 +129,7 @@ audio{width:100%;height:44px}
     <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку заданий"></button><div class="count" id="cnt"></div></div>
     <div class="card" id="cd" hidden>
       <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
-      <div class="picw" id="pw" hidden><img class="pic" id="pic" alt="Иллюстрация к заданию"><button class="exp" id="px" aria-label="Смотреть крупно"></button></div>
+      <div class="picw" id="pw" hidden><img class="pic" id="pic" alt="Иллюстрация к заданию"><button class="exp" id="px" aria-label="Смотреть крупно"></button><button class="wbtn" id="wb" hidden>Слова</button></div>
       <div class="role" id="role" hidden></div>
       <p class="instr" id="ins" hidden>Proszę opisać ilustrację.<small>Без вопросов, как на экзамене.</small></p>
       <ol class="plan" id="plan"></ol>
@@ -125,7 +154,9 @@ audio{width:100%;height:44px}
       <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
     </nav>
   </div>
-  <div class="zoom" id="zm" role="dialog" aria-label="Иллюстрация крупно"><button class="exp" id="zx" aria-label="Закрыть"></button><div class="zv" id="zv"><img id="zi" alt="Иллюстрация крупно"></div><div class="zh">Двойное касание — увеличить</div></div>
+  <div class="zoom" id="zm" role="dialog" aria-label="Иллюстрация крупно"><button class="exp" id="zx" aria-label="Закрыть"></button><button class="wtg" id="wt" hidden>Слова</button><div class="zv" id="zv"><div class="zw" id="zw"><img id="zi" alt="Иллюстрация крупно"><div class="dots" id="dts"></div></div></div><div class="zh" id="zh">Двойное касание — увеличить</div>
+  <div class="wl" id="wl" hidden></div>
+  <div class="wp" id="wp" hidden><div class="wt"><b id="wpw"></b><small id="wpg"></small></div><div class="wr" id="wpr"></div><div class="wa"><button class="ws" id="wps" aria-label="Послушать">🔊</button><button class="wadd" id="wpa">＋ В словарик</button></div></div></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -149,7 +180,7 @@ function list(){stopAll();mode(false);const dn=doneM();
  $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
- $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
+ $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('wb').hidden=!T.words;$('role').hidden=!T.role;$('role').textContent=T.role||'';
  const op=T.kind==='opis';$('ins').hidden=!op;$('askw').hidden=!op;$('askw').open=false;
  $('plan').innerHTML=PL().map(p=>`<li>${p}</li>`).join('');$('plan').className='plan'+(op?' chk':'');$('ask').innerHTML=op?T.plan.map(p=>`<li>${p}</li>`).join(''):'';$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
  $('mic').classList.remove('on');
@@ -158,9 +189,23 @@ function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
 $('tm2').onclick=()=>{if(tick){clearInterval(tick);tick=null;show();return}if(!left)left=60;
  tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;show();UI.toast('Минута прошла — переходите к ответу',2500)}},1000);show()};
 // крупный просмотр картинки
-const zoomOpen=()=>{$('zi').src=T.img;$('zm').classList.remove('big');document.querySelector('.phone').classList.add('dim');$('zm').classList.add('on')};
-$('px').onclick=zoomOpen;$('pic').onclick=zoomOpen;
-$('zx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('zm').classList.remove('on')};
+const zoomOpen=w=>{$('zi').src=T.img;$('zm').classList.remove('big');document.querySelector('.phone').classList.add('dim');$('zm').classList.add('on');$('wt').hidden=!T.words;words(T.words&&w===true)};
+$('px').onclick=zoomOpen;$('pic').onclick=zoomOpen;$('wb').onclick=()=>zoomOpen(true);
+$('zx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('zm').classList.remove('on');words(false)};
+// слова на картинке: точки на предметах, полоска со всеми словами, плашка с переводом и «в словарик»
+const GN={m:'м. р.',f:'ж. р.',n:'ср. р.',pl:'мн. ч.'};
+function words(on){const z=$('zm');z.classList.toggle('w',!!on);$('wt').classList.toggle('on',!!on);$('wl').hidden=!on;$('wp').hidden=true;if(!on||!T.words)return;
+ $('dts').innerHTML=T.words.map((w,i)=>`<button data-i="${i}" style="left:${w[3]}%;top:${w[4]}%" aria-label="${w[0]}"></button>`).join('');
+ $('wl').innerHTML=T.words.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');
+ document.querySelectorAll('#dts button,#wl button').forEach(b=>b.onclick=e=>{e.stopPropagation();pick(+b.dataset.i)})}
+function pick(i){const w=T.words[i];document.querySelectorAll('#dts button').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.classList.add('seen')});
+ document.querySelectorAll('#wl button').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i){const l=$('wl');l.scrollTo({left:b.offsetLeft-l.offsetLeft-l.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}});
+ $('wpw').textContent=w[0];$('wpg').textContent=GN[w[1]]||'';$('wpr').textContent=w[2];$('wp').hidden=false;
+ const add=$('wpa'),inD=Store.hasWord(w[0]);add.classList.toggle('in',inD);add.textContent=inD?'✓ В словаре':'＋ В словарик';
+ add.onclick=()=>{if(Store.hasWord(w[0]))return;Store.addWord(w[0],w[2],'Opis: '+T.title);add.classList.add('in');add.textContent='✓ В словаре';UI.toast('Слово добавлено в «Мой словарь»',1800)};
+ $('wps').onclick=()=>sayPl(w[0]);sayPl(w[0])}
+function sayPl(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('pl'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+$('wt').onclick=()=>words(!$('zm').classList.contains('w'));
 $('zi').ondblclick=e=>{const z=$('zm'),v=$('zv'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.classList.toggle('big');setTimeout(()=>{v.scrollLeft=fx*v.scrollWidth-v.clientWidth/2;v.scrollTop=fy*v.scrollHeight-v.clientHeight/2},260)};
 const show=()=>{const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tm').textContent=t;$('tm2').innerHTML=t+'<small>подготовка</small>';$('tm2').classList.toggle('idle',!tick)};
 async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];heard='';
