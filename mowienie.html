@@ -34,6 +34,10 @@ details.ph ul{margin:0 0 12px;padding-left:20px;font:500 17px/1.55 Lora;color:#f
 .prep .tm{flex-shrink:0;min-width:72px;text-align:center;line-height:1}
 .prep .tm small{display:block;font:600 15px Lora;color:#cfc4ea;margin-top:4px}
 .prep .go{flex:1}
+/* таймер запускается сам человек: кнопка с ▶, на паузе — тускло */
+.tmb{border:0;background:#0006;border-radius:16px;padding:8px 12px;min-height:56px;cursor:pointer;box-shadow:inset 0 0 0 1px #c9973f99}
+.tmb.idle::before{content:"▶ ";font-size:22px}
+.tmb.idle small::after{content:" · старт"}
 #scr .pic{aspect-ratio:16/9;object-position:center 22%}
 .li img.ph{width:56px;height:56px;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 0 0 1.5px #c9973f88}
 #scr.rec .pic{aspect-ratio:auto;height:112px}
@@ -84,7 +88,7 @@ audio{width:100%;height:44px}
       <ol class="plan" id="plan"></ol>
       <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details>
     </div>
-    <div class="prep" id="pb" hidden><div class="tm" id="tm2">1:00<small>подготовка</small></div><button class="go" id="toRec">К ответу</button></div>
+    <div class="prep" id="pb" hidden><button class="tm tmb" id="tm2" aria-label="Засечь минуту на подготовку">1:00<small>подготовка</small></button><button class="go" id="toRec">К ответу</button></div>
     <div class="rec" id="rc" hidden>
       <div class="tm" id="tm">1:00</div>
       <button class="mic" id="mic" aria-label="Начать запись"></button>
@@ -113,7 +117,7 @@ function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);$('tp').hidde
 function step(s){const V={prep:['cd','pb'],rec:['cd','rc'],done:['au','said','cr','sv','rr']}[s];
  ['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=!V.includes(i));$('scr').classList.toggle('rec',s==='rec');$('scr').scrollTop=0;
  if(s!=='done'){$('said').innerHTML='';$('au').removeAttribute('src')}}
-$('toRec').onclick=()=>{clearInterval(tick);left=0;show();step('rec')};
+$('toRec').onclick=()=>{clearInterval(tick);tick=null;left=0;show();step('rec')};
 $('rr').onclick=()=>{phase='prep';left=0;show();step('rec')};
 function list(){stopAll();mode(false);const dn=doneM();
  const TR=(Store.profile()||{}).track,all=D.tasks.filter(t=>t.tr&&t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K);
@@ -126,13 +130,16 @@ function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
  $('plan').innerHTML=T.plan.map(p=>`<li>${p}</li>`).join('');$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
  $('mic').classList.remove('on');
- left=60;show();clearInterval(tick);tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);step('rec')}},1000)}
+ left=60;clearInterval(tick);tick=null;show()}
+// подготовка: таймер только по нажатию; повторное нажатие — пауза
+$('tm2').onclick=()=>{if(tick){clearInterval(tick);tick=null;show();return}if(!left)left=60;
+ tick=setInterval(()=>{if(phase!=='prep')return;left=Math.max(0,left-1);show();if(!left){clearInterval(tick);tick=null;show();UI.toast('Минута прошла — переходите к ответу',2500)}},1000);show()};
 // крупный просмотр картинки
 const zoomOpen=()=>{$('zi').src=T.img;$('zm').classList.remove('big');document.querySelector('.phone').classList.add('dim');$('zm').classList.add('on')};
 $('px').onclick=zoomOpen;$('pic').onclick=zoomOpen;
 $('zx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('zm').classList.remove('on')};
 $('zi').ondblclick=e=>{const z=$('zm'),v=$('zv'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.classList.toggle('big');setTimeout(()=>{v.scrollLeft=fx*v.scrollWidth-v.clientWidth/2;v.scrollTop=fy*v.scrollHeight-v.clientHeight/2},260)};
-const show=()=>{const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tm').textContent=t;$('tm2').innerHTML=t+'<small>подготовка</small>'};
+const show=()=>{const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tm').textContent=t;$('tm2').innerHTML=t+'<small>подготовка</small>';$('tm2').classList.toggle('idle',!tick)};
 async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];heard='';
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));$('au').src=url;$('au').hidden=false};rec.start()}

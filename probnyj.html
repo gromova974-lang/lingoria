@@ -85,7 +85,11 @@
 .plan{margin:8px 0 0 20px;font:500 17px/1.5 Lora;color:#efe6ff}
 .plan li+li{margin-top:4px}
 .pic{display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-top:8px}
-.clock{text-align:center;margin-top:16px;font:700 34px Lora;color:var(--gold)}
+.clock{display:block;margin:16px auto 0;min-width:160px;min-height:56px;padding:8px 18px;border:0;border-radius:16px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f99;text-align:center;font:700 34px Lora;color:var(--gold);cursor:pointer}
+.clock small{display:block;font:600 15px Lora;color:#cfc4ea}
+.clock.idle::before{content:"▶ ";font-size:24px}
+.timer.idle #tm::before{content:"▶ "}
+.timer{cursor:pointer}
 .clock small{display:block;font:500 15px Lora;color:#b8add6}
 .crit{margin-top:8px}
 .crit label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font:500 17px/1.4 Lora;color:#efe6ff;cursor:pointer}
@@ -255,25 +259,30 @@ function startSpeak(){const T=DATA.mowienie.tasks.filter(t=>(!t.tr||t.tr===TRK))
  const A=GOAL==='B2'?T.filter(t=>t.lvl==='B2'&&(t.kind==='monolog'||t.kind==='sytuacja')):T.filter(t=>t.lvl==='B1'&&(t.kind==='opis'||t.kind==='monolog'));
  const B=GOAL==='B2'?T.filter(t=>t.kind==='opinia'):T.filter(t=>t.lvl==='B1'&&t.kind==='sytuacja');
  ST=fresh(A,t=>'m:'+t.id,1).concat(fresh(B,t=>'m:'+t.id,1));mark(ST.map(t=>'m:'+t.id));si=0;sok=0;sn=0;speakTask()}
-function countdown(sec,label,done){clearInterval(clk);let s=sec;const c=$('ck'),f=()=>{c.innerHTML=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'<small>'+label+'</small>'};f();
- clk=setInterval(()=>{s--;f();if(s<=0){clearInterval(clk);done()}},1000)}
+// таймер не стартует сам: auto=false — ждёт нажатия на часы
+function countdown(sec,label,done,auto){clearInterval(clk);clk=null;let s=sec;const c=$('ck'),f=()=>{c.innerHTML=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'<small>'+label+(clk?'':' · старт')+'</small>';c.classList.toggle('idle',!clk)};
+ const go=()=>{clk=setInterval(()=>{s--;f();if(s<=0){clearInterval(clk);clk=null;done()}},1000);f()};
+ c.onclick=()=>{if(clk){clearInterval(clk);clk=null;f()}else go()};f();if(auto)go()}
 function speakTask(){const t=ST[si],K=DATA.mowienie.kinds;
  c2.innerHTML=`<div class="eyebrow">Говорение · задание ${si+1} из ${ST.length} · ${esc(K[t.kind]||'')}</div><h2>${esc(t.title)}</h2>
   ${t.img?`<img class="pic" src="${t.img}" alt="">`:''}${t.role?`<div class="role">${esc(t.role)}</div>`:''}
   <ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
-  <div class="clock" id="ck"></div>
+  <button class="clock idle" id="ck" aria-label="Засечь минуту на подготовку"></button>
   <button class="next" id="sb">Начать отвечать</button>
   <div id="sc" hidden><div class="sub2">Оцените себя честно</div><div class="crit">${DATA.mowienie.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${esc(c)}</label>`).join('')}</div>
   <button class="next" id="sd">${si<ST.length-1?'Следующее задание':'Завершить экзамен'}</button></div>
-  <div class="foot" id="sf">На подготовку — минута. Отвечайте вслух, как перед экзаменатором.</div>`;
- const speak=()=>{$('sb').textContent='Закончить ответ';$('sf').textContent='Говорите вслух по плану. Можно закончить раньше.';$('sb').onclick=stop;countdown(t.kind==='sytuacja'?120:150,'ответ',stop)};
- const stop=()=>{clearInterval(clk);$('ck').innerHTML='✓<small>ответ закончен</small>';$('sb').hidden=true;$('sf').hidden=true;$('sc').hidden=false};
- countdown(60,'подготовка',speak);$('sb').onclick=speak;
+  <div class="foot" id="sf">На подготовку — минута: нажмите на часы, чтобы засечь. Отвечайте вслух, как перед экзаменатором.</div>`;
+ const speak=()=>{$('sb').textContent='Закончить ответ';$('sf').textContent='Говорите вслух по плану. Можно закончить раньше.';$('sb').onclick=stop;countdown(t.kind==='sytuacja'?120:150,'ответ',stop,true)};
+ const stop=()=>{clearInterval(clk);clk=null;$('ck').onclick=null;$('ck').classList.remove('idle');$('ck').innerHTML='✓<small>ответ закончен</small>';$('sb').hidden=true;$('sf').hidden=true;$('sc').hidden=false};
+ countdown(60,'подготовка',()=>UI.toast('Минута прошла — начинайте отвечать',2500));$('sb').onclick=speak;
  $('sd').onclick=()=>{sok+=c2.querySelectorAll('.crit input:checked').length;sn+=DATA.mowienie.criteria.length;
   if(++si<ST.length){speakTask();document.querySelector('.screen').scrollTop=0;return}
   savePart('mowienie',sok,sn);partDone('mowienie','Все пять частей пройдены. Баллы по каждой части и порог 50% — на экране итога.')}}
 
-let left=2*3600+45*60;setInterval(()=>{if(left<=0)return;left--;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;tm.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+// общий таймер экзамена: старт и пауза по нажатию на табличку
+let left=2*3600+45*60,run=false;const tmr=document.querySelector('.timer');tmr.classList.add('idle');tmr.setAttribute('role','button');tmr.setAttribute('aria-label','Запустить или остановить таймер экзамена');
+tmr.onclick=()=>{run=!run;tmr.classList.toggle('idle',!run)};
+setInterval(()=>{if(!run||left<=0)return;left--;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;tm.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
  if(!left){UI.toast('Время экзамена вышло',3000);setTimeout(()=>location.href='rezultat.html',1500)}},1000);
 </script>
 <script src="js/nav.js"></script>
