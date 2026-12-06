@@ -101,9 +101,9 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .gear.dict:active,.gear.rules:active{transform:scale(.92)}
 .gear.rules{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3D28B' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h11a2 2 0 0 1 2 2v1H9'/%3E%3Cpath d='M9 6v13a2 2 0 0 1-4 0v-2h11v2a2 2 0 0 1-2 2H7'/%3E%3Cpath d='M9 3a2 2 0 0 0-2 2v1M12 10h5M12 13.5h5'/%3E%3C/svg%3E") center/54% no-repeat,radial-gradient(circle at 35% 30%,#5a3a1e,#2a170c 70%)}
 /* Длинный ползунок: камни и лоза сверху и снизу не тянутся, тянется только фиолетовая полоса */
-.sbar.long{width:32px;border-radius:0;background:none}
-.sbar.long::before{content:"";position:absolute;left:0;right:0;top:40px;bottom:40px;z-index:0;background:url(../img/sb2-mid.webp) center top/100% auto repeat-y}
-.sbar.long::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../img/sb2-top.webp) center top/100% auto no-repeat,url(../img/sb2-bot.webp) center bottom/100% auto no-repeat}
-.sbar.long .up{height:30px;background:none;z-index:3}
-.sbar.long .dn{height:26px;background:none;z-index:3}
-.sbar.long b{position:absolute;z-index:2;left:9.5px;width:13px;border:solid 0;border-width:12px 0;border-image:url(../img/sb2-thumb.webp) 60 0 fill / 12px 0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
+.sbar.long{width:36px;border-radius:0;background:none}
+.sbar.long::before{content:"";position:absolute;left:0;right:0;top:50px;bottom:70px;z-index:0;background:url(../img/sb3-mid.webp) center top/100% auto repeat-y}
+.sbar.long::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../img/sb3-top.webp) center top/100% auto no-repeat,url(../img/sb3-bot.webp) center bottom/100% auto no-repeat}
+.sbar.long .up{height:32px;background:none;z-index:3}
+.sbar.long .dn{height:32px;background:none;z-index:3}
+.sbar.long b{position:absolute;z-index:2;left:10.5px;width:13px;border:solid 0;border-width:12px 0;border-image:url(../img/sb3-thumb.webp) 24 0 fill / 12px 0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}

@@ -58,8 +58,8 @@
     el.classList.add('sc-hide');const bar=document.createElement('div');bar.className='sbar';bar.hidden=true;bar.innerHTML='<i class="up" aria-label="Вверх"></i><b></b><i class="dn" aria-label="Вниз"></i>';host.appendChild(bar);
     const th=bar.querySelector('b'),pad0=parseFloat(getComputedStyle(el).paddingRight)||0;let W=20,T0=19,T1=19;
     function upd(){const sh=el.scrollHeight,ch=el.clientHeight,show=sh>ch+2;bar.hidden=!show;
-      // длинная полоса (от 220 px) — резной ползунок с камнями, короткая — простой
-      const h=Math.max(70,ch-8),long=h>=220;bar.classList.toggle('long',long);W=long?32:20;T0=long?30:19;T1=long?24:19;
+      // длинная полоса (от 150 px) — резной ползунок с камнями, короткая — простой
+      const h=Math.max(70,ch-8),long=h>=150;bar.classList.toggle('long',long);W=long?36:20;T0=long?32:19;T1=long?32:19;
       el.style.paddingRight=show?Math.max(pad0,W+10)+'px':'';if(!show)return;
       bar.style.cssText=`top:${el.offsetTop+4}px;left:${el.offsetLeft+el.offsetWidth-W-6}px;height:${h}px`;
       const tr=h-T0-T1,t=Math.max(30,tr*ch/sh);th.style.height=t+'px';th.style.top=(T0+(tr-t)*el.scrollTop/Math.max(1,sh-ch))+'px'}
