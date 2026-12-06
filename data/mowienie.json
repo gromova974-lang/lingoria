@@ -2852,6 +2852,1753 @@
    ]
   },
   {
+   "id": "o25",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/garaz.webp",
+   "title": "W garażu",
+   "plan": [
+    "Co widzisz w garażu? Opisz, co gdzie leży.",
+    "Kto, Twoim zdaniem, korzysta z tego garażu? Czym się interesuje?",
+    "Jaka jest pora dnia? Po czym to widać?",
+    "Czy umiesz coś naprawić sama / sam? Kto w Twojej rodzinie zajmuje się naprawami?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na ścianie wiszą narzędzia.",
+    "Pod sufitem wisi rower."
+   ],
+   "words": [
+    [
+     "lampa",
+     "f",
+     "лампа",
+     31,
+     6
+    ],
+    [
+     "roślina",
+     "f",
+     "растение",
+     11,
+     8
+    ],
+    [
+     "rower",
+     "m",
+     "велосипед",
+     62,
+     24
+    ],
+    [
+     "kask",
+     "m",
+     "шлем",
+     52,
+     18
+    ],
+    [
+     "półka",
+     "f",
+     "полка",
+     33,
+     22
+    ],
+    [
+     "przedłużacz",
+     "m",
+     "удлинитель",
+     52,
+     30
+    ],
+    [
+     "klucze",
+     "pl",
+     "гаечные ключи",
+     21,
+     33
+    ],
+    [
+     "drabina",
+     "f",
+     "стремянка",
+     51,
+     40
+    ],
+    [
+     "wiertarka",
+     "f",
+     "дрель",
+     32,
+     44
+    ],
+    [
+     "opony",
+     "pl",
+     "шины",
+     67,
+     44
+    ],
+    [
+     "kanister",
+     "m",
+     "канистра",
+     59,
+     50
+    ],
+    [
+     "warsztat",
+     "m",
+     "верстак",
+     40,
+     49
+    ],
+    [
+     "szmata",
+     "f",
+     "тряпка",
+     20,
+     51
+    ],
+    [
+     "szafka na narzędzia",
+     "f",
+     "шкафчик для инструментов",
+     46,
+     57
+    ],
+    [
+     "kalosze",
+     "pl",
+     "резиновые сапоги",
+     63,
+     57
+    ],
+    [
+     "taboret",
+     "m",
+     "табурет",
+     35,
+     62
+    ],
+    [
+     "skrzynka na narzędzia",
+     "f",
+     "ящик для инструментов",
+     21,
+     72
+    ],
+    [
+     "wiadro",
+     "n",
+     "ведро",
+     3,
+     79
+    ],
+    [
+     "zestaw kluczy",
+     "m",
+     "набор ключей",
+     76,
+     80
+    ],
+    [
+     "samochód",
+     "m",
+     "машина",
+     94,
+     49
+    ],
+    [
+     "brama garażowa",
+     "f",
+     "гаражные ворота",
+     81,
+     11
+    ]
+   ]
+  },
+  {
+   "id": "o26",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/koty-psota.webp",
+   "title": "Koty narozrabiały",
+   "plan": [
+    "Co się stało w pokoju?",
+    "Co robi każdy kot? Który jest winny, jak myślisz?",
+    "Co powie właścicielka, kiedy wróci do domu?",
+    "Masz zwierzę? Jakie psoty robi?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na podłodze leży rozbita doniczka.",
+    "Szary kot leży na dywanie i się bawi."
+   ],
+   "words": [
+    [
+     "obraz",
+     "m",
+     "картина",
+     14,
+     8
+    ],
+    [
+     "roślina",
+     "f",
+     "растение",
+     37,
+     14
+    ],
+    [
+     "poduszka",
+     "f",
+     "подушка",
+     89,
+     15
+    ],
+    [
+     "kanapa",
+     "f",
+     "диван",
+     72,
+     15
+    ],
+    [
+     "lampka",
+     "f",
+     "лампа (ночник)",
+     12,
+     23
+    ],
+    [
+     "koc",
+     "m",
+     "плед",
+     78,
+     32
+    ],
+    [
+     "książki",
+     "pl",
+     "книги",
+     11,
+     38
+    ],
+    [
+     "kubek",
+     "m",
+     "кружка",
+     94,
+     34
+    ],
+    [
+     "świeczka",
+     "f",
+     "свеча",
+     97,
+     40
+    ],
+    [
+     "rudy kot",
+     "m",
+     "рыжий кот",
+     54,
+     39
+    ],
+    [
+     "stolik",
+     "m",
+     "столик",
+     86,
+     45
+    ],
+    [
+     "rozbita doniczka",
+     "f",
+     "разбитый горшок",
+     13,
+     51
+    ],
+    [
+     "ziemia",
+     "f",
+     "земля",
+     25,
+     60
+    ],
+    [
+     "szary kot",
+     "m",
+     "серый кот",
+     70,
+     66
+    ],
+    [
+     "przewrócony wazon",
+     "m",
+     "опрокинутая ваза",
+     17,
+     74
+    ],
+    [
+     "kwiat",
+     "m",
+     "цветок",
+     40,
+     84
+    ],
+    [
+     "dywan",
+     "m",
+     "ковёр",
+     82,
+     84
+    ],
+    [
+     "kałuża",
+     "f",
+     "лужа",
+     19,
+     91
+    ],
+    [
+     "podłoga",
+     "f",
+     "пол",
+     56,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "o27",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/staw.webp",
+   "title": "Nad stawem",
+   "plan": [
+    "Kto jest na zdjęciu i co robi?",
+    "Jakie zwierzęta widzisz?",
+    "Jaka jest pogoda i pora roku?",
+    "Gdzie lubisz spędzać czas na świeżym powietrzu?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Dziewczynka karmi kaczki.",
+    "Na liściu lilii siedzi żaba."
+   ],
+   "words": [
+    [
+     "drzewa",
+     "pl",
+     "деревья",
+     78,
+     4
+    ],
+    [
+     "kwiaty",
+     "pl",
+     "цветы",
+     6,
+     12
+    ],
+    [
+     "mostek",
+     "m",
+     "мостик",
+     67,
+     21
+    ],
+    [
+     "dziewczynka",
+     "f",
+     "девочка",
+     20,
+     24
+    ],
+    [
+     "trzcina",
+     "f",
+     "камыш",
+     43,
+     25
+    ],
+    [
+     "ważka",
+     "f",
+     "стрекоза",
+     93,
+     28
+    ],
+    [
+     "kaczor",
+     "m",
+     "селезень",
+     78,
+     33
+    ],
+    [
+     "bluza z kapturem",
+     "f",
+     "толстовка с капюшоном",
+     11,
+     39
+    ],
+    [
+     "woreczek",
+     "m",
+     "пакетик (с кормом)",
+     29,
+     40
+    ],
+    [
+     "kaczątka",
+     "pl",
+     "утята",
+     51,
+     48
+    ],
+    [
+     "lilia wodna",
+     "f",
+     "кувшинка",
+     83,
+     52
+    ],
+    [
+     "buty sportowe",
+     "pl",
+     "кроссовки",
+     7,
+     56
+    ],
+    [
+     "kaczka",
+     "f",
+     "утка",
+     59,
+     58
+    ],
+    [
+     "kamienie",
+     "pl",
+     "камни",
+     19,
+     61
+    ],
+    [
+     "staw",
+     "m",
+     "пруд",
+     46,
+     68
+    ],
+    [
+     "żaba",
+     "f",
+     "лягушка",
+     75,
+     80
+    ],
+    [
+     "trawa",
+     "f",
+     "трава",
+     15,
+     89
+    ]
+   ]
+  },
+  {
+   "id": "o28",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/restauracja.webp",
+   "title": "W restauracji",
+   "plan": [
+    "Opisz to miejsce. Jaka jest atmosfera?",
+    "Kim są goście i co mogą świętować?",
+    "Co robi kelner?",
+    "Jak często chodzisz do restauracji? Na jakie okazje?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na stoliku stoi wazon z różami.",
+    "W tle stoi fortepian."
+   ],
+   "words": [
+    [
+     "palma",
+     "f",
+     "пальма",
+     69,
+     8
+    ],
+    [
+     "kinkiet",
+     "m",
+     "настенный светильник",
+     45,
+     13
+    ],
+    [
+     "lampka",
+     "f",
+     "лампа",
+     89,
+     22
+    ],
+    [
+     "kelner",
+     "m",
+     "официант",
+     23,
+     25
+    ],
+    [
+     "goście",
+     "pl",
+     "гости",
+     35,
+     30
+    ],
+    [
+     "fortepian",
+     "m",
+     "рояль",
+     80,
+     33
+    ],
+    [
+     "róże",
+     "pl",
+     "розы",
+     43,
+     39
+    ],
+    [
+     "kieliszek",
+     "m",
+     "бокал",
+     58,
+     44
+    ],
+    [
+     "wazon",
+     "m",
+     "ваза",
+     43,
+     49
+    ],
+    [
+     "solniczka",
+     "f",
+     "солонка",
+     35,
+     49
+    ],
+    [
+     "świeczka",
+     "f",
+     "свеча",
+     53,
+     49
+    ],
+    [
+     "widelec",
+     "m",
+     "вилка",
+     50,
+     54
+    ],
+    [
+     "talerz",
+     "m",
+     "тарелка",
+     60,
+     53
+    ],
+    [
+     "stolik",
+     "m",
+     "столик",
+     26,
+     54
+    ],
+    [
+     "fotel",
+     "m",
+     "кресло",
+     74,
+     72
+    ],
+    [
+     "marmurowa podłoga",
+     "f",
+     "мраморный пол",
+     61,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "o29",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/lazienka.webp",
+   "title": "Łazienka",
+   "plan": [
+    "Co jest w tej łazience?",
+    "Gdzie stoi pralka, a gdzie wanna?",
+    "Kto, Twoim zdaniem, tu mieszka?",
+    "Jak wygląda Twoja łazienka? Co byś w niej zmieniła / zmienił?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Nad umywalką wisi lustro.",
+    "Obok pralki stoi kosz na pranie."
+   ],
+   "words": [
+    [
+     "lampa",
+     "f",
+     "светильник",
+     33,
+     3
+    ],
+    [
+     "prysznic",
+     "m",
+     "душ",
+     91,
+     9
+    ],
+    [
+     "półka",
+     "f",
+     "полка",
+     67,
+     13
+    ],
+    [
+     "lustro",
+     "n",
+     "зеркало",
+     28,
+     19
+    ],
+    [
+     "koszyk",
+     "m",
+     "корзинка",
+     70,
+     19
+    ],
+    [
+     "ręczniki",
+     "pl",
+     "полотенца",
+     68,
+     27
+    ],
+    [
+     "ręcznik",
+     "m",
+     "полотенце",
+     5,
+     28
+    ],
+    [
+     "zasłona prysznicowa",
+     "f",
+     "шторка для душа",
+     96,
+     35
+    ],
+    [
+     "szczoteczki do zębów",
+     "pl",
+     "зубные щётки",
+     40,
+     37
+    ],
+    [
+     "kosmetyczka",
+     "f",
+     "косметичка",
+     66,
+     38
+    ],
+    [
+     "roślina",
+     "f",
+     "растение",
+     15,
+     39
+    ],
+    [
+     "mydło w płynie",
+     "n",
+     "жидкое мыло",
+     26,
+     41
+    ],
+    [
+     "kran",
+     "m",
+     "кран",
+     33,
+     41
+    ],
+    [
+     "suszarka do włosów",
+     "f",
+     "фен",
+     73,
+     41
+    ],
+    [
+     "umywalka",
+     "f",
+     "раковина",
+     40,
+     45
+    ],
+    [
+     "świeczka",
+     "f",
+     "свеча",
+     21,
+     45
+    ],
+    [
+     "wanna",
+     "f",
+     "ванна",
+     87,
+     51
+    ],
+    [
+     "pralka",
+     "f",
+     "стиральная машина",
+     65,
+     60
+    ],
+    [
+     "szafka",
+     "f",
+     "шкафчик",
+     17,
+     62
+    ],
+    [
+     "płyn do prania",
+     "m",
+     "средство для стирки",
+     78,
+     62
+    ],
+    [
+     "papier toaletowy",
+     "m",
+     "туалетная бумага",
+     6,
+     64
+    ],
+    [
+     "kosz na pranie",
+     "m",
+     "корзина для белья",
+     94,
+     68
+    ],
+    [
+     "toaleta",
+     "f",
+     "унитаз",
+     11,
+     83
+    ],
+    [
+     "dywanik",
+     "m",
+     "коврик",
+     56,
+     88
+    ]
+   ]
+  },
+  {
+   "id": "o30",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/kuchnia-po-obiedzie.webp",
+   "title": "Po obiedzie",
+   "plan": [
+    "Co widzisz w kuchni?",
+    "Co się tu działo przed chwilą? Ile osób jadło obiad?",
+    "Co trzeba teraz zrobić?",
+    "Kto zmywa naczynia w Twoim domu? Jak dzielicie obowiązki?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "W zlewie są brudne naczynia.",
+    "Ktoś nie zamknął lodówki."
+   ],
+   "words": [
+    [
+     "okap",
+     "m",
+     "вытяжка",
+     52,
+     6
+    ],
+    [
+     "słoiki",
+     "pl",
+     "банки",
+     14,
+     13
+    ],
+    [
+     "lodówka",
+     "f",
+     "холодильник",
+     87,
+     19
+    ],
+    [
+     "ekspres do kawy",
+     "m",
+     "кофеварка",
+     73,
+     22
+    ],
+    [
+     "czajnik",
+     "m",
+     "чайник",
+     65,
+     24
+    ],
+    [
+     "przyprawy",
+     "pl",
+     "специи",
+     30,
+     26
+    ],
+    [
+     "garnek",
+     "m",
+     "кастрюля",
+     45,
+     28
+    ],
+    [
+     "patelnia",
+     "f",
+     "сковорода",
+     56,
+     28
+    ],
+    [
+     "papryka",
+     "f",
+     "перец",
+     43,
+     33
+    ],
+    [
+     "pomidory",
+     "pl",
+     "помидоры",
+     19,
+     37
+    ],
+    [
+     "deska do krojenia",
+     "f",
+     "разделочная доска",
+     35,
+     41
+    ],
+    [
+     "piekarnik",
+     "m",
+     "духовка",
+     61,
+     42
+    ],
+    [
+     "kieliszek",
+     "m",
+     "бокал",
+     80,
+     44
+    ],
+    [
+     "zlew",
+     "m",
+     "мойка",
+     33,
+     45
+    ],
+    [
+     "szklanka",
+     "f",
+     "стакан",
+     74,
+     47
+    ],
+    [
+     "sałatka",
+     "f",
+     "салат",
+     89,
+     47
+    ],
+    [
+     "koszyk z chlebem",
+     "m",
+     "корзинка с хлебом",
+     96,
+     52
+    ],
+    [
+     "brudne naczynia",
+     "pl",
+     "грязная посуда",
+     22,
+     54
+    ],
+    [
+     "kubek",
+     "m",
+     "кружка",
+     5,
+     58
+    ],
+    [
+     "solniczka",
+     "f",
+     "солонка",
+     96,
+     59
+    ],
+    [
+     "talerz",
+     "m",
+     "тарелка",
+     87,
+     63
+    ],
+    [
+     "krzesło",
+     "n",
+     "стул",
+     56,
+     65
+    ],
+    [
+     "ścierka",
+     "f",
+     "кухонное полотенце",
+     39,
+     67
+    ],
+    [
+     "stół",
+     "m",
+     "стол",
+     78,
+     72
+    ],
+    [
+     "kosz na śmieci",
+     "m",
+     "мусорное ведро",
+     17,
+     86
+    ],
+    [
+     "chodnik",
+     "m",
+     "дорожка (коврик)",
+     56,
+     89
+    ]
+   ]
+  },
+  {
+   "id": "o31",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/wybieg-dla-psow.webp",
+   "title": "Wybieg dla psów",
+   "plan": [
+    "Ile psów widzisz i co robi każdy z nich?",
+    "Co jest na wybiegu?",
+    "Kto mógł przyjść tu z psami?",
+    "Wolisz psy czy koty? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Husky śpi na legowisku.",
+    "Dalmatyńczyk niesie w pysku kółko."
+   ],
+   "words": [
+    [
+     "blok",
+     "m",
+     "многоэтажка",
+     87,
+     6
+    ],
+    [
+     "ogrodzenie",
+     "n",
+     "ограда",
+     61,
+     15
+    ],
+    [
+     "drzewo",
+     "n",
+     "дерево",
+     7,
+     17
+    ],
+    [
+     "rampa",
+     "f",
+     "горка (снаряд)",
+     28,
+     26
+    ],
+    [
+     "tunel",
+     "m",
+     "туннель",
+     56,
+     26
+    ],
+    [
+     "kółko",
+     "n",
+     "кольцо (игрушка)",
+     78,
+     26
+    ],
+    [
+     "butelka",
+     "f",
+     "бутылка",
+     11,
+     29
+    ],
+    [
+     "dalmatyńczyk",
+     "m",
+     "далматинец",
+     69,
+     33
+    ],
+    [
+     "smycz",
+     "f",
+     "поводок",
+     5,
+     34
+    ],
+    [
+     "pies",
+     "m",
+     "собака",
+     48,
+     38
+    ],
+    [
+     "stół piknikowy",
+     "m",
+     "стол для пикника",
+     20,
+     42
+    ],
+    [
+     "torba",
+     "f",
+     "сумка",
+     10,
+     51
+    ],
+    [
+     "piłka tenisowa",
+     "f",
+     "теннисный мяч",
+     55,
+     51
+    ],
+    [
+     "miska",
+     "f",
+     "миска",
+     78,
+     56
+    ],
+    [
+     "szarpak",
+     "m",
+     "канат (игрушка)",
+     46,
+     59
+    ],
+    [
+     "piłka",
+     "f",
+     "мяч",
+     56,
+     64
+    ],
+    [
+     "husky",
+     "m",
+     "хаски",
+     28,
+     65
+    ],
+    [
+     "legowisko",
+     "n",
+     "лежанка",
+     40,
+     72
+    ],
+    [
+     "kość",
+     "f",
+     "косточка",
+     34,
+     79
+    ],
+    [
+     "lawenda",
+     "f",
+     "лаванда",
+     93,
+     78
+    ],
+    [
+     "koc",
+     "m",
+     "плед",
+     9,
+     83
+    ]
+   ]
+  },
+  {
+   "id": "o32",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/apteczka.webp",
+   "title": "Domowa apteczka",
+   "plan": [
+    "Co jest w apteczce?",
+    "Do czego służą te rzeczy?",
+    "Co robisz, kiedy się skaleczysz albo masz gorączkę?",
+    "Co powinno być w apteczce w domu albo w podróży?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "W apteczce są bandaże i plastry.",
+    "Obok leży termometr."
+   ],
+   "words": [
+    [
+     "butelka wody",
+     "f",
+     "бутылка воды",
+     81,
+     8
+    ],
+    [
+     "nożyczki",
+     "pl",
+     "ножницы",
+     36,
+     16
+    ],
+    [
+     "plastry",
+     "pl",
+     "пластыри",
+     57,
+     26
+    ],
+    [
+     "chusteczki",
+     "pl",
+     "салфетки",
+     94,
+     28
+    ],
+    [
+     "żel antybakteryjny",
+     "m",
+     "антисептический гель",
+     81,
+     31
+    ],
+    [
+     "spray",
+     "m",
+     "спрей",
+     68,
+     37
+    ],
+    [
+     "krople",
+     "pl",
+     "капли",
+     76,
+     42
+    ],
+    [
+     "witaminy",
+     "pl",
+     "витамины",
+     56,
+     43
+    ],
+    [
+     "bandaż",
+     "m",
+     "бинт",
+     21,
+     46
+    ],
+    [
+     "leki",
+     "pl",
+     "лекарства",
+     44,
+     49
+    ],
+    [
+     "okład chłodzący",
+     "m",
+     "охлаждающий пакет",
+     95,
+     51
+    ],
+    [
+     "kapsułki",
+     "pl",
+     "капсулы",
+     54,
+     58
+    ],
+    [
+     "gaza",
+     "f",
+     "марля",
+     36,
+     61
+    ],
+    [
+     "apteczka",
+     "f",
+     "аптечка",
+     59,
+     68
+    ],
+    [
+     "termometr",
+     "m",
+     "термометр",
+     83,
+     72
+    ],
+    [
+     "tabletki",
+     "pl",
+     "таблетки",
+     9,
+     74
+    ],
+    [
+     "przylepiec",
+     "m",
+     "лейкопластырь (рулон)",
+     52,
+     81
+    ],
+    [
+     "patyczki higieniczne",
+     "pl",
+     "ватные палочки",
+     33,
+     83
+    ],
+    [
+     "kompresy",
+     "pl",
+     "марлевые салфетки",
+     81,
+     86
+    ]
+   ]
+  },
+  {
+   "id": "o33",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/lisy-w-lesie.webp",
+   "title": "Leśna polana",
+   "plan": [
+    "Jakie zwierzęta widzisz?",
+    "Gdzie mieszkają lisy?",
+    "Co rośnie w lesie?",
+    "Lubisz chodzić do lasu? Co tam robisz?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Lisica siedzi przed norą.",
+    "Na mchu rosną grzyby i poziomki."
+   ],
+   "words": [
+    [
+     "pień",
+     "m",
+     "ствол",
+     93,
+     6
+    ],
+    [
+     "las",
+     "m",
+     "лес",
+     11,
+     11
+    ],
+    [
+     "mech",
+     "m",
+     "мох",
+     89,
+     17
+    ],
+    [
+     "lisica",
+     "f",
+     "лиса (мама)",
+     64,
+     25
+    ],
+    [
+     "borówki",
+     "pl",
+     "черника",
+     19,
+     33
+    ],
+    [
+     "nora",
+     "f",
+     "нора",
+     87,
+     35
+    ],
+    [
+     "liski",
+     "pl",
+     "лисята",
+     65,
+     46
+    ],
+    [
+     "poziomki",
+     "pl",
+     "земляника",
+     14,
+     47
+    ],
+    [
+     "ogon",
+     "m",
+     "хвост",
+     35,
+     56
+    ],
+    [
+     "jeże",
+     "pl",
+     "ёжики",
+     14,
+     60
+    ],
+    [
+     "grzyby",
+     "pl",
+     "грибы",
+     86,
+     70
+    ],
+    [
+     "trawa",
+     "f",
+     "трава",
+     43,
+     86
+    ]
+   ]
+  },
+  {
+   "id": "o34",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/kolacja.webp",
+   "title": "Kolacja dla gości",
+   "plan": [
+    "Co jest na stole?",
+    "Na jaką okazję może być ta kolacja? Ile osób przyjdzie?",
+    "Które danie wybrałabyś / wybrałbyś? Dlaczego?",
+    "Lubisz przyjmować gości? Co wtedy gotujesz?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na środku stołu stoi tort czekoladowy.",
+    "Na talerzu jest kurczak z ziemniakami."
+   ],
+   "words": [
+    [
+     "lampa",
+     "f",
+     "лампа",
+     36,
+     2
+    ],
+    [
+     "okno",
+     "n",
+     "окно",
+     93,
+     8
+    ],
+    [
+     "słoneczniki",
+     "pl",
+     "подсолнухи",
+     26,
+     20
+    ],
+    [
+     "dzbanek",
+     "m",
+     "кувшин",
+     56,
+     28
+    ],
+    [
+     "kieliszek",
+     "m",
+     "бокал",
+     82,
+     28
+    ],
+    [
+     "krzesło",
+     "n",
+     "стул",
+     94,
+     30
+    ],
+    [
+     "butelka wina",
+     "f",
+     "бутылка вина",
+     71,
+     32
+    ],
+    [
+     "wazon",
+     "m",
+     "ваза",
+     29,
+     33
+    ],
+    [
+     "młynek do pieprzu",
+     "m",
+     "перечница",
+     6,
+     35
+    ],
+    [
+     "tort czekoladowy",
+     "m",
+     "шоколадный торт",
+     56,
+     42
+    ],
+    [
+     "makaron",
+     "m",
+     "макароны",
+     12,
+     43
+    ],
+    [
+     "pieczone warzywa",
+     "pl",
+     "запечённые овощи",
+     81,
+     49
+    ],
+    [
+     "winogrona",
+     "pl",
+     "виноград",
+     12,
+     53
+    ],
+    [
+     "sałatka",
+     "f",
+     "салат",
+     43,
+     54
+    ],
+    [
+     "ser",
+     "m",
+     "сыр",
+     4,
+     57
+    ],
+    [
+     "świeczka",
+     "f",
+     "свеча",
+     69,
+     57
+    ],
+    [
+     "serwetka",
+     "f",
+     "салфетка",
+     89,
+     60
+    ],
+    [
+     "oliwki",
+     "pl",
+     "оливки",
+     23,
+     60
+    ],
+    [
+     "chleb",
+     "m",
+     "хлеб",
+     8,
+     65
+    ],
+    [
+     "nóż",
+     "m",
+     "нож",
+     84,
+     67
+    ],
+    [
+     "pomidorek",
+     "m",
+     "помидорка",
+     51,
+     69
+    ],
+    [
+     "sos",
+     "m",
+     "соус",
+     21,
+     72
+    ],
+    [
+     "widelec",
+     "m",
+     "вилка",
+     44,
+     72
+    ],
+    [
+     "ziemniaki",
+     "pl",
+     "картошка",
+     74,
+     72
+    ],
+    [
+     "kurczak",
+     "m",
+     "курица",
+     61,
+     74
+    ],
+    [
+     "podkładka",
+     "f",
+     "подставка (под тарелку)",
+     87,
+     78
+    ],
+    [
+     "stół",
+     "m",
+     "стол",
+     78,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "o35",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/rafa.webp",
+   "title": "Rafa koralowa",
+   "plan": [
+    "Co widzisz pod wodą?",
+    "Jakie kolory dominują na zdjęciu?",
+    "Dlaczego rafy koralowe są w niebezpieczeństwie?",
+    "Chciałabyś / chciałbyś nurkować? Gdzie?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Nad rafą płynie żółw morski.",
+    "Przy dnie leży rozgwiazda."
+   ],
+   "words": [
+    [
+     "promienie słońca",
+     "pl",
+     "солнечные лучи",
+     54,
+     6
+    ],
+    [
+     "meduzy",
+     "pl",
+     "медузы",
+     31,
+     12
+    ],
+    [
+     "ławica ryb",
+     "f",
+     "косяк рыб",
+     80,
+     15
+    ],
+    [
+     "żółw morski",
+     "m",
+     "морская черепаха",
+     61,
+     32
+    ],
+    [
+     "pokolec",
+     "m",
+     "рыба-хирург",
+     60,
+     49
+    ],
+    [
+     "błazenki",
+     "pl",
+     "рыбы-клоуны",
+     23,
+     50
+    ],
+    [
+     "żółta ryba",
+     "f",
+     "жёлтая рыба",
+     86,
+     49
+    ],
+    [
+     "koralowce",
+     "pl",
+     "кораллы",
+     7,
+     61
+    ],
+    [
+     "piasek",
+     "m",
+     "песок",
+     69,
+     69
+    ],
+    [
+     "wodorosty",
+     "pl",
+     "водоросли",
+     94,
+     72
+    ],
+    [
+     "ukwiał",
+     "m",
+     "актиния",
+     43,
+     76
+    ],
+    [
+     "skała",
+     "f",
+     "скала, камень",
+     43,
+     90
+    ],
+    [
+     "rozgwiazda",
+     "f",
+     "морская звезда",
+     73,
+     90
+    ]
+   ]
+  },
+  {
    "id": "m3",
    "kind": "monolog",
    "lvl": "B1",
