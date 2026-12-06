@@ -9,22 +9,22 @@
 <style>
 .head h1{flex:1;min-width:0;font:700 24px/1.1 "Cormorant Garamond",serif;color:#FFE7A0;margin:0}
 .head .cnt{font:700 15px Lora;color:#F3D28B}
-.lead{font:500 16px/1.5 Lora;color:#cfc4ea;margin:0}
+.lead{font:500 17px/1.5 Lora;color:#cfc4ea;margin:0}
 .lst{display:flex;flex-direction:column;gap:8px}
 .lnk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#1b1530e6,#120e22d9);box-shadow:inset 0 0 0 1px #c9973f44;text-decoration:none;color:#eee6ff;cursor:pointer}
 .lnk .ic{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 15px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443)}
-.lnk .m{flex:1;min-width:0}.lnk b{display:block;font:700 16px/1.25 Lora}.lnk small{display:block;font:500 16.5px/1.35 Lora;color:#b8a9e6}
+.lnk .m{flex:1;min-width:0}.lnk b{display:block;font:700 16px/1.25 Lora}.lnk small{display:block;font:500 17px/1.35 Lora;color:#b8a9e6}
 .lnk .pc{font:700 15px Lora!important;color:#F3D28B}
 .lnk.mix{box-shadow:inset 0 0 0 1px #f3d28b99}
 .card{padding:14px;border-radius:16px;background:linear-gradient(180deg,#1b1530f0,#120e22e6);box-shadow:inset 0 0 0 1px #c9973f44,0 4px 10px #0007;font:500 17px/1.5 Lora;color:#eee6ff}
-details.rl summary{list-style:none;display:flex;align-items:center;font:700 22px "Cormorant Garamond",serif;color:#F3D28B;cursor:pointer}
+details.rl summary{list-style:none;display:flex;align-items:center;font:700 21px Lora,serif;color:#F3D28B;cursor:pointer}
 details.rl summary::after{content:"›";margin-left:auto;font:400 24px Lora;transition:transform .2s}
 details.rl[open] summary::after{transform:rotate(90deg)}
 details.rl .bd{margin-top:8px}
 .card b{color:#FFE7A0}
 ul.ex{margin:6px 0;padding:0;list-style:none}ul.ex li{position:relative;padding:3px 0 3px 16px}
 ul.ex li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:#e0a443}
-.tip,.warn{margin-top:8px;padding:10px 12px;border-radius:10px;font:500 16px/1.45 Lora}
+.tip,.warn{margin-top:8px;padding:10px 12px;border-radius:10px;font:500 17px/1.45 Lora}
 .tip{background:#e0a44314;box-shadow:inset 3px 0 0 #e0a443}.warn{background:#d0505a1c;box-shadow:inset 3px 0 0 #e0707a}
 .q{text-align:center;padding:12px 14px}
 #qc{margin-top:auto}
@@ -37,13 +37,13 @@ ul.ex li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height
 .opts button{flex:1 1 30%;min-height:56px;padding:8px 10px;border:0;border-radius:14px;background:#2a2042;box-shadow:inset 0 0 0 1px #c9973f88;font:700 18px Lora;color:#F3D28B;cursor:pointer}
 .opts.long button{flex-basis:100%;font-size:16px}
 .opts button.ok{background:#1d5a3a;box-shadow:inset 0 0 0 2px #5BE39B;color:#c9ffe0}.opts button.no{background:#5a1d26;box-shadow:inset 0 0 0 2px #ff6b7a;color:#ffd0d5}
-.why{padding:10px 12px;border-radius:10px;font:500 16px/1.45 Lora;color:#eee6ff;background:#e0a44314;box-shadow:inset 3px 0 0 #e0a443}
+.why{padding:10px 12px;border-radius:10px;font:500 17px/1.45 Lora;color:#eee6ff;background:#e0a44314;box-shadow:inset 3px 0 0 #e0a443}
 .why.bad{background:#d0505a1c;box-shadow:inset 3px 0 0 #e0707a}
 .go{display:block;width:100%;padding:13px;border:0;border-radius:99px;font:700 16px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 12px #ffcf6a55;cursor:pointer}
 .pop{position:absolute;left:16px;right:16px;top:50%;transform:translate(0,-40%);opacity:0;visibility:hidden;transition:.3s;z-index:20;padding:20px;border-radius:20px;background:#1b1530;box-shadow:0 0 0 1px #c9973f,0 10px 40px #000;text-align:center}
 .pop.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
 .pop h3{font:700 24px "Cormorant Garamond",serif;color:#FFE7A0;margin:0 0 8px}.pop .big{font:700 34px Lora;color:#F3D28B}
-.pop p{font:500 16px/1.45 Lora;color:#eee6ff;margin:8px 0 16px}
+.pop p{font:500 17px/1.45 Lora;color:#eee6ff;margin:8px 0 16px}
 .pop .ghost{display:block;width:100%;margin-top:8px;padding:10px;border:0;background:none;font:600 15px Lora;color:#c9973f;cursor:pointer}
 .phone.dim .screen{filter:brightness(.4)}
 [hidden]{display:none!important}
@@ -110,5 +110,6 @@ more.onclick=()=>{close();open(T.id)};tl.onclick=()=>{close();list()};
 fetch('data/ortografia.json').then(r=>r.json()).then(d=>{D=d;const t=new URLSearchParams(location.search).get('t');t?open(t):list()});
 </script>
 <script src="js/nav.js"></script>
+<style>#scr{gap:14px!important}</style>
 </body>
 </html>

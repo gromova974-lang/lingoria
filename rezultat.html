@@ -24,21 +24,21 @@
 .pt img{width:38px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
 .pt .m{flex:1;min-width:0}
 .pt .n{display:flex;justify-content:space-between;align-items:baseline;font:600 16px Lora}
-.pt .n b{font:700 20px "Cormorant Garamond",serif;color:var(--gold)}
-.pt .n b small{font-size:13px;color:#b8add6}
+.pt .n b{font:700 19px Lora,serif;color:var(--gold)}
+.pt .n b small{font-size:15px;color:#b8add6}
 .pt.bad .n b{color:#ff8f86}
 .thr{position:relative;height:7px;border-radius:9px;background:#0009;box-shadow:inset 0 1px 2px #000,0 0 0 1px #c9973f55;margin-top:3px}
 .thr i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,var(--c),#fff9);box-shadow:0 0 6px var(--c)}
 .thr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
-.seal{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 13px system-ui;color:#fff;border:2px solid #F3D28B;box-shadow:0 0 0 1px #5a3a12,0 2px 4px #000a}
+.seal{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 15px system-ui;color:#fff;border:2px solid #F3D28B;box-shadow:0 0 0 1px #5a3a12,0 2px 4px #000a}
 .seal.ok{background:radial-gradient(#3fd49a,#16794a)}
 .seal.no{background:radial-gradient(#ff6b6b,#9c2020);animation:glow 1.6s infinite}
 
 .next{margin-top:12px;border:solid;border-width:16px 22px;border-image:url(img/a-plate1.webp) 50 70 fill / 16px 22px;padding:0 2px}
 .next h3{font:700 24px "Cormorant Garamond",serif;color:var(--gold)}
-.next p{font:500 16px/1.5 Lora;color:#e6dcff;margin-top:2px}
+.next p{font:500 17px/1.5 Lora;color:#e6dcff;margin-top:2px}
 .next p b{color:#fff3c4}
-.go{display:block;width:100%;height:50px;margin-top:12px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 20px "Cormorant Garamond",serif;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
+.go{display:block;width:100%;height:50px;margin-top:12px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 19px Lora,serif;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -67,7 +67,7 @@
 
     <div class="next">
       <h3>Что дальше</h3>
-      <p>Пройдите пробный экзамен целиком: аудирование, чтение, грамматику, письмо и говорение. Здесь появятся баллы по каждой части, а слабая часть чаще попадёт в рецепт дня.</p>
+      <p>Пройдите пробный экзамен целиком. Здесь появятся баллы по каждой части.</p>
     </div>
 
     <div class="parts"></div>
@@ -86,7 +86,7 @@
 (function(){const ex=Store.exams()[0];
  const ORDER=[['sluchanie','art-3','#B79BFF',30],['czytanie','art-2','#FFB547',30],['gramatyka','art-1','#3FD49A',30],['pisanie','art-4','#FF5C7A',30],['mowienie','art-5','#6EC8FF',40]];
  const go=document.getElementById('go');go.onclick=()=>location.href='probnyj.html';
- const empty=(k,img,c,txt)=>`<div class="pt" style="opacity:.55"><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b style="color:#9d93b8;font-size:14px;white-space:nowrap">${txt}</b></div><div class="thr" style="--p:0%;--c:${c}"><i></i></div></div><span class="seal" style="background:#444">?</span></div>`;
+ const empty=(k,img,c,txt)=>`<div class="pt" style="opacity:.55"><img src="img/${img}.webp" alt=""><div class="m"><div class="n">${UI.PARTS[k]}<b style="color:#9d93b8;font-size:15px;white-space:nowrap">${txt}</b></div><div class="thr" style="--p:0%;--c:${c}"><i></i></div></div><span class="seal" style="background:#444">?</span></div>`;
  const box=document.querySelector('.parts');
  if(!ex){box.innerHTML=ORDER.map(([k,img,c,M])=>empty(k,img,c,'—<small> / '+M+'</small>')).join('');return}
  let got=0,max=0,miss=0,fail=[];

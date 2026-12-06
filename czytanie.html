@@ -9,10 +9,10 @@
 <style>
 .qbox{display:flex;flex-direction:column;gap:12px}
 .words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.words button{min-height:40px;padding:4px 12px;border:0;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:600 14px/1.3 Lora;color:#fff3d6;cursor:pointer;text-align:left}
-.words button small{display:block;font:500 13px Lora;color:#cfc4ea}
+.words button{min-height:40px;padding:4px 12px;border:0;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:600 15px/1.3 Lora;color:#fff3d6;cursor:pointer;text-align:left}
+.words button small{display:block;font:500 15px Lora;color:#cfc4ea}
 .words button.on{background:#3fd49a33;box-shadow:inset 0 0 0 1px #3fd49a}
-.done-mark{font:700 14px Lora;color:#5BE39B}
+.done-mark{font:700 15px Lora;color:#5BE39B}
 /* текст и вопросы — на разных вкладках: текст целиком и крупно, без маленького окошка с прокруткой */
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:#120e22e6;box-shadow:inset 0 0 0 1px #c9973f77}
 .seg2 button{min-height:44px;border:0;border-radius:99px;background:none;font:700 16px Lora;color:#cfc4ea;cursor:pointer}
@@ -55,7 +55,7 @@
   </div>
   <div class="sheet" id="sh" role="dialog" aria-label="Текст крупно"><button class="exp" id="shx" aria-label="Закрыть"></button><h3 id="sht"></h3><div class="src" id="shs"></div><div class="txt" id="shtx"></div></div>
   <div class="pop" id="pop"><h3>Текст прочитан</h3><div class="big" id="pr"></div><p id="pp"></p>
-    <p style="font-size:14px;color:#cfc4ea">Добавьте новые слова в свой словарь:</p><div class="words" id="wd"></div>
+    <p style="font-size:15px;color:#cfc4ea">Добавьте новые слова в свой словарь:</p><div class="words" id="wd"></div>
     <button class="go" id="more">Следующий текст</button><button class="ghost" id="tolist">К списку</button></div>
 </div>
 <script>

@@ -8,7 +8,7 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 .screen::-webkit-scrollbar{display:none}
 .nav{position:sticky;bottom:0;z-index:5;flex-shrink:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;height:auto!important;min-height:90px}
 .lantern{top:calc(env(safe-area-inset-top,0px) - 14px)!important}
-.toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:14px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 14px Lora,serif;max-width:90%;text-align:center;transition:.3s;z-index:20;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:120px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:14px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 15px Lora,serif;max-width:90%;text-align:center;transition:.3s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Плашки: текст строго по центру, чёткие цифры (Lora вместо Cormorant), читаемый размер */
@@ -17,9 +17,9 @@ body{padding:0!important;margin:0!important;display:block!important;background:#
 [data-plate="t-plate"]{font-size:17px!important}
 [data-plate="t-pill"]{font-size:15px!important}
 [data-plate="pill-red"]{font-size:15px!important}
-[data-plate] small{font-size:12px!important;font-weight:600}
+[data-plate] small{font-size:15px!important;font-weight:600}
 .chips{gap:4px!important}
-.chips [data-plate]{--safe:.72;font-size:12.5px!important}
+.chips [data-plate]{--safe:.72;font-size:15px!important}
 /* Цифры: чёткий шрифт с узнаваемой «1» */
 .gold,.pc{font-family:Lora,Georgia,serif!important;font-weight:700!important;letter-spacing:-.01em}
 .head .gold{font-size:26px!important}
@@ -70,7 +70,7 @@ html:has(link[href$="night.css"]) .screen:not(:has(.nav))::after{flex-grow:1}
 
 /* Выпадающие списки даты */
 .dpick{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;gap:8px}
-.dpick span{display:block;font:600 14px/1.3 Lora;color:#cfc4ea;margin-bottom:8px}
+.dpick span{display:block;font:600 15px/1.3 Lora;color:#cfc4ea;margin-bottom:8px}
 .dsel{width:100%;min-height:48px;padding:0 10px;border:0;border-radius:12px;outline:none;font:600 16px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77;color-scheme:dark}
 .dsel option{background:#1a1430;color:#fff3d6}
 .dsel:focus{box-shadow:inset 0 0 0 1.5px #f3d28b}
@@ -107,3 +107,11 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .sbar.long .up{height:32px;background:none;z-index:3}
 .sbar.long .dn{height:32px;background:none;z-index:3}
 .sbar.long b{position:absolute;z-index:2;left:10.5px;width:13px;border:solid 0;border-width:12px 0;border-image:url(../img/sb3-thumb.webp) 24 0 fill / 12px 0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
+
+/* Крупная шкала: подписи ≥15, текст 17, названия 19 Lora; Cormorant только от 24px */
+.li{min-height:72px!important;padding:10px 14px!important;gap:14px!important}
+.li img{width:48px!important;height:48px!important}
+.li b{font:700 19px/1.25 Lora,serif!important}
+.li small{font:500 17px/1.4 Lora!important;color:#ddd3f5!important}
+.li .lv{font:700 15px Lora!important;padding:5px 12px!important}
+.lead,.lead.tight{font:500 17px/1.45 Lora!important}

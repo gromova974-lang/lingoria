@@ -21,7 +21,7 @@ body{background:#0c140f;font-family:Lora,serif;color:var(--cream);display:flex;f
 
 h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2px 0 #0008,0 0 18px #f3d28b55}
 .head{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
-.elx{display:flex;align-items:center;gap:6px;height:36px;padding:0 2px;border:0 solid;border-width:0 26px;border-image:url(img/pill-red.webp) 0 110 fill / 0 26px;font:700 16px "Cormorant Garamond",serif;white-space:nowrap}
+.elx{display:flex;align-items:center;gap:6px;height:36px;padding:0 2px;border:0 solid;border-width:0 26px;border-image:url(img/pill-red.webp) 0 110 fill / 0 26px;font:700 17px Lora,serif;white-space:nowrap}
 
 /* карточки артефактов */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-top:10px}
@@ -42,24 +42,24 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
   filter:drop-shadow(0 0 1px #5a3410) drop-shadow(0 2px 2px #000) drop-shadow(0 0 12px #ffcf6aaa)}
 .pc small{font-size:22px}
 .card.wide .pc{right:-46px;bottom:4px}
-.name{font:700 19px/1.1 "Cormorant Garamond",serif;color:var(--cream);margin-top:2px}
+.name{font:700 18px/1.1 Lora,serif;color:var(--cream);margin-top:2px}
 /* шкала с порогом */
 .bar{position:relative;height:10px;margin:8px 4px 4px;border-radius:9px;background:#0007;box-shadow:inset 0 1px 2px #000a,0 0 0 1px #c9973f66}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,var(--glow),#fff8);box-shadow:0 0 8px var(--glow)}
 .bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
 /* значок статуса в углу */
 .card{position:relative}
-.seal{position:absolute;top:-12px;left:-12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px system-ui;color:#fff;
+.seal{position:absolute;top:-12px;left:-12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 15px system-ui;color:#fff;
   border:2px solid #F3D28B;box-shadow:0 0 0 1px #5a3a12,0 2px 4px #000a}
 .seal.ok{background:radial-gradient(#3fd49a,#16794a)}.seal.bad{background:radial-gradient(#ff6b6b,#9c2020);animation:glow 1.6s infinite}.seal.none{background:radial-gradient(#8a8a8a,#3e3e3e)}
 
 /* слабое звено */
 .weak{margin-top:6px;border:24px solid;border-image:url(img/frame-parchment.webp) 80 fill / 24px stretch;color:var(--ink);display:flex;align-items:center;gap:10px;padding:0 2px}
 .weak .t{flex:1}
-.weak small{display:block;font:700 15px/1 "Cormorant Garamond",serif;color:#a3301f}
+.weak small{display:block;font:700 17px/1 Lora,serif;color:#a3301f}
 .weak b{display:block;font:700 24px/1.05 "Cormorant Garamond",serif;margin-top:3px}
 .weak b span{font-size:18px;color:#7a5530}
-.go{height:40px;padding:0 4px;border:0 solid;border-width:0 24px;border-image:url(img/btn-gold.webp) 0 160 fill / 0 24px;font:700 17px "Cormorant Garamond",serif;color:var(--ink);background:none;cursor:pointer;animation:pulse 2.4s infinite}
+.go{height:40px;padding:0 4px;border:0 solid;border-width:0 24px;border-image:url(img/btn-gold.webp) 0 160 fill / 0 24px;font:700 17px Lora,serif;color:var(--ink);background:none;cursor:pointer;animation:pulse 2.4s infinite}
 @keyframes pulse{50%{filter:brightness(1.12) drop-shadow(0 0 10px #ffb54799)}}
 
 .nav{margin:auto -14px 0;height:90px;padding:12px 18px 16px;display:flex;justify-content:space-around;align-items:center;background:url(img/plank.webp) center top/100% 100% no-repeat}
@@ -101,8 +101,8 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .tsheet .lst a{display:block;padding:12px 16px;border-radius:14px;text-decoration:none;background:#ffffff0d;box-shadow:inset 0 0 0 1px #c9973f55}
 .tsheet .lst a.rec{box-shadow:inset 0 0 0 1.5px #F3D28B,0 0 14px #ffcf6a33}
 .tsheet .lst b{display:block;font:700 16px/1.3 Lora,serif;color:#fff3d6}
-.tsheet .lst span{display:block;font:500 15px/1.4 Lora,serif;color:#b8add6;margin-top:2px}
-.tsheet .lst em{float:right;font:600 12px Lora,serif;font-style:normal;color:#3b2414;background:#F3D28B;border-radius:99px;padding:2px 8px;margin-left:8px}
+.tsheet .lst span{display:block;font:500 17px/1.4 Lora,serif;color:#b8add6;margin-top:2px}
+.tsheet .lst em{float:right;font:600 15px Lora,serif;font-style:normal;color:#3b2414;background:#F3D28B;border-radius:99px;padding:2px 8px;margin-left:8px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0a12">
