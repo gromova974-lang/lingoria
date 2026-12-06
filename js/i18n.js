@@ -19,7 +19,7 @@
   'Все':'Wszystkie','Проверить':'Sprawdź','Дальше':'Dalej','Завершить':'Zakończ','Верно!':'Dobrze!','Неверно.':'Źle.','Правильно:':'Poprawnie:',
   'Текст прочитан':'Tekst przeczytany','Добавьте новые слова в свой словарь:':'Dodaj nowe słowa do swojego słownika:','Следующий текст':'Następny tekst','К списку':'Do listy',
   'прочитан':'przeczytany','Часть пройдена':'Część ukończona','Следующая часть':'Następna część','Текст записи':'Transkrypcja',
-  'Опишите иллюстрацию':'Opisz ilustrację','✓ сделано':'✓ zrobione','Монолог на тему':'Monolog na temat','Ситуация: разговор':'Sytuacja: rozmowa','Мнение с аргументами':'Opinia z argumentami',
+  'Опишите иллюстрацию':'Opisz ilustrację','✓ сделано':'✓ zrobione','Всё задание ▾':'Całe zadanie ▾','Свернуть ▴':'Zwiń ▴','Монолог на тему':'Monolog na temat','Ситуация: разговор':'Sytuacja: rozmowa','Мнение с аргументами':'Opinia z argumentami',
   'Полезные фразы':'Przydatne zwroty','Сохранить':'Zapisz','Телефон услышал:':'Telefon usłyszał:',
   'Минута на подготовку — потом нажмите микрофон и говорите 1–2 минуты':'Minuta na przygotowanie — potem naciśnij mikrofon i mów 1–2 minuty',
   'Идёт запись. Нажмите ещё раз, когда закончите':'Trwa nagrywanie. Naciśnij jeszcze raz, gdy skończysz',
