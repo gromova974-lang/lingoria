@@ -177,6 +177,8 @@ $('toRec').onclick=()=>{clearInterval(tick);tick=null;left=0;show();step('rec')}
 $('rr').onclick=()=>{phase='prep';left=0;show();step('rec')};
 function list(){stopAll();mode(false);const dn=doneM();
  const TR=(Store.profile()||{}).track,all=D.tasks.filter(t=>t.tr&&t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K);
+ const LV={A1:0,A2:1,B1:2,B2:3,C1:4},KO=Object.keys(D.kinds);
+ all.sort((x,y)=>(!!y.tr-!!x.tr)||(KO.indexOf(x.kind)-KO.indexOf(y.kind))||((LV[x.lvl]??9)-(LV[y.lvl]??9)));
  const row=t=>`<a class="li" data-id="${t.id}"><img src="${t.img||'img/art-5.webp'}" class="${t.img?'ph':''}" alt="" loading="lazy"><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`;
  $('ls').innerHTML=(K?'':'<a class="li" href="wymowa.html"><img src="img/mic.webp" alt=""><div class="m"><b>Произношение</b><small>ś / sz, ć / cz, ą / ę, ł — слушать и говорить</small></div><span class="ar">›</span></a>')+
   all.map(row).join('');
