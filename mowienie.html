@@ -34,7 +34,17 @@ details.ph ul{margin:0 0 12px;padding-left:20px;font:500 16px/1.55 Lora;color:#f
 .prep .tm{flex-shrink:0;min-width:72px;text-align:center;line-height:1}
 .prep .tm small{display:block;font:600 12px Lora;color:#cfc4ea;margin-top:4px}
 .prep .go{flex:1}
-#scr .pic{aspect-ratio:16/9}
+#scr .pic{aspect-ratio:16/9;object-position:center 22%}
+.li img.ph{width:56px;height:56px;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 0 0 1.5px #c9973f88}
+details.kg{border-radius:16px;background:linear-gradient(90deg,#1d1633e6,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f55,0 3px 8px #0007}
+details.kg summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;cursor:pointer}
+details.kg summary::-webkit-details-marker{display:none}
+details.kg summary b{flex:1;font:700 21px/1.2 "Cormorant Garamond",serif;color:var(--gold)}
+details.kg summary span{font:600 15px Lora;color:#cfc4ea}
+details.kg summary::after{content:"›";font:400 26px Lora;color:#F3D28B;transition:transform .2s}
+details.kg[open] summary::after{transform:rotate(90deg)}
+details.kg .kl{display:flex;flex-direction:column;gap:8px;padding:0 8px 8px}
+details.kg .li{box-shadow:inset 0 0 0 1px #c9973f33;background:#0e0a1c99}
 #scr.rec .pic{aspect-ratio:auto;height:112px}
 #scr.rec .eyebrow{display:none}
 #scr.rec .rec{flex-direction:row;justify-content:center;gap:24px}
@@ -115,8 +125,13 @@ function step(s){const V={prep:['cd','pb'],rec:['cd','rc'],done:['au','said','cr
 $('toRec').onclick=()=>{clearInterval(tick);left=0;show();step('rec')};
 $('rr').onclick=()=>{phase='prep';left=0;show();step('rec')};
 function list(){stopAll();mode(false);const dn=doneM();
- const TR=(Store.profile()||{}).track;$('ls').innerHTML=(K?'':'<a class="li" href="wymowa.html"><img src="img/mic.webp" alt=""><div class="m"><b>Произношение</b><small>ś / sz, ć / cz, ą / ę, ł — слушать и говорить</small></div><span class="ar">›</span></a>')+D.tasks.filter(t=>t.tr&&t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K).map(t=>`<a class="li" data-id="${t.id}"><img src="img/art-5.webp" alt=""><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
- $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
+ const TR=(Store.profile()||{}).track,all=D.tasks.filter(t=>t.tr&&t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K);
+ const row=t=>`<a class="li" data-id="${t.id}"><img src="${t.img||'img/art-5.webp'}" class="${t.img?'ph':''}" alt="" loading="lazy"><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${t.lvl}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓ сделано</span>':''}</small></div></a>`;
+ const groups=Object.keys(D.kinds).map(k=>[k,all.filter(t=>t.kind===k)]).filter(g=>g[1].length);
+ $('ls').innerHTML=(K?'':'<a class="li" href="wymowa.html"><img src="img/mic.webp" alt=""><div class="m"><b>Произношение</b><small>ś / sz, ć / cz, ą / ę, ł — слушать и говорить</small></div><span class="ar">›</span></a>')+
+  (K?all.map(row).join(''):groups.map(([k,L])=>`<details class="kg"><summary><b>${D.kinds[k]}</b><span>${L.filter(t=>dn.includes(t.id)).length} / ${L.length}</span></summary><div class="kl">${L.map(row).join('')}</div></details>`).join(''));
+ $('ls').querySelectorAll('details.kg').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$('ls').querySelectorAll('details.kg').forEach(o=>{if(o!==d)o.open=false})}));
+ $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
  $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';

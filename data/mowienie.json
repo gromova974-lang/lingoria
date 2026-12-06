@@ -14,42 +14,483 @@
  ],
  "tasks": [
   {
-   "id": "m1",
+   "id": "o1",
    "kind": "opis",
    "lvl": "B1",
-   "img": "img/bg-library.webp",
-   "title": "Biblioteka",
+   "img": "img/opis/u-lekarza.webp",
+   "title": "U lekarza",
    "plan": [
-    "Co widzisz na pierwszym planie, a co w tle?",
-    "Jaka jest atmosfera tego miejsca?",
-    "Kto mógłby tu przychodzić i po co?",
-    "Czy lubisz takie miejsca? Dlaczego?"
+    "Kto jest na zdjęciu i gdzie są te osoby?",
+    "Jak myślisz, dlaczego chłopak przyszedł do lekarza?",
+    "O co lekarka może go pytać?",
+    "Co robisz, kiedy jesteś chory / chora?"
    ],
    "phrases": [
     "Na pierwszym planie widzę…",
     "W tle znajduje się…",
     "Po lewej / po prawej stronie jest…",
-    "Wydaje mi się, że…",
-    "To miejsce kojarzy mi się z…"
+    "Chłopak ma chyba problem z…",
+    "Lekarka zapisuje coś w karcie."
    ]
   },
   {
-   "id": "m2",
+   "id": "o2",
    "kind": "opis",
-   "lvl": "B1",
-   "img": "img/bg-forest.webp",
-   "title": "Las",
+   "lvl": "A2",
+   "img": "img/opis/sprzatanie.webp",
+   "title": "Sprzątanie w domu",
    "plan": [
-    "Opisz, co widać na ilustracji.",
-    "Jaka jest pora roku i pogoda? Po czym to poznajesz?",
-    "Co można robić w takim miejscu?",
-    "Wolisz odpoczywać w lesie czy w mieście?"
+    "Co robi każda osoba na zdjęciu?",
+    "Jak wygląda to mieszkanie?",
+    "Kto w Twoim domu sprząta i jak często?",
+    "Których prac domowych nie lubisz? Dlaczego?"
    ],
    "phrases": [
-    "Na ilustracji widać…",
-    "Prawdopodobnie jest…, bo…",
-    "Można tu…",
-    "Wolę…, ponieważ…"
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Kobieta odkurza / wyciera stół.",
+    "Dziecko zbiera zabawki do koszyka."
+   ]
+  },
+  {
+   "id": "o3",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/egzamin.webp",
+   "title": "Na egzaminie",
+   "plan": [
+    "Gdzie jesteśmy i co się dzieje?",
+    "Jak czują się uczniowie? Po czym to widać?",
+    "Co robi nauczycielka?",
+    "Opowiedz o egzaminie, który dobrze pamiętasz."
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Chłopak w pierwszym rzędzie wygląda na zmęczonego.",
+    "Na tablicy jest napisane, że egzamin trwa…"
+   ]
+  },
+  {
+   "id": "o4",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/targ.webp",
+   "title": "Na targu",
+   "plan": [
+    "Co można kupić na tym targu?",
+    "Co robi kobieta z koszykiem?",
+    "Jaka jest pora roku? Po czym to poznajesz?",
+    "Gdzie wolisz robić zakupy: na targu czy w supermarkecie? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Sprzedawca podaje jej…",
+    "Na straganie leżą warzywa i owoce."
+   ]
+  },
+  {
+   "id": "o5",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/przymierzalnia.webp",
+   "title": "W przymierzalni",
+   "plan": [
+    "Gdzie są te kobiety i co robią?",
+    "Jak wygląda sukienka? Na jaką okazję może być?",
+    "Co mówi koleżanka, jak myślisz?",
+    "Lubisz robić zakupy z przyjaciółmi czy sama / sam? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Dziewczyna przymierza czerwoną sukienkę.",
+    "Koleżanka siedzi i się uśmiecha."
+   ]
+  },
+  {
+   "id": "o6",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/dom-z-ogrodem.webp",
+   "title": "Dom z ogrodem",
+   "plan": [
+    "Opisz dom i ogród.",
+    "Jaka jest pora dnia i pora roku?",
+    "Kto mógłby tu mieszkać?",
+    "Wolisz mieszkać w domu czy w mieszkaniu w mieście? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na trawie leży pies.",
+    "W oknach pali się światło."
+   ]
+  },
+  {
+   "id": "o7",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/wies.webp",
+   "title": "Na wsi",
+   "plan": [
+    "Co widzisz w gospodarstwie?",
+    "Jakie zwierzęta tu mieszkają?",
+    "Jak może wyglądać dzień ludzi, którzy tu pracują?",
+    "Czy chciałabyś / chciałbyś mieszkać na wsi? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Przed stodołą stoi traktor.",
+    "W ogródku rosną warzywa."
+   ]
+  },
+  {
+   "id": "o8",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/lotnisko.webp",
+   "title": "Na lotnisku",
+   "plan": [
+    "Gdzie jest dziewczyna i co robi?",
+    "Dokąd może lecieć? Co jest na tablicy odlotów?",
+    "Jak się czuje? Po czym to widać?",
+    "Opowiedz o swojej ostatniej podróży."
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Dziewczyna patrzy na tablicę odlotów.",
+    "Ma ze sobą walizkę i plecak."
+   ]
+  },
+  {
+   "id": "o9",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/przeprowadzka.webp",
+   "title": "Przeprowadzka",
+   "plan": [
+    "Co się dzieje na zdjęciu?",
+    "Jak czuje się kobieta z kartonem?",
+    "Co jest najtrudniejsze w przeprowadzce?",
+    "Czy kiedyś się przeprowadzałaś / przeprowadzałeś? Jak to wyglądało?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Kobieta niesie ciężki karton.",
+    "W tle mężczyzna rozpakowuje rzeczy."
+   ]
+  },
+  {
+   "id": "o10",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/jezioro-w-gorach.webp",
+   "title": "Jezioro w górach",
+   "plan": [
+    "Opisz krajobraz.",
+    "Kto mógł zostawić plecak na pomoście?",
+    "Co można tu robić?",
+    "Wolisz odpoczywać w górach czy nad morzem? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na pomoście leży plecak.",
+    "Przy brzegu stoi łódka."
+   ]
+  },
+  {
+   "id": "o11",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/turysci-z-mapa.webp",
+   "title": "Turyści w mieście",
+   "plan": [
+    "Kim są te osoby i co robią?",
+    "Jak myślisz, czego szukają?",
+    "Co zrobiłabyś / zrobiłbyś na ich miejscu?",
+    "Jak szukasz drogi w nowym mieście: mapa, telefon czy pytasz ludzi?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Chłopak pokazuje coś ręką.",
+    "Dziewczyna trzyma mapę i chyba się zgubili."
+   ]
+  },
+  {
+   "id": "o12",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/biwak.webp",
+   "title": "Biwak nad jeziorem",
+   "plan": [
+    "Co widzisz na zdjęciu?",
+    "Co ludzie będą tu jeść?",
+    "Jakie są plusy i minusy spania w namiocie?",
+    "Czy byłaś / byłeś kiedyś na biwaku? Opowiedz."
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Przy namiocie pali się ognisko.",
+    "Na stole leżą warzywa i kubki."
+   ]
+  },
+  {
+   "id": "o13",
+   "kind": "opis",
+   "lvl": "B2",
+   "img": "img/opis/zebranie.webp",
+   "title": "Zebranie w pracy",
+   "plan": [
+    "Gdzie są te osoby i co robią?",
+    "Kto tu, Twoim zdaniem, decyduje?",
+    "Jakie są plusy i minusy pracy w zespole?",
+    "Wolisz pracować sama / sam czy w grupie? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Kobieta coś pokazuje na planie.",
+    "Wszyscy uważnie słuchają."
+   ]
+  },
+  {
+   "id": "o14",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/po-przeprowadzce.webp",
+   "title": "Odpoczynek po przeprowadzce",
+   "plan": [
+    "Co widzisz na zdjęciu?",
+    "Jak czują się te osoby i dlaczego?",
+    "Co jeszcze muszą zrobić w nowym mieszkaniu?",
+    "Jak odpoczywasz po ciężkim dniu?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Wokół stoją kartony.",
+    "Chłopak pije kawę, a dziewczyna patrzy w telefon."
+   ]
+  },
+  {
+   "id": "o15",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/kawiarnia.webp",
+   "title": "W kawiarni",
+   "plan": [
+    "Kto jest na zdjęciu i gdzie?",
+    "Co zamówili?",
+    "O czym mogą rozmawiać?",
+    "Jak często spotykasz się ze znajomymi w kawiarni?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Chłopak pokazuje coś w telefonie.",
+    "Na stole jest kawa i sernik."
+   ]
+  },
+  {
+   "id": "o16",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/urodziny.webp",
+   "title": "Przyjęcie urodzinowe",
+   "plan": [
+    "Co się dzieje na zdjęciu?",
+    "Kto ma urodziny? Po czym to widać?",
+    "Co przygotowali goście?",
+    "Jak lubisz obchodzić swoje urodziny?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Kobieta w drzwiach jest bardzo zaskoczona.",
+    "To chyba przyjęcie-niespodzianka."
+   ]
+  },
+  {
+   "id": "o17",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/pociag-odjechal.webp",
+   "title": "Uciekł mi pociąg",
+   "plan": [
+    "Gdzie jest mężczyzna i co się stało?",
+    "Co jest napisane na tablicy?",
+    "Co może teraz zrobić?",
+    "Czy kiedyś spóźniłaś / spóźniłeś się na pociąg albo samolot? Co zrobiłaś / zrobiłeś?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Pociąg do Krakowa właśnie odjechał.",
+    "Mężczyzna jest zdenerwowany."
+   ]
+  },
+  {
+   "id": "o18",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/jesienny-spacer.webp",
+   "title": "Jesienny spacer",
+   "plan": [
+    "Kto jest na zdjęciu i co robi?",
+    "Jaka jest pogoda i pora roku?",
+    "Jak są ubrani?",
+    "Jaka pora roku podoba Ci się najbardziej? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Idą przez park i piją kawę.",
+    "Wszędzie leżą kolorowe liście."
+   ]
+  },
+  {
+   "id": "o19",
+   "kind": "opis",
+   "lvl": "A2",
+   "img": "img/opis/gotowanie.webp",
+   "title": "Gotujemy razem",
+   "plan": [
+    "Kto jest na zdjęciu i co robi?",
+    "Co mogą gotować?",
+    "Jaka jest atmosfera?",
+    "Kto gotuje w Twoim domu? Jakie jest Twoje ulubione danie?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Mężczyzna kroi pomidory.",
+    "Kobieta miesza makaron w garnku."
+   ]
+  },
+  {
+   "id": "o20",
+   "kind": "opis",
+   "lvl": "B2",
+   "img": "img/opis/praca-w-domu.webp",
+   "title": "Praca w domu",
+   "plan": [
+    "Opisz kobietę i miejsce, w którym pracuje.",
+    "Jak się czuje? Co mogło się stać?",
+    "Jakie są zalety i wady pracy zdalnej?",
+    "Czy według Ciebie praca z domu to przyszłość? Uzasadnij."
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Kobieta wygląda na zmęczoną / zamyśloną.",
+    "Na biurku leży laptop, notes i kubek."
+   ]
+  },
+  {
+   "id": "o21",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/kwiaciarnia.webp",
+   "title": "Kwiaciarnia",
+   "plan": [
+    "Opisz to miejsce.",
+    "Jaka jest pora roku i pogoda?",
+    "Komu i z jakiej okazji kupujemy kwiaty?",
+    "Kiedy ostatnio kupiłaś / kupiłeś komuś kwiaty?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Przed sklepem stoją kwiaty w doniczkach.",
+    "Ulica jest mokra po deszczu."
+   ]
+  },
+  {
+   "id": "o22",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/przychodnia.webp",
+   "title": "W przychodni",
+   "plan": [
+    "Gdzie jest kobieta i z kim rozmawia?",
+    "W jakiej sprawie mogła przyjść?",
+    "Co powie jej pani w rejestracji?",
+    "Jak umawiasz się do lekarza: przez telefon, internet czy osobiście?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Kobieta pyta o wizytę w rejestracji.",
+    "Na tablicy są gabinety i laboratorium."
+   ]
+  },
+  {
+   "id": "o23",
+   "kind": "opis",
+   "lvl": "B2",
+   "img": "img/opis/sasiedzi.webp",
+   "title": "Kłótnia z sąsiadem",
+   "plan": [
+    "Co się dzieje na zdjęciu?",
+    "Jaki jest problem? Kto ma rację?",
+    "Jak można rozwiązać taki konflikt?",
+    "Jakie zasady powinny obowiązywać sąsiadów w bloku? Uzasadnij."
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Sąsiadka skarży się na hałas.",
+    "Chłopak tłumaczy się i rozkłada ręce."
+   ]
+  },
+  {
+   "id": "o24",
+   "kind": "opis",
+   "lvl": "B1",
+   "img": "img/opis/latarnia.webp",
+   "title": "Latarnia morska",
+   "plan": [
+    "Opisz krajobraz.",
+    "Jaka jest pogoda?",
+    "Do czego służy latarnia morska?",
+    "Wolisz spokojne miejsca na łonie natury czy miasto? Dlaczego?"
+   ],
+   "phrases": [
+    "Na pierwszym planie widzę…",
+    "W tle znajduje się…",
+    "Po lewej / po prawej stronie jest…",
+    "Na skałach stoi biało-czerwona latarnia.",
+    "Nad morzem latają mewy."
    ]
   },
   {
