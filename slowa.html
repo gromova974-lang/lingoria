@@ -65,6 +65,7 @@ const TITLE={rec:'Что значит это слово?',recall:'Как это 
 let D=null,Q=[],i=0,ok=0,done=0,pick=null,checked=false,cur=null;
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L');
 const say=t=>UI.play('w-none',[['K',t]],.9);
+document.addEventListener('pointerdown',()=>window._touched=1,{once:true});
 
 function start(extra){const s=Vocab.session(D,12,extra);i=0;ok=0;done=0;$('pts').textContent='0 ✦';
   const a=s.rev.map(w=>({w,t:Vocab.type(w.pl)})),b=s.fresh.map(w=>({w,t:'rec',intro:1}));
@@ -87,7 +88,8 @@ function show(){cur=Q[i];pick=null;checked=false;const {w,t}=cur,st=Vocab.state(
     `<button class="say big" id="sy" aria-label="Послушать ещё раз"></button>`)+
    `<div class="meta">${w.top}${w.lv?' · '+w.lv:''}${known?' · вы отметили «знаю»':''}</div>`;
   const sy=$('sy');if(sy)sy.onclick=()=>say(t==='listen'?cur.p.pl:Vocab.clean(w.pl));
-  if(t==='rec')say(Vocab.clean(w.pl));if(t==='listen')setTimeout(()=>say(cur.p.pl),250);
+  // сам звук — только после первого касания: при входе на экран ничего не играет
+  if(t==='listen'&&window._touched)setTimeout(()=>say(cur.p.pl),250);
   if(t==='rec'||t==='recall'){const o=opts(w,t==='rec'?'ru':'pl');cur.right=t==='rec'?w.ru:w.pl;
     $('ans').innerHTML='<div class="opts">'+o.map((x,k)=>`<button class="opt" data-v="${x.replace(/"/g,'&quot;')}"><i>${'ABCD'[k]}</i><span>${x}</span></button>`).join('')+'</div>';
     $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('go').disabled=false})}

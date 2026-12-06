@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Экзамен · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-awards.webp) center/cover}
+.phone::before{background:linear-gradient(#0006,#0000 20%,#0000 80%,#0007)}
+.screen{padding:0 24px}
+.title{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.title h1{flex:none;font-size:38px}
+.title img{height:28px;transform:rotate(-90deg)}
+.title img.r{transform:rotate(90deg) scaleX(-1)}
+.chip{align-self:center;height:32px;display:flex;align-items:center;padding:0 2px;margin-top:2px;border:0 solid;border-width:0 22px;border-image:url(img/t-pill.webp) 0 100 fill / 0 22px;font:700 15px Lora;color:var(--gold)}
+
+.count{display:flex;align-items:center;justify-content:space-between;margin-top:10px;border:solid;border-width:16px 22px;border-image:url(img/a-plate1.webp) 50 70 fill / 16px 22px;padding:0 4px}
+.count small{display:block;font:500 15px Lora;color:#c8bde8}
+.count .gold{font-size:46px;padding:0}
+.count .gold small{display:inline;font-size:22px;color:inherit}
+.count .r{text-align:right}
+.count .r b{display:block;font:700 24px/1 "Cormorant Garamond",serif;color:var(--gold)}
+
+.ready{margin-top:10px;border:solid;border-width:16px 22px;border-image:url(img/a-plate3.webp) 60 80 fill / 16px 22px;padding:0 2px}
+.ready .hd{display:flex;justify-content:space-between;align-items:baseline}
+.ready h3{font:700 24px "Cormorant Garamond",serif;color:var(--cream)}
+.ready .hd span{font:500 14px Lora;color:#c8bde8}
+.pt{display:flex;align-items:center;gap:10px;margin-top:7px}
+.pt img{width:38px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+.pt.none img{filter:grayscale(1) brightness(.5)}
+.pt .m{flex:1;min-width:0}
+.pt .n{display:flex;justify-content:space-between;align-items:baseline;font:600 14px Lora}
+.pt .n .gold{font-size:22px;padding:0}
+.pt .n em{font:500 13px Lora;font-style:normal;color:#9d93b8}
+.thr{position:relative;height:7px;border-radius:9px;background:#0009;box-shadow:inset 0 1px 2px #000,0 0 0 1px #c9973f55;margin-top:3px}
+.thr i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,var(--c),#fff9);box-shadow:0 0 6px var(--c)}
+.thr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
+
+.go{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:56px;margin-top:12px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
+.go b{font:700 24px/1 "Cormorant Garamond",serif}
+.go span{font:600 13px Lora;opacity:.8}
+.part{display:block;width:100%;height:46px;margin-top:8px;border:0 solid;border-width:0 24px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 24px;background:none;font:700 20px "Cormorant Garamond",serif;color:#f3e9ff;cursor:pointer}
+.hist{display:flex;justify-content:space-between;font:500 15px Lora;color:#b8add6;margin-top:10px;padding:0 4px}
+.hist b{color:var(--gold);font:700 15px Lora}
+.gonote{text-align:center;font:500 15px Lora;color:#cfc4ea;margin-top:12px}
+.go{margin-top:4px!important;font:700 24px "Cormorant Garamond",serif!important;color:#3b2414}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body class="lib">
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
+<div class="note">Экран «Экзамен». Золотая засечка на шкалах — порог 50%, ниже которого часть не сдана. Тап по части показывает, что в ней проверяют.</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
+  <i class="fly" style="left:10%;top:40%;--x:30px;--y:-50px;--d:8s"></i>
+  <i class="fly" style="left:90%;top:28%;--x:-25px;--y:-40px;--d:10s;animation-delay:2s"></i>
+
+  <div class="screen">
+    <div class="title cm-top"><img src="img/a-laurel.webp" alt=""><h1>Экзамен</h1><img class="r" src="img/a-laurel.webp" alt=""></div>
+    <div class="chip">B1 · июнь 2027</div>
+
+    <div class="count">
+      <div><small>до экзамена</small><span class="gold">≈ 200 <small>дней</small></span></div>
+      <div class="r"><small>следующая цель</small><b>B2</b></div>
+    </div>
+
+    <div class="ready">
+      <div class="hd"><h3>Готовность</h3><span>нужно ≥ 50% в каждой</span></div>
+      <div class="pt" data-d="Аудирование: короткие фразы, диалоги, интервью. 30 баллов."><img src="img/art-3.webp" alt=""><div class="m"><div class="n">Аудирование<span class="gold">73<small>%</small></span></div><div class="thr" style="--p:73%;--c:#B79BFF"><i></i></div></div></div>
+      <div class="pt" data-d="Чтение: тексты, правда/неправда, заголовки. 30 баллов."><img src="img/art-2.webp" alt=""><div class="m"><div class="n">Чтение<span class="gold">87<small>%</small></span></div><div class="thr" style="--p:87%;--c:#FFB547"><i></i></div></div></div>
+      <div class="pt" data-d="Грамматика: формы слов, падежи, время. 30 баллов."><img src="img/art-1.webp" alt=""><div class="m"><div class="n">Грамматика<span class="gold">58<small>%</small></span></div><div class="thr" style="--p:58%;--c:#3FD49A"><i></i></div></div></div>
+      <div class="pt none" data-d="Письмо: 2 текста, короткий и длинный. 30 баллов. Ещё не проверяли."><img src="img/art-4.webp" alt=""><div class="m"><div class="n">Письмо<em>нет данных</em></div><div class="thr" style="--p:0%;--c:#FF5C7A"><i></i></div></div></div>
+      <div class="pt none" data-d="Говорение: монолог, диалог, мнение. 40 баллов. Ещё не проверяли."><img src="img/art-5.webp" alt=""><div class="m"><div class="n">Говорение<em>нет данных</em></div><div class="thr" style="--p:0%;--c:#6EC8FF"><i></i></div></div></div>
+    </div>
+
+    <div class="gonote">как настоящий: 5 частей · 2 ч 45 мин</div>
+    <button class="go tight" onclick="location.href='probnyj.html'">Пробный экзамен</button>
+    <button class="part tight" data-soon>Тренировать одну часть</button>
+    <a class="hist" href="rezultat.html" style="text-decoration:none"><span>пробный экзамен ›</span><b>—</b></a>
+    <div class="hist tight" id="ht"></div>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
+      <a class="on" href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
+ t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
+document.querySelectorAll('.pt').forEach(p=>p.onclick=()=>toast(p.dataset.d));
+document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Этот экран ещё в работе'));
+</script>
+<script>
+(function(){const ORDER=['sluchanie','czytanie','gramatyka','pisanie','mowienie'],pp=Store.parts();
+ document.querySelectorAll('.ready .pt').forEach((el,i)=>{const k=ORDER[i],v=pp[k];el.classList.toggle('none',v==null);
+  el.querySelector('.n').innerHTML=UI.PARTS[k]+(v==null?'<em>нет данных</em>':'<span class="gold">'+v+'<small>%</small></span>');
+  el.querySelector('.thr').style.setProperty('--p',(v||0)+'%')});
+ const PR=Store.profile()||{},M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+ let ed=PR.date?new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20):new Date(Date.now()+182*864e5);
+ document.querySelector('.chip').textContent=(PR.goal==='free'?'Ориентир':(PR.goal||'B1'))+' · '+M[ed.getMonth()]+' '+ed.getFullYear();
+ if(PR.goal!=='B1')document.querySelector('.count .r').style.display='none';
+ const d=Math.max(0,Math.ceil((ed-Date.now())/864e5));
+ document.querySelector('.count .gold').innerHTML='≈ '+d+' <small>'+UI.plural(d,'день','дня','дней')+'</small>';
+ const PRf=Store.profile()||{};if(PRf.tested)ht.innerHTML='<span>'+new Date(PRf.tested).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · тест на уровень</span><b>'+(PRf.level==='A0'?'A1':PRf.level)+'</b>';else ht.style.display='none';
+ const ex=Store.exams();const H=document.querySelectorAll('.hist');
+ if(ex.length){const e=ex[0];H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';
+  const M5={sluchanie:30,czytanie:30,gramatyka:30,pisanie:30,mowienie:40};let g=0,m=0;for(const k in M5)if(e.parts[k]){g+=Math.round(e.parts[k][0]/e.parts[k][1]*M5[k]);m+=M5[k]}
+  H[0].querySelector('b').textContent=m?g+' / '+m:'—'}else H[0].style.display='none';
+})();
+</script>
+<script src="js/nav.js"></script>
+<style>/* proto */
+.li{min-height:72px!important;padding:10px 14px!important;gap:14px!important}
+.li img{width:48px!important;height:48px!important}
+.li b{font:700 19px/1.25 Lora,serif!important}
+.li small{font:500 16px/1.4 Lora!important;color:#ddd3f5!important}
+.li .lv{font:700 15px Lora!important;padding:5px 12px!important}
+.lead,.lead.tight{font:500 17px/1.45 Lora!important}
+
+.chip{font:700 17px Lora!important}
+.count small{font:500 16px Lora!important}
+.count .r b{font-size:30px!important}
+.ready .hd{flex-direction:column;align-items:flex-start!important;gap:2px}
+.ready .hd span{font:500 16px Lora!important}
+.pt .n{font:600 18px Lora!important}
+.pt .n em{font:500 16px Lora!important}
+.go span{font:600 15px Lora!important}
+.hist{font:500 16px Lora!important}.hist b{font:700 16px Lora!important}
+.gonote{font:500 16px Lora!important}
+</style>
+</body>
+</html>

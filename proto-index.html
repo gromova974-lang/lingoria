@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#F3D28B;--gold2:#C9973F;--ink:#3B2414;--cream:#FFF3D6;--em:#7CF0B8}
+*{box-sizing:border-box;margin:0;font-variant-numeric:lining-nums}
+body{background:#0c140f;font-family:Lora,serif;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 16px 60px}
+.note{max-width:620px;font-size:14px;line-height:1.5;color:#cfc5a8;text-align:center}
+.ctrl{display:flex;gap:8px;align-items:center;font-size:14px;color:#cfc5a8}
+.ctrl input{accent-color:#3FD49A}
+
+/* телефон: ширина меняется, всё тянется */
+.phone{position:relative;width:var(--pw,390px);height:844px;border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #050806,0 30px 80px #000;
+  background:url(img/bg-forest.webp) center/cover;container-type:inline-size}
+.phone::before{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 18%,#0000 70%,#000a);pointer-events:none}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font:600 15px/1 system-ui;z-index:5}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.screen{position:absolute;inset:54px 0 0;display:flex;flex-direction:column;padding:6px 14px 0}
+
+/* фонарь качается */
+.lantern{position:absolute;top:-14px;left:10px;width:62px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffb84d88);z-index:2}
+.lantern::after{content:"";position:absolute;left:50%;top:62%;width:90px;height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffcc6688,#0000 65%);animation:glow 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg)}}
+@keyframes glow{50%{opacity:.45}}
+
+/* светлячки */
+.fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 8px 2px #ffd36a;animation:fly var(--d,9s) ease-in-out infinite;opacity:0}
+@keyframes fly{0%,100%{opacity:0;transform:translate(0,0)}20%,80%{opacity:1}50%{transform:translate(var(--x,20px),var(--y,-40px))}}
+
+/* серия: красный кружок с огоньком, число — на золотом значке */
+.streak{position:relative;display:block;width:42px;height:42px;flex-shrink:0;border-radius:50%;text-decoration:none;
+  background:radial-gradient(circle at 35% 30%,#d0452f,#7a1410 72%);box-shadow:0 0 0 2px #c9973f,0 0 0 4px #5a3a12,0 3px 8px #000a,0 0 12px #ff5a2a55}
+.streak img{position:absolute;left:50%;top:50%;height:26px;margin:-14px 0 0 -10px;animation:flick 1.3s ease-in-out infinite;transform-origin:50% 90%}
+.streak b{position:absolute;right:-8px;bottom:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;
+  background:linear-gradient(#fff4c2,#f0b84a);box-shadow:0 0 0 1.5px #5a3a12,0 2px 4px #000a;font:700 13px/22px Lora,Georgia,serif;color:#3b1a0c;text-align:center}
+.streak.zero b{display:none}
+@keyframes flick{50%{transform:scale(1.08,.94) rotate(-3deg)}}
+
+/* рамки: 9 частей, углы не растягиваются */
+.fr-green{border:28px solid;border-image:url(img/frame-green.webp) 70 fill / 28px stretch;padding:2px 6px}
+.fr-parch{border:30px solid;border-image:url(img/frame-parchment.webp) 80 fill / 30px stretch;padding:0 4px}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);text-shadow:0 2px 0 #0007,0 0 18px #f3d28b44}
+.elix{margin-top:8px;text-align:center}
+.elix h1{font-size:30px;line-height:1}
+.ehead{display:flex;justify-content:center;align-items:baseline;gap:10px}
+.pct{font:700 26px/1 "Cormorant Garamond",serif;color:var(--cream);text-shadow:0 0 12px #7cf0b866}
+
+/* колба: пустое стекло + жидкость по проценту */
+.tube{position:relative;width:100%;aspect-ratio:900/175;margin:6px 0 2px}
+.tube>img{position:absolute;inset:0;width:100%;height:100%}
+.liq{position:absolute;top:0;bottom:0;left:15.62%;width:68.85%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--p) - 18px),transparent calc(var(--p) + 4px));mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--p) - 18px),transparent calc(var(--p) + 4px))}
+.liq img{width:100%;height:100%;animation:shimmer 4s ease-in-out infinite}
+@keyframes shimmer{50%{filter:brightness(1.25) hue-rotate(12deg)}}
+
+.mark{position:absolute;top:12%;bottom:12%;left:calc(15.62% + 68.85% * .6);width:2px;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.marks{position:relative;height:16px;margin-top:0;font:700 15px "Cormorant Garamond",serif;color:var(--gold)}
+.marks span{position:absolute;transform:translateX(-50%)}
+.sub{font-size:13px;font-style:italic;color:#f1e6c6;margin-top:4px}
+.sub b{color:var(--em);font-style:normal}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:200px;margin-top:6px;
+  border:0 solid;border-width:0 30px;border-image:url(img/pill-green.webp) 0 110 fill / 0 30px;font:700 17px "Cormorant Garamond",serif;color:var(--cream);padding:0 6px}
+
+/* рецепт */
+.recipe{margin-top:6px;color:var(--ink)}
+.rhead{display:flex;align-items:center;justify-content:space-between;margin:-8px -6px 2px}
+.plate{height:46px;padding:0 6px;display:flex;align-items:center;border:0 solid;border-width:0 34px;border-image:url(img/plate-title.webp) 0 140 fill / 0 34px}
+.plate h2{color:var(--ink);text-shadow:none;font-size:23px;white-space:nowrap}
+.time{flex-shrink:0;white-space:nowrap;height:32px;padding:0 2px;display:flex;align-items:center;gap:5px;border:0 solid;border-width:0 26px;border-image:url(img/pill-red.webp) 0 110 fill / 0 26px;color:var(--cream);font:700 15px "Cormorant Garamond",serif}
+.row{display:flex;align-items:center;gap:10px;padding:5px 6px;margin:0 -6px;border-bottom:1px dashed #a8835266;border-radius:10px;cursor:pointer;transition:background .2s,transform .1s}
+.row:hover{background:#c99a4a22}.row:active{transform:scale(.98)}
+.row b{font:700 18px Lora;color:#a88352;margin-left:-2px}
+.row.done span{opacity:.5;text-decoration:line-through;text-decoration-color:#a8835299}
+.row.done em{background:#2f8f5b;border-color:#2f8f5b;color:#fff}
+.row.done img{filter:saturate(.3) opacity(.6)}
+.row.next{background:#c99a4a2e;box-shadow:inset 0 0 0 1px #c99a4a66}
+.row:last-child{border:0}
+.row img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px #0005)}
+.row span{flex:1;font-size:14.5px;font-weight:600;line-height:1.2}
+.row em{font:600 12px Lora;font-style:normal;border:1px solid #a88352;border-radius:99px;padding:2px 8px;white-space:nowrap}
+
+.start{display:block;margin:4px auto 0;width:78%;aspect-ratio:800/195;background:url(img/btn-gold.webp) center/100% 100% no-repeat;border:0;
+  font:700 30px "Cormorant Garamond",serif;color:var(--ink);text-shadow:0 1px 0 #fff6;animation:pulse 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes pulse{50%{filter:brightness(1.12) drop-shadow(0 0 14px #ffb54799)}}
+
+.nav{margin:auto -14px 0;height:90px;padding:12px 18px 16px;display:flex;justify-content:space-around;align-items:center;
+  background:url(img/plank.webp) center top/100% 100% no-repeat}
+.nav a{flex:1;max-width:84px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 13px "Cormorant Garamond",serif;color:#e9d7ae;text-decoration:none;border-radius:12px;transition:transform .15s}
+.nav a:active{transform:scale(.94)}
+.nav a.on{background:url(img/nav-active.webp) center/100% 100% no-repeat;color:var(--gold);text-shadow:0 0 10px #f3d28b88;filter:drop-shadow(0 0 8px #3fd49a66)}
+.nav img{height:32px;max-width:48px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
+.nav a.on img{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+.tube{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
+.toprow{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:2px}
+.toprow .streak{align-self:auto;margin-top:0}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<style>
+/* Рецепт дня: строки не ниже 48 px, текст 15/1.35, бейджи и время — Lora (мельче 18 px Cormorant не используем) */
+.row{min-height:52px;padding:6px!important}
+.row span{font-size:15px!important;line-height:1.35!important}
+.row em{font-size:13px!important;padding:3px 10px!important}
+.time{font:700 14px Lora,serif!important}
+.rhead{margin:-8px -6px 8px!important}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
+<div class="note">Главный экран в новом визуале под наш макет: без «Привет» и даты, шкала до B2 с отметкой B1. Колба, фонарь, огонь, кнопка и светлячки анимированы. Ползунок меняет ширину телефона, чтобы проверить, как экран тянется.</div>
+<div class="ctrl">Ширина <input type="range" min="340" max="440" value="390" id="w"> <b id="wv">390</b> px · Прогресс <input type="range" min="0" max="100" value="35" id="p"> <b id="pv">35</b>%</div>
+
+<div class="phone" id="ph">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="notch"></div>
+  <img class="lantern" src="img/lantern.webp" alt="">
+  <i class="fly" style="left:12%;top:40%;--x:30px;--y:-60px;--d:8s"></i>
+  <i class="fly" style="left:85%;top:30%;--x:-20px;--y:-40px;--d:10s;animation-delay:2s"></i>
+  <i class="fly" style="left:70%;top:78%;--x:-40px;--y:-30px;--d:7s;animation-delay:1s"></i>
+  <i class="fly" style="left:20%;top:82%;--x:25px;--y:-50px;--d:11s;animation-delay:4s"></i>
+  <i class="fly" style="left:92%;top:55%;--x:-15px;--y:-70px;--d:9s;animation-delay:3s"></i>
+
+  <div class="screen">
+    <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt=""><b>12</b></a></div>
+
+    <div class="fr-green elix">
+      <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>
+      <div class="tube" id="tube" style="--p:35%">
+        <img src="img/tube-empty.webp" alt="">
+        <div class="liq"><img src="img/tube-liquid.webp" alt=""></div>
+        <div class="mark"></div>
+      </div>
+      <div class="marks"><span style="left:calc(15.62% + 68.85% * .6)">B1</span><span style="left:calc(15.62% + 68.85%)">B2</span></div>
+      <div class="sub">✦ Сегодняшний рецепт добавит <b>+2%</b> ✦</div>
+      <a class="pill" href="ekzamen.html" style="text-decoration:none">Моя готовность →</a>
+    </div>
+
+    <div class="fr-parch recipe">
+      <div class="rhead"><div class="plate"><h2>Рецепт дня</h2></div><div class="time">⏱ 60 мин</div></div>
+      <div class="row" data-t="30 мин"><img src="img/ico-book.webp" alt=""><span>Грамматика: прошедшее время</span><em>30 мин</em><b>›</b></div>
+      <div class="row" data-t="10 мин"><img src="img/ico-audio.webp" alt=""><span>Диктант по аудио</span><em>10 мин</em><b>›</b></div>
+      <div class="row" data-t="10 мин"><img src="img/ico-repeat.webp" alt=""><span>Повторение ошибок</span><em>10 мин</em><b>›</b></div>
+      <div class="row" data-t="10 мин"><img src="img/ico-text.webp" alt=""><span>Короткий текст</span><em>10 мин</em><b>›</b></div>
+    </div>
+
+    <button class="start" id="go">Начать</button>
+
+    <nav class="nav">
+      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+if(!Store.profile()||!Store.profile().level){
+  // в галерее экранов (страница внутри рамки) показываем пример, а не знакомство
+  if(window.self!==window.top){Store.setProfile({name:'',gender:'f',goal:'B1',minutes:60});Store.applyTest({level:'A2',topics:{g01:.9,g02:.6,g03:.5,g04:.7,g05:.45,g06:.55,g07:.3,g08:.4,g09:.75,g10:.55,g11:.2,g12:.3,g13:.35,g14:.6,g15:.25,g16:.8,g17:.7,g18:.45},parts:{sluchanie:.73,czytanie:.87},errors:[]})}
+  else location.replace('start.html')}
+// серия дней
+const st=Store.streak();
+{const e=document.querySelector('.streak');e.innerHTML='<img src="img/flame.webp" alt=""><b>'+st+'</b>';e.classList.toggle('zero',!st);
+ e.setAttribute('aria-label',st?st+' '+UI.plural(st,'день','дня','дней')+' подряд':'Начните серию');e.title=e.getAttribute('aria-label')}
+// эликсир
+const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').style.setProperty('--p',el+'%');
+document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':'✦ Без занятий эликсир выдыхается ✦';
+// рецепт дня: состав — в js/recipe.js (общий с подсказкой «что дальше» в разделах)
+const RL=Recipe.kinds(),K=RL.map(x=>x.k),R=RL.map(x=>[x.label,x.href]);
+const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
+const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.5,.17,.17,.16];
+rows.forEach((r,i)=>{r.dataset.t=Math.max(2,Math.round(MIN*SPLIT[i]))+' мин'});document.querySelector('.time').textContent='⏱ '+MIN+' мин';
+rows.forEach((r,i)=>{r.querySelector('img').src=RL[i].ico;r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
+const go=document.getElementById('go');
+function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;
+ rows.forEach(r=>{r.classList.remove('next');r.querySelector('em').textContent=r.classList.contains('done')?'✓':r.dataset.t});
+ const n=rows.find(r=>!r.classList.contains('done'));if(n)n.classList.add('next');
+ go.textContent=d==0?'Начать':d==rows.length?'Готово!':'Продолжить';
+ go.onclick=()=>{if(n)location.href=R[rows.indexOf(n)][1];else location.href='itog.html'}}
+upd();
+// знакомство при первом запуске: три подсказки — рецепт, тренировки, экзамен
+(function(){if(window.self!==window.top||Store.setting('tour'))return;
+ const ph=document.querySelector('.phone'),nav=[...document.querySelectorAll('.nav a')];
+ const S=[[document.querySelector('.recipe'),'Рецепт дня','План на сегодня. Он меняется каждый день и подстраивается под слабые места. Просто идите по пунктам сверху вниз — после каждого занятия подскажем, что дальше.'],
+  [nav[1],'Тренировки','Все разделы по частям экзамена, а ещё слова, словарь и правила. Сюда — если хочется позаниматься чем-то конкретным.'],
+  [nav[2],'Экзамен','Готовность по пяти частям, дата экзамена и пробный экзамен целиком.']];
+ const st=document.createElement('style');st.textContent=`.tour{position:absolute;inset:0;z-index:50}
+.tour .hole{position:absolute;border-radius:18px;box-shadow:0 0 0 2px #F3D28B,0 0 0 2000px #05030cd0;transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tour .tip{position:absolute;left:16px;right:16px;padding:16px;border-radius:18px;background:linear-gradient(#241a3c,#160f28);box-shadow:inset 0 0 0 1.5px #c9973f99,0 12px 30px #000c;color:#efe6ff;font:500 15px/1.5 Lora,serif;transition:top .35s}
+.tour h3{font:700 24px/1.1 "Cormorant Garamond",serif;color:#F3D28B;margin-bottom:8px}
+.tour .bs{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.tour .bs small{font:600 13px Lora,serif;color:#b8a9e6}
+.tour button{min-height:44px;padding:0 16px;border-radius:14px;border:0;font:700 15px Lora,serif;cursor:pointer}
+.tour .sk{background:none;color:#b8a9e6}.tour .nx{background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414}`;document.head.appendChild(st);
+ const T=document.createElement('div');T.className='tour';T.innerHTML='<div class="hole"></div><div class="tip"><h3></h3><p></p><div class="bs"><button class="sk">Пропустить</button><small></small><button class="nx"></button></div></div>';ph.appendChild(T);
+ const hole=T.querySelector('.hole'),tip=T.querySelector('.tip');let i=0;
+ const end=()=>{Store.setting('tour',1);T.remove()};T.querySelector('.sk').onclick=end;
+ function show(){const [el,h,p]=S[i];el.scrollIntoView({block:'nearest'});const P=ph.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=6;
+  Object.assign(hole.style,{left:r.left-P.left-pad+'px',top:r.top-P.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  tip.querySelector('h3').textContent=h;tip.querySelector('p').textContent=p;tip.querySelector('small').textContent=(i+1)+' из '+S.length;
+  T.querySelector('.nx').textContent=i<S.length-1?'Дальше':'Понятно';
+  const below=P.bottom-r.bottom>=r.top-P.top;tip.style.top='';tip.style.bottom='';
+  if(below)tip.style.top=r.bottom-P.top+pad+16+'px';else tip.style.bottom=P.bottom-r.top+pad+16+'px'}
+ T.querySelector('.nx').onclick=()=>{if(++i<S.length)show();else end()};
+ setTimeout(show,500)})();
+</script>
+<style>/* proto */
+.li{min-height:72px!important;padding:10px 14px!important;gap:14px!important}
+.li img{width:48px!important;height:48px!important}
+.li b{font:700 19px/1.25 Lora,serif!important}
+.li small{font:500 16px/1.4 Lora!important;color:#ddd3f5!important}
+.li .lv{font:700 15px Lora!important;padding:5px 12px!important}
+.lead,.lead.tight{font:500 17px/1.45 Lora!important}
+
+.row{min-height:52px}
+.row img{width:40px!important;height:40px!important}
+.row span{font-size:19px!important;line-height:1.3!important}
+.row em{font-size:16px!important;padding:4px 12px!important}
+.time{font:700 16px Lora,serif!important}
+.sub{font-size:16px!important}
+.pill{font:700 18px Lora,serif!important}
+.marks{font:700 17px Lora,serif!important}
+.plate h2{font-size:27px!important}
+</style>
+</body>
+</html>

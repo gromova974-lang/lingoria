@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Итог дня · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-awards.webp) center/cover}
+.hero{text-align:center}
+
+.hero .big{font:700 48px/1.1 Lora,serif;color:var(--gold);text-shadow:0 0 24px #ffcf6a88;margin-top:4px}
+.hero p{font:500 15px/1.5 Lora;color:#e6dcff;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{padding:8px 4px;border-radius:12px;background:#0008;box-shadow:inset 0 0 0 1px #c9973f55}
+.stats b{display:block;font:700 24px/1.2 Lora,serif;color:var(--gold)}
+.stats small{display:block;font:600 15px/1.3 Lora;color:#cfc4ea}
+.acts{display:flex;flex-direction:column;gap:8px}
+.acts div{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.4 Lora;color:#eee6ff}
+.acts div b{color:var(--gold);white-space:nowrap}
+.card h2{margin-bottom:12px}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
+<div class="phone">
+  <div class="screen">
+    <div class="head"><a class="back" href="index.html" aria-label="Назад"></a><h1>Итог дня</h1></div>
+    <div class="hero"><div class="eyebrow" id="dt"></div><div class="big" id="xp">0 ✦</div><p id="hp"></p></div>
+    <div class="stats"><div><b id="s1">0</b><small>заданий</small></div><div><b id="s2">—</b><small>верных ответов</small></div><div><b id="s3">0</b><small>дней подряд</small></div></div>
+    <div class="card"><h2>Что сделано</h2><div class="acts" id="ac"></div></div>
+    <div class="rule" id="tm"></div>
+    <button class="go" onclick="location.href='index.html'">На главную</button>
+
+    <nav class="nav">
+      <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+const LOC=Store.setting('lang')==='pl'?'pl-PL':'ru-RU';
+const $=id=>document.getElementById(id);
+const L=Store.dayLog()||{xp:0,acts:[]},R=Store.recipeToday();
+const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов',or:'Орфография',wymowa:'Произношение',wf:'Словообразование'};
+{const t=new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});$('dt').textContent=t[0].toUpperCase()+t.slice(1)}
+$('xp').textContent=L.xp+' ✦';
+let ok=0,tot=0;const g={};
+L.acts.forEach(([k,o,t])=>{ok+=o;tot+=t;const n=k.startsWith('g:')?'Грамматика: '+(UI.TOPICS[k.slice(2)]||'').toLowerCase():NAMES[k]||k;g[n]=g[n]||[0,0];g[n][0]+=o;g[n][1]+=t});
+$('s1').textContent=L.acts.length;$('s2').textContent=tot?Math.round(ok/tot*100)+'%':'—';$('s3').textContent=Store.streak();
+$('hp').textContent=!L.acts.length?'Сегодня вы ещё не занимались. Начните с рецепта дня.':R.length>=4?'Рецепт дня сварен полностью. Эликсир: '+Store.elixir()+'%.':'Рецепт дня: '+R.length+' из 4. Эликсир: '+Store.elixir()+'%.';
+$('ac').innerHTML=Object.keys(g).length?Object.entries(g).map(([n,[o,t]])=>`<div><span>${n}</span><b>${o} / ${t}</b></div>`).join(''):'<div><span>Пока пусто</span></div>';
+// совет на завтра: самая слабая часть и сколько ошибок вернётся на повторение
+const w=Store.weakest(),dc=Store.dueCounts();
+$('tm').innerHTML='<b>Завтра.</b> '+(dc[1]?`На повторение вернётся ${dc[1]} ${UI.plural(dc[1],'ошибка','ошибки','ошибок')}: интервалы растут (1, 3, 7, 14 дней), так память держит слово дольше. `:'')+
+ `Больше всего внимания нужно части «${UI.PARTS[w.part]}»${w.pct==null?' — вы её ещё не начинали':' — сейчас '+w.pct+'% из 50% порога'}.`;
+</script>
+<script src="js/nav.js"></script>
+<style>/* proto */
+.li{min-height:72px!important;padding:10px 14px!important;gap:14px!important}
+.li img{width:48px!important;height:48px!important}
+.li b{font:700 19px/1.25 Lora,serif!important}
+.li small{font:500 16px/1.4 Lora!important;color:#ddd3f5!important}
+.li .lv{font:700 15px Lora!important;padding:5px 12px!important}
+.lead,.lead.tight{font:500 17px/1.45 Lora!important}
+
+.hero p{font:500 18px/1.5 Lora!important}
+.hero .eyebrow{font-size:16px!important}
+.stats b{font:700 32px/1.1 Lora,serif!important}
+.stats small{font:600 17px/1.3 Lora!important}
+.card h2{font-size:28px!important}
+.acts div{font:600 17px/1.45 Lora!important}
+.rule{font:500 17px/1.5 Lora!important;padding:14px 16px!important}
+</style>
+</body>
+</html>
