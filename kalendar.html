@@ -20,9 +20,14 @@
 .grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;font:600 16px Lora;color:#cfc4ea;cursor:pointer;position:relative}
 .grid button.out{visibility:hidden}
 .grid button.fut{color:#6f6690}
-.grid button.st{background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 50%,#a8741f);color:#3b2414;font-weight:700;box-shadow:0 0 10px #ffcf6a66}
+.grid button{isolation:isolate}
+.grid button.st{color:#fff3d6;font-weight:700}
+.grid button.st::before{content:"";position:absolute;z-index:-1;left:2px;right:2px;top:12%;bottom:12%;border:1.5px solid #e0b45a;border-radius:99px;background:linear-gradient(#3b2b5e,#251a40);box-shadow:0 0 8px #ffcf6a40}
+.grid button.st.jl::before{left:-2px;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.grid button.st.jr::before{right:-2px;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .grid button.td{box-shadow:inset 0 0 0 2px #f3d28b}
-.grid button.st.td{box-shadow:0 0 0 2px #fff3c4,0 0 14px #ffcf6a}
+.grid button.st.td{box-shadow:none;color:#FFE7A0}
+.grid button.st.td::before{background:linear-gradient(#5a4380,#3a2a5e);box-shadow:0 0 12px #ffcf6a88}
 .grid button.ex::after{content:"◆";position:absolute;right:-2px;top:-6px;font-size:14px;color:#b98bff;text-shadow:0 0 8px #b98bff}
 .grid button.sel{outline:2px solid #b98bff;outline-offset:2px}
 .legend{display:flex;justify-content:center;gap:16px;font:500 15px Lora;color:#cfc4ea;margin-top:12px}
@@ -73,7 +78,9 @@ function draw(){const y=cur.getFullYear(),m=cur.getMonth();{const t=cur.toLocale
  const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let cnt=0,h=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(LOC,{weekday:'short'}).replace('.','')).map(d=>`<div class="dw">${d}</div>`).join('');
  for(let i=0;i<first;i++)h+='<button class="out" tabindex="-1"></button>';
  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=key(dt),st=!!days[k];if(st)cnt++;
-  const c=[st?'st':'',+dt===+today?'td':'',dt>today?'fut':'',ex&&+dt===+ex?'ex':'',+dt===+sel?'sel':''].join(' ');
+  // дни подряд — одной плашкой; плашка рвётся на краю недели
+  const col=(first+d-1)%7,pv=new Date(y,m,d-1),nx=new Date(y,m,d+1);
+  const c=[st?'st':'',st&&col>0&&d>1&&days[key(pv)]?'jl':'',st&&col<6&&d<n&&days[key(nx)]?'jr':'',+dt===+today?'td':'',dt>today?'fut':'',ex&&+dt===+ex?'ex':'',+dt===+sel?'sel':''].join(' ');
   h+=`<button class="${c}" data-d="${d}" aria-label="${dt.toLocaleDateString(LOC,{day:'numeric',month:'long'})}${st?', '+Z:''}">${d}</button>`}
  $('gr').innerHTML=h;if(y===today.getFullYear()&&m===today.getMonth())$('s2').textContent=cnt;
  $('gr').querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{sel=new Date(y,m,+b.dataset.d);draw();info()})}
