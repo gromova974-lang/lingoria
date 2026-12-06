@@ -67,9 +67,11 @@
 .instr small{display:block;margin-top:4px;font:500 16px/1.4 Lora;color:#cfc4ea}
 /* два выдвижных блока рядом; открытый — на всю ширину */
 .drs{display:flex;flex-wrap:wrap;gap:8px}
-.drs details{flex:1 1 40%;min-width:0}
+.drs details{flex:1 1 28%;min-width:0}
+.drs details ol.plan{margin:0 0 12px;padding-left:22px}
 .drs details[open]{flex-basis:100%}
-.drs summary{line-height:1.25}
+.drs summary{line-height:1.25;gap:4px}
+.drs details:not([open]){padding:0 10px}
 details.ph{border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
 details.ph summary{min-height:52px;display:flex;align-items:center;font:700 17px Lora;color:var(--gold);cursor:pointer;list-style:none}
 details.ph summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
@@ -78,12 +80,12 @@ details.ph ul{margin:0 0 12px;padding-left:20px;font:500 17px/1.55 Lora;color:#f
 /* шаги: подготовка → ответ → разбор */
 .prep{display:flex;align-items:center;gap:12px}
 .prep .tm{flex-shrink:0;min-width:72px;text-align:center;line-height:1}
-.prep .tm small{display:block;font:600 15px Lora;color:#cfc4ea;margin-top:4px}
+.prep .tm small{display:none}
 .prep .go{flex:1}
 /* таймер запускается сам человек: кнопка с ▶, на паузе — тускло */
-.tmb{border:0;background:#0006;border-radius:16px;padding:8px 12px;min-height:56px;cursor:pointer;box-shadow:inset 0 0 0 1px #c9973f99}
-.tmb.idle::before{content:"▶ ";font-size:22px}
-.tmb.idle small::after{content:" · старт"}
+.prep .tm.tmb{font-size:28px;min-width:0}
+.tmb{border:0;background:#0006;border-radius:14px;padding:6px 14px;min-height:52px;cursor:pointer;box-shadow:inset 0 0 0 1px #c9973f99}
+.tmb.idle::before{content:"▶ ";font-size:20px}
 #scr .pic{aspect-ratio:2/1;object-position:center 22%}
 .li img.ph{width:56px;height:56px;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 0 0 1.5px #c9973f88}
 #scr.rec .pic{aspect-ratio:auto;height:112px}
@@ -133,8 +135,9 @@ audio{width:100%;height:44px}
       <div class="role" id="role" hidden></div>
       <p class="instr" id="ins" hidden>Proszę opisać ilustrację.<small>Без вопросов, как на экзамене.</small></p>
       <ol class="plan" id="plan"></ol>
-      <div class="drs"><details class="ph" id="askw" hidden><summary>Вопросы экзаменатора</summary><ul id="ask"></ul></details>
-      <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details></div>
+      <div class="drs"><details class="ph" id="chkw" hidden><summary>Что описать</summary><ol class="plan" id="chk"></ol></details>
+      <details class="ph" id="askw" hidden><summary>Вопросы</summary><ul id="ask"></ul></details>
+      <details class="ph" id="phw"><summary id="phs">Полезные фразы</summary><ul id="phr"></ul></details></div>
     </div>
     <div class="prep" id="pb" hidden><button class="tm tmb" id="tm2" aria-label="Засечь минуту на подготовку">1:00<small>подготовка</small></button><button class="go" id="toRec">К ответу</button></div>
     <div class="rec" id="rc" hidden>
@@ -182,7 +185,9 @@ function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
  $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('wb').hidden=!T.words;$('role').hidden=!T.role;$('role').textContent=T.role||'';
  const op=T.kind==='opis';$('ins').hidden=!op;$('askw').hidden=!op;$('askw').open=false;
- $('plan').innerHTML=PL().map(p=>`<li>${p}</li>`).join('');$('plan').className='plan'+(op?' chk':'');$('ask').innerHTML=op?T.plan.map(p=>`<li>${p}</li>`).join(''):'';$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
+ // в описании памятка тоже свёрнута: три выдвижных блока в ряд
+ $('plan').hidden=op;$('plan').innerHTML=op?'':T.plan.map(p=>`<li>${p}</li>`).join('');$('chkw').hidden=!op;$('chkw').open=false;$('phw').open=false;
+ $('chk').innerHTML=op?PL().map(p=>`<li>${p}</li>`).join(''):'';$('phs').textContent=op?'Фразы':'Полезные фразы';$('ask').innerHTML=op?T.plan.map(p=>`<li>${p}</li>`).join(''):'';$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
  $('mic').classList.remove('on');
  left=60;clearInterval(tick);tick=null;show()}
 // подготовка: таймер только по нажатию; повторное нажатие — пауза
@@ -205,6 +210,8 @@ function pick(i){const w=T.words[i];document.querySelectorAll('#dts button').for
  add.onclick=()=>{if(Store.hasWord(w[0]))return;Store.addWord(w[0],w[2],'Opis: '+T.title);add.classList.add('in');add.textContent='✓ В словаре';UI.toast('Слово добавлено в «Мой словарь»',1800)};
  $('wps').onclick=()=>sayPl(w[0]);sayPl(w[0])}
 function sayPl(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('pl'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+// открыт только один выдвижной блок
+document.querySelectorAll('.drs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.drs details').forEach(o=>{if(o!==d)o.open=false})}));
 $('wt').onclick=()=>words(!$('zm').classList.contains('w'));
 $('zi').ondblclick=e=>{const z=$('zm'),v=$('zv'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.classList.toggle('big');setTimeout(()=>{v.scrollLeft=fx*v.scrollWidth-v.clientWidth/2;v.scrollTop=fy*v.scrollHeight-v.clientHeight/2},260)};
 const show=()=>{const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tm').textContent=t;$('tm2').innerHTML=t+'<small>подготовка</small>';$('tm2').classList.toggle('idle',!tick)};
