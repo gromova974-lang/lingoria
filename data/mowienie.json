@@ -1109,5 +1109,13 @@
     "Każdemu polecam, bo…"
    ]
   }
+ ],
+ "opisPlan": [
+  "<b>Ogólnie</b> — gdzie jesteśmy, co się dzieje: «Na zdjęciu widzę…»",
+  "<b>Osoby</b> — kto to jest, jak wygląda, w co jest ubrany",
+  "<b>Czynności</b> — co robią te osoby",
+  "<b>Emocje</b> — jak się czują: «wyglądają na zadowolonych…»",
+  "<b>Plany</b> — na pierwszym planie, w tle, po lewej / po prawej",
+  "<b>Przypuszczenia</b> — «wydaje mi się, że…», «może…», «chyba…»"
  ]
 }

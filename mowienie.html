@@ -24,6 +24,23 @@
 .role{font:600 16px/1.5 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55}
 .plan{margin:0;padding-left:24px;font:500 17px/1.55 Lora;color:#eee6ff}
 .plan li+li{margin-top:4px}
+.plan b{color:var(--gold)}
+/* памятка описания: свёрнута в ярлыки, по нажатию — с подсказками */
+.plan.chk{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 0;cursor:pointer}
+.plan.chk li{margin:0;padding:8px 14px;border-radius:99px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f88;font-size:0;line-height:1}
+.plan.chk li b{font:700 17px Lora,serif}
+.plan.chk::after{content:"подсказки ›";align-self:center;font:600 15px Lora;color:#a99cc9;padding:0 4px}
+.plan.chk.full::after{content:"свернуть ‹";display:block;margin-top:6px}
+.plan.chk.full{display:block;padding-left:0}
+.plan.chk.full li{font-size:17px;line-height:1.5;padding:6px 12px;border-radius:12px}
+.plan.chk.full li+li{margin-top:6px}
+.instr{margin:0;font:700 19px/1.35 Lora,serif;color:#fff3d6}
+.instr small{display:block;margin-top:4px;font:500 16px/1.4 Lora;color:#cfc4ea}
+/* два выдвижных блока рядом; открытый — на всю ширину */
+.drs{display:flex;flex-wrap:wrap;gap:8px}
+.drs details{flex:1 1 40%;min-width:0}
+.drs details[open]{flex-basis:100%}
+.drs summary{line-height:1.25}
 details.ph{border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
 details.ph summary{min-height:52px;display:flex;align-items:center;font:700 17px Lora;color:var(--gold);cursor:pointer;list-style:none}
 details.ph summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
@@ -38,7 +55,7 @@ details.ph ul{margin:0 0 12px;padding-left:20px;font:500 17px/1.55 Lora;color:#f
 .tmb{border:0;background:#0006;border-radius:16px;padding:8px 12px;min-height:56px;cursor:pointer;box-shadow:inset 0 0 0 1px #c9973f99}
 .tmb.idle::before{content:"▶ ";font-size:22px}
 .tmb.idle small::after{content:" · старт"}
-#scr .pic{aspect-ratio:16/9;object-position:center 22%}
+#scr .pic{aspect-ratio:2/1;object-position:center 22%}
 .li img.ph{width:56px;height:56px;object-fit:cover;border-radius:10px;filter:none;box-shadow:0 0 0 1.5px #c9973f88}
 #scr.rec .pic{aspect-ratio:auto;height:112px}
 #scr.rec .eyebrow{display:none}
@@ -85,8 +102,10 @@ audio{width:100%;height:44px}
       <div><div class="eyebrow" id="ey"></div><h2 id="ti"></h2></div>
       <div class="picw" id="pw" hidden><img class="pic" id="pic" alt="Иллюстрация к заданию"><button class="exp" id="px" aria-label="Смотреть крупно"></button></div>
       <div class="role" id="role" hidden></div>
+      <p class="instr" id="ins" hidden>Proszę opisać ilustrację.<small>Без вопросов, как на экзамене.</small></p>
       <ol class="plan" id="plan"></ol>
-      <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details>
+      <div class="drs"><details class="ph" id="askw" hidden><summary>Вопросы экзаменатора</summary><ul id="ask"></ul></details>
+      <details class="ph"><summary>Полезные фразы</summary><ul id="phr"></ul></details></div>
     </div>
     <div class="prep" id="pb" hidden><button class="tm tmb" id="tm2" aria-label="Засечь минуту на подготовку">1:00<small>подготовка</small></button><button class="go" id="toRec">К ответу</button></div>
     <div class="rec" id="rc" hidden>
@@ -112,11 +131,14 @@ audio{width:100%;height:44px}
 const $=id=>document.getElementById(id);
 let D=null,T=null,K='',rec=null,chunks=[],sr=null,heard='',left=60,tick=null,phase='prep';
 const doneM=()=>Store.setting('speakDone')||[];
+// в описании иллюстрации план — общая памятка экзамена, а вопросы задания идут как вопросы экзаменатора
+const PL=()=>T.kind==='opis'&&D.opisPlan?D.opisPlan:T.plan;
 function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);$('tp').hidden=!on;if(on)step('prep');else['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
 // шаги на одном экране, чтобы не листать: подготовка (задание, план, фразы) → ответ (план и микрофон) → разбор (запись, что услышал телефон, самооценка)
 function step(s){const V={prep:['cd','pb'],rec:['cd','rc'],done:['au','said','cr','sv','rr']}[s];
  ['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=!V.includes(i));$('scr').classList.toggle('rec',s==='rec');$('scr').scrollTop=0;
  if(s!=='done'){$('said').innerHTML='';$('au').removeAttribute('src')}}
+$('plan').onclick=()=>$('plan').classList.contains('chk')&&$('plan').classList.toggle('full');
 $('toRec').onclick=()=>{clearInterval(tick);tick=null;left=0;show();step('rec')};
 $('rr').onclick=()=>{phase='prep';left=0;show();step('rec')};
 function list(){stopAll();mode(false);const dn=doneM();
@@ -128,7 +150,8 @@ function list(){stopAll();mode(false);const dn=doneM();
 function open(id){T=D.tasks.find(t=>t.id===id);mode(true);phase='prep';heard='';
  $('cnt').textContent=D.kinds[T.kind];$('ey').textContent=T.lvl+' · '+D.kinds[T.kind];$('ti').textContent=T.title;
  $('pw').hidden=!T.img;if(T.img)$('pic').src=T.img;$('role').hidden=!T.role;$('role').textContent=T.role||'';
- $('plan').innerHTML=T.plan.map(p=>`<li>${p}</li>`).join('');$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
+ const op=T.kind==='opis';$('ins').hidden=!op;$('askw').hidden=!op;$('askw').open=false;
+ $('plan').innerHTML=PL().map(p=>`<li>${p}</li>`).join('');$('plan').className='plan'+(op?' chk':'');$('ask').innerHTML=op?T.plan.map(p=>`<li>${p}</li>`).join(''):'';$('phr').innerHTML=T.phrases.map(p=>`<li>${p}</li>`).join('');
  $('mic').classList.remove('on');
  left=60;clearInterval(tick);tick=null;show()}
 // подготовка: таймер только по нажатию; повторное нажатие — пауза
@@ -162,7 +185,7 @@ function feedback(){const h=heard.trim(),box=$('said');
  if(!h){box.innerHTML=(window.SpeechRecognition||window.webkitSpeechRecognition)?'Телефон не распознал речь. Говорите ближе к микрофону, громче и без долгих пауз.':'Этот браузер не умеет распознавать речь, поэтому разбора не будет. Послушайте запись и оцените себя по критериям ниже. Распознавание работает в Chrome.';box.hidden=false;return}
  const H=toks(h),has=k=>H.some(w=>same(k,w));
  const keys=x=>toks(x).filter(w=>w.length>=4&&!QW.has(w));
- const plan=T.plan.map(p=>{const k=keys(p),hit=k.filter(has);return[p,k.length?hit.length>=Math.min(2,Math.ceil(k.length/3)):false,hit]});
+ const plan=PL().map(p=>{const k=keys(p.replace(/<[^>]+>/g,'')),hit=k.filter(has);return[p,k.length?hit.length>=Math.min(2,Math.ceil(k.length/3)):false,hit]});
  const phr=T.phrases.filter(p=>{const k=keys(p.replace(/…/g,''));return k.length&&k.every(has)});
  const used=CONN.filter(c=>new RegExp('(?<!\\p{L})'+c+'(?!\\p{L})','iu').test(h));
  const hot=plan.flatMap(p=>p[2]).concat(T.phrases.flatMap(p=>keys(p.replace(/…/g,'')))),isHot=l=>l.length>=4&&hot.some(k=>same(k,l));

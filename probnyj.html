@@ -84,6 +84,24 @@
 .role{font:500 17px/1.5 Lora;color:#e6dcff;margin-top:8px;padding:8px 12px;border-radius:12px;background:#ffffff0d}
 .plan{margin:8px 0 0 20px;font:500 17px/1.5 Lora;color:#efe6ff}
 .plan li+li{margin-top:4px}
+.plan b{color:var(--gold)}
+/* памятка описания: свёрнута в ярлыки, по нажатию — с подсказками */
+.plan.chk{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 0;cursor:pointer}
+.plan.chk li{margin:0;padding:8px 14px;border-radius:99px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f88;font-size:0;line-height:1}
+.plan.chk li b{font:700 17px Lora,serif}
+.plan.chk::after{content:"подсказки ›";align-self:center;font:600 15px Lora;color:#a99cc9;padding:0 4px}
+.plan.chk.full::after{content:"свернуть ‹";display:block;margin-top:6px}
+.plan.chk.full{display:block;padding-left:0}
+.plan.chk.full li{font-size:17px;line-height:1.5;padding:6px 12px;border-radius:12px}
+.plan.chk.full li+li{margin-top:6px}
+.instr{margin-top:10px;font:700 19px/1.35 Lora,serif;color:#fff3d6}
+.instr small{display:block;margin-top:4px;font:500 16px/1.4 Lora;color:#cfc4ea}
+details.ask{margin-top:10px;border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
+details.ask summary{min-height:52px;display:flex;align-items:center;font:700 17px Lora;color:var(--gold);cursor:pointer;list-style:none}
+details.ask summary::-webkit-details-marker{display:none}
+details.ask summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
+details.ask[open] summary::after{transform:rotate(90deg)}
+details.ask ul{margin:0 0 12px;padding-left:20px;font:500 17px/1.55 Lora;color:#fff3d6}
 .pic{display:block;width:100%;height:160px;object-fit:cover;border-radius:12px;margin-top:8px}
 .clock{display:block;margin:16px auto 0;min-width:160px;min-height:56px;padding:8px 18px;border:0;border-radius:16px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f99;text-align:center;font:700 34px Lora;color:var(--gold);cursor:pointer}
 .clock small{display:block;font:600 15px Lora;color:#cfc4ea}
@@ -263,18 +281,19 @@ function startSpeak(){const T=DATA.mowienie.tasks.filter(t=>(!t.tr||t.tr===TRK))
 function countdown(sec,label,done,auto){clearInterval(clk);clk=null;let s=sec;const c=$('ck'),f=()=>{c.innerHTML=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'<small>'+label+(clk?'':' · старт')+'</small>';c.classList.toggle('idle',!clk)};
  const go=()=>{clk=setInterval(()=>{s--;f();if(s<=0){clearInterval(clk);clk=null;done()}},1000);f()};
  c.onclick=()=>{if(clk){clearInterval(clk);clk=null;f()}else go()};f();if(auto)go()}
-function speakTask(){const t=ST[si],K=DATA.mowienie.kinds;
+function speakTask(){const t=ST[si],K=DATA.mowienie.kinds,op=t.kind==='opis'&&DATA.mowienie.opisPlan;
  c2.innerHTML=`<div class="eyebrow">Говорение · задание ${si+1} из ${ST.length} · ${esc(K[t.kind]||'')}</div><h2>${esc(t.title)}</h2>
   ${t.img?`<img class="pic" src="${t.img}" alt="">`:''}${t.role?`<div class="role">${esc(t.role)}</div>`:''}
-  <ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+  ${op?`<div class="instr">Proszę opisać ilustrację.<small>Без вопросов, как на экзамене.</small></div><ol class="plan chk" onclick="this.classList.toggle('full')">${DATA.mowienie.opisPlan.map(p=>`<li>${p}</li>`).join('')}</ol><details class="ask"><summary>Вопросы экзаменатора</summary><ul>${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`
+   :`<ol class="plan">${t.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`}
   <button class="clock idle" id="ck" aria-label="Засечь минуту на подготовку"></button>
   <button class="next" id="sb">Начать отвечать</button>
   <div id="sc" hidden><div class="sub2">Оцените себя честно</div><div class="crit">${DATA.mowienie.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${esc(c)}</label>`).join('')}</div>
   <button class="next" id="sd">${si<ST.length-1?'Следующее задание':'Завершить экзамен'}</button></div>
-  <div class="foot" id="sf">На подготовку — минута: нажмите на часы, чтобы засечь. Отвечайте вслух, как перед экзаменатором.</div>`;
+  <div class="foot" id="sf">На подготовку — 5 минут, как на экзамене: нажмите на часы, чтобы засечь. Отвечайте вслух, как перед экзаменатором.</div>`;
  const speak=()=>{$('sb').textContent='Закончить ответ';$('sf').textContent='Говорите вслух по плану. Можно закончить раньше.';$('sb').onclick=stop;countdown(t.kind==='sytuacja'?120:150,'ответ',stop,true)};
  const stop=()=>{clearInterval(clk);clk=null;$('ck').onclick=null;$('ck').classList.remove('idle');$('ck').innerHTML='✓<small>ответ закончен</small>';$('sb').hidden=true;$('sf').hidden=true;$('sc').hidden=false};
- countdown(60,'подготовка',()=>UI.toast('Минута прошла — начинайте отвечать',2500));$('sb').onclick=speak;
+ countdown(300,'подготовка',()=>UI.toast('Минута прошла — начинайте отвечать',2500));$('sb').onclick=speak;
  $('sd').onclick=()=>{sok+=c2.querySelectorAll('.crit input:checked').length;sn+=DATA.mowienie.criteria.length;
   if(++si<ST.length){speakTask();document.querySelector('.screen').scrollTop=0;return}
   savePart('mowienie',sok,sn);partDone('mowienie','Все пять частей пройдены. Баллы по каждой части и порог 50% — на экране итога.')}}
