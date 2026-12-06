@@ -14,7 +14,7 @@
 .liq{position:absolute;top:0;bottom:0;left:5.97%;width:87.92%;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--p) - 18px),transparent calc(var(--p) + 4px));mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--p) - 18px),transparent calc(var(--p) + 4px))}
 .liq img{width:100%;height:100%}
 .chips{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.chip{height:30px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 18px;border-image:url(img/t-pill.webp) 0 100 fill / 0 18px;font:600 13px Lora;color:#cfc4ea;white-space:nowrap}
+.chip{height:30px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 18px;border-image:url(img/t-pill.webp) 0 100 fill / 0 18px;font:600 15px Lora;color:#cfc4ea;white-space:nowrap}
 .chip.on{color:var(--gold);font-weight:700}
 
 .card{position:relative;z-index:5;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;border:solid 34px;border-image:url(img/card-frame.webp) 130 fill / 34px;padding:6px 4px 2px;transition:transform .35s,opacity .35s}
@@ -28,7 +28,7 @@
 .card.fly-r{transform:translateX(130%) rotate(16deg);opacity:0}
 .card.in{animation:cin .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes cin{from{transform:translateY(14px) scale(.95);opacity:.6}}
-.swipe{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 13px Lora;color:#a99cc9}
+.swipe{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 15px Lora;color:#a99cc9}
 .eyebrow{display:flex;justify-content:space-between;font:600 13px Lora;color:#b8a9e6}
 .eyebrow b{color:var(--gold);font-weight:600}
 .sent{font:600 24px/1.5 Lora;color:#fff3d6;margin-top:10px}
@@ -39,7 +39,7 @@
 .hint{font:500 16px Lora;color:#a99cc9;margin-top:6px}
 .was{font:500 16px Lora;color:#c8bde8;margin-top:10px}
 .was s{color:#ff8f86;text-decoration-thickness:2px;font-weight:700}
-.rule{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:500 14px/1.45 Lora;color:#eee6ff}
+.rule{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f66;font:500 16px/1.45 Lora;color:#eee6ff}
 .rule b{color:var(--gold)}
 .rule .right{display:block;font:700 18px Lora;color:#5BE39B;margin-bottom:2px}
 .card.shown .rule{display:block}
@@ -54,7 +54,7 @@
 .grade button{flex:1;min-width:0;padding:8px 0 7px;border-radius:14px;cursor:pointer;background:linear-gradient(#21193a,#150f27);border:0;box-shadow:inset 0 0 0 1.5px var(--c),0 0 10px -2px var(--c),0 3px 8px #000a;color:var(--c);font:700 18px/1.1 "Cormorant Garamond",serif;transition:transform .1s}
 .grade button:active{transform:scale(.95)}
 .grade small{display:block;font:500 13px Lora;color:#b8add6;margin-top:2px}
-.ask{text-align:center;font:500 13px Lora;color:#b8add6;margin-top:10px;display:none}
+.ask{text-align:center;font:500 15px Lora;color:#b8add6;margin-top:10px;display:none}
 .card.shown .ask{display:block}
 
 .phone::after{content:"";position:absolute;inset:0;background:#05030ccc;opacity:0;pointer-events:none;transition:opacity .3s;z-index:7}
@@ -64,7 +64,7 @@
 .pop.on{transform:translateY(-50%) scale(1);opacity:1;visibility:visible}
 .pop h3{font:700 28px "Cormorant Garamond",serif;color:var(--gold)}
 .pop .gold{font-size:52px;display:block}
-.pop p{font:500 14px/1.5 Lora;color:#ddd3f5;margin:4px 0}
+.pop p{font:500 16px/1.5 Lora;color:#ddd3f5;margin:4px 0}
 .pop .train{margin-top:12px}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
 .tube{transition:--p 1s cubic-bezier(.2,.8,.2,1)}

@@ -49,7 +49,7 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 /* Варианты ответа: фиолетовая плашка с золотым кругом; выбранный — золотая плашка с цветами */
 .opt{position:relative!important;display:flex!important;align-items:center!important;min-height:52px!important;padding:6px 32px 6px 56px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
   background:url(../img/p/opt-l.webp) left center/auto 100% no-repeat,url(../img/p/opt-r.webp) right center/auto 100% no-repeat,url(../img/p/opt-c.webp) center/auto 100% no-repeat,url(../img/p/opt-m.webp) center/calc(100% - 46px) 100% no-repeat!important;
-  color:#f3ebff!important;font:600 14.5px/1.25 Lora,Georgia,serif!important;text-align:left;cursor:pointer;transition:transform .12s,filter .2s}
+  color:#f3ebff!important;font:600 17px/1.25 Lora,Georgia,serif!important;text-align:left;cursor:pointer;transition:transform .12s,filter .2s}
 .opt:active{transform:scale(.98)}
 .opt i{position:absolute!important;left:22px!important;top:50%!important;width:24px!important;height:24px!important;margin-top:-12px;border-radius:50%;box-shadow:none!important;background:none!important;
   display:grid!important;place-items:center;font:700 13px Lora,serif!important;font-style:normal!important;color:#5a3a12!important}

@@ -16,25 +16,26 @@
 .need{height:38px;display:flex;align-items:center;padding:0 2px;border:0 solid;border-width:0 22px;border-image:url(img/t-pill.webp) 0 100 fill / 0 22px;font:700 15px Lora;color:var(--gold);white-space:nowrap}
 
 .task{margin-top:8px;border:solid 22px;border-image:url(img/n-frame.webp) 90 fill / 22px;padding:0 4px}
-.task p{font:600 14px/1.45 Lora;color:#fff3d6}
+.task p{font:600 17px/1.45 Lora;color:#fff3d6}
+.task{cursor:pointer}.task.mini p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .ck{display:flex;flex-direction:column;gap:4px;margin-top:8px}
-.ck div{display:flex;align-items:center;gap:8px;font:500 13px Lora;color:#a99cc9;transition:color .3s}
-.ck i{width:18px;height:18px;border-radius:6px;flex-shrink:0;box-shadow:inset 0 0 0 1.5px #8f7240;font:700 13px system-ui;font-style:normal;display:grid;place-items:center;color:transparent;transition:.3s}
+.ck div{display:flex;align-items:center;gap:10px;font:500 16px/1.3 Lora;color:#a99cc9;transition:color .3s}
+.ck i{width:22px;height:22px;border-radius:6px;flex-shrink:0;box-shadow:inset 0 0 0 1.5px #8f7240;font:700 13px system-ui;font-style:normal;display:grid;place-items:center;color:transparent;transition:.3s}
 .ck div.y{color:#efe6ff}
 .ck div.y i{background:radial-gradient(#3fd49a,#16794a);box-shadow:0 0 8px #3fd49a88;color:#fff}
 
 .book{margin:8px -4px 0;border:solid;border-width:34px 30px 38px 28px;border-image:url(img/t-book.webp) 130 110 130 100 fill / 34px 30px 38px 28px;padding:0 6px;filter:drop-shadow(0 12px 14px #000c)}
-.book textarea{display:block;width:100%;height:200px;resize:none;border:0;outline:none;background:repeating-linear-gradient(#0000 0 25px,#a8835244 25px 26px);
-  font:500 15.5px/26px Lora;color:#2b1a0e;padding:0 2px}
+.book textarea{display:block;width:100%;height:200px;resize:none;border:0;outline:none;background:repeating-linear-gradient(#0000 0 27px,#a8835244 27px 28px);
+  font:500 17px/28px Lora;color:#2b1a0e;padding:0 2px}
 .book textarea::placeholder{color:#8a6a48}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font:600 13px Lora;color:#7a5a3a}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font:600 15px Lora;color:#7a5a3a}
 .cnt{font:700 18px "Cormorant Garamond",serif;color:#9c2f2f}
 .cnt.ok{color:#1d7a46}
 .wbar{flex:1;height:6px;border-radius:6px;background:#a8835233;overflow:hidden}
 .wbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#c9973f,#3fd49a);transition:width .3s}
 
 .go{display:block;width:100%;height:50px;margin-top:10px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;font:700 20px "Cormorant Garamond",serif;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
-.tip{text-align:center;font:500 13px Lora;color:#cfc4ea;margin-top:6px;text-shadow:0 1px 2px #000}
+.tip{text-align:center;font:500 15px/1.4 Lora;color:#cfc4ea;margin-top:6px;text-shadow:0 1px 2px #000}
 .tip b{color:var(--gold)}
 
 .phone::after{content:"";position:absolute;inset:0;background:#05030ccc;opacity:0;pointer-events:none;transition:opacity .3s;z-index:7}
@@ -43,7 +44,7 @@
   transform:translateY(-46%) scale(.92);opacity:0;visibility:hidden;transition:.3s}
 .pop.on{transform:translateY(-50%) scale(1);opacity:1;visibility:visible}
 .pop h3{font:700 28px "Cormorant Garamond",serif;color:var(--gold)}
-.it{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font:500 13px/1.45 Lora;color:#eee6ff}
+.it{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font:500 15px/1.45 Lora;color:#eee6ff}
 .it .d{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font:700 13px system-ui;color:#fff;border:1.5px solid #F3D28B}
 .it .d.ok{background:radial-gradient(#3fd49a,#16794a)}.it .d.no{background:radial-gradient(#ff6b6b,#9c2020)}.it .d.mid{background:radial-gradient(#ffc35a,#a06a10)}
 .it s{color:#ff8f86}.it b{color:#5BE39B}
@@ -123,7 +124,9 @@ go.onclick=review;
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
 fix.onclick=()=>{close();tx.focus()};ok.onclick=()=>{close();if(window._ok&&!window._saved){window._saved=1;Store.recordPart('pisanie',window._ok[0],window._ok[1]);Store.recipeHit('pisanie');UI.toast('Текст сохранён в прогрессе ✦')}};
 </script>
-<script>if(Store.gender()==="m"){task.textContent="Napisz e-mail do kolegi. Podziękuj za prezent, opisz, jak spędziłeś urodziny, i zaproś go na weekend.";tx.value=tx.value.replace("Kasiu","Marku").replace("spędziłam","spędziłem").replace("poszliśmy z siostrą","poszedłem z bratem")}</script>
+<script>if(Store.gender()==="m"){task.textContent="Napisz e-mail do kolegi. Podziękuj za prezent, opisz, jak spędziłeś urodziny, i zaproś go na weekend.";tx.value=tx.value.replace("Kasiu","Marku").replace("spędziłam","spędziłem").replace("poszliśmy z siostrą","poszedłem z bratem")}document.querySelector('.task').onclick=e=>e.currentTarget.classList.toggle('mini');
+tx.addEventListener('focus',()=>document.querySelector('.task').classList.add('mini'));
+</script>
 <script src="js/nav.js"></script>
 </body>
 </html>
