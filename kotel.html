@@ -7,9 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/night.css">
 <style>
-.pot{height:calc(35dvh - 110px);min-height:120px}
+.pot{display:none}
 .phone{background:#0b0a12 url(img/bg-tree.webp) center top/cover!important}
-.phone::before{background:radial-gradient(ellipse 75% 60% at 50% 22%,#0000 55%,#0008),linear-gradient(#0006,#0000 12%,#0000 30%,#0007 42%,#0007 78%,#000a)!important}
+.phone::before{background:linear-gradient(#0b0a12cc,#0b0a12b3 40%,#0b0a12d9)!important;backdrop-filter:blur(3px) saturate(.6)}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 2px;text-decoration:none;color:inherit;transition:transform .15s}
 .grp:active{transform:scale(.96)}
@@ -18,11 +18,11 @@
 .grp .gold{font-size:30px;padding-bottom:0}
 .grp small.cnt{font:600 15px Lora;color:#c8bde8}
 /* смешанная тренировка: все темы вперемешку */
-.mixb{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:0 4px;transition:transform .15s}
+.mixb{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:64px;text-decoration:none;color:inherit;padding:8px 14px;border-radius:16px;background:linear-gradient(90deg,#1d1633f0,#140f26e6);box-shadow:inset 0 0 0 1px #c9973f66,0 3px 8px #0007;transition:transform .15s}
 .mixb:active{transform:scale(.98)}
-.mixb img{width:52px;height:52px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 4px #000)}
-.mixb b{display:block;font:700 21px/1.15 Lora,serif;color:var(--gold)}
-.mixb small{display:block;font:500 17px/1.4 Lora;color:#cfc4ea;margin-top:2px}
+.mixb img{width:44px;height:44px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 4px #000)}
+.mixb b{display:block;font:700 19px/1.2 Lora,serif;color:var(--gold)}
+.mixb small{display:block;font:500 16px/1.35 Lora;color:#cfc4ea;margin-top:2px}
 .mixb .ar{margin-left:auto;font:700 22px Lora;color:#c9973f}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -64,7 +64,7 @@
 groups.innerHTML=GRAM.map(g=>{const p=avg(g),ok=g.items.filter(i=>i[4]>=70).length,weak=g.items.some(i=>i[4]<40);
  return `<a class="grp frame${weak?' weak':''}" href="gruppa.html#${g.id}">
   <div class="ring">${ringSVG(p)}<img src="${g.ico}" alt=""></div>
-  <b>${g.name}</b><span class="gold">${p}<small>%</small></span><small class="cnt">освоено ${ok} из ${g.items.length}</small></a>`}).join('')+`<a class="mixb frame" href="zadanie.html?t=mix"><img src="img/b-flask.webp" alt=""><div><b>Смешанная тренировка</b><small>Все темы вперемешку, как на экзамене</small></div><span class="ar">›</span></a><a class="mixb frame" href="tekst.html"><img src="img/ico-book.webp" alt=""><div><b>Грамматика в тексте</b><small>Текст с пропусками, перефраз, словообразование</small></div><span class="ar">›</span></a><a class="mixb frame" href="ortografia.html"><img src="img/t-quill.webp" alt=""><div><b>Орфография</b><small>ó/u, rz/ż, ch/h, nie, заглавные</small></div><span class="ar">›</span></a>`;
+  <b>${g.name}</b><span class="gold">${p}<small>%</small></span><small class="cnt">освоено ${ok} из ${g.items.length}</small></a>`}).join('')+`<a class="mixb" href="zadanie.html?t=mix"><img src="img/b-flask.webp" alt=""><div><b>Смешанная тренировка</b><small>Все темы вперемешку</small></div><span class="ar">›</span></a><a class="mixb" href="tekst.html"><img src="img/ico-book.webp" alt=""><div><b>Грамматика в тексте</b><small>Пропуски, перефраз, слова</small></div><span class="ar">›</span></a><a class="mixb" href="ortografia.html"><img src="img/t-quill.webp" alt=""><div><b>Орфография</b><small>ó/u, rz/ż, ch/h, nie, заглавные</small></div><span class="ar">›</span></a>`;
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent='Этот экран ещё в работе';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}));
 </script>

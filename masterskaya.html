@@ -171,7 +171,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 const ORDER=['gramatyka','czytanie','sluchanie','pisanie','mowienie'];
 const LINK={gramatyka:'kotel.html',czytanie:'czytanie.html',sluchanie:'sluchanie.html',pisanie:'gatunki.html',mowienie:'mowienie.html'};
 const pp=Store.parts();
-const WS=Vocab.stats(null),WTOT=2320;wpc.textContent=WS.total||'0';wcard.style.setProperty('--p',Math.min(100,Math.round(WS.total/WTOT*100))+'%');
+const WS=Vocab.stats(null),WTOT=2320;wpc.textContent=WS.total||'';wcard.style.setProperty('--p',Math.min(100,Math.round(WS.total/WTOT*100))+'%');
 elx.textContent='Эликсир · '+Store.elixir()+'%';
 // все тренажёры части; пункт из сегодняшнего рецепта подсвечен
 const TR={gramatyka:[['kotel.html','Темы грамматики','падежи, времена, вид глагола, условное наклонение'],['zadanie.html?t=mix','Смешанная тренировка','все темы вперемешку, как на экзамене'],['tekst.html','Грамматика в тексте','текст с пропусками, перефраз, словообразование'],['ortografia.html','Орфография','ó/u, rz/ż, ch/h, слитно и раздельно'],['povtorenie.html','Повторение ошибок','ошибки возвращаются по кривой забывания'],['teoria.html','Правила','короткие объяснения с примерами']],
@@ -187,10 +187,11 @@ function openPart(k){const v=pp[k];tsi.src='img/'+ART[k]+'.webp';tsh.textContent
  shade.classList.add('on');ts.classList.add('on')}
 const closeSheet=()=>{shade.classList.remove('on');ts.classList.remove('on')};shade.onclick=closeSheet;tsx.onclick=closeSheet;
 document.querySelectorAll('.grid .card:not(#wcard)').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
- c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc)pc.innerHTML=v==null?'—':v+'<small>%</small>';
+ c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc){pc.innerHTML=v==null?'':v+'<small>%</small>';pc.hidden=v==null}
  const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
  c.onclick=()=>openPart(k)});
 wcard.onclick=()=>openPart('slowa');
 </script>
+<style>/* процент — значком в правом верхнем углу, не наезжает на рисунок и рамку */.art .pc{right:-4px!important;bottom:auto!important;top:-6px;font-size:22px!important;line-height:1!important;padding:4px 10px!important;border-radius:99px;background:#0d1f17e6!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#FFE7A0!important;filter:none!important;box-shadow:inset 0 0 0 1px #c9973f99}.art .pc[hidden]{display:none}.art .pc:empty{display:none}</style>
 </body>
 </html>
