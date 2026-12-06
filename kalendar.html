@@ -25,16 +25,22 @@
 .grid button.st::before{content:"";position:absolute;z-index:-1;left:2px;right:2px;top:12%;bottom:12%;border:1.5px solid #e0b45a;border-radius:99px;background:linear-gradient(#3b2b5e,#251a40);box-shadow:0 0 8px #ffcf6a40}
 .grid button.st.jl::before{left:-2px;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .grid button.st.jr::before{right:-2px;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
-.grid button.td{box-shadow:inset 0 0 0 2px #f3d28b}
-.grid button.st.td{box-shadow:none;color:#FFE7A0}
-.grid button.st.td::before{background:linear-gradient(#5a4380,#3a2a5e);box-shadow:0 0 12px #ffcf6a88}
+.grid button.td{color:#FFE7A0;text-decoration:underline 2px #f3d28b;text-underline-offset:4px}
+/* выбранный период — одна светлая плашка с толстой золотой каймой; дни занятий внутри — золотая точка */
+.grid button.rg{color:#fff3d6;font-weight:700}
+.grid button.rg::before{content:"";position:absolute;z-index:-1;left:1px;right:1px;top:8%;bottom:8%;border:2.5px solid #f3d28b;border-radius:99px;background:linear-gradient(#6b4f93,#43306b);box-shadow:0 0 14px #ffcf6a66}
+.grid button.rg.rl::before{left:-3px;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.grid button.rg.rr::before{right:-3px;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.grid button.rg.dot:not(.ex)::after{content:"";position:absolute;left:50%;bottom:19%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ffd97a;box-shadow:0 0 6px #ffcf6a}
+.grid button.rg.dot{padding-bottom:4px}
+.grid button.rg.dot.td{text-decoration:none;color:#FFE7A0}
 .grid button.ex::after{content:"◆";position:absolute;right:-2px;top:-6px;font-size:14px;color:#b98bff;text-shadow:0 0 8px #b98bff}
-.grid button.sel{outline:2px solid #b98bff;outline-offset:2px}
 .legend{display:flex;justify-content:center;gap:16px;font:500 15px Lora;color:#cfc4ea;margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
 .dayinfo h3{font:700 19px/1.2 Lora,serif;color:var(--gold)}
 .dayinfo ul{margin:8px 0 0;padding-left:18px;font:500 17px/1.5 Lora;color:#eee6ff}
 .dayinfo p{font:500 17px/1.5 Lora;color:#cfc4ea;margin-top:8px}
+.hint{margin:8px 4px 0;font:500 15px/1.4 Lora;color:#a99cc9;text-align:center}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/train.css">
@@ -52,9 +58,10 @@
     <div class="card">
       <div class="mh"><button id="pv" aria-label="Прошлый месяц">‹</button><h2 id="mn"></h2><button id="nx" aria-label="Следующий месяц">›</button></div>
       <div class="grid" id="gr"></div>
-      <div class="legend"><span><i style="background:#f3c969"></i><span id="zl">занятие</span></span><span><i style="box-shadow:inset 0 0 0 2px #f3d28b"></i>сегодня</span><span><i style="background:none;color:#b98bff;width:auto;height:auto">◆</i>экзамен</span></div>
+      <div class="legend"><span><i style="width:22px;border-radius:99px;background:linear-gradient(#3b2b5e,#251a40);box-shadow:inset 0 0 0 1.5px #e0b45a"></i><span id="zl">занятие</span></span><span><i style="background:none;color:#b98bff;width:auto;height:auto">◆</i>экзамен</span></div>
     </div>
     <div class="rule dayinfo" id="di"></div>
+    <p class="hint" id="hn">Нажмите на день, потом на другой — выделится весь период.</p>
 
     <nav class="nav">
       <a class="on" href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
@@ -70,7 +77,9 @@ const $=id=>document.getElementById(id);
 const Z=Store.gender()==='m'?'занимался':'занималась',days=Store.days(),PR=Store.profile()||{},today=new Date();today.setHours(0,0,0,0);
 const key=d=>Store.dayKey(d.getTime());
 let ex=null;if(PR.date){ex=new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20)}
-let cur=new Date(today.getFullYear(),today.getMonth(),1),sel=today;
+// период: a — первый нажатый день, b — второй; без b выделен один день
+let cur=new Date(today.getFullYear(),today.getMonth(),1),a=null,b=null,sel=today;
+const inR=dt=>a&&dt>=a&&dt<=(b||a);
 const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов'};
 $('s1').textContent=Store.streak();
 if(ex){const n=Math.ceil((ex-today)/864e5);$('s3').textContent=n>=0?n:'✓';$('s3l').textContent=n>=0?UI.plural(n,'день','дня','дней')+' до '+(PR.goal||'B1'):'экзамен прошёл'}
@@ -80,18 +89,32 @@ function draw(){const y=cur.getFullYear(),m=cur.getMonth();{const t=cur.toLocale
  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=key(dt),st=!!days[k];if(st)cnt++;
   // дни подряд — одной плашкой; плашка рвётся на краю недели
   const col=(first+d-1)%7,pv=new Date(y,m,d-1),nx=new Date(y,m,d+1);
-  const c=[st?'st':'',st&&col>0&&d>1&&days[key(pv)]?'jl':'',st&&col<6&&d<n&&days[key(nx)]?'jr':'',+dt===+today?'td':'',dt>today?'fut':'',ex&&+dt===+ex?'ex':'',+dt===+sel?'sel':''].join(' ');
+  const r=inR(dt),sp=x=>days[key(x)]&&!inR(x);
+  const c=[r?'rg':st?'st':'',r&&st?'dot':'',r&&col>0&&d>1&&inR(pv)?'rl':'',r&&col<6&&d<n&&inR(nx)?'rr':'',!r&&st&&col>0&&d>1&&sp(pv)?'jl':'',!r&&st&&col<6&&d<n&&sp(nx)?'jr':'',+dt===+today?'td':'',dt>today&&!r?'fut':'',ex&&+dt===+ex?'ex':''].join(' ');
   h+=`<button class="${c}" data-d="${d}" aria-label="${dt.toLocaleDateString(LOC,{day:'numeric',month:'long'})}${st?', '+Z:''}">${d}</button>`}
  $('gr').innerHTML=h;if(y===today.getFullYear()&&m===today.getMonth())$('s2').textContent=cnt;
- $('gr').querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{sel=new Date(y,m,+b.dataset.d);draw();info()})}
-function info(){const k=key(sel),L=Store.dayLog(k),title=sel.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
+ $('gr').querySelectorAll('button[data-d]').forEach(el=>el.onclick=()=>{const t=new Date(y,m,+el.dataset.d);
+  if(a&&!b&&+t===+a){a=null}            // повторное нажатие — снять выделение
+  else if(!a||b||t<a){a=t;b=null}       // начало нового периода
+  else b=t;                             // конец периода
+  sel=a||today;draw();info()})}
+function info(){if(a&&b)return range();const k=key(sel),L=Store.dayLog(k),title=sel.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
  let h=`<h3>${title}</h3>`;
  if(ex&&+sel===+ex)h+='<p>◆ День экзамена '+(PR.goal||'B1')+'.</p>';
  if(L&&L.acts.length){const g={};L.acts.forEach(([kind,ok,tot])=>{const n=kind.startsWith('g:')?'Грамматика: '+(UI.TOPICS[kind.slice(2)]||'').toLowerCase():NAMES[kind]||kind;g[n]=g[n]||[0,0];g[n][0]+=ok;g[n][1]+=tot});
   h+='<ul>'+Object.entries(g).map(([n,[o,t]])=>`<li>${n}${t>1?` — ${o} из ${t}`:''}</li>`).join('')+'</ul><p>Собрано <b>'+L.xp+' ✦</b></p>'}
  else if(days[k])h+='<p>В этот день вы '+(Store.gender()==='m'?'занимались':'занимались')+'.</p>';
  else h+=sel>today?'<p>Этот день ещё впереди.</p>':'<p>В этот день занятий не было.</p>';
- $('di').innerHTML=h}
+ $('di').innerHTML=h;$('hn').textContent=a?'Нажмите на другой день — выделится период до него.':'Нажмите на день, потом на другой — выделится весь период.'}
+// сводка за период: сколько дней занимались, звёзды, что делали
+function range(){let n=0,on=0,xp=0;const g={};
+ for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){n++;const k=key(d),L=Store.dayLog(k);if(days[k])on++;
+  if(L){xp+=L.xp||0;(L.acts||[]).forEach(([kind,ok,tot])=>{const nm=kind.startsWith('g:')?'Грамматика':NAMES[kind]||kind;g[nm]=(g[nm]||0)+1})}}
+ const f=d=>d.toLocaleDateString(LOC,{day:'numeric',month:'long'});
+ let h=`<h3>${f(a)} — ${f(b)}</h3><p>${n} ${UI.plural(n,'день','дня','дней')} · занимались <b>${on}</b> из ${n}${xp?' · собрано <b>'+xp+' ✦</b>':''}</p>`;
+ const e=Object.entries(g);if(e.length)h+='<ul>'+e.map(([nm,c])=>`<li>${nm} — ${c} ${UI.plural(c,'раз','раза','раз')}</li>`).join('')+'</ul>';
+ if(ex&&ex>=a&&ex<=b)h+='<p>◆ В этом периоде экзамен '+(PR.goal||'B1')+'.</p>';
+ $('di').innerHTML=h;$('hn').textContent='Нажмите на любой день — начнётся новый период.'}
 $('pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);draw()};$('nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);draw()};
 draw();info();
 </script>
