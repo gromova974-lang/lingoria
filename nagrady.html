@@ -82,12 +82,12 @@
       <div class="bd lock" data-d="Занимайтесь 30 дней подряд. Сейчас: 12."><img src="img/b-fire.webp" alt=""><b>Вечный огонь</b><span>30 дней подряд</span></div>
     </div>
 
-    <div class="card amulet"><img src="img/a-amulet.webp" alt=""><div><b>Защитный амулет · 1</b><span>спасает 1 пропуск</span></div></div>
+    <div class="card amulet" id="am"><img src="img/a-amulet.webp" alt=""><div><b id="amn">Защитные амулеты</b><span id="ams"></span></div></div>
 
     <div class="card fines">
       <h3>Штрафы</h3>
-      <p><em>Пропуск дня:</em> эликсир теряет силу, серия сгорает.</p>
-      <p><em>3 дня без занятий:</em> Искра грустит, награды за серию сбрасываются.</p>
+      <p><em>Пропуск дня:</em> если есть амулет, он тратится сам и серия не сгорает. Нет амулета — серия начинается заново.</p>
+      <p><em>Без занятий:</em> готовность по частям понемногу падает — знания забываются, пока их не повторить.</p>
     </div>
 
     <nav class="nav">
@@ -102,6 +102,9 @@
 function toast(txt){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.querySelector('.phone').appendChild(t)}
  t.textContent=txt;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
 document.querySelectorAll('.bd').forEach(b=>b.onclick=()=>toast(b.dataset.d));
+{const A=Store.amulets();document.getElementById('amn').textContent='Амулеты: '+A.n+' из '+A.max;
+ document.getElementById('ams').textContent=A.n>=A.max?'максимум: каждый спасёт 1 пропуск':'до следующего: '+A.toNext+' '+(A.toNext===1?'день':A.toNext<5?'дня':'дней')+' подряд';
+ document.getElementById('am').onclick=()=>toast('Амулет даётся за каждые 7 дней подряд, хранится до 2. Пропустили день — амулет сам закроет его, серия не сгорит.')}
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('Этот экран ещё в работе')}));
 </script>
 <script>

@@ -37,6 +37,15 @@
   // новые темы (числительные, местоимения, глаголы движения, порядок слов, косвенная речь) — стартуют с уровня ученика
   for(const k of ['g21','g22','g23','g24','g25'])if(!S.topics[k]){const L=S.profile&&S.profile.level,b={A0:.08,A1:.15,A2:.3,B1:.5,B2:.7}[L]||.3;S.topics[k]={p:b*.8,last:Date.now(),half:3,n:0}}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  // Защитный амулет: +1 за каждые 7 дней подряд (хранится не больше 2).
+  // Пропущенный день амулет закрывает сам — день попадает в S.saved, серия не сгорает.
+  S.saved=S.saved||{};S.amulets=S.amulets||0;
+  const has=k=>!!(S.days[k]||S.saved[k]);
+  (function amuletCheck(){const today=dayKey();if(has(today))return;let t=now()-DAY,miss=[];
+    for(let i=0;i<60&&!has(dayKey(t));i++){miss.push(dayKey(t));t-=DAY}
+    if(!has(dayKey(t))||!miss.length)return;          // не было занятий раньше или пропусков нет
+    if(S.amulets>=miss.length){S.amulets-=miss.length;miss.forEach(k=>S.saved[k]=1);
+      S.settings.amNote=miss.length===1?'🛡 Амулет спас вашу серию: вчерашний пропуск не считается.':'🛡 Амулеты спасли серию: '+miss.length+' пропущенных дня не считаются.'}})();
   save();
 
   // сила темы с учётом забывания
@@ -62,8 +71,11 @@
     // результат занятия по теме грамматики
     recordTopic(id,ok,total){if(!total)return;Store.log('g:'+id,ok,total);const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;S.xp+=ok*10;Store.touch();save()},
     recordPart(part,ok,total){if(!total)return;Store.log(part,ok,total);const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);S.xp+=ok*10;Store.touch();save()},
-    touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;save()},
-    streak(){let n=0,t=now();if(!S.days[dayKey(t)])t-=DAY;while(S.days[dayKey(t)]){n++;t-=DAY}return n},
+    touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;const st=Store.streak();
+      if(st>0&&st%7===0&&S.amAward!==k){S.amAward=k;if(S.amulets<2){S.amulets++;S.settings.amNote='🛡 Новый защитный амулет за '+st+' дней подряд! Он спасёт один пропуск.'}}save()},
+    streak(){let n=0,t=now();if(!has(dayKey(t)))t-=DAY;while(has(dayKey(t))){n++;t-=DAY}return n},
+    amulets(){const st=Store.streak(),r=st%7,today=!!S.days[dayKey()];return{n:S.amulets,max:2,toNext:r===0&&today?7:7-r}},
+    saved:()=>S.saved,
     studiedToday:()=>!!S.days[dayKey()],
     xp:()=>S.xp,
     // ошибки и интервальное повторение

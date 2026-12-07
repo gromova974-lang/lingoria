@@ -202,7 +202,7 @@ wv.innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join(''
 const bars=[...wv.children],q_=$('q'),h2=c1.querySelector('h2');
 let DATA={};
 Promise.all(['audio','czytanie','zadania','gatunki','mowienie'].map(k=>UI.data(k).then(d=>DATA[k]=d))).then(()=>{
- DATA.audio.sluchanie.filter(p=>p.part<=2).forEach(p=>fresh(p.items,it=>it.file,5).forEach(it=>Q.push(Object.assign({part:p.part,title:p.title},it))));
+ [1,2].forEach(n=>{const ps=(DATA.audio.warianty||[]).map(w=>w.parts.find(p=>p.part===n)).filter(Boolean);if(!ps.length)return;fresh(ps.flatMap(p=>p.items),it=>it.file,5).forEach(it=>Q.push(Object.assign({part:n,title:ps[0].title},it)))});
  mark(Q.map(q=>q.file));ans=Array(Q.length).fill(null);setPart(0);load()});
 function load(){const q=Q[n];plays=0;busy=false;
  ey.textContent=`Аудирование · задание ${q.part} · запись ${n+1} из ${Q.length}`;h2.textContent=q.title;q_.textContent=q.q;

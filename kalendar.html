@@ -74,7 +74,7 @@
 <script>
 const LOC=Store.setting('lang')==='pl'?'pl-PL':'ru-RU';
 const $=id=>document.getElementById(id);
-const Z=Store.gender()==='m'?'занимался':'занималась',days=Store.days(),PR=Store.profile()||{},today=new Date();today.setHours(0,0,0,0);
+const Z=Store.gender()==='m'?'занимался':'занималась',days=Object.assign({},Store.saved(),Store.days()),PR=Store.profile()||{},today=new Date();today.setHours(0,0,0,0);
 const key=d=>Store.dayKey(d.getTime());
 let ex=null;if(PR.date){ex=new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20)}
 // период: a — первый нажатый день, b — второй; без b выделен один день
@@ -103,6 +103,7 @@ function info(){if(a&&b)return range();const k=key(sel),L=Store.dayLog(k),title=
  if(ex&&+sel===+ex)h+='<p>◆ День экзамена '+(PR.goal||'B1')+'.</p>';
  if(L&&L.acts.length){const g={};L.acts.forEach(([kind,ok,tot])=>{const n=kind.startsWith('g:')?'Грамматика: '+(UI.TOPICS[kind.slice(2)]||'').toLowerCase():NAMES[kind]||kind;g[n]=g[n]||[0,0];g[n][0]+=ok;g[n][1]+=tot});
   h+='<ul>'+Object.entries(g).map(([n,[o,t]])=>`<li>${n}${t>1?` — ${o} из ${t}`:''}</li>`).join('')+'</ul><p>Собрано <b>'+L.xp+' ✦</b></p>'}
+ else if(Store.saved()[k]&&!Store.days()[k])h+='<p>🛡 Этот пропуск закрыл защитный амулет — серия не прервалась.</p>';
  else if(days[k])h+='<p>В этот день вы '+(Store.gender()==='m'?'занимались':'занимались')+'.</p>';
  else h+=sel>today?'<p>Этот день ещё впереди.</p>':'<p>В этот день занятий не было.</p>';
  $('di').innerHTML=h;$('hn').textContent=a?'Нажмите на другой день — выделится период до него.':'Нажмите на день, потом на другой — выделится весь период.'}

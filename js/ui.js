@@ -41,6 +41,8 @@
   const hasPolishVoice=()=>voices().length>0;
   try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
+  // сообщение про амулет (получен / спас серию) — один раз, на первом открытом экране
+  addEventListener('load',()=>{try{const m=Store.setting('amNote');if(m){Store.setting('amNote',null);setTimeout(()=>toast(m,4500),600)}}catch(e){}});
   // ссылки «в работе»
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"],[data-soon]');if(a){e.preventDefault();toast('Этот экран ещё в работе')}});
 
