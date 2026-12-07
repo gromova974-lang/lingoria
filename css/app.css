@@ -118,3 +118,6 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 /* Играет запись: вместо треугольника — пауза, повторное нажатие останавливает */
 .pbtn.on,.play.on,.playing .play{background:url(../img/pause.webp) center/contain no-repeat!important}
 .play.on svg,.playing .play svg{visibility:hidden}
+
+/* видимый фокус для клавиатуры (на касание не влияет) */
+:focus-visible{outline:3px solid #F3D28B;outline-offset:2px;border-radius:12px}

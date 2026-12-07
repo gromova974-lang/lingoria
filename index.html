@@ -202,17 +202,18 @@ let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  const D=864e5,nd=Object.keys(Store.days()).length,last=Store.setting('nudgeAt')||0;if(nd<2||Date.now()-last<3*D)return;
  const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const ex=Store.setting('lastExport')||0;let h=null,btn=null,go=null;
- if(!solo&&!Store.setting('installNo')){h='<b>Сохраните Lingoria на телефоне</b>'+(ios?'Нажмите «Поделиться» внизу Safari, затем «На экран „Домой“». Без этого iPhone может стереть прогресс, если не заходить неделю.':'Меню браузера ⋮ → «Добавить на главный экран». Так приложение открывается одним касанием и прогресс хранится надёжнее.');
+ const ex=Store.setting('lastExport')||0;let h=null,btn=null,go=null,inst=false;
+ // просроченная копия важнее подсказки установки; от подсказки установки можно отказаться на 30 дней (дважды «Позже»)
+ if(nd>=5&&Date.now()-ex>14*D){h='<b>Сохраните копию прогресса</b>Прогресс хранится только на этом телефоне. Копия поможет, если телефон потеряется или браузер очистит данные.';btn='Сохранить копию';go=()=>location.href='nastrojki.html#bExp'}
+ else if(!solo&&Date.now()-(+Store.setting('installNo')||0)>30*D){inst=true;h='<b>Сохраните Lingoria на телефоне</b>'+(ios?'Нажмите «Поделиться» внизу Safari, затем «На экран „Домой“». Без этого iPhone может стереть прогресс, если не заходить неделю.':'Меню браузера ⋮ → «Добавить на главный экран». Так приложение открывается одним касанием и прогресс хранится надёжнее.');
   btn=!ios?'Установить':null;go=()=>{if(BIP){BIP.prompt();BIP=null}else UI.toast('Меню браузера ⋮ → «Добавить на главный экран»',4500)}}
- else if(nd>=5&&Date.now()-ex>14*D){h='<b>Сохраните копию прогресса</b>Прогресс хранится только на этом телефоне. Копия поможет, если телефон потеряется или браузер очистит данные.';btn='Сохранить копию';go=()=>location.href='nastrojki.html#bExp'}
  if(!h)return;Store.setting('nudgeAt',Date.now());
  const st=document.createElement('style');st.textContent=`.keep{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:45;padding:16px;border-radius:18px;background:linear-gradient(#241a3cf5,#160f28f5);box-shadow:inset 0 0 0 1.5px #c9973f99,0 12px 30px #000c;color:#efe6ff;font:500 17px/1.45 Lora,serif}
 .keep b{display:block;font:700 19px/1.3 Lora,serif;color:#F3D28B;margin-bottom:4px}.keep .bs{display:flex;gap:8px;margin-top:12px}
 .keep button{flex:1;min-height:48px;border-radius:14px;border:0;font:700 17px Lora,serif;cursor:pointer}.keep .y{background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414}.keep .n{background:none;color:#cfc4ea;box-shadow:inset 0 0 0 1px #c9973f66}`;document.head.appendChild(st);
  const k=document.createElement('div');k.className='keep';k.setAttribute('role','status');k.innerHTML=h+'<div class="bs">'+(btn?'<button class="y">'+btn+'</button>':'')+'<button class="n">'+(btn?'Позже':'Понятно')+'</button></div>';
  document.querySelector('.phone').appendChild(k);const close=()=>k.remove();
- k.querySelector('.n').onclick=close;if(btn)k.querySelector('.y').onclick=()=>{close();go()}})();
+ k.querySelector('.n').onclick=()=>{close();if(inst){const n=(Store.setting('installLater')||0)+1;if(n>=2){Store.setting('installNo',Date.now());Store.setting('installLater',0)}else Store.setting('installLater',n)}};if(btn)k.querySelector('.y').onclick=()=>{close();go()}})();
 // знакомство при первом запуске: три подсказки — рецепт, тренировки, экзамен
 (function(){if(window.self!==window.top||Store.setting('tour'))return;
  const ph=document.querySelector('.phone'),nav=[...document.querySelectorAll('.nav a')];

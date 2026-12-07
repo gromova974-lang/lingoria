@@ -48,3 +48,6 @@ h1{flex:1;font:700 32px/1 "Cormorant Garamond",serif;color:var(--gold);text-shad
 .nav img{height:32px;max-width:48px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
 .toast{position:absolute;left:50%;bottom:112px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:14px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 15px Lora,serif;width:max-content;max-width:90%;text-align:center;line-height:1.4;transition:.3s;z-index:9;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* видимый фокус для клавиатуры (на касание не влияет) */
+:focus-visible{outline:3px solid #F3D28B;outline-offset:2px;border-radius:12px}

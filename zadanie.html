@@ -236,24 +236,24 @@ function load(){const q=Q[n];hinted=false;checked=false;
   sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
   document.querySelector('.kbd').style.display='none';bh.style.display='none';ch.style.display='';document.querySelector('.note2').style.display='none';
   ch.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('');
-  ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));inp().textContent=b.dataset.v})
+  ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));const a=inp();a.textContent=b.dataset.v;a.dataset.v=b.dataset.v})
  }else{
   sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');sent.innerHTML=q.s.replace('___',`<input id="ans" style="width:${w*.56+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
   document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';document.querySelector('.note2').style.display=q.hint?'':'none';
   inp().onkeydown=e=>{if(e.key=='Enter')check()};setTimeout(()=>inp().focus(),150)}
  bh.disabled=!q.hint;bc.disabled=false;sheet.className='sheet'}
 bh.onclick=()=>{hinted=true;hb.classList.add('on');bh.disabled=true;inp().focus&&inp().focus()};
-function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='choice'?el.textContent.replace(/ /g,''):el.value).trim(),v=UI.norm(raw);
+function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='choice'?(el.dataset.v||''):el.value).trim(),v=UI.norm(raw);
  if(!v){UI.toast(q.type==='choice'?'Выберите вариант':'Впишите ответ');return}
  checked=true;const ok=answers(q).includes(v);el.classList.add(ok?'ok':'bad');if(el.readOnly!==undefined)el.readOnly=true;bc.disabled=true;bh.disabled=true;
  const r=res[q.t]||(res[q.t]={ok:0,n:0});r.n++;
  const corr=[].concat(q.a)[0];
- if(ok){r.ok++;const g=hinted?5:10;score+=g;right++;pts.textContent=score+' ✦';pts.classList.add('bump');setTimeout(()=>pts.classList.remove('bump'),300)}
+ if(ok){r.ok++;const g=hinted?5:10;r.xp=(r.xp||0)+g;score+=g;right++;pts.textContent=score+' ✦';pts.classList.add('bump');setTimeout(()=>pts.classList.remove('bump'),300)}
  else Store.addError({t:q.t,s:q.s,hint:q.inf||'выберите вариант',a:corr,wrote:raw,why:q.why});
  sheet.className='sheet on '+(ok?'good':'bad');
  sheet.innerHTML=ok?`<h3>Верно! +${hinted?5:10} ✦</h3><div class="ans"><b>${corr}</b></div><div class="why">${q.why}</div><button class="train" id="nx">Дальше</button>`
   :`<div class="shead"><h3>Почти получилось</h3>${q.trap?'<span class="tag">ловушка</span>':''}</div>
-   <div class="cmp"><small>ваш ответ</small><s>${raw}</s><small>верно</small><b>${corr}</b></div>
+   <div class="cmp"><small>ваш ответ</small><s>${UI.esc(raw)}</s><small>верно</small><b>${corr}</b></div>
    <div class="expl">${q.why}</div>
    <div class="sbtns"><button class="nb" id="nx">Дальше</button></div>${TH[q.t]?'<button class="rl" onclick="rule()">Открыть правило</button>':''}
    <div class="again">Задание вернётся в «Повторение ошибок»</div>`;
@@ -261,7 +261,7 @@ function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='ch
  document.getElementById('nx').onclick=next}
 bc.onclick=check;
 function next(){document.querySelector('.phone').classList.remove('dim');n++;if(n<Q.length){load();return}
- for(const t in res)Store.recordTopic(t,res[t].ok,res[t].n);
+ for(const t in res)Store.recordTopic(t,res[t].ok,res[t].n,res[t].xp||0);
  Store.recipeHit(MIX?'mix':'gram');
  tube.style.setProperty('--p','100%');
  sheet.className='sheet on good final';

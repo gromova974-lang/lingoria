@@ -70,7 +70,7 @@ const all=()=>TOPS().flatMap(t=>t.words.map(([pl,ru,lv])=>({pl,ru,lv,top:t.name}
 function tabs(){const n=Store.words().length;
  $('tb').innerHTML=`<button data-t="mine" class="${TAB==='mine'?'on':''}">Мои слова · ${n}</button>`+TOPS().map(t=>`<button data-t="${t.id}" class="${TAB===t.id?'on':''}">${t.track?'✦ ':''}${t.name}</button>`).join('');
  $('tb').querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;$('q').value='';tabs();render()});const on=$('tb').querySelector('.on');if(on)$('tb').scrollLeft=on.offsetLeft-($('tb').clientWidth-on.offsetWidth)/2}
-function row(w){const mine=Store.hasWord(w.pl);return`<div class="w"><div class="m"><b>${w.pl}</b><small>${w.ru}${w.lv?' · '+w.lv:''}</small></div><button class="say" data-pl="${w.pl}" aria-label="Произнести"></button><button class="add ${mine?'on':''}" data-pl="${w.pl}" data-ru="${w.ru}" aria-label="${mine?'Убрать из моих слов':'Добавить в мои слова'}">${mine?'✓':'+'}</button></div>`}
+function row(w){const mine=Store.hasWord(w.pl),e=UI.esc;return`<div class="w"><div class="m"><b>${e(w.pl)}</b><small>${e(w.ru)}${w.lv?' · '+e(w.lv):''}</small></div><button class="say" data-pl="${e(w.pl)}" aria-label="Произнести"></button><button class="add ${mine?'on':''}" data-pl="${e(w.pl)}" data-ru="${e(w.ru)}" aria-label="${mine?'Убрать из моих слов':'Добавить в мои слова'}">${mine?'✓':'+'}</button></div>`}
 function render(){$('fc').hidden=true;const q=$('q').value.trim().toLowerCase();let L;
  if(q)L=all().concat(Store.words().filter(w=>!all().some(a=>a.pl===w.pl))).filter(w=>w.pl.toLowerCase().includes(q)||w.ru.toLowerCase().includes(q));
  else if(TAB==='mine')L=Store.words();else L=all().filter(w=>w.top===D.topics.find(t=>t.id===TAB).name);

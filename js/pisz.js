@@ -51,9 +51,10 @@
     ['Правильность','Перечитала окончания: род в прошедшем времени, падежи после предлогов, запятые перед że, który, bo'],
     ['Словарь','Разные слова и конструкции, есть сложные предложения (który, jeśli, gdyby)']];
   // шаги структуры жанра ↔ абзацы образца и ваши абзацы
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function steps(parts,sample,mine){const P=s=>s.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean);const a=P(sample),b=P(mine),n=parts.length;
     const fit=(arr)=>{const r=[];for(let i=0;i<n;i++)r.push(i<n-1?(arr[i]||''):arr.slice(n-1).join(' '));return r};
     const A=fit(a),B=fit(b);
-    return parts.map((p,i)=>`<div class="stp"><div class="sn">Шаг ${i+1}. ${p}</div><div class="cmp2"><div><small>Образец</small>${A[i]||'—'}</div><div class="${B[i]?'':'none'}"><small>У вас</small>${B[i]||'нет такого абзаца'}</div></div></div>`).join('')}
+    return parts.map((p,i)=>`<div class="stp"><div class="sn">Шаг ${i+1}. ${p}</div><div class="cmp2"><div><small>Образец</small>${esc(A[i])||'—'}</div><div class="${B[i]?'':'none'}"><small>У вас</small>${esc(B[i])||'нет такого абзаца'}</div></div></div>`).join('')}
   window.Pisz={analyze,CRIT,steps};
 })();

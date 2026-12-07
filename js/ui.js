@@ -11,6 +11,9 @@
   function plural(n,a,b,c){const m=n%10,h=n%100;return (m===1&&h!==11)?a:(m>=2&&m<=4&&(h<12||h>14))?b:c}
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');
+  // экранирование текста для вставки в HTML: всё, что ввёл ученик или пришло из файла прогресса, — только через esc
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
   /* Звук: сначала ваш mp3 (audio/<file>.mp3 или по репликам <file>-1.mp3, -2…),
      если файла нет — голос устройства. lines: [['K','текст'],['M','текст']] */
@@ -43,6 +46,19 @@
 
   // сообщение про амулет (получен / спас серию) — один раз, на первом открытом экране
   addEventListener('load',()=>{try{const m=Store.setting('amNote');if(m){Store.setting('amNote',null);setTimeout(()=>toast(m,4500),600)}}catch(e){}});
+  // Прогресс не записался — говорим прямо и даём сохранить копию (Store.problem: quota / stale / broken)
+  const SB={quota:['Прогресс сейчас не сохраняется: память браузера переполнена или недоступна. Скачайте копию, чтобы ничего не потерять.','Скачать копию',()=>download('lingoria-progress-'+Store.dayKey()+'.json',Store.exportJSON())],
+    stale:['Lingoria открыта ещё в одной вкладке, и последнее действие здесь не сохранилось. Закройте лишнюю вкладку и обновите эту страницу.','Обновить',()=>location.reload()],
+    broken:['Сохранённый прогресс оказался повреждён, поэтому открыт чистый профиль. Старые данные не стёрты: скачайте их и восстановите в «Настройках».','Скачать старые данные',()=>download('lingoria-povrezhdennyj.json',Store.brokenRaw()||'')]};
+  function banner(p){const m=SB[p];if(!m||document.querySelector('.sbanner'))return;const el=document.createElement('div');el.className='sbanner';el.setAttribute('role','alert');
+    el.style.cssText='position:fixed;z-index:1000;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);max-width:420px;margin:0 auto;padding:12px 16px;border-radius:16px;background:#2a1020f2;border:1.5px solid #e07a5f;color:#FFF3D6;font:500 16px/1.4 Lora,serif;box-shadow:0 8px 24px #000a';
+    el.innerHTML='<div></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" style="flex:1.6;min-height:48px;border:0;border-radius:12px;background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414;font:700 16px Lora,serif"></button><button type="button" style="flex:1;min-height:48px;border:1px solid #c9973f88;border-radius:12px;background:none;color:#efe6ff;font:600 16px Lora,serif">Закрыть</button></div>';
+    const [t,[b1,b2]]=[el.firstChild,el.querySelectorAll('button')];t.textContent=m[0];b1.textContent=m[1];b1.onclick=m[2];b2.onclick=()=>el.remove();
+    (document.body).appendChild(el)}
+  addEventListener('storeproblem',e=>banner(e.detail));
+  const sbInit=()=>{try{banner(Store.problem())}catch(e){}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',sbInit):sbInit();
+  // клавиатура: Enter/пробел нажимают элементы-кнопки (role="button"), как настоящие кнопки
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"]:not(button)')){e.preventDefault();e.target.click()}});
   // ссылки «в работе»
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"],[data-soon]');if(a){e.preventDefault();toast('Этот экран ещё в работе')}});
 
@@ -88,7 +104,7 @@
     addEventListener('pointerup',()=>{x0=null});
     el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);upd()}
   const hsInit=()=>document.querySelectorAll('.chips2').forEach(hscroll);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',hsInit):hsInit();
-  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,toggle,playing,stop,hasPolishVoice,datePick,scroller,hscroll};
+  window.UI={TOPICS,PARTS,esc,download,toast,data,plural,shuffle,norm,play,toggle,playing,stop,hasPolishVoice,datePick,scroller,hscroll};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях

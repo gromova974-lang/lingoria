@@ -177,7 +177,7 @@ function list(){stopAll();mode(false);const dn=doneM();
  const TR=(Store.profile()||{}).track,all=D.tasks.filter(t=>t.tr&&t.tr===TR).concat(D.tasks.filter(t=>!t.tr)).filter(t=>!K||t.kind===K);
  const LV={A1:0,A2:1,B1:2,B2:3,C1:4},KO=Object.keys(D.kinds);
  all.sort((x,y)=>(!!y.tr-!!x.tr)||(KO.indexOf(x.kind)-KO.indexOf(y.kind))||((LV[x.lvl]??9)-(LV[y.lvl]??9)));
- const row=t=>`<a class="li" data-id="${t.id}"><img src="${t.img||'img/art-5.webp'}" class="${t.img?'ph':''}" alt="" loading="lazy"><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`;
+ const row=t=>`<a class="li" role="button" tabindex="0" data-id="${t.id}"><img src="${t.img||'img/art-5.webp'}" class="${t.img?'ph':''}" alt="" loading="lazy"><div class="m"><b>${t.tr?'✦ ':''}${t.title}</b><small>${D.kinds[t.kind]}${dn.includes(t.id)?' · <span style="color:#5BE39B">✓</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`;
  $('ls').innerHTML=(K?'':'<a class="li" href="wymowa.html"><img src="img/mic.webp" alt=""><div class="m"><b>Произношение</b><small>ś / sz, ć / cz, ą / ę, ł — слушать и говорить</small></div><span class="ar">›</span></a>')+
   all.map(row).join('');
  $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
@@ -215,12 +215,21 @@ document.querySelectorAll('.drs details').forEach(d=>d.addEventListener('toggle'
 $('wt').onclick=()=>words(!$('zm').classList.contains('w'));
 $('zi').ondblclick=e=>{const z=$('zm'),v=$('zv'),r=$('zi').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;z.classList.toggle('big');setTimeout(()=>{v.scrollLeft=fx*v.scrollWidth-v.clientWidth/2;v.scrollTop=fy*v.scrollHeight-v.clientHeight/2},260)};
 const show=()=>{const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('tm').textContent=t;$('tm2').innerHTML=t+'<small>подготовка</small>';$('tm2').classList.toggle('idle',!tick)};
-async function start(){phase='rec';clearInterval(tick);left=0;show();chunks=[];heard='';
- try{const s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));$('au').src=url;$('au').hidden=false};rec.start()}
- catch(e){rec=null;UI.toast('Микрофон недоступен: говорите вслух, а потом оцените себя',3500)}
+// у каждой попытки записи свой номер: если пока ждали разрешения микрофона, ученик ушёл с экрана
+// или начал новую запись, старая попытка ничего не включает и сразу освобождает микрофон
+let att=0,asking=false;
+async function start(){if(asking)return;const my=++att;asking=true;clearInterval(tick);left=0;show();heard='';
+ let s=null;const ch=[];
+ try{s=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(my!==att){s.getTracks().forEach(t=>t.stop());return}
+  const r=new MediaRecorder(s);r.ondataavailable=e=>ch.push(e.data);
+  r.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(my!==att)return;const url=URL.createObjectURL(new Blob(ch,{type:r.mimeType||'audio/webm'}));$('au').src=url;$('au').hidden=false};r.start();rec=r}
+ catch(e){if(s)s.getTracks().forEach(t=>t.stop());if(my!==att)return;rec=null;UI.toast('Микрофон недоступен: говорите вслух, а потом оцените себя',3500)}
+ finally{if(my===att)asking=false}
+ if(my!==att)return;
+ phase='rec';
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(R){try{sr=new R();sr.lang='pl-PL';sr.continuous=true;sr.interimResults=false;sr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard+=e.results[i][0].transcript+' '};sr.onerror=()=>{};sr.start()}catch(e){sr=null}}
+ if(R){try{const x=new R();x.lang='pl-PL';x.continuous=true;x.interimResults=false;x.onresult=e=>{if(my!==att)return;for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)heard+=e.results[i][0].transcript+' '};x.onerror=()=>{};x.start();sr=x}catch(e){sr=null}}
  $('mic').classList.add('on');$('mic').setAttribute('aria-label','Остановить запись');
  tick=setInterval(()=>{left++;show();if(left>=180)stop()},1000)}
 function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
@@ -242,7 +251,7 @@ function feedback(){const h=heard.trim(),box=$('said');
  const used=CONN.filter(c=>new RegExp('(?<!\\p{L})'+c+'(?!\\p{L})','iu').test(h));
  const hot=plan.flatMap(p=>p[2]).concat(T.phrases.flatMap(p=>keys(p.replace(/…/g,'')))),isHot=l=>l.length>=4&&hot.some(k=>same(k,l));
  const cn=new Set(CONN.filter(c=>!c.includes(' ')));
- const shown=h.replace(/\p{L}+/gu,w=>{const l=w.toLowerCase();return cn.has(l)?`<mark class="c">${w}</mark>`:isHot(l)?`<mark>${w}</mark>`:w});
+ const shown=UI.esc(h).replace(/\p{L}+/gu,w=>{const l=w.toLowerCase();return cn.has(l)?`<mark class="c">${w}</mark>`:isHot(l)?`<mark>${w}</mark>`:w});
  const wpm=left>5?Math.round(H.length/left*60):0;
  box.innerHTML=`<h4>Что вы сказали</h4><div>${shown}</div>
   <h4>Пункты плана</h4>${plan.map(([p,y])=>`<div class="pl ${y?'y':'n'}"><i>${y?'✓':'○'}</i><span>${p}</span></div>`).join('')}
@@ -250,7 +259,7 @@ function feedback(){const h=heard.trim(),box=$('said');
   <div style="margin-top:8px;font:500 15px/1.45 Lora;color:#cfc4ea">${plan.every(p=>p[1])?'Все пункты плана прозвучали.':'Пункты с ○ не прозвучали или телефон их не расслышал — проверьте по записи.'} ${used.length<3?'Добавьте связки: <b>bo, dlatego, ale, moim zdaniem</b>.':''} ${wpm&&wpm<60?'Темп медленный: на B1 обычно 70–110 слов в минуту.':''}</div>
   <div style="margin-top:6px;font:500 15px/1.4 Lora;color:#a99cc9">Золотом — слова из плана и фраз, зелёным — связки. Распознавание иногда ошибается, особенно с акцентом.</div>`;
  box.hidden=false}
-function stopAll(){clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
+function stopAll(){att++;asking=false;clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
 $('mic').onclick=()=>phase==='rec'?stop():start();
 $('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);Store.recipeHit('mowienie');
  const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');setTimeout(list,1200)};

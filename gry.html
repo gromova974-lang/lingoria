@@ -87,7 +87,7 @@ details.how div span{font-weight:700;color:var(--c)}
     <p class="lead tight" id="ld">По 2–3 минуты: цвета, числа и месяцы</p>
     <div class="list" id="ls"></div>
 
-    <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку игр"></button><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
+    <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку игр"></button><div class="count" id="cnt"></div><div class="pts" id="pts" aria-label="Верных ответов">✓ 0</div></div>
     <div id="g" hidden></div>
     <div class="rule" id="rl" hidden></div>
     <button class="go" id="nx" hidden disabled>Проверить</button>
@@ -222,9 +222,9 @@ function view(i){if(i<0||i>ri)return;if(i===ri&&!H[ri]){round();return}vi=i;cons
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','g','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
 function list(){UI.stop();mode(false);const best=Store.setting('gryBest')||{};let last='';
  $('ls').innerHTML=GAMES.map(g=>{const h=g.grp!==last?`<div class="grp">${g.grp}</div>`:'';last=g.grp;
-  return h+`<a class="li" data-g="${g.id}"><span class="ic">${g.ic}</span><div class="m"><b>${g.b}</b><small>${g.s}${best[g.id]!=null?' · <span style="color:#5BE39B">лучший '+best[g.id]+'%</span>':''}</small></div><span class="ar">›</span></a>`}).join('');
+  return h+`<a class="li" role="button" tabindex="0" data-g="${g.id}"><span class="ic">${g.ic}</span><div class="m"><b>${g.b}</b><small>${g.s}${best[g.id]!=null?' · <span style="color:#5BE39B">лучший '+best[g.id]+'%</span>':''}</small></div><span class="ar">›</span></a>`}).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>start(a.dataset.g))}
-async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts').textContent='0 ✦';
+async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts').textContent='✓ 0';
  if(id==='foto'){const D=await UI.data('mowienie');R=[];const pool=[];
   D.tasks.filter(t=>t.kind==='opis'&&t.words).forEach(t=>{const k=t.img.split('/').pop().replace('.webp','');(FOTO[k]||[]).forEach(([w,c,alt])=>{const x=t.words.find(v=>v[0]===w);if(x)pool.push({img:t.img,w:x,c,alt:alt||[]})})});
   R=UI.shuffle(pool).slice(0,8)}
@@ -235,7 +235,7 @@ async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts')
  if(id[0]==='n'){const l=+id[1],seen=new Set();R=[];while(R.length<8){const n=genN(l);if(!seen.has(n)){seen.add(n);R.push(n)}}}
  if(id==='mies'){R=['order'].concat(UI.shuffle([...UI.shuffle(FEST).slice(0,4).map(f=>({f})),...UI.shuffle([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,4).map(o=>({o}))]))}
  mode(true);round()}
-function score(right){if(right){ok++;$('pts').textContent=ok*10+' ✦'}}
+function score(right){if(right){ok++;$('pts').textContent='✓ '+ok}}
 function feedback(html){$('rl').innerHTML=html;$('rl').hidden=false}
 function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше');save();arrows()}
 function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';$('nx').hidden=false;

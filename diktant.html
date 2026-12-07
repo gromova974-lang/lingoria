@@ -113,14 +113,23 @@ function why(a,b){// a — ваше, b — верно
  if(/ó/.test(b)&&!/ó/.test(a))return'<b>ó</b> звучит как «u», но пишется ó: mówić, który.';
  if(/[śćńźż]/.test(b))return'Мягкие звуки пишутся с чёрточкой: <b>ś ć ń ź</b>, а «ж» — <b>ż</b> или rz.';
  return'Сравните написание по буквам и послушайте фразу ещё раз.'}
+function align(U,W){const n=U.length,m=W.length,eq=(i,j)=>norm(U[i])===norm(W[j]),D=[...Array(n+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>i+j));
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j-1]+(eq(i-1,j-1)?0:1),D[i-1][j]+1,D[i][j-1]+1);
+ const ops=[];let i=n,j=m;
+ while(i||j){if(i&&j&&D[i][j]===D[i-1][j-1]+(eq(i-1,j-1)?0:1)){ops.push([eq(i-1,j-1)?'ok':'sub',U[i-1],W[j-1],j-1]);i--;j--}
+  else if(j&&D[i][j]===D[i][j-1]+1){ops.push(['del','',W[j-1],j-1]);j--}else{ops.push(['ins',U[i-1],'',-1]);i--}}
+ return ops.reverse()}
 function check(){if(checked){n++;if(n<P.length){load();return}finish();return}
  const v=tx.value.trim();if(!v){tx.focus();return}checked=true;UI.stop();
- const W=P[n].split(' '),U=v.split(/\s+/);let bad=0,first=null;
- out.innerHTML=W.map((w,i)=>{const u=U[i]||'';if(norm(u)===norm(w))return`<span class="ok">${w}</span>`;bad++;if(!first)first=[norm(u),norm(w)];return(u?`<span class="bad">${u}</span>`:'')+`<span class="fix">${w}</span>`}).join(' ');
+ const W=P[n].split(' '),U=v.split(/\s+/),e=UI.esc;let bad=0,first=null,k=-1,wrote='—';
+ // выравнивание по словам: замены, пропуски и лишние слова (в том числе в конце) — всё ошибки
+ out.innerHTML=align(U,W).map(([o,u,w,j])=>{if(o==='ok')return`<span class="ok">${e(w)}</span>`;bad++;if(!first)first=[norm(u),norm(w)];if(k<0&&j>=0){k=j;wrote=u||'—'}
+  return o==='ins'?`<span class="bad extra" title="лишнее слово">${e(u)}</span>`:(u?`<span class="bad">${e(u)}</span>`:'')+`<span class="fix">${e(w)}</span>`}).join(' ');
  book.classList.add('checked');kbd.style.display='none';
- if(bad){const k=W.findIndex((w,i)=>norm(U[i]||'')!==norm(w));const word=W[k].replace(/[.,!?;:—]/g,'');Store.addError({t:'dykt',s:W.map((w,i)=>i===k?w.replace(word,'___'):w).join(' '),hint:'орфография',a:word,wrote:U[k]||'—',why:why(first[0],first[1])})}
+ const wt=first&&first[1]?why(first[0],first[1]):'Лишнее слово: в диктанте его нет.';
+ if(bad&&k>=0){const word=W[k].replace(/[.,!?;:—]/g,'');Store.addError({t:'dykt',s:W.map((w,i)=>i===k?w.replace(word,'___'):w).join(' '),hint:'орфография',a:word,wrote,why:wt})}
  if(!bad){score+=10;pts.textContent=score+' ✦';rule.innerHTML='<b style="color:#5BE39B">Верно! +10 ✦</b> Без единой ошибки.'}
- else rule.innerHTML=`<b style="color:#ff8f86">Ошибок: ${bad}.</b> ${why(first[0],first[1])}`;
+ else rule.innerHTML=`<b style="color:#ff8f86">Ошибок: ${bad}.</b> ${wt}`;
  rule.classList.add('on');go.textContent=n<P.length-1?'Следующая фраза':'Завершить'}
 go.onclick=check;tx.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();check()}};
 function finish(){Store.recordPart('sluchanie',score/10,P.length);Store.recipeHit('diktant');tube.style.setProperty('--p','100%');cnt.textContent='диктант готов';book.classList.add('checked');

@@ -131,7 +131,7 @@ const closeSheet=()=>{$('shd').classList.remove('on');$('ws').classList.remove('
 $('shd').onclick=closeSheet;$('wsx').onclick=closeSheet;$('tsP').onclick=()=>sheet('p');$('tsF').onclick=()=>sheet('f');
 function insPh(p){ins((($('tx').value&&!/\s$/.test($('tx').value))?' ':'')+p)}
 function list(){mode(false);const dr=drafts(),dn=Store.setting('writeDone')||[];
- const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.genres.filter(g=>g.tr&&g.tr===TR).concat(D.genres.filter(g=>!g.tr)).map(g=>`<a class="li" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.tr?'✦ ':''}${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':Object.keys(dr).some(k=>(k===g.id||k.startsWith(g.id+'#'))&&dr[k])?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
+ const TR=(Store.profile()||{}).track;$('ls').innerHTML=D.genres.filter(g=>g.tr&&g.tr===TR).concat(D.genres.filter(g=>!g.tr)).map(g=>`<a class="li" role="button" tabindex="0" data-id="${g.id}"><img src="${g.ico}" alt=""><div class="m"><b>${g.tr?'✦ ':''}${g.name}</b><small>${g.ru} · ${g.len[0]}–${g.len[1]} слов${dn.includes(g.id)?' · <span style="color:#5BE39B">✓</span>':Object.keys(dr).some(k=>(k===g.id||k.startsWith(g.id+'#'))&&dr[k])?' · черновик':''}</small></div><span class="lv">${g.lvl}</span></a>`).join('')+
   '<a class="li" href="pismo.html"><img src="img/t-quill.webp" alt=""><div class="m"><b>Задание с разбором</b><small>Письмо подруге: проверка окончаний и пунктов задания</small></div><span class="ar">›</span></a>';
  $('ls').querySelectorAll('.li[data-id]').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 function open(id){const B=D.genres.find(g=>g.id===id),V=[{task:B.task,sample:B.sample}].concat(B.more||[]),gv=Store.setting('gv')||{};let vi=gv[id]||0;if(vi>=V.length)vi=0;
@@ -156,9 +156,11 @@ $('ck').onclick=()=>{upd();const t=$('tx').value.trim();if(!t){$('tx').focus();r
  $('rl').innerHTML='<div class="res">'+res.map(([a,b])=>`<div class="${b?'y':'n'}">${b?'✓':'✕'} ${a}</div>`).join('')+'</div><div style="margin-top:8px">'+(n===res.length?'<b class="good">Все элементы жанра на месте.</b> Сравните с образцом: на экзамене ещё оценивают грамматику, словарь и пунктуацию.':n===res.length-1&&!res[res.length-1][1]?'<b class="good">Элементы жанра на месте.</b> Осталось попасть в нужную длину: на экзамене за слишком короткий текст снимают баллы.':'<b class="bad">Не хватает элементов жанра.</b> Загляните в структуру и фразы выше.')+'</div>';
  $('rl').insertAdjacentHTML('beforeend','<div class="sub" style="margin-top:12px">Что нашла проверка</div><div class="an">'+Pisz.analyze(t).map(([c,m])=>`<div class="${c}"><i>${c==='ok'?'✓':'!'}</i><span>${m}</span></div>`).join('')+'</div><div style="margin-top:8px;font:500 15px/1.4 Lora;color:#a99cc9">Правила ловят не всё: окончания внутри фраз проверьте сами по критериям ниже.</div><button class="ghostb" id="scb" style="margin-top:12px">Самопроверка и сравнение с образцом</button>');
  $('scb').onclick=()=>selfCheck(t);
- $('rl').hidden=false;Store.recordPart('pisanie',n,res.length);Store.recipeHit('pisanie');
+ $('rl').hidden=false;Store.recordPart('pisanie',n,res.length,attId(t));Store.recipeHit('pisanie');
  if(n===res.length){const dn=Store.setting('writeDone')||[];if(!dn.includes(G.id))Store.setting('writeDone',dn.concat(G.id))}
  $('rl').scrollIntoView({behavior:'smooth',block:'center'})};
+// попытка = жанр + версия текста: повторная проверка того же текста и самооценка заменяют её результат, а не добавляют новый
+function attId(t){let h=0;for(const c of t)h=(h*31+c.codePointAt(0))|0;return G.key+'|'+t.length+'|'+h}
 // самопроверка по критериям письменной части PKPJ: 0 — нет, 1 — частично, 2 — да
 function selfCheck(t){const sc=$('sc'),sel=Array(Pisz.CRIT.length).fill(null);
  sc.innerHTML='<h3>Оцените себя по критериям экзамена</h3><p class="lead2">Так оценивают письменную часть: за каждый критерий 0, 1 или 2 балла. Перечитайте текст и честно отметьте.</p>'+
@@ -166,7 +168,7 @@ function selfCheck(t){const sc=$('sc'),sel=Array(Pisz.CRIT.length).fill(null);
   '<h3>Сравните с образцом по шагам</h3><p class="lead2">Посмотрите, что образец делает на каждом шаге структуры, и чего не хватает у вас.</p>'+Pisz.steps(G.parts,G.sample,t)+
   '<button class="go" id="scs" disabled>Сохранить оценку</button>';
  sc.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel[+g.dataset.i]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('scs').disabled=sel.includes(null)}));
- $('scs').onclick=()=>{const sum=sel.reduce((a,b)=>a+b,0);Store.recordPart('pisanie',sum,8);
+ $('scs').onclick=()=>{const sum=sel.reduce((a,b)=>a+b,0);Store.recordPart('pisanie',sum,8,attId(t));
   const low=Pisz.CRIT.filter((_,i)=>sel[i]<2).map(c=>c[0].toLowerCase());
   UI.toast(sum===8?'8 из 8 — отличный текст ✦':'Сохранено: '+sum+' из 8. Поработайте над: '+low.join(', '),3500);$('scs').disabled=true};
  sc.hidden=false;sc.scrollIntoView({behavior:'smooth',block:'start'})}

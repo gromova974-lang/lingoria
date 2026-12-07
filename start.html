@@ -160,7 +160,7 @@ function finish(){inTest=false;back(false);const LV=['A1','A2','B1','B2'],by={};
   const topics={};for(const t in tp)topics[t]=tp[t][0]/tp[t][1];
   const parts={czytanie:r[0]/r[1],sluchanie:l[0]/l[1]};
   Store.applyTest({level,topics,parts,errors:errs});
-  const name=P.name?P.name+', ваш':'Ваш';const shown=level==='A0'?'A1':level+(plus?'+':'');
+  const name=P.name?UI.esc(P.name)+', ваш':'Ваш';const shown=level==='A0'?'A1':level+(plus?'+':'');
   const DESC={A0:'Начнём с основ: простые фразы и формы.',A1:'Знаете основы. Дальше — прошедшее время и падежи.',A2:'Уверенная база. Главная задача — формы глаголов и падежи на уровне B1.',B1:'Уровень экзамена B1 близко. Шлифуем слабые темы и тренируем формат.',B2:'Сильный уровень. Готовимся к B2: сложные конструкции и письмо.'};
   const weakT=Object.entries(topics).filter(e=>e[1]<1).sort((a,b)=>a[1]-b[1]).slice(0,3).map(e=>UI.TOPICS[e[0]].toLowerCase());
   const gp=Store.partPct('gramatyka');

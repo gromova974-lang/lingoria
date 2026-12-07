@@ -66,7 +66,7 @@ function mode(read){['hd','ld','lv','ls'].forEach(i=>$(i).hidden=read);['tp','sg
 function tab(t){$('bk').hidden=$('toQ').hidden=t!=='t';$('qb').hidden=t!=='q';$('sg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('scr').scrollTop=0}
 $('sg').querySelectorAll('button').forEach(b=>b.onclick=()=>tab(b.dataset.t));$('toQ').onclick=()=>tab('q');
 function list(){mode(false);const dn=done();
- $('ls').innerHTML=D.texts.filter(t=>!LV||t.lvl===LV).map(t=>`<a class="li" data-id="${t.id}"><img src="img/ico-book.webp" alt=""><div class="m"><b>${t.title}</b><small>${t.kind} · ${t.text.join(' ').split(/\s+/).length} слов${dn.includes(t.id)?' · <span class="done-mark">✓ прочитан</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
+ $('ls').innerHTML=D.texts.filter(t=>!LV||t.lvl===LV).map(t=>`<a class="li" role="button" tabindex="0" data-id="${t.id}"><img src="img/ico-book.webp" alt=""><div class="m"><b>${t.title}</b><small>${t.kind} · ${t.text.join(' ').split(/\s+/).length} слов${dn.includes(t.id)?' · <span class="done-mark">✓ прочитан</span>':''}</small></div><span class="lv">${t.lvl}</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(a.dataset.id))}
 $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{LV=b.dataset.l;$('lv').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list()});
 function open(id){T=D.texts.find(t=>t.id===id);qi=0;ok=0;mode(true);

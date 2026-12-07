@@ -80,18 +80,18 @@ function opts(w,field){const T=D.topics.find(t=>t.name===w.top)||D.topics[Math.f
 function show(){cur=Q[i];pick=null;checked=false;const {w,t}=cur,st=Vocab.state(w.pl);
   if((t==='write'||t==='listen'))cur.p=Vocab.pair(w);
   $('cnt').textContent=`слово ${i+1} из ${Q.length}`;$('r2').hidden=false;$('rl').hidden=true;$('go').disabled=true;$('go').textContent='Проверить';
-  const isNew=cur.intro&&!st,known=st&&st.k;
+  const isNew=cur.intro&&!st,known=st&&st.k,e=UI.esc;
   $('cd').innerHTML=`<div class="eyebrow">${TITLE[t]}</div>${isNew?'<span class="new">Новое слово</span>':''}`+
-   (t==='rec'?`<div class="word">${w.pl}</div><button class="say" id="sy" aria-label="Произнести"></button>`:
-    t==='recall'?`<div class="word ru">${w.ru}</div>`:
-    t==='write'?`<div class="word ru">${cur.p.ru}</div>`:
+   (t==='rec'?`<div class="word">${e(w.pl)}</div><button class="say" id="sy" aria-label="Произнести"></button>`:
+    t==='recall'?`<div class="word ru">${e(w.ru)}</div>`:
+    t==='write'?`<div class="word ru">${e(cur.p.ru)}</div>`:
     `<button class="say big" id="sy" aria-label="Послушать ещё раз"></button>`)+
-   `<div class="meta">${w.top}${w.lv?' · '+w.lv:''}${known?' · вы отметили «знаю»':''}</div>`;
+   `<div class="meta">${e(w.top||'')}${w.lv?' · '+e(w.lv):''}${known?' · вы отметили «знаю»':''}</div>`;
   const sy=$('sy');if(sy)sy.onclick=()=>say(t==='listen'?cur.p.pl:Vocab.clean(w.pl));
   // сам звук — только после первого касания: при входе на экран ничего не играет
   if(t==='listen'&&window._touched)setTimeout(()=>say(cur.p.pl),250);
   if(t==='rec'||t==='recall'){const o=opts(w,t==='rec'?'ru':'pl');cur.right=t==='rec'?w.ru:w.pl;
-    $('ans').innerHTML='<div class="opts">'+o.map((x,k)=>`<button class="opt" data-v="${x.replace(/"/g,'&quot;')}"><i>${'ABCD'[k]}</i><span>${x}</span></button>`).join('')+'</div>';
+    $('ans').innerHTML='<div class="opts">'+o.map((x,k)=>`<button class="opt" data-v="${e(x)}"><i>${'ABCD'[k]}</i><span>${e(x)}</span></button>`).join('')+'</div>';
     $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('go').disabled=false})}
   else{$('ans').innerHTML=`<input class="inp big" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-польски"><div class="keys">${PL.map(k=>`<button>${k}</button>`).join('')}</div>`;
     const inp=$('in');inp.oninput=()=>{$('go').disabled=!inp.value.trim()};inp.onkeydown=e=>{if(e.key==='Enter'&&!$('go').disabled)$('go').click()};
@@ -100,7 +100,7 @@ function show(){cur=Q[i];pick=null;checked=false;const {w,t}=cur,st=Vocab.state(
   // «Уже знаю» — только при знакомстве со словом; дальше такое слово встречается лишь в письменных заданиях
   $('kn').hidden=!(t==='rec'||t==='recall')||known||(st&&st.s>=2);$('scr').scrollTop=0}
 
-function mark(typed,right){let h='';for(let k=0;k<right.length;k++){const c=right[k];h+=(typed[k]||'').toLowerCase()===c.toLowerCase()?c:'<u>'+c+'</u>'}return h}
+function mark(typed,right){let h='';for(let k=0;k<right.length;k++){const c=right[k];h+=(typed[k]||'').toLowerCase()===c.toLowerCase()?UI.esc(c):'<u>'+UI.esc(c)+'</u>'}return h}
 
 $('go').onclick=()=>{const {w,t}=cur;
   if(!checked){checked=true;let right,msg='';
@@ -110,7 +110,7 @@ $('go').onclick=()=>{const {w,t}=cur;
       if(!right)msg=(UI.norm(strip(v))===UI.norm(strip(c))?'<b class="bad">Почти!</b> Проверьте польские буквы.':'<b class="bad">Неверно.</b>')+`<div class="fix" style="margin-top:6px">${mark(UI.norm(v),c)}</div>`}
     Vocab.grade(w.pl,right,cur.intro);done++;if(right){ok++;$('pts').textContent=ok*10+' ✦'}
     // если слово забыто на «вспомнить», не ставим его в очередь второй раз
-    $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':msg+' ')+`<div style="margin-top:4px"><b>${Vocab.clean(w.pl)}</b> — ${w.ru}</div>`;$('rl').hidden=false;
+    $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':msg+' ')+`<div style="margin-top:4px"><b>${UI.esc(Vocab.clean(w.pl))}</b> — ${UI.esc(w.ru)}</div>`;$('rl').hidden=false;
     if(t!=='rec')say(t==='write'||t==='listen'?cur.p.pl:Vocab.clean(w.pl));
     $('go').textContent=i<Q.length-1?'Дальше':'Завершить';$('go').disabled=false;$('r2').hidden=true;return}
   next()};
