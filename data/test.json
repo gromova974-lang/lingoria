@@ -1,5 +1,5 @@
 {
- "_info": "Тест на уровень, адаптивный: 16 вопросов из банка. lv — уровень вопроса (CEFR), t — тема котла, grp — пара похожих заданий (в один тест попадает одно). s_f/s_m, opts_f/opts_m, a_f/a_m — варианты под род ученика. Банк: 30 вопросов по грамматике (A1–B2), 5 текстов по чтению, 6 записей аудирования; схема выбора — в start.html.",
+ "_info": "Тест на уровень, адаптивный: 16 вопросов. grammar — выбор из вариантов, typed — вписать форму (основа в скобках; без польских букв тоже засчитывается), errors — найти неверное слово (w — его номер, fix — правильная форма). lv — уровень CEFR, t — тема, grp — пара похожих заданий (в тест попадает одно). s_f/s_m, a_f/a_m — варианты под род ученика. Схема — в start.html.",
  "grammar": [
   {
    "lv": "A1",
@@ -196,7 +196,8 @@
     "pięciu",
     "pięcioro"
    ],
-   "a": "pięciu"
+   "a": "pięciu",
+   "grp": "liczebnik"
   },
   {
    "lv": "A2",
@@ -476,5 +477,274 @@
   "s1-08",
   "s2-09",
   "s2-12"
+ ],
+ "typed": [
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Ja ___ (mieć) dwóch braci.",
+   "a": [
+    "mam"
+   ]
+  },
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Ty ___ (mówić) po polsku?",
+   "a": [
+    "mówisz"
+   ]
+  },
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "My ___ (mieszkać) w Mińsku.",
+   "a": [
+    "mieszkamy"
+   ]
+  },
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Oni ___ (być) studentami.",
+   "a": [
+    "są"
+   ]
+  },
+  {
+   "lv": "A2",
+   "t": "g08",
+   "s_f": "Wczoraj ___ (iść) do kina.",
+   "s_m": "Wczoraj ___ (iść) do kina.",
+   "a_f": [
+    "poszłam"
+   ],
+   "a_m": [
+    "poszedłem"
+   ]
+  },
+  {
+   "lv": "A2",
+   "t": "g02",
+   "s": "Nie mam ___ (czas) na kawę.",
+   "a": [
+    "czasu"
+   ]
+  },
+  {
+   "lv": "A2",
+   "t": "g05",
+   "s": "Do pracy jeżdżę ___ (tramwaj).",
+   "a": [
+    "tramwajem"
+   ]
+  },
+  {
+   "lv": "A2",
+   "t": "g05",
+   "s": "Często rozmawiam z ___ (brat).",
+   "a": [
+    "bratem"
+   ]
+  },
+  {
+   "lv": "A2",
+   "t": "g21",
+   "s_f": "Kupiłam dwa ___ (bilet) do kina.",
+   "s_m": "Kupiłem dwa ___ (bilet) do kina.",
+   "a": [
+    "bilety"
+   ]
+  },
+  {
+   "lv": "A2",
+   "t": "g10",
+   "s": "W sobotę ___ (pojechać, my) nad morze.",
+   "a": [
+    "pojedziemy"
+   ]
+  },
+  {
+   "lv": "B1",
+   "t": "g13",
+   "s_f": "Gdybym ___ (mieć) więcej czasu, uczyłabym się więcej.",
+   "s_m": "Gdybym ___ (mieć) więcej czasu, uczyłbym się więcej.",
+   "a_f": [
+    "miała"
+   ],
+   "a_m": [
+    "miał"
+   ],
+   "grp": "gdyby"
+  },
+  {
+   "lv": "B1",
+   "t": "g22",
+   "s": "Ciągle myślę o ___ (ty).",
+   "a": [
+    "tobie"
+   ]
+  },
+  {
+   "lv": "B1",
+   "t": "g12",
+   "s": "Proszę, niech pan ___ (zamknąć) okno.",
+   "a": [
+    "zamknie"
+   ]
+  },
+  {
+   "lv": "B1",
+   "t": "g06",
+   "s": "Opowiadał nam o swoich ___ (podróż).",
+   "a": [
+    "podróżach"
+   ]
+  },
+  {
+   "lv": "B1",
+   "t": "g11",
+   "s": "Jutro na pewno ___ (zrobić, ja) to zadanie.",
+   "a": [
+    "zrobię"
+   ]
+  },
+  {
+   "lv": "B1",
+   "t": "g15",
+   "s": "Interesuję się ___ (muzyka) klasyczną.",
+   "a": [
+    "muzyką"
+   ]
+  },
+  {
+   "lv": "B2",
+   "t": "g19",
+   "s": "Ten most został ___ (zbudować) sto lat temu.",
+   "a": [
+    "zbudowany"
+   ],
+   "grp": "passive"
+  },
+  {
+   "lv": "B2",
+   "t": "g20",
+   "s_f": "___ (wracać) z pracy, spotkałam sąsiadkę.",
+   "s_m": "___ (wracać) z pracy, spotkałem sąsiadkę.",
+   "a": [
+    "wracając"
+   ],
+   "grp": "wracajac"
+  },
+  {
+   "lv": "B2",
+   "t": "g14",
+   "s": "Mimo ___ (zmęczenie) pracowała do wieczora.",
+   "a": [
+    "zmęczenia"
+   ]
+  },
+  {
+   "lv": "B2",
+   "t": "g22",
+   "s": "Dom, w ___ (który) mieszkamy, jest bardzo stary.",
+   "a": [
+    "którym"
+   ]
+  },
+  {
+   "lv": "B2",
+   "t": "g13",
+   "s": "Gdyby nie padało, ___ (pójść, my) na spacer.",
+   "a": [
+    "poszlibyśmy",
+    "poszłybyśmy"
+   ],
+   "grp": "gdyby"
+  },
+  {
+   "lv": "B2",
+   "t": "g16",
+   "s": "Szef chce, żebyśmy ___ (skończyć) projekt do piątku.",
+   "a": [
+    "skończyli",
+    "skończyły"
+   ]
+  },
+  {
+   "lv": "B2",
+   "t": "g22",
+   "s": "Na spotkaniu nie było ___ (nikt) z naszego działu.",
+   "a": [
+    "nikogo"
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "lv": "A1",
+   "t": "g09",
+   "s": "Ona mieszkam w Warszawie z mamą.",
+   "w": 1,
+   "fix": "mieszka"
+  },
+  {
+   "lv": "A1",
+   "t": "g01",
+   "s": "To jest moja nowy telefon.",
+   "w": 2,
+   "fix": "mój"
+  },
+  {
+   "lv": "A2",
+   "t": "g02",
+   "s": "Nie lubię kawa bez mleka.",
+   "w": 2,
+   "fix": "kawy"
+  },
+  {
+   "lv": "A2",
+   "t": "g02",
+   "s": "Jutro idę do kino z przyjaciółką.",
+   "w": 3,
+   "fix": "kina"
+  },
+  {
+   "lv": "A2",
+   "t": "g06",
+   "s": "Mieszkam w Kraków od roku.",
+   "w": 2,
+   "fix": "Krakowie"
+  },
+  {
+   "lv": "B1",
+   "t": "g13",
+   "s": "Gdybyśmy mieli czas, pojedziemy w góry.",
+   "w": 3,
+   "fix": "pojechalibyśmy",
+   "grp": "gdyby"
+  },
+  {
+   "lv": "B1",
+   "t": "g21",
+   "s": "Na wycieczkę pojechało sześć studentów.",
+   "w": 3,
+   "fix": "sześciu",
+   "grp": "liczebnik"
+  },
+  {
+   "lv": "B1",
+   "t": "g04",
+   "s": "Czekaliśmy na was przez cały godzinę.",
+   "w": 4,
+   "fix": "całą"
+  },
+  {
+   "lv": "B1",
+   "t": "g06",
+   "s": "Rozmawialiśmy długo o jej nowej praca.",
+   "w": 5,
+   "fix": "pracy"
+  }
  ]
 }
