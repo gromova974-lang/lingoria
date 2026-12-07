@@ -204,7 +204,7 @@ const FEST=[['🎆','Nowy Rok',0],['❤️','Walentynki, 14',1],['💐','Dzień 
 
 /* ═══ Общий ход игры ═══ */
 const GAMES=[
- {id:'foto',grp:'Цвета',ic:'🖼️',b:'Найди на фото',s:'3 фото, на каждом найдите 5 предметов по цвету'},
+ {id:'foto',grp:'Цвета',ic:'🖼️',b:'Найди на фото',s:'3 фото, на каждом найдите до 5 предметов по цвету'},
  {id:'zgoda',grp:'Цвета',ic:'🎨',b:'Согласуй цвет',s:'czerwona róża, czarnego kota — род и винительный падеж'},
  {id:'n1',grp:'Собери число',ic:'🔢',b:'Числа 11–99',s:'jedenaście, czterdzieści, dziewięćdziesiąt'},
  {id:'n2',grp:'Собери число',ic:'💯',b:'Числа 100–999',s:'dwieście, trzysta, pięćset'},
@@ -231,7 +231,11 @@ async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts')
   D.tasks.filter(t=>t.kind==='opis'&&t.words).forEach(t=>{const k=t.img.split('/').pop().replace('.webp','');(FOTO[k]||[]).forEach(([w,c,alt])=>{const x=t.words.find(v=>v[0]===w);if(x)pool.push({img:t.img,w:x,c,alt:alt||[]})})});
   // 3 фото, на каждом — до 5 предметов разных цветов подряд (а не одно фото ради одного цвета)
   const by={};pool.forEach(x=>(by[x.img]=by[x.img]||[]).push(x));
-  const imgs=UI.shuffle(Object.keys(by).filter(k=>by[k].length>=3)).slice(0,3);
+  // без сети — только фото, которые уже есть в памяти телефона (иначе задание с пустой картинкой)
+  let ks=Object.keys(by).filter(k=>by[k].length>=3);
+  if(!navigator.onLine&&window.caches)ks=(await Promise.all(ks.map(k=>caches.match(k).then(r=>r?k:null,()=>null)))).filter(Boolean);
+  if(!ks.length){UI.toast('Фото для игры ещё не загружены. Откройте игру один раз с интернетом',4000);return}
+  const imgs=UI.shuffle(ks).slice(0,3);
   imgs.forEach((k,pi)=>{const it=UI.shuffle(by[k]).slice(0,5);it.forEach((x,pk)=>R.push(Object.assign(x,{pi,pk,pn:it.length,np:imgs.length})))})}
  if(id==='zgoda'){const seen=new Set(),u=UI.shuffle(EMO).filter(x=>!seen.has(x[1])&&seen.add(x[1]));
   // в винительном нужны разные случаи: женский, живой мужской, остальные
@@ -240,7 +244,7 @@ async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts')
  if(id[0]==='n'){const l=+id[1],seen=new Set();R=[];while(R.length<8){const n=genN(l);if(!seen.has(n)){seen.add(n);R.push(n)}}}
  if(id==='mies'){R=['order'].concat(UI.shuffle([...UI.shuffle(FEST).slice(0,4).map(f=>({f})),...UI.shuffle([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,4).map(o=>({o}))]))}
  mode(true);round()}
-function score(right){if(right){ok++;$('pts').textContent='✓ '+ok}}
+function score(right){UI.answer(right);if(right){ok++;$('pts').textContent='✓ '+ok}}
 function feedback(html){$('rl').innerHTML=html;$('rl').hidden=false}
 function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше');save();arrows()}
 function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';$('nx').hidden=false;

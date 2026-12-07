@@ -31,13 +31,23 @@
   const keyOf=(file,lines)=>file+'|'+lines.map(l=>l[1]).join(' ');
   // список готовых mp3 (audio/index.json, его пишет tools/audio_index.py). Если записи нет — голос телефона
   // включается сразу, ещё внутри нажатия: iPhone блокирует звук, запущенный позже, после неудачной загрузки.
-  let HAVE=null;try{fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))HAVE=new Set(a)}).catch(()=>{})}catch(e){}
-  const hasMp3=f=>!HAVE||HAVE.has(f);
+  // Пока список не загрузился (или не загрузился вовсе) — считаем, что записи нет, и сразу включаем голос телефона:
+  // так первое нажатие всегда звучит. Список лежит в офлайн-кэше, обычно он готов раньше, чем экран.
+  let HAVE=null;const loadIdx=n=>{try{fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))HAVE=new Set(a);else if(n)setTimeout(()=>loadIdx(n-1),3000)}).catch(()=>{if(n)setTimeout(()=>loadIdx(n-1),3000)})}catch(e){}};loadIdx(2);
+  const hasMp3=f=>!!HAVE&&HAVE.has(f);
+  // запись есть в списке, но не загрузилась (нет сети, файл пропал): голос телефона после неудачи iPhone может не пустить,
+  // поэтому даём кнопку — она запускает голос уже новым нажатием
+  function ttsOffer(lines,rate){document.querySelectorAll('.ttsoffer').forEach(x=>x.remove());const b=document.createElement('button');b.className='ttsoffer';
+    b.textContent='Запись не загрузилась. Прочитать голосом телефона';b.onclick=()=>{b.remove();stop();const my=tok;curKey='tts';
+      (async()=>{try{speechSynthesis.cancel()}catch(e){}for(const [who,text] of lines){await speak(text,who,rate);if(my!==tok)return}if(my===tok)curKey=null})()};
+    (document.querySelector('.phone')||document.body).appendChild(b);setTimeout(()=>b.remove(),8000)}
   async function play(file,lines,rate){
     stop();const my=tok,gone=()=>my!==tok;curKey=keyOf(file,lines);
     const end=m=>{if(!gone())curKey=null;return gone()?'stopped':m};
-    if(hasMp3(file)){try{await tryAudio('audio/'+file+'.mp3',rate);return end('mp3')}catch(e){if(gone())return'stopped'}}
-    if(lines.length>1&&hasMp3(file+'-1')){try{for(let i=1;i<=lines.length;i++){await tryAudio('audio/'+file+'-'+i+'.mp3',rate);if(gone())return'stopped'}return end('mp3')}catch(e){if(gone())return'stopped'}}
+    let failed=false;
+    if(hasMp3(file)){try{await tryAudio('audio/'+file+'.mp3',rate);return end('mp3')}catch(e){if(gone())return'stopped';failed=true}}
+    if(lines.length>1&&hasMp3(file+'-1')){try{for(let i=1;i<=lines.length;i++){await tryAudio('audio/'+file+'-'+i+'.mp3',rate);if(gone())return'stopped'}return end('mp3')}catch(e){if(gone())return'stopped';failed=true}}
+    if(failed)ttsOffer(lines,rate);
     try{speechSynthesis.cancel()}catch(e){}
     for(const [who,text] of lines){await speak(text,who,rate);if(gone())return'stopped';await new Promise(r=>setTimeout(r,250));if(gone())return'stopped'}
     return end(voices().length?'tts':'none')}
@@ -62,11 +72,13 @@
   addEventListener('storeproblem',e=>banner(e.detail));
   const sbInit=()=>{try{banner(Store.problem())}catch(e){}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',sbInit):sbInit();
   // длинные варианты ответа: шрифт меньше (не ниже 15 px), пока плашка не станет в две строки; иначе — простая рамка .tall
-  function fitOpts(){document.querySelectorAll('.opt').forEach(b=>{if(!b.offsetParent)return;const key=b.textContent+'|'+b.clientWidth;if(b._fit===key)return;
-    b.classList.remove('tall');b.style.removeProperty('font-size');let f=16;while(b.offsetHeight>58&&f>15){f--;b.style.setProperty('font-size',f+'px','important')}
-    if(b.offsetHeight>58)b.classList.add('tall');b._fit=b.textContent+'|'+b.clientWidth});
+  function fitOpts(){document.querySelectorAll('.opt').forEach(b=>{if(!b.offsetParent)return;// ключ — текст и ширина списка (своя ширина кнопки меняется от .tall и зациклила бы пересчёт)
+    const key=b.textContent+'|'+(b.parentElement?b.parentElement.clientWidth:0);if(b._fit===key)return;
+    if(b.classList.contains('tall'))b.classList.remove('tall');b.style.removeProperty('font-size');let f=16;while(b.offsetHeight>58&&f>15){f--;b.style.setProperty('font-size',f+'px','important')}
+    if(b.offsetHeight>58)b.classList.add('tall');b._fit=key});
     // в одном списке все плашки одного вида: если хоть одна стала рамкой — рамками все
-    document.querySelectorAll('.opts,.choices').forEach(g=>{const o=g.querySelectorAll('.opt');if([...o].some(x=>x.classList.contains('tall')))o.forEach(x=>x.classList.add('tall'))})}
+    // класс меняем только там, где его ещё нет: иначе наблюдатель видит «изменение» и снова зовёт fitOpts — бесконечно
+    document.querySelectorAll('.opts,.choices').forEach(g=>{const o=[...g.querySelectorAll('.opt')];if(o.some(x=>x.classList.contains('tall')))o.forEach(x=>{if(!x.classList.contains('tall'))x.classList.add('tall')})})}
   let fq=0;const fitLater=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fitOpts()})};
   const foInit=()=>{new MutationObserver(fitLater).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});addEventListener('resize',fitLater);fitLater()};
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',foInit):foInit();
@@ -119,6 +131,17 @@
   const hsInit=()=>document.querySelectorAll('.chips2').forEach(hscroll);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',hsInit):hsInit();
   window.UI={TOPICS,PARTS,esc,download,toast,data,plural,shuffle,norm,play,toggle,playing,stop,hasPolishVoice,datePick,scroller,hscroll};
 })();
+// итог проверенного ответа для звука: страница сообщает его явно, а не через цвета кнопок
+/* Модальная панель: фокус переходит внутрь, Tab не уходит за её пределы, Escape закрывает,
+   после закрытия фокус возвращается туда, откуда панель открыли. Фон на время панели недоступен (inert). */
+UI.modal=(el,close)=>{const from=document.activeElement,bg=[...document.querySelectorAll('.screen')].filter(x=>!x.contains(el));
+  bg.forEach(x=>x.inert=true);if(!el.hasAttribute('tabindex'))el.tabIndex=-1;
+  const F='button:not([disabled]),a[href],input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const f=[...el.querySelectorAll(F)].filter(x=>x.offsetParent);if(!f.length){e.preventDefault();return}
+    const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===el)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
+  document.addEventListener('keydown',key,true);requestAnimationFrame(()=>{const f=el.querySelector(F);(f||el).focus({preventScroll:true})});
+  return()=>{document.removeEventListener('keydown',key,true);bg.forEach(x=>x.inert=false);try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}};
+UI.answer=ok=>{try{dispatchEvent(new CustomEvent('answer',{detail:{ok:!!ok}}))}catch(e){}};
 // звуки и музыка — отдельный файл, подключается на всех экранах
 {const z=document.createElement('script');z.src='js/zvuk.js';z.defer=true;document.head.appendChild(z)}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}

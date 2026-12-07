@@ -132,33 +132,51 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 /* видимый фокус для клавиатуры (на касание не влияет) */
 :focus-visible{outline:3px solid #F3D28B;outline-offset:2px;border-radius:12px}
 
-/* ═══ Движение ═══ */
-/* нижняя панель: только мягкое свечение вокруг активной иконки, без полоски и ромбика */
-.navglow::after,.navglow::before{display:none!important}
-.navglow{background:radial-gradient(ellipse 42% 44% at 50% 46%,#ffd77a99,#ffb54733 50%,#0000 78%)!important}
-/* плавный переход между экранами (Safari 18.2+, Chrome 126+; в старых — как раньше). Панель остаётся на месте */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .22s ease both}
-::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
-.nav{view-transition-name:nav}
+/* ═══ Нижнее меню — одно на все экраны ═══
+   Одинаковые ширина, отступы, фон, иконки и выбранная вкладка на каждом экране, чтобы при переходе меню стояло на месте. */
+.nav{display:flex;justify-content:space-around;align-items:center;position:sticky;bottom:0;z-index:5;flex-shrink:0;
+  margin:auto -16px 0!important;padding:12px 22px calc(env(safe-area-inset-bottom,0px) + 14px)!important;height:auto!important;min-height:90px;
+  background:url(../img/plank-night.webp) center/100% 100% no-repeat!important;view-transition-name:nav}
+.screen>.nav{order:10}
+.nav a{position:relative;z-index:1;flex:1;max-width:84px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#e9d7ae;text-decoration:none;border-radius:12px;background:none!important;filter:none!important;transition:color .3s,text-shadow .3s}
+.nav a.on{color:#FFE7A0;text-shadow:0 0 10px #ffcf6a,0 0 2px #000}
+.nav a img{object-fit:contain;filter:drop-shadow(0 2px 2px #0008);animation:none!important;transition:transform .3s,filter .3s}
+.nav a.on img{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 10px #ffcf6acc) drop-shadow(0 2px 2px #000)}
+.navglow{position:absolute;top:6px;bottom:15px;width:100px;margin-left:-50px;pointer-events:none;transition:left .45s cubic-bezier(.3,1.3,.5,1);
+  background:radial-gradient(ellipse 42% 44% at 50% 46%,#ffd77a99,#ffb54733 50%,#0000 78%);mix-blend-mode:screen}
+
+/* ═══ Движение ═══
+   Один владелец перехода: смену экрана анимирует только View Transition (короткое проявление).
+   Содержимое внутри экрана само по себе не выезжает — следующий вопрос и возврат к списку ничего не прячут. */
+html{background:#0b0a12} /* без белой вспышки при загрузке */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vt-out .12s ease both}
+  ::view-transition-new(root){animation:vt-in .18s ease-out both}
+  ::view-transition-group(nav){animation:none}
+  ::view-transition-old(nav){display:none}
+  ::view-transition-new(nav){animation:none}
+  /* где View Transitions нет — то же короткое проявление экрана при загрузке, один раз */
+  @supports not (view-transition-name:none){.screen{animation:vt-in .18s ease-out both}}
+  /* отклик на нажатие: кнопка утапливается и чуть светлеет (scale — отдельно от transform, ничего не сдвигает) */
+  :where(button,a,[role="button"],.opt,.li){transition:scale .12s ease,filter .2s ease}
+  :where(button,a,[role="button"],.opt,.li):active:not(:disabled){scale:.96;filter:brightness(1.15)}
+  .nav a:active{scale:.92}
+  /* верный ответ вспыхивает, неверный — коротко встряхивается */
+  .opt.ok,.ch button.ok,.tf button.ok,input.ok,.inp.ok,.tiles .ok{animation:okpop .5s ease}
+  .opt.no,.ch button.no,.tf button.no,input.bad,input.no,.inp.no{animation:shake .4s ease}
+}
 @keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
-/* без белой вспышки при загрузке */
-html{background:#0b0a12}
-/* появление: блоки экрана и пункты списков выезжают по очереди (своя анимация у блока важнее — :where) */
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-:where(.screen>*:not(.nav):not(.toast)),:where(.list>*,.opts>*,.choices>*,.ch>*,.recipe>*,.rec>*,.grid>*,.btns>*){animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
-:where(.screen>*:nth-child(2),.list>*:nth-child(2),.opts>*:nth-child(2),.choices>*:nth-child(2),.ch>*:nth-child(2),.grid>*:nth-child(2),.rec>*:nth-child(2),.btns>*:nth-child(2)){animation-delay:.05s}
-:where(.screen>*:nth-child(3),.list>*:nth-child(3),.opts>*:nth-child(3),.choices>*:nth-child(3),.ch>*:nth-child(3),.grid>*:nth-child(3),.rec>*:nth-child(3),.btns>*:nth-child(3)){animation-delay:.1s}
-:where(.screen>*:nth-child(4),.list>*:nth-child(4),.opts>*:nth-child(4),.choices>*:nth-child(4),.ch>*:nth-child(4),.grid>*:nth-child(4),.rec>*:nth-child(4),.btns>*:nth-child(4)){animation-delay:.15s}
-:where(.screen>*:nth-child(5),.list>*:nth-child(5),.opts>*:nth-child(5),.grid>*:nth-child(5),.rec>*:nth-child(5),.btns>*:nth-child(5)){animation-delay:.2s}
-:where(.screen>*:nth-child(n+6),.list>*:nth-child(n+6),.grid>*:nth-child(n+6)){animation-delay:.25s}
-/* отклик на нажатие: кнопка утапливается и чуть светлеет (scale — отдельно от transform, ничего не сдвигает) */
-:where(button,a,[role="button"],.opt,.li){transition:scale .12s ease,filter .2s ease}
-:where(button,a,[role="button"],.opt,.li):active:not(:disabled){scale:.96;filter:brightness(1.15)}
-.nav a:active{scale:.92}
-/* верный ответ вспыхивает, неверный — коротко встряхивается */
+@keyframes vt-in{from{opacity:0}}
 @keyframes okpop{0%{scale:1}40%{scale:1.04;filter:brightness(1.3) drop-shadow(0 0 12px #3fd49a)}100%{scale:1}}
 @keyframes shake{0%,100%{translate:0}20%{translate:-6px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
-.opt.ok,.ch button.ok,.tf button.ok,input.ok,.inp.ok,.tiles .ok{animation:okpop .5s ease}
-.opt.no,.ch button.no,.tf button.no,input.bad,input.no,.inp.no{animation:shake .4s ease}
+/* уменьшение движения: никаких анимаций, в том числе у псевдоэлементов и переходов между экранами */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* запись не загрузилась — кнопка «голосом телефона» над меню */
+.ttsoffer{position:absolute;left:16px;right:16px;bottom:112px;z-index:30;min-height:52px;padding:10px 16px;border-radius:14px;border:1px solid #c9973f;
+  background:#1a1226f2;color:#FFF3D6;font:600 16px/1.3 Lora,serif;cursor:pointer;box-shadow:0 8px 24px #000a}

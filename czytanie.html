@@ -74,11 +74,11 @@ function open(id){T=D.texts.find(t=>t.id===id);qi=0;ok=0;mode(true);
 function q(){const Q=T.qs[qi];pick=null;checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';
  $('cnt').textContent=`вопрос ${qi+1} из ${T.qs.length}`;$('sgq').textContent=`Вопросы · ${qi+1}/${T.qs.length}`;$('q').textContent=Q.q;
  if(Q.type==='tf'){$('ans').innerHTML='<div class="tf"><button data-v="1">Prawda</button><button data-v="0">Fałsz</button></div>';
-  $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));$('nx').disabled=false})}
+  $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}
  else{$('ans').innerHTML='<div class="opts">'+Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABCDE'[i]}</i><span>${o}</span></button>`).join('')+'</div>';
   $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=+b.dataset.i;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}}
 $('nx').onclick=()=>{const Q=T.qs[qi];
- if(!checked){checked=true;const right=pick===Q.a;if(right){ok++;$('pts').textContent=ok*10+' ✦'}
+ if(!checked){checked=true;const right=pick===Q.a;UI.answer(right);if(right){ok++;$('pts').textContent=ok*10+' ✦'}
   if(Q.type==='tf'){$('ans').querySelectorAll('button').forEach(b=>{const v=b.dataset.v==='1';b.className=v===Q.a?'ok':'no'})}
   else $('ans').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===Q.a);b.classList.toggle('no',i===pick&&!right)});
   $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> ')+Q.why;$('rl').hidden=false;

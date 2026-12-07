@@ -235,7 +235,8 @@ async function start(){if(asking)return;const my=++att;asking=true;clearInterval
 function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
  $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');if(left<45)UI.toast('Меньше 45 секунд — на экзамене этого мало. Можно записать заново',3500);
  $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');step('done');if(rec)$('au').hidden=false;
- setTimeout(feedback,700)}
+ // разбор — только для этой же попытки: выход в список, другое задание или новая запись его отменяют
+ const my=att;clearTimeout(fbT);fbT=setTimeout(()=>{fbT=0;if(my===att&&phase==='done')feedback()},700)}
 // разбор сказанного: что распознал телефон, какие пункты плана и фразы прозвучали, связки, темп
 const QW=new Set('co jak jaki jaka jakie jakim czy kto gdzie kiedy dlaczego czym kogo komu ile twoim twoja twój twoje zdaniem twojej opisz powiedz według może można jest są się nie tak ten ta to tym tego tej lub albo oraz który która które'.split(' '));
 const CONN=['że','bo','ponieważ','dlatego','więc','ale','jednak','natomiast','chociaż','mimo że','żeby','jeśli','gdyby','kiedy','potem','najpierw','moim zdaniem','wydaje mi się','na przykład','poza tym','który','która','które'];
@@ -259,7 +260,8 @@ function feedback(){const h=heard.trim(),box=$('said');
   <div style="margin-top:8px;font:500 15px/1.45 Lora;color:#cfc4ea">${plan.every(p=>p[1])?'Все пункты плана прозвучали.':'Пункты с ○ не прозвучали или телефон их не расслышал — проверьте по записи.'} ${used.length<3?'Добавьте связки: <b>bo, dlatego, ale, moim zdaniem</b>.':''} ${wpm&&wpm<60?'Темп медленный: на B1 обычно 70–110 слов в минуту.':''}</div>
   <div style="margin-top:6px;font:500 15px/1.4 Lora;color:#a99cc9">Золотом — слова из плана и фраз, зелёным — связки. Распознавание иногда ошибается, особенно с акцентом.</div>`;
  box.hidden=false}
-function stopAll(){att++;asking=false;clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
+let fbT=0;
+function stopAll(){att++;clearTimeout(fbT);fbT=0;asking=false;clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
 $('mic').onclick=()=>phase==='rec'?stop():start();
 $('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);Store.recipeHit('mowienie');
  const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');setTimeout(list,1200)};

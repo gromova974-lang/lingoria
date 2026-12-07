@@ -245,7 +245,7 @@ function load(){const q=Q[n];hinted=false;checked=false;
 bh.onclick=()=>{hinted=true;hb.classList.add('on');bh.disabled=true;inp().focus&&inp().focus()};
 function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='choice'?(el.dataset.v||''):el.value).trim(),v=UI.norm(raw);
  if(!v){UI.toast(q.type==='choice'?'Выберите вариант':'Впишите ответ');return}
- checked=true;const ok=answers(q).includes(v);el.classList.add(ok?'ok':'bad');if(el.readOnly!==undefined)el.readOnly=true;bc.disabled=true;bh.disabled=true;
+ checked=true;const ok=answers(q).includes(v);UI.answer(ok);el.classList.add(ok?'ok':'bad');if(el.readOnly!==undefined)el.readOnly=true;bc.disabled=true;bh.disabled=true;
  const r=res[q.t]||(res[q.t]={ok:0,n:0});r.n++;
  const corr=[].concat(q.a)[0];
  if(ok){r.ok++;const g=hinted?5:10;r.xp=(r.xp||0)+g;score+=g;right++;pts.textContent=score+' ✦';pts.classList.add('bump');setTimeout(()=>pts.classList.remove('bump'),300)}

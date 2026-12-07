@@ -126,8 +126,9 @@ $('wr').onclick=()=>{mode(2);setTimeout(()=>$('tx').focus(),50)};
 function sheet(kind){$('wsh').textContent=kind==='p'?'Структура':'Фразы';
  $('wsb').innerHTML=kind==='p'?'<ol class="parts">'+G.parts.map(p=>`<li>${p}</li>`).join('')+'</ol>':'<div class="phr">'+G.phrases.map(p=>`<button>${p}</button>`).join('')+'</div><div class="hint2" style="padding:0 16px">Нажмите на фразу — она встанет в текст</div>';
  $('wsb').querySelectorAll('.phr button').forEach(b=>b.onclick=()=>{insPh(b.textContent);closeSheet()});
- $('shd').classList.add('on');$('ws').classList.add('on')}
-const closeSheet=()=>{$('shd').classList.remove('on');$('ws').classList.remove('on')};
+ $('shd').classList.add('on');$('ws').classList.add('on');$('ws').setAttribute('aria-labelledby','wsh');if(!wsRel)wsRel=UI.modal($('ws'),closeSheet)}
+let wsRel=null;
+const closeSheet=()=>{$('shd').classList.remove('on');$('ws').classList.remove('on');if(wsRel){const r=wsRel;wsRel=null;r()}};
 $('shd').onclick=closeSheet;$('wsx').onclick=closeSheet;$('tsP').onclick=()=>sheet('p');$('tsF').onclick=()=>sheet('f');
 function insPh(p){ins((($('tx').value&&!/\s$/.test($('tx').value))?' ':'')+p)}
 function list(){mode(false);const dr=drafts(),dn=Store.setting('writeDone')||[];

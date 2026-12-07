@@ -108,7 +108,7 @@
 {
 const P=Store.profile()||{};
 if(document.referrer&&new URL(document.referrer).origin===location.origin)bk.onclick=e=>{e.preventDefault();history.back()};
-const saved=()=>{const p=Store.problem();if(p!=='quota'&&p!=='stale')UI.toast('Сохранено')}; // при отказе записи вместо «Сохранено» висит плашка с копией
+const saved=()=>{Store.flush().then(ok=>{if(ok)UI.toast('Сохранено')})}; // при отказе записи вместо «Сохранено» висит плашка с копией
 function seg(el,val,on){el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v==String(val));b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));on(b.dataset.v)}})}
 fName.value=P.name||'';fName.onchange=()=>{Store.setProfile({name:fName.value.trim()});saved()};
 seg(fGender,P.gender||'f',v=>{Store.setProfile({gender:v});saved()});
@@ -145,7 +145,7 @@ bExp.onclick=()=>{Store.setting('lastExport',Date.now());const blob=new Blob([St
 bImp.onclick=()=>fImp.click();
 if(Store.brokenRaw()){$b('brk').hidden=false;$b('bBrk').onclick=()=>UI.download('lingoria-povrezhdennyj.json',Store.brokenRaw());$b('bBrkX').onclick=()=>{if(confirm('Удалить повреждённое сохранение? Восстановить его будет нельзя.')){Store.forgetBroken();$b('brk').hidden=true}}}
 function $b(id){return document.getElementById(id)}
-fImp.onchange=()=>{const f=fImp.files[0];if(!f)return;f.text().then(t=>{try{Store.importJSON(t);UI.toast('Прогресс загружен');setTimeout(()=>location.reload(),800)}catch(e){UI.toast(e.message)}})};
+fImp.onchange=()=>{const f=fImp.files[0];if(!f)return;f.text().then(t=>{try{const r=Store.importJSON(t);UI.toast('Прогресс загружен'+(r&&r.dropped?'. Пропущено повреждённых записей: '+r.dropped:''));setTimeout(()=>location.reload(),r&&r.dropped?2600:800)}catch(e){UI.toast(e.message)}})};
 bRe.onclick=()=>{const p=document.createElement('div');p.className='pop2';p.innerHTML='<h3>Пройти тест заново?</h3>Прогресс, серия и ошибки начнутся с нуля. Если хотите их сохранить, сначала нажмите «Сохранить копию прогресса».<div class="r2"><button id="rN" style="background:#2a2140;color:#efe6ff">Отмена</button><button id="rY" style="background:#e0a443;color:#3b2414">Начать заново</button></div>';
   document.querySelector('.phone').appendChild(p);rN.onclick=()=>p.remove();rY.onclick=()=>{const lang=Store.setting('lang');Store.reset();if(lang)Store.setting('lang',lang);location.replace('start.html')}};
 }

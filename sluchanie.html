@@ -99,12 +99,12 @@ $('sp').querySelectorAll('button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;$
 function q(){const Q=U[ui].qs[qi];pick=null;checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';
  const n=U.slice(0,ui).reduce((a,u)=>a+u.qs.length,0)+qi+1;$('cnt').textContent=`вопрос ${n} из ${total}`;$('q').textContent=Q.q;
  if(Q.type==='tf'){$('ans').innerHTML='<div class="tf"><button data-v="1">Prawda</button><button data-v="0">Fałsz</button></div>';
-  $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));$('nx').disabled=false})}
+  $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;pick=b.dataset.v==='1';$('ans').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}
  else{$('ans').innerHTML='<div class="opts">'+Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABCDE'[i]}</i><span>${o}</span></button>`).join('')+'</div>';
   $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=+b.dataset.i;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}}
 function script(){return U[ui].files.map(([f,l],i)=>(U[ui].files.length>1?`<b>Osoba ${i+1}:</b> `:'')+l.map(([w,t])=>(l.length>1?`<b>${w==='K'?'Ona':'On'}:</b> `:'')+t).join('<br>')).join('<br><br>')}
 $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
- if(!checked){checked=true;const right=pick===Q.a;hist.push([u.p,right]);if(right){ok++;$('pts').textContent=ok*10+' ✦'}
+ if(!checked){checked=true;const right=pick===Q.a;UI.answer(right);hist.push([u.p,right]);if(right){ok++;$('pts').textContent=ok*10+' ✦'}
   if(Q.type==='tf')$('ans').querySelectorAll('button').forEach(b=>{b.className=(b.dataset.v==='1')===Q.a?'ok':'no'});
   else $('ans').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===Q.a);b.classList.toggle('no',i===pick&&!right)});
   const last=qi===u.qs.length-1;

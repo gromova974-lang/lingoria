@@ -46,8 +46,22 @@
     if(dep>8)return undefined;
     if(Array.isArray(x))return x.map(v=>clean(v,dep+1)).filter(v=>v!==undefined);
     if(typeof x==='object'){const o={};for(const k of Object.keys(x)){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;const v=clean(x[k],dep+1);if(v!==undefined)o[k]=v}return o}}
-  function normalize(o){
+  // запись ошибки в том виде, в каком её читает повторение: s с пропуском ___, a — непустая строка или массив строк.
+  // Текстовые поля (a, hint, wrote, t) выводятся экранированными; s и why — HTML только с <b>/<i>/<u>/<small>/<br>.
+  function errRec(e){if(!isO(e)||typeof e.s!=='string'||!e.s.includes('___'))return null;
+    const a=Array.isArray(e.a)?e.a.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.slice(0,200)):typeof e.a==='string'&&e.a.trim()?e.a.slice(0,200):null;
+    if(!a||Array.isArray(a)&&!a.length)return null;
+    const t=str(e.t,20),sv=safeH(str(e.s,2000));
+    return{id:str(e.id||(t+'|'+e.s),2000),t,s:sv,hint:str(e.hint,300),a,wrote:str(e.wrote,300),why:safeH(str(e.why,3000)),
+      from:num(e.from,now()),due:num(e.due,now()),step:Math.max(0,Math.round(num(e.step,0,0,50)))}}
+  let dropped=0; // сколько битых записей отброшено при последней проверке — для сообщения при импорте
+  /* strict — файл из импорта: должен быть похож на настоящую копию (профиль, темы, части, дни, настройки,
+     ошибки, экзамены), иначе файл вроде {"v":1} молча обнулил бы прогресс. */
+  function normalize(o,strict){
     if(!isO(o)||o.v!==1)throw new Error('Это не файл прогресса Lingoria');
+    if(strict&&!(typeof o.created==='number'&&isO(o.profile)&&isO(o.topics)&&Object.keys(o.topics).length&&isO(o.parts)&&isO(o.days)&&isO(o.settings)&&Array.isArray(o.errors)&&Array.isArray(o.exams)))
+      throw new Error('Файл неполный: в нём нет профиля или истории занятий. Загрузка отменена, текущий прогресс не изменён.');
+    dropped=0;
     const bad=w=>{throw new Error('Файл прогресса повреждён ('+w+'), загрузка отменена')};
     const obj=(x,w)=>x==null?{}:isO(x)?x:bad(w), arr=(x,w)=>x==null?[]:Array.isArray(x)?x:bad(w);
     const ms=(x,half,w)=>x==null?null:isO(x)?{p:num(x.p,.3,0,1),last:num(x.last,now()),half:num(x.half,half,1,365),n:Math.max(0,Math.round(num(x.n,0)))}:bad(w);
@@ -58,15 +72,21 @@
     if(typeof o.amAward==='string'&&DK.test(o.amAward))s.amAward=o.amAward;
     s.topics=Object.assign({},f.topics);for(const[k,v]of Object.entries(obj(o.topics,'topics')))if(/^[a-z0-9]{1,8}$/.test(k))s.topics[k]=ms(v,3,'topics')||{p:.3,last:now(),half:3,n:0};
     const P=obj(o.parts,'parts');s.parts={};for(const k of PARTS)if(k!=='gramatyka')s.parts[k]=ms(P[k],5,'parts');
-    s.errors=arr(o.errors,'errors').filter(e=>isO(e)&&typeof e.s==='string'&&e.s).map(e=>{const c=clean(e,1);
-      for(const k in c)if(typeof c[k]==='string')c[k]=safeH(c[k]);
-      c.id=str(e.id||((e.t||'')+'|'+e.s),2000);c.from=num(e.from,now());c.due=num(e.due,now());c.step=Math.max(0,Math.round(num(e.step,0,0,50)));return c});
+    s.errors=[];for(const e of arr(o.errors,'errors')){const r=errRec(e);if(r)s.errors.push(r);else dropped++}
     s.recipe={};for(const[k,v]of Object.entries(obj(o.recipe,'recipe')))if(DK.test(k)&&Array.isArray(v))s.recipe[k]=[...new Set(v.map(Math.round).filter(i=>i>=0&&i<4))];
     const st=clean(obj(o.stats,'stats'),1);s.stats=Object.assign(st,{endingsOk:Math.max(0,num(st.endingsOk,0)),recipesDone:Math.max(0,num(st.recipesDone,0))});
     s.settings=Object.assign({remind:true},clean(obj(o.settings,'settings'),1));
-    s.exams=arr(o.exams,'exams').filter(isO).map(e=>Object.assign(clean(e,1),{date:num(e.date,now())}));
+    // служебная заметка об амулете — только своя, из файла не переносится; в любом случае без разметки
+    if(strict||typeof s.settings.amNote!=='string')delete s.settings.amNote;else s.settings.amNote=s.settings.amNote.replace(/</g,'‹').slice(0,300);
+    s.exams=arr(o.exams,'exams').filter(isO).map(e=>{const c=Object.assign(clean(e,1),{date:num(e.date,now())}),P={};
+      if(isO(e.parts))for(const k of PARTS){const r=e.parts[k];if(Array.isArray(r)&&r.length>=2){const a=num(r[0],NaN),b=num(r[1],NaN);if(isFinite(a)&&b>0)P[k]=[Math.max(0,Math.min(a,b)),b]}}
+      c.parts=P;if(c.lvl!=null&&!/^(A1|A2|B1|B2)$/.test(c.lvl))delete c.lvl;return c});
     if(o.profile==null)s.profile=null;else if(!isO(o.profile))bad('profile');else{const p=clean(o.profile,1);
       if(p.name!=null)p.name=str(p.name,40);
+      // значения из списков выбора: всё прочее отбрасываем (некоторые выводятся в разметку)
+      const pick=(k,ok)=>{if(p[k]!=null&&!ok.includes(p[k]))delete p[k]};
+      pick('level',['A0','A1','A2','B1','B2']);pick('gender',['f','m']);pick('goal',['B1','B2','free']);pick('track',['none','media','bud']);
+      if(p.tested!=null){p.tested=num(p.tested,NaN);if(!isFinite(p.tested))delete p.tested}
       const wd=Array.isArray(p.wd)?[...new Set(p.wd.map(Math.round).filter(i=>i>=0&&i<7))].sort():[];if(wd.length)p.wd=wd;else delete p.wd;
       if(p.minutes!=null)p.minutes=[15,30,60].includes(+p.minutes)?+p.minutes:60;
       if(p.date!=null&&!(typeof p.date==='string'&&/^\d{4}-\d{2}(-\d{2})?$/.test(p.date)))delete p.date;
@@ -75,15 +95,23 @@
     s.log={};for(const[k,d]of Object.entries(obj(o.log,'log')))if(DK.test(k)&&isO(d))
       s.log[k]={xp:Math.max(0,num(d.xp,0)),min:Math.max(0,num(d.min,0)),acts:(Array.isArray(d.acts)?d.acts:[]).filter(Array.isArray).map(a=>[str(a[0],40),num(a[1],0),num(a[2],0),num(a[3],0)])};
     for(const key of ['rkinds','rpend']){s[key]={};for(const[k,v]of Object.entries(obj(o[key],key)))if(DK.test(k)&&Array.isArray(v))s[key][k]=v.filter(x=>typeof x==='string').map(x=>x.slice(0,20)).slice(0,8)}
+    // результаты письменных попыток за сегодня (id попытки → её ✦, доля верных, метка записи в журнале)
+    s.atts={};const td=dayKey();for(const[k,a]of Object.entries(isO(o.atts)?o.atts:{}))if(isO(a)&&a.day===td&&PARTS.includes(a.part))
+      s.atts[str(k,300)]={part:a.part,day:td,xp:Math.max(0,num(a.xp,0)),r:num(a.r,0,0,1),t:num(a.t,0)};
     s.rtopic={};for(const[k,v]of Object.entries(obj(o.rtopic,'rtopic')))if(DK.test(k)&&typeof v==='string')s.rtopic[k]=v.slice(0,8);
+    // новые темы (числительные, местоимения, глаголы движения, порядок слов, косвенная речь) — стартуют с уровня ученика
+    for(const k of ['g21','g22','g23','g24','g25'])if(!o.topics||!isO(o.topics[k])){const b={A0:.08,A1:.15,A2:.3,B1:.5,B2:.7}[s.profile&&s.profile.level]||.3;s.topics[k]={p:b*.8,last:now(),half:3,n:0}}
     // прочие поля (на будущее) — сохраняем, только очищенные
-    for(const k of Object.keys(o))if(!(k in s)&&k!=='__proto__')s[k]=clean(o[k],1);
+    for(const k of Object.keys(o))if(!(k in s)&&k!=='__proto__'&&k!=='att')s[k]=clean(o[k],1);
     return s}
 
   /* Запись. save() возвращает true/false и никогда не молчит об отказе:
      'quota' — хранилище переполнено/недоступно, 'stale' — данные изменила другая вкладка,
      'broken' — своё сохранение было повреждено (исходник лежит в eliksir.v1.broken).
-     Счётчик версий eliksir.v1.rev: вкладка пишет, только если с её чтения никто не писал. */
+     Счётчик версий eliksir.v1.rev: вкладка пишет, только если с её чтения никто не писал.
+     Проверка счётчика и запись идут одной транзакцией под общей блокировкой вкладок (Web Locks),
+     поэтому две вкладки не могут обе пройти проверку и затереть друг друга. Где Web Locks нет
+     (Safari < 15.4), запись синхронная, как раньше. Перед уходом со страницы незаписанное пишется сразу. */
   const RK=KEY+'.rev',BK=KEY+'.broken';
   const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   let S,rev=+lsGet(RK)||0,problem=null,ro=false;
@@ -94,17 +122,31 @@
       try{if(lsGet(BK)!==raw)localStorage.setItem(BK,raw)}catch(e2){ro=true}
       S=null;problem='broken'}}
     if(!S)S=fresh()}
-  // новые темы (числительные, местоимения, глаголы движения, порядок слов, косвенная речь) — стартуют с уровня ученика
-  for(const k of ['g21','g22','g23','g24','g25'])if(!S.topics[k]){const L=S.profile&&S.profile.level,b={A0:.08,A1:.15,A2:.3,B1:.5,B2:.7}[L]||.3;S.topics[k]={p:b*.8,last:Date.now(),half:3,n:0}}
-  function save(){
-    if(ro)return false;
+  // чистый профиль: те же новые темы
+  for(const k of ['g21','g22','g23','g24','g25'])if(!S.topics[k])S.topics[k]={p:.24,last:Date.now(),half:3,n:0};
+
+  // сама запись: проверить счётчик → поднять счётчик → записать данные. Если счётчик записать не удалось, данные не пишем.
+  function writeNow(){
+    dirty=false;if(ro)return false;
     let cur;try{cur=+localStorage.getItem(RK)||0}catch(e){flag('quota');return false}
     if(cur!==rev){flag('stale');return false}
+    try{localStorage.setItem(RK,String(rev+1));rev++}catch(e){flag('quota');return false}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){flag('quota');return false}
-    try{localStorage.setItem(RK,String(rev+1));rev++}catch(e){}
     if(problem==='quota')problem=null;return true}
-  // другая вкладка записала прогресс: берём её версию (наши записанные данные в ней уже есть)
-  function adopt(){try{const raw=localStorage.getItem(KEY);if(!raw)return;S=normalize(JSON.parse(raw));rev=+localStorage.getItem(RK)||0;if(problem==='stale')problem=null}catch(e){}}
+  const LOCKS=typeof navigator!=='undefined'&&navigator.locks&&navigator.locks.request?navigator.locks:null;
+  let dirty=false,pending=null;
+  function save(){
+    if(ro)return false;dirty=true;
+    if(!LOCKS)return writeNow();
+    if(!pending)pending=LOCKS.request(KEY,()=>{pending=null;return dirty?writeNow():problem!=='quota'&&problem!=='stale'}).catch(()=>writeNow());
+    return problem!=='quota'&&problem!=='stale'}
+  // дождаться записи: true — данные на диске, false — отказ (плашка уже показана)
+  const flush=()=>pending?pending.then(r=>r!==false):Promise.resolve(!dirty&&problem!=='quota'&&problem!=='stale');
+  addEventListener('pagehide',()=>{if(dirty)writeNow()});
+  try{document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)writeNow()})}catch(e){}
+  // другая вкладка записала прогресс: берём её версию (наши записанные данные в ней уже есть).
+  // Если у нас есть незаписанное — не подменяем: наша запись получит 'stale' и покажет плашку, а не исчезнет молча.
+  function adopt(){if(dirty)return;try{const raw=localStorage.getItem(KEY);if(!raw)return;S=normalize(JSON.parse(raw));rev=+localStorage.getItem(RK)||0;if(problem==='stale')problem=null}catch(e){}}
   addEventListener('storage',e=>{if(e.key===RK&&!ro)adopt()});
   // страница вернулась из кэша «назад/вперёд» со старыми данными — перечитываем её целиком
   addEventListener('pageshow',e=>{if(e.persisted&&(+lsGet(RK)||0)!==rev)location.reload()});
@@ -152,13 +194,19 @@
     weakestTopic(){let b=null;for(const k of B1_TOPICS){const v=eff(S.topics[k]);if(b==null||v<b[1])b=[k,v]}return b[0]},
     // результат занятия по теме грамматики
     recordTopic(id,ok,total,xp){if(!total)return;Store.log('g:'+id,ok,total,xp);const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;save()},
-    // att — id попытки: повторная запись той же попытки (в тот же день) отменяет её прежний результат и ✦
-    recordPart(part,ok,total,att){if(!total)return;const day=dayKey(),A=S.att;
-      if(att&&A&&A.id===att&&A.part===part&&A.day===day){S.parts[part]=A.before;S.xp=Math.max(0,S.xp-A.xp);const d=(S.log||{})[day];
-        if(d){d.xp=Math.max(0,d.xp-A.xp);const i=d.acts.findIndex(x=>x[3]===A.t&&x[0]===part);if(i>=0)d.acts.splice(i,1)}}
-      const before=S.parts[part]?Object.assign({},S.parts[part]):null,x0=S.xp;Store.log(part,ok,total);
-      const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);
-      if(att){const d=S.log[day];S.att={id:String(att),part,day,before,xp:S.xp-x0,t:d.acts[d.acts.length-1][3]}}save()},
+    // att — id попытки. Каждая попытка дня хранится отдельно (S.atts). Повторная запись той же попытки (вторая проверка,
+    // самооценка) заменяет её строку в журнале и ✦, а освоение поправляет на разницу результатов — не откатывая
+    // снимок, так что занятия между ними не стираются. Это не новая тренировка: счётчик n и серия не меняются.
+    recordPart(part,ok,total,att){if(!total)return;const day=dayKey(),r=ok/total;S.atts=S.atts||{};
+      const A=att!=null?S.atts[String(att)]:null,d=(S.log||{})[day];
+      if(A&&A.part===part&&A.day===day&&d){const i=d.acts.findIndex(x=>x[3]===A.t&&x[0]===part);
+        if(i>=0){const x=ok*10;d.acts[i]=[part,ok,total,A.t];d.xp=Math.max(0,d.xp-A.xp+x);S.xp=Math.max(0,S.xp-A.xp+x);
+          const o=S.parts[part];if(o){o.p=Math.max(0,Math.min(1,o.p+0.35*(r-A.r)));o.last=now()}
+          A.xp=x;A.r=r;save();return}}
+      const x0=S.xp;Store.log(part,ok,total);
+      const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,r);
+      if(att!=null){for(const k in S.atts)if(S.atts[k].day!==day)delete S.atts[k];
+        const L=S.log[day];S.atts[String(att)]={part,day,xp:S.xp-x0,r,t:L.acts[L.acts.length-1][3]}}save()},
     touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;const st=Store.streak();
       if(st>0&&st%7===0&&S.amAward!==k){S.amAward=k;if(S.amulets<2){S.amulets++;S.settings.amNote='🛡 Новый защитный амулет за '+st+' дней подряд! Он спасёт один пропуск.'}}save()},
     // серия = учебные дни подряд; дни отдыха пропускаются
@@ -183,7 +231,8 @@
     studiedToday:()=>!!S.days[dayKey()],
     xp:()=>S.xp,
     // ошибки и интервальное повторение
-    addError(e){const id=(e.t||'')+'|'+e.s;const old=S.errors.find(x=>x.id===id);if(old){old.wrote=e.wrote;old.due=now();old.step=0}else S.errors.push(Object.assign({id,from:now(),due:now(),step:0},e));save()},
+    addError(e){const r=errRec(Object.assign({},e,{id:null,from:null,due:null,step:0}));if(!r)return;const old=S.errors.find(x=>x.id===r.id);
+      if(old){old.wrote=r.wrote;old.due=now();old.step=0}else S.errors.push(r);save()},
     due:()=>S.errors.filter(e=>e.due<=now()).sort((a,b)=>a.due-b.due),
     dueCounts(){const t=now(),d=[0,0,0];S.errors.forEach(e=>{if(e.due<=t)d[0]++;else if(e.due<=t+DAY*1.5)d[1]++;else if(e.due<=t+DAY*3.5)d[2]++});return d},
     gradeError(id,g){const e=S.errors.find(x=>x.id===id);if(!e)return;const IV=[1,3,7,14,30,60];
@@ -230,13 +279,15 @@
     exportJSON:()=>JSON.stringify(S),
     // импорт: сначала разбор и проверка, потом запись; рабочие данные меняются только после удачной записи
     importJSON(txt){let o;try{o=JSON.parse(txt)}catch(e){throw new Error('Это не файл прогресса Lingoria')}
-      const c=normalize(o),js=JSON.stringify(c);
+      const c=normalize(o,true),js=JSON.stringify(c),skip=dropped;
       try{localStorage.setItem(KEY,js)}catch(e){throw new Error('Не удалось записать: память браузера переполнена или недоступна. Текущий прогресс не изменён.')}
       try{rev=(+localStorage.getItem(RK)||0)+1;localStorage.setItem(RK,String(rev))}catch(e){}
-      S=c;ro=false;problem=null;try{localStorage.removeItem(BK)}catch(e){}},
+      S=c;ro=false;dirty=false;problem=null;try{localStorage.removeItem(BK)}catch(e){}
+      return{dropped:skip}},
     reset(){S=fresh();ro=false;return save()},
     // состояние записи: null | 'quota' | 'stale' | 'broken'
     problem:()=>problem,
+    flush,
     brokenRaw:()=>lsGet(BK),
     forgetBroken(){try{localStorage.removeItem(BK)}catch(e){}ro=false;if(problem==='broken')problem=null},
     // профиль ученика

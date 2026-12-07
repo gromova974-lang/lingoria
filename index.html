@@ -19,7 +19,7 @@ body{background:#0c140f;font-family:Lora,serif;color:var(--cream);display:flex;f
 .phone::before{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 18%,#0000 70%,#000a);pointer-events:none}
 .status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font:600 15px/1 system-ui;z-index:5}
 .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
-.screen{position:absolute;inset:54px 0 0;display:flex;flex-direction:column;padding:6px 14px 0}
+.screen{position:absolute;inset:54px 0 0;display:flex;flex-direction:column;padding:6px 16px 0}
 
 /* фонарь качается */
 .lantern{position:absolute;top:-14px;left:10px;width:62px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffb84d88);z-index:2}
@@ -86,13 +86,6 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   font:700 30px "Cormorant Garamond",serif;color:var(--ink);text-shadow:0 1px 0 #fff6;animation:pulse 2.4s ease-in-out infinite;cursor:pointer}
 @keyframes pulse{50%{filter:brightness(1.12) drop-shadow(0 0 14px #ffb54799)}}
 
-.nav{margin:auto -14px 0;height:90px;padding:12px 18px 16px;display:flex;justify-content:space-around;align-items:center;
-  background:url(img/plank.webp) center top/100% 100% no-repeat}
-.nav a{flex:1;max-width:84px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 13px "Cormorant Garamond",serif;color:#e9d7ae;text-decoration:none;border-radius:12px;transition:transform .15s}
-.nav a:active{transform:scale(.94)}
-.nav a.on{background:url(img/nav-active.webp) center/100% 100% no-repeat;color:var(--gold);text-shadow:0 0 10px #f3d28b88;filter:drop-shadow(0 0 8px #3fd49a66)}
-.nav img{height:32px;max-width:48px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
-.nav a.on img{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
 .tube{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
@@ -251,5 +244,6 @@ let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e
 .marks{font:700 17px Lora,serif!important}
 .plate h2{font-size:27px!important}
 </style>
+<script src="js/nav.js"></script>
 </body>
 </html>

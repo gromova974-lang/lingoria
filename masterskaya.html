@@ -68,11 +68,6 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .go{height:40px;padding:0 4px;border:0 solid;border-width:0 24px;border-image:url(img/btn-gold.webp) 0 160 fill / 0 24px;font:700 17px Lora,serif;color:var(--ink);background:none;cursor:pointer;animation:pulse 2.4s infinite}
 @keyframes pulse{50%{filter:brightness(1.12) drop-shadow(0 0 10px #ffb54799)}}
 
-.nav{margin:auto -14px 0;height:90px;padding:12px 18px 16px;display:flex;justify-content:space-around;align-items:center;background:url(img/plank.webp) center top/100% 100% no-repeat}
-.nav a{flex:1;max-width:84px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 13px "Cormorant Garamond",serif;color:#e9d7ae;text-decoration:none;border-radius:12px}
-.nav a.on{background:url(img/nav-active.webp) center/100% 100% no-repeat;color:var(--gold);text-shadow:0 0 10px #f3d28b88;filter:drop-shadow(0 0 8px #3fd49a66)}
-.nav img{height:32px;max-width:48px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
-.nav a.on img{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -191,14 +186,19 @@ const ART={slowa:'t-book',gramatyka:'art-1',czytanie:'art-2',sluchanie:'art-3',p
 const REC=Recipe.kinds().filter(x=>!x.done).map(x=>x.href.split('?')[0]);
 function openPart(k){const v=pp[k];tsi.src='img/'+ART[k]+'.webp';tsh.textContent=k==='slowa'?'Слова':UI.PARTS[k];tss.textContent=k==='slowa'?'выучено '+WS.total+' '+UI.plural(WS.total,'слово','слова','слов')+' из '+WTOT:v==null?'ещё нет данных · порог 50%':'готовность '+v+'% · порог 50%';
  tsl.innerHTML=TR[k].map(([h,b,d])=>`<a href="${h}"${REC.includes(h.split('?')[0])?' class="rec"':''}>${REC.includes(h.split('?')[0])?'<em>в рецепте</em>':''}<b>${b}</b><span>${d}</span></a>`).join('');
- shade.classList.add('on');ts.classList.add('on')}
-const closeSheet=()=>{shade.classList.remove('on');ts.classList.remove('on')};shade.onclick=closeSheet;tsx.onclick=closeSheet;
+ shade.classList.add('on');ts.classList.add('on');ts.setAttribute('aria-labelledby','tsh');if(!release)release=UI.modal(ts,closeSheet)}
+let release=null;
+const closeSheet=()=>{shade.classList.remove('on');ts.classList.remove('on');if(release){const r=release;release=null;r()}};shade.onclick=closeSheet;tsx.onclick=closeSheet;
 document.querySelectorAll('.grid .card:not(#wcard)').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc){pc.innerHTML=v==null?'':v+'<small>%</small>';pc.hidden=v==null}
  const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
  c.onclick=()=>openPart(k)});
 wcard.onclick=()=>openPart('slowa');
+// карточки открываются и с клавиатуры (Enter/пробел — общий обработчик role="button" в ui.js)
+document.querySelectorAll('.grid .card').forEach(c=>{c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-haspopup','dialog');
+ const pc=c.querySelector('.pc');c.setAttribute('aria-label',c.querySelector('.name').textContent+(pc&&!pc.hidden&&pc.textContent?', '+pc.textContent:''))});
 </script>
 <style>/* процент — значком в правом верхнем углу, не наезжает на рисунок и рамку */.art .pc{right:-4px!important;bottom:auto!important;top:-6px;font-size:22px!important;line-height:1!important;padding:4px 10px!important;border-radius:99px;background:#0d1f17e6!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#FFE7A0!important;filter:none!important;box-shadow:inset 0 0 0 1px #c9973f99}.art .pc[hidden]{display:none}.art .pc:empty{display:none}</style>
+<script src="js/nav.js"></script>
 </body>
 </html>
