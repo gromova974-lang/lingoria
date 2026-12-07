@@ -127,7 +127,7 @@ function go(){const s=STEPS[step];back(step>0);
     const fit=()=>{const W=spl.clientWidth,H=spl.clientHeight,k=W/H>999/1575?H/1575:Math.max(W/999,H/1575);art.style.width=999*k+'px';art.style.height=1575*k+'px'};fit();addEventListener('resize',fit);
     const stopFx=magic(fx,art);
     n.onclick=()=>{removeEventListener('resize',fit);stopFx();step++;go()}}
-  else if(s==='name'){v.innerHTML=`${dots()}<p class="lead">Сначала познакомимся и узнаем ваш уровень — это займёт около 10 минут.</p><div class="card fr2"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;
+  else if(s==='name'){v.innerHTML=`${dots()}<p class="lead">Сначала познакомимся и узнаем ваш уровень — это займёт минут 10.</p><div class="card fr2"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;
     nm.onkeydown=e=>{if(e.key==='Enter')n.click()};n.onclick=()=>{P.name=nm.value.trim();step++;go()}}
   else if(s==='gender')choose('Как о вас говорить?','В польском прошедшее время зависит от рода: «zrobiłam» — так говорит женщина, «zrobiłem» — мужчина. Задания будут под вас.',[['Я — женщина','zrobiłam, byłam, poszłam','f'],['Я — мужчина','zrobiłem, byłem, poszedłem','m']],'gender',()=>{step++;go()});
   else if(s==='goal')choose('Ваша цель','От неё зависит, к какому эликсиру мы идём.',[['Сдать экзамен B1','гражданство, ПМЖ, работа','B1'],['Сдать экзамен B2','учёба, работа с более высокими требованиями','B2'],['Просто подтянуть польский','без экзамена','free']],'goal',()=>{step++;go()});
@@ -139,19 +139,43 @@ function go(){const s=STEPS[step];back(step>0);
     v.innerHTML=`${dots()}<div class="card fr2"><h2>В какие дни занимаетесь?</h2><div class="sub">Отметьте свои дни. В дни отдыха серия не сгорает, а план до экзамена посчитаем по этим дням. Поменять можно в настройках.</div><div class="wdp">${N.map((d,i)=>`<button data-v="${i}">${d}</button>`).join('')}</div></div><button class="go" id="n">Дальше</button>`;
     const bs=[...v.querySelectorAll('.wdp button')],set=()=>{bs.forEach(b=>b.classList.toggle('on',P.wd.includes(+b.dataset.v)));n.disabled=!P.wd.length};set();
     bs.forEach(b=>b.onclick=()=>{const d=+b.dataset.v;P.wd=P.wd.includes(d)?P.wd.filter(x=>x!==d):P.wd.concat(d).sort();set()});n.onclick=()=>{if(P.wd.length){step++;go()}}}
-  else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card fr2"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — 46 вопросов от простых к сложным, примерно 20 минут.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
+  else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card fr2"><h2>Тест на уровень</h2><div class="sub">16 вопросов, около 7 минут: грамматика, чтение и аудирование. Вопросы подстраиваются под ваши ответы — если всё легко, дальше будет сложнее.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
 
 /* ---------- тест ---------- */
-let Q=[],k=0,ans=[],inTest=false;
+/* Тест на уровень — адаптивный, 16 вопросов (около 7 минут):
+   1) разминка: 6 вопросов по грамматике — 3 уровня A2 и 3 уровня B1;
+   2) развилка по разминке: 0–2 верных → 3 A1 + 3 A2; 3–4 → ещё 3 A2 + 3 B1; 5–6 → 2 B1 + 4 B2;
+   3) понимание на найденном уровне: 1 текст (2 вопроса) и 2 записи.
+   Уровень по грамматике: идём от A1 вверх; уровень засчитан, если в его вопросах ≥ 60% верных (уровни ниже
+   развилки, которые не задавали, считаются пройденными). Если чтение и аудирование слабые (≤ 1 из 4) — на ступень ниже.
+   Вопросы уровня выбираются по разным темам, из пары похожих заданий (grp) берётся одно. */
+const TOTAL=16;let Q=[],k=0,ans=[],inTest=false,BANK=null,route=null,lvKey=null;
+const pickG=(lv,n)=>{const used=new Set(Q.filter(q=>q.kind==='g').map(q=>q.id)),grp=new Set(Q.filter(q=>q.grp).map(q=>q.grp)),tp=new Set(Q.filter(q=>q.kind==='g').map(q=>q.t)),out=[];
+  const pool=UI.shuffle(BANK.g.filter(q=>q.lv===lv&&!used.has(q.id)));
+  for(const pass of [0,1])for(const q of pool){if(out.length>=n)break;if(out.includes(q)||(q.grp&&grp.has(q.grp)))continue;if(!pass&&tp.has(q.t))continue;out.push(q);if(q.grp)grp.add(q.grp);tp.add(q.t)}
+  return out};
 async function startTest(){inTest=true;if(Q.length){k=0;showQ();return}const [t,au]=await Promise.all([UI.data('test'),UI.data('audio')]);const g=P.gender||'f';
-  t.grammar.forEach(x=>Q.push({kind:'g',lv:x.lv,t:x.t,s:x['s_'+g]||x.s,opts:x['opts_'+g]||x.opts,a:x['a_'+g]||x.a}));
-  t.reading.forEach(r=>r.qs.forEach(q=>Q.push({kind:'r',lv:r.lv,text:r.text,s:q.q,opts:q.opts,a:q.a})));
-  const items={};au.sluchanie.forEach(p=>(p.items||[]).forEach(it=>items[it.file]=it));
-  t.listening.forEach(f=>{const it=items[f];Q.push({kind:'l',file:f,lines:it.lines,s:it.q,opts:it.opts,a:it.opts[it.a]})});
-  ans=Array(Q.length).fill(null);showQ()}
+  const items={};au.sluchanie.forEach(p=>(p.items||[]).forEach(it=>items[it.file]=Object.assign({part:p.part},it)));
+  BANK={g:t.grammar.map((x,i)=>({kind:'g',id:i,lv:x.lv,t:x.t,grp:x.grp,s:x['s_'+g]||x.s,opts:x['opts_'+g]||x.opts,a:x['a_'+g]||x.a})),
+    r:t.reading,l:t.listening.filter(f=>items[f]).map(f=>{const it=items[f];return{kind:'l',file:f,part:it.part,lines:it.lines,s:it.q,opts:it.opts,a:it.opts[it.a]}})};
+  Q=UI.shuffle(pickG('A2',3).concat(pickG('B1',3)));ans=Array(TOTAL).fill(null);showQ()}
+const okN=(a,b)=>Q.slice(a,b).filter((q,i)=>ans[a+i]===q.a).length;
+// развилка после разминки (если вернулись назад и ответили иначе — вторая часть собирается заново)
+function stage2(){const s1=okN(0,6),r=s1<=2?'low':s1<=4?'mid':'high';if(route===r&&Q.length>6)return;route=r;lvKey=null;Q.length=6;ans.fill(null,6);
+  const add=r==='low'?pickG('A1',3).concat(pickG('A2',3)):r==='mid'?pickG('A2',3).concat(pickG('B1',3)):pickG('B1',2).concat(pickG('B2',4));Q.push(...UI.shuffle(add))}
+function gramLevel(){const LV=['A1','A2','B1','B2'],by={};LV.forEach(l=>by[l]=[0,0]);Q.forEach((q,i)=>{if(q.kind!=='g')return;by[q.lv][1]++;if(ans[i]===q.a)by[q.lv][0]++});
+  let level='A0',plus=false;
+  for(const x of LV){const [o,n]=by[x];if(!n){if(LV.slice(LV.indexOf(x)+1).some(y=>by[y][1]))level=x;else break;continue}
+    if(o/n>=.6)level=x;else{plus=o/n>=.34&&level!=='A0';break}}
+  return{level,plus}}
+// понимание: текст и записи того уровня, который вышел по грамматике
+function stage3(){const {level}=gramLevel();const key=level;if(lvKey===key&&Q.length>12)return;lvKey=key;Q.length=12;ans.fill(null,12);
+  const rl=level==='B2'?'B2':level==='B1'?'B1':'A2',texts=BANK.r.filter(x=>x.lv===rl),tx=texts[Math.floor(Math.random()*texts.length)];
+  tx.qs.slice(0,2).forEach(q=>Q.push({kind:'r',lv:tx.lv,text:tx.text,s:q.q,opts:q.opts,a:q.a}));
+  const lp=['B1','B2'].includes(level)?2:1;let L=BANK.l.filter(x=>x.part===lp);if(L.length<2)L=BANK.l;Q.push(...UI.shuffle(L).slice(0,2))}
 const SEC={g:'Грамматика',r:'Чтение',l:'Аудирование'};
 function showQ(){const q=Q[k];let sel=null;back(true);
-  v.innerHTML=`<div class="ttop"><span>${SEC[q.kind]}</span><span>${k+1} из ${Q.length}</span></div><div class="prog"><i style="--p:${k/Q.length*100}%"></i></div>
+  v.innerHTML=`<div class="ttop"><span>${SEC[q.kind]}</span><span>${k+1} из ${TOTAL}</span></div><div class="prog"><i style="--p:${k/TOTAL*100}%"></i></div>
    ${q.kind==='r'?`<div class="rd"><div class="rbox"><div class="txt" id="rt" lang="pl">${q.text}</div><button class="rmore" id="rm" aria-label="Показать весь текст" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
    <div class="q">${q.s}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('')}</div></div>`:`<div class="card fr2">${q.kind==='l'?`<div class="sec">Нажмите и послушайте</div><button class="play" id="pl"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button>`:''}
    <div class="q">${q.kind==='g'?q.s.replace('___','<span class="gap">&nbsp;</span>'):q.s}</div>
@@ -164,15 +188,17 @@ function showQ(){const q=Q[k];let sel=null;back(true);
     m.onclick=()=>{const o=bx.classList.toggle('open');m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Свернуть текст':'Показать весь текст');fits()}}
   if(q.kind==='l')pl.onclick=()=>{pl.classList.add('on');UI.toggle(q.file,q.lines).then(()=>pl.classList.remove('on'))};
   idk.onclick=()=>next(null);nx.onclick=()=>next(sel)}
-function next(a){UI.stop();ans[k]=a;k++;if(k<Q.length)showQ();else finish()}
+function next(a){UI.stop();ans[k]=a;k++;if(k===6)stage2();if(k===12)stage3();if(k<Q.length)showQ();else finish()}
 
 /* ---------- результат ---------- */
-function finish(){inTest=false;back(false);const LV=['A1','A2','B1','B2'],by={};LV.forEach(l=>by[l]=[0,0]);const tp={},errs=[];let r=[0,0],l=[0,0];
+function finish(){inTest=false;back(false);const tp={},errs=[];let r=[0,0],l=[0,0];
   Q.forEach((q,i)=>{const ok=ans[i]===q.a;
-    if(q.kind==='g'){by[q.lv][1]++;if(ok)by[q.lv][0]++;const o=tp[q.t]||(tp[q.t]=[0,0]);o[1]++;if(ok)o[0]++;
+    if(q.kind==='g'){const o=tp[q.t]||(tp[q.t]=[0,0]);o[1]++;if(ok)o[0]++;
       if(!ok)errs.push({t:q.t,s:q.s,hint:q.opts.join(' / '),a:q.a,wrote:ans[i]||'не знаю',why:'Правильный ответ: <b>'+q.a+'</b>.'})}
     else if(q.kind==='r'){r[1]++;if(ok)r[0]++}else{l[1]++;if(ok)l[0]++}});
-  let level='A0',plus=false;for(const x of LV){const [o,n]=by[x];if(o/n>=.6)level=x;else{plus=o/n>=.34&&level!=='A0';break}}
+  let {level,plus}=gramLevel();
+  // чтение и аудирование заметно слабее грамматики (≤ 1 из 4) — уровень на ступень ниже
+  if(r[0]+l[0]<=1&&level!=='A0'){level=['A0','A0','A1','A2','B1'][['A0','A1','A2','B1','B2'].indexOf(level)];plus=false}
   const topics={};for(const t in tp)topics[t]=tp[t][0]/tp[t][1];
   const parts={czytanie:r[0]/r[1],sluchanie:l[0]/l[1]};
   Store.applyTest({level,topics,parts,errors:errs});

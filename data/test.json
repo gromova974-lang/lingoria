@@ -1,5 +1,5 @@
 {
- "_info": "Тест на уровень. lv — уровень вопроса, t — тема котла. s_f/s_m, opts_f/opts_m, a_f/a_m — варианты под род ученика. Объём: 30 вопросов по грамматике (A1–B2), 5 текстов по чтению (10 вопросов), 6 записей.",
+ "_info": "Тест на уровень, адаптивный: 16 вопросов из банка. lv — уровень вопроса (CEFR), t — тема котла, grp — пара похожих заданий (в один тест попадает одно). s_f/s_m, opts_f/opts_m, a_f/a_m — варианты под род ученика. Банк: 30 вопросов по грамматике (A1–B2), 5 текстов по чтению, 6 записей аудирования; схема выбора — в start.html.",
  "grammar": [
   {
    "lv": "A1",
@@ -140,7 +140,8 @@
     "jechałem"
    ],
    "a_f": "pojechałabym",
-   "a_m": "pojechałbym"
+   "a_m": "pojechałbym",
+   "grp": "gdyby"
   },
   {
    "lv": "B1",
@@ -198,7 +199,7 @@
    "a": "pięciu"
   },
   {
-   "lv": "B1",
+   "lv": "A2",
    "t": "g22",
    "s": "Idę do kina z ___.",
    "opts": [
@@ -231,7 +232,7 @@
    "a": "czy"
   },
   {
-   "lv": "B1",
+   "lv": "A2",
    "t": "g15",
    "s": "Czekam ___ autobus już pół godziny.",
    "opts": [
@@ -242,7 +243,7 @@
    "a": "na"
   },
   {
-   "lv": "B2",
+   "lv": "B1",
    "t": "g04",
    "s": "Książka, ___ teraz czytam, jest bardzo ciekawa.",
    "opts": [
@@ -261,7 +262,8 @@
     "przygotowując",
     "przygotowanie"
    ],
-   "a": "przygotowany"
+   "a": "przygotowany",
+   "grp": "passive"
   },
   {
    "lv": "B2",
@@ -272,7 +274,8 @@
     "Wracała",
     "Wrócić"
    ],
-   "a": "Wracając"
+   "a": "Wracając",
+   "grp": "wracajac"
   },
   {
    "lv": "B2",
@@ -305,7 +308,8 @@
     "zbudował",
     "był budować"
    ],
-   "a": "został zbudowany"
+   "a": "został zbudowany",
+   "grp": "passive"
   },
   {
    "lv": "B2",
@@ -316,10 +320,11 @@
     "Wracający",
     "Wracać"
    ],
-   "a": "Wracając"
+   "a": "Wracając",
+   "grp": "wracajac"
   },
   {
-   "lv": "B2",
+   "lv": "A2",
    "t": "g24",
    "s": "Ten film bardzo ___ podoba.",
    "opts": [
@@ -338,7 +343,8 @@
     "pomoże",
     "pomagał"
    ],
-   "a": "pomógłby"
+   "a": "pomógłby",
+   "grp": "gdyby"
   }
  ],
  "reading": [
