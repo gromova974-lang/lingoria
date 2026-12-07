@@ -107,7 +107,7 @@ const G=[
 const N=10,NS=6;let g=null,Q=[],k=0,ok=0,mode='hear',done=false,rec=null;
 const $=id=>document.getElementById(id);
 const stat=()=>Store.setting('wymowa')||{};
-const say=(w,r)=>UI.play('w-'+w.replace(/\s+/g,'-'),[['K',w]],r).then(m=>{if(m==='none')UI.toast('На этом устройстве нет польского голоса. Включите польский голос в настройках телефона.',3500)});
+const say=(w,r)=>UI.toggle('w-'+w.replace(/\s+/g,'-'),[['K',w]],r).then(m=>{if(m==='none')UI.toast('На этом устройстве нет польского голоса. Включите польский голос в настройках телефона.',3500)});
 function view(v){$('ls').hidden=$('ld').hidden=v!=='list';$('tc').hidden=$('md').hidden=v!=='topic';['qc','op','wy','nx','sk'].forEach(i=>$(i).hidden=v!=='q');scr.scrollTop=0}
 function list(){stopRec();view('list');tt.textContent='Произношение';cnt.textContent='';bk.onclick=null;const st=stat();
  ls.innerHTML=G.map(x=>`<a class="lnk" data-id="${x.id}"><span class="ic">${x.ic}</span><div class="m"><b>${x.title}</b><small>${x.sub}</small></div>${st[x.id]!=null?`<span class="pc">${st[x.id]}%</span>`:''}</a>`).join('');

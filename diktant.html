@@ -99,8 +99,8 @@ let n=0,score=0,rate=.95,checked=false;
 keys.innerHTML='ąćęłńóśźż'.split('').map(k=>`<button class="key">${k}</button>`).join('');
 keys.querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();if(checked)return;const s=tx.selectionStart,t=tx.selectionEnd;tx.value=tx.value.slice(0,s)+b.textContent+tx.value.slice(t);tx.setSelectionRange(s+1,s+1);tx.focus()});
 document.querySelectorAll('.speeds [data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('.speeds [data-r]').forEach(x=>x.classList.toggle('on',x===b));say()});
-function say(){if(!P.length)return;pb.classList.add('on');UI.play(F[n],[['K',P[n]]],rate/.95).then(m=>{pb.classList.remove('on');if(m==='none')UI.toast('На этом устройстве нет польского голоса. Включите его в настройках речи или добавьте mp3.',3500)})}
-pb.onclick=say;again.onclick=say;
+function say(t){if(!P.length)return;pb.classList.add('on');(t?UI.toggle:UI.play)(F[n],[['K',P[n]]],rate/.95).then(m=>{pb.classList.remove('on');if(m==='none')UI.toast('На этом устройстве нет польского голоса. Включите его в настройках речи или добавьте mp3.',3500)})}
+pb.onclick=()=>say(1);again.onclick=()=>say();
 function load(){checked=false;book.classList.remove('checked');tx.value='';rule.className='rule';kbd.style.display='';
  cnt.textContent=`фраза ${n+1} из ${P.length}`;tube.style.setProperty('--p',(n/P.length*100)+'%');go.textContent='Проверить'}
 const norm=w=>w.toLowerCase().replace(/[.,!?;:—]/g,'');

@@ -141,7 +141,7 @@ function showQ(){const q=Q[k];let sel=null;back(true);
    <div class="row2"><button class="idk" id="idk">Не знаю</button><button class="go" id="nx" disabled>Дальше</button></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=q.opts[+b.dataset.i];v.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));nx.disabled=false;
     const gp=v.querySelector('.gap');if(gp)gp.textContent=sel});
-  if(q.kind==='l')pl.onclick=()=>{pl.classList.add('on');UI.play(q.file,q.lines).then(()=>pl.classList.remove('on'))};
+  if(q.kind==='l')pl.onclick=()=>{pl.classList.add('on');UI.toggle(q.file,q.lines).then(()=>pl.classList.remove('on'))};
   idk.onclick=()=>next(null);nx.onclick=()=>next(sel)}
 function next(a){UI.stop();ans[k]=a;k++;if(k<Q.length)showQ();else finish()}
 

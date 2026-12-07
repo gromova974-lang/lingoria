@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мини-игры · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.phone{background:url(img/bg-library.webp) center/cover}
+.phone::before{background:linear-gradient(#000b,#0006 30%,#0007 70%,#000c)}
+.li .ic{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;font-size:30px;border-radius:50%;background:#0006;box-shadow:inset 0 0 0 1px #c9973f88}
+.grp{font:700 15px Lora;color:#b8a9e6;letter-spacing:.04em;margin:4px 4px -4px}
+#g{display:flex;flex-direction:column;gap:12px}
+.prompt{font:700 20px/1.35 Lora;color:#fff3d6;text-align:center}
+.prompt small{display:block;font:500 15px/1.4 Lora;color:#cfc4ea;margin-top:2px}
+.prompt b{color:var(--gold)}
+/* фото */
+.pic{position:relative;align-self:center;height:min(50dvh,440px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #c9973f99,0 8px 20px #000a;cursor:crosshair;touch-action:manipulation}
+.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.pic i{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:none}
+.pic i.you{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff6b6b}
+.pic i.ok{box-shadow:0 0 0 3px #fff,0 0 0 6px #3fd49a,0 0 18px #3fd49a;animation:pop .4s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
+/* согласование */
+.emo{font-size:96px;line-height:1.1;text-align:center;filter:drop-shadow(0 6px 10px #000a)}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch button{min-height:56px;padding:8px 16px;border:0;border-radius:14px;background:#1b1530e6;box-shadow:inset 0 0 0 1px #c9973f77;font:700 20px Lora,serif;color:#fff3d6;cursor:pointer;text-align:left}
+.ch button.ok{background:#14412de6;box-shadow:inset 0 0 0 2px #3fd49a}
+.ch button.no{background:#4a1820e6;box-shadow:inset 0 0 0 2px #ff6b6b}
+.end{color:#3fd49a;text-decoration:underline;text-underline-offset:3px}
+/* число */
+.num{display:flex;align-items:center;justify-content:center;gap:12px}
+.num b{font:700 52px/1 Lora,serif;color:var(--gold);letter-spacing:.02em;text-shadow:0 0 16px #ffcf6a55}
+.say{width:52px;height:52px;border-radius:50%;border:0;background:#0007;box-shadow:inset 0 0 0 1.5px #c9973f;font-size:24px;cursor:pointer}
+.ans{min-height:64px;display:flex;flex-wrap:wrap;align-content:center;gap:4px 0;padding:8px 12px;border-radius:14px;background:#0009;box-shadow:inset 0 0 0 1px #c9973f88;font:700 22px/1.4 Lora,serif}
+.ans:empty::before{content:"нажимайте кусочки по порядку";font:500 16px Lora;color:#8f86a8}
+.ans .sp{width:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tiles button{min-height:48px;padding:6px 14px;border:0;border-radius:12px;background:#1b1530;box-shadow:inset 0 0 0 1.5px var(--c,#c9973f);font:700 20px Lora,serif;color:var(--c,#fff3d6);cursor:pointer}
+.tiles button.used{opacity:.25;pointer-events:none}
+.row2{display:flex;gap:8px}.row2 .ghost{flex:1}
+.k-st{--c:#d7b8ff}.k-n{--c:#5BE39B}.k-dz{--c:#6EC8FF}.k-dt{--c:#FFB547}.k-h{--c:#FF8FB1}.k-t{--c:#F3D28B}.k-u{--c:#fff3d6}
+.ans span{color:var(--c)}
+.ans span.bad{text-decoration:underline wavy #ff6b6b;text-underline-offset:5px}
+details.how{border-radius:14px;background:#120e22e6;box-shadow:inset 0 0 0 1px #c9973f66}
+details.how summary{min-height:48px;display:flex;align-items:center;padding:0 16px;font:700 17px Lora;color:var(--gold);cursor:pointer;list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:"›";margin-left:auto;transition:.2s}
+details.how[open] summary::after{transform:rotate(90deg)}
+details.how div{padding:0 16px 12px;font:500 16px/1.6 Lora;color:#eee6ff}
+details.how div span{font-weight:700;color:var(--c)}
+/* месяцы */
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mgrid button{min-height:52px;padding:4px;border:0;border-radius:12px;background:#1b1530;box-shadow:inset 0 0 0 1px #c9973f77;font:700 16px Lora,serif;color:#fff3d6;cursor:pointer}
+.mgrid button.done{background:#14412d;box-shadow:inset 0 0 0 1.5px #3fd49a;color:#bff5d9;pointer-events:none}
+.mgrid button.shake{animation:sh .35s;box-shadow:inset 0 0 0 2px #ff6b6b}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mgrid button small{display:block;font:600 13px Lora;color:#8fe7b8}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/train.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script>
+<div class="phone">
+  <div class="screen" id="scr">
+    <div class="head" id="hd"><a class="back" href="masterskaya.html" aria-label="Назад"></a><h1>Мини-игры</h1></div>
+    <p class="lead tight" id="ld">По 2–3 минуты: цвета, числа и месяцы</p>
+    <div class="list" id="ls"></div>
+
+    <div class="top" id="tp" hidden><button class="close" id="cl" aria-label="К списку игр"></button><div class="count" id="cnt"></div><div class="pts" id="pts">0 ✦</div></div>
+    <div id="g" hidden></div>
+    <div class="rule" id="rl" hidden></div>
+    <button class="go" id="nx" hidden disabled>Проверить</button>
+
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+  <div class="pop" id="pop"><h3>Игра окончена</h3><div class="big" id="pr"></div><p id="pp"></p>
+    <button class="go" id="again">Ещё раз</button><button class="ghost" id="tolist">К играм</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GN={m:'м. р.',f:'ж. р.',n:'ср. р.',pl:'мн. ч.'};
+
+/* ═══ Цвета ═══ */
+// прилагательное в нужном роде: czerwony → czerwona / czerwone; niebieski → niebieska / niebieskie
+function adj(base,g){if(g==='m')return base;const st=base.slice(0,-1);return base.endsWith('i')?(g==='f'?st+'a':base+'e'):(g==='f'?st+'a':st+'e')}
+const endOf=(base,g)=>g==='m'?base.slice(-1):g==='f'?'a':base.endsWith('i')?'ie':'e';
+const COLORS=['czerwony','zielony','żółty','niebieski','biały','czarny','różowy','fioletowy','pomarańczowy','brązowy','szary'];
+const RU={czerwony:'красный',zielony:'зелёный','żółty':'жёлтый',niebieski:'синий, голубой','biały':'белый',czarny:'чёрный','różowy':'розовый',fioletowy:'фиолетовый','pomarańczowy':'оранжевый','brązowy':'коричневый',szary:'серый',rudy:'рыжий','beżowy':'бежевый'};
+function colored(base,g){const a=adj(base,g),e=endOf(base,g);return a.slice(0,a.length-e.length)+`<span class="end">${e}</span>`}
+const ENDRULE={m:'мужской род → окончание <b>-y / -i</b>',f:'женский род → окончание <b>-a</b>',n:'средний род → окончание <b>-e</b>',pl:'множественное число (вещи, животные) → окончание <b>-e</b>'};
+// 1) Найди на фото: точки берутся из слов-подсказок заданий «Opis ilustracji»
+const FOTO={
+ garaz:[['kanister','czerwony'],['szafka na narzędzia','czerwony'],['wiadro','biały'],['przedłużacz','żółty'],['opony','czarny'],['taboret','brązowy']],
+ 'koty-psota':[['rozbita doniczka','różowy'],['koc','różowy'],['kanapa','żółty'],['kwiat','różowy'],['roślina','zielony'],['rudy kot'],['szary kot']],
+ staw:[['bluza z kapturem','fioletowy'],['buty sportowe','biały'],['lilia wodna','różowy'],['żaba','zielony'],['kwiaty','fioletowy'],['kaczka','brązowy']],
+ restauracja:[['róże','czerwony'],['fotel','czerwony'],['fortepian','czarny']],
+ lazienka:[['pralka','biały'],['ręcznik','różowy'],['toaleta','biały'],['kosz na pranie','brązowy'],['dywanik','beżowy']],
+ 'kuchnia-po-obiedzie':[['papryka','czerwony'],['pomidory','czerwony'],['krzesło','brązowy']],
+ 'wybieg-dla-psow':[['piłka tenisowa','żółty'],['piłka','pomarańczowy'],['kółko','fioletowy'],['lawenda','fioletowy']],
+ apteczka:[['apteczka','czerwony'],['nożyczki','czerwony'],['spray','niebieski'],['termometr','biały'],['tabletki','różowy'],['kompresy','biały']],
+ 'lisy-w-lesie':[['lisica','rudy'],['liski','rudy'],['poziomki','czerwony',[[78,84]]],['borówki','niebieski',[[93,56]]],['mech','zielony']],
+ kolacja:[['słoneczniki','żółty'],['winogrona','zielony'],['oliwki','zielony'],['pomidorek','czerwony'],['butelka wina','zielony']],
+ rafa:[['błazenki','pomarańczowy'],['pokolec','niebieski'],['meduzy','różowy'],['rozgwiazda','czerwony'],['wodorosty','zielony'],['żółta ryba']]};
+// 2) Согласуй цвет: [картинка, слово, род, цвет]
+const EMO=[['🍋','cytryna','f','żółty'],['🍅','pomidor','m','czerwony'],['🐸','żaba','f','zielony'],['🌻','słonecznik','m','żółty'],['🍆','bakłażan','m','fioletowy'],
+ ['🥕','marchewka','f','pomarańczowy'],['🐻','niedźwiedź','m','brązowy'],['🌹','róża','f','czerwony'],['🍎','jabłko','n','czerwony'],['🥦','brokuł','m','zielony'],
+ ['🐷','świnka','f','różowy'],['🐘','słoń','m','szary'],['🦩','flaming','m','różowy'],['🐈‍⬛','kot','m','czarny'],['🌳','drzewo','n','zielony'],['☁️','chmura','f','biały'],
+ ['🐳','wieloryb','m','niebieski'],['🍌','banan','m','żółty'],['🥛','mleko','n','biały'],['🥒','ogórek','m','zielony'],['🍇','winogrona','pl','fioletowy'],
+ ['🐭','mysz','f','szary','mysz — женский род, хотя без -a (как noc, sól)'],['❄️','śnieg','m','biały'],['🍊','pomarańcza','f','pomarańczowy'],['🍫','czekolada','f','brązowy'],
+ ['🫐','borówki','pl','niebieski'],['🌽','kukurydza','f','żółty'],['🍓','truskawki','pl','czerwony'],['🌊','morze','n','niebieski'],['🥚','jajko','n','biały'],
+ ['🐥','kurczak','m','żółty'],['🧀','ser','m','żółty'],['🍒','wiśnie','pl','czerwony'],['🥑','awokado','n','zielony','awokado — средний род и не склоняется'],['🦊','lis','m','rudy']];
+
+/* ═══ Числа ═══ */
+const U=['','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć'];
+const TEEN={11:'jede',12:'dwu',13:'trzy',14:'czter',15:'pięt',16:'szes',17:'siedem',18:'osiem',19:'dziewięt'};
+const TEN={2:['dwa','dzieścia'],3:['trzy','dzieści'],4:['czter','dzieści'],5:['pięć','dziesiąt'],6:['sześć','dziesiąt'],7:['siedem','dziesiąt'],8:['osiem','dziesiąt'],9:['dziewięć','dziesiąt']};
+const HUN={2:['dwie','ście'],3:['trzy','sta'],4:['cztery','sta'],5:['pięć','set'],6:['sześć','set'],7:['siedem','set'],8:['osiem','set'],9:['dziewięć','set']};
+const T=(t,k)=>({t,k});
+function words(n){const w=[];const h=Math.floor(n/100),r=n%100;
+ if(h===1)w.push([T('sto','h')]);else if(h)w.push([T(HUN[h][0],'st'),T(HUN[h][1],'h')]);
+ if(r===10)w.push([T('dziesięć','u')]);else if(r>10&&r<20)w.push([T(TEEN[r],'st'),T('naście','n')]);
+ else{const d=Math.floor(r/10),u=r%10;if(d>=2)w.push([T(TEN[d][0],'st'),T(TEN[d][1],d===2||d===3||d===4?'dz':'dt')]);if(u)w.push([T(U[u],'u')])}
+ return w}
+function build(n){const k=Math.floor(n/1000),r=n%1000;let w=[];
+ if(k===1)w.push([T('tysiąc','t')]);else if(k){w=w.concat(words(k));const e=k%10,ee=k%100;w.push([T(e>=2&&e<=4&&!(ee>=12&&ee<=14)?'tysiące':'tysięcy','t')])}
+ return w.concat(words(r))}
+const said=w=>w.map(x=>x.map(t=>t.t).join('')).join(' ');
+// типичные ошибки: настоящий кусочек → «близнец», которого легко выбрать по ошибке
+const TWIN={jede:'jeden',dwu:'dwa',czter:'cztery',pięt:'pięć',szes:'sześć',dziewięt:'dziewięć','dzieścia':'dzieści','dzieści':'dziesiąt','dziesiąt':'dzieści',
+ dwie:'dwa','ście':'sta',sta:'set',set:'sta','tysiące':'tysięcy','tysięcy':'tysiące','tysiąc':'tysiące','naście':'dziesiąt',dwa:'dwu',cztery:'czter','pięć':'pięt','sześć':'szes','dziewięć':'dziewięt'};
+const KIND={jeden:'u',dwa:'st',cztery:'st','pięć':'st','sześć':'st','dziewięć':'st','dzieści':'dz','dzieścia':'dz','dziesiąt':'dt',sta:'h',set:'h','ście':'h','tysiące':'t','tysięcy':'t','tysiąc':'t',dwu:'st',czter:'st','pięt':'st',szes:'st','dziewięt':'st','naście':'n'};
+function why(tg,got,n){const r=n%100,t=tg.t;
+ if(tg.k==='st'&&TEEN[r]===t){return({jede:'11 — <b>jede</b>‑naście, а не «jeden».',dwu:'12 — <b>dwu</b>‑naście, а не «dwa».',czter:'14 — <b>czter</b>‑naście, без -y.',
+  'pięt':'15 — <b>pięt</b>‑naście: ć меняется на t. Так же 19 — dziewięt‑naście.',szes:'16 — <b>szes</b>‑naście: без ś и ć.','dziewięt':'19 — <b>dziewięt</b>‑naście: ć меняется на t, как в 15.'})[t]||'11–19: основа + <b>-naście</b>.'}
+ if(tg.k==='n')return 'Числа 11–19 заканчиваются на <b>-naście</b>.';
+ if(tg.k==='dz'||tg.k==='dt'||(tg.k==='st'&&(t==='czter'||t==='dwa')&&!TEEN[r]&&got.t!=='dwu'&&n%1000>=20)){
+  if(t==='czter')return '40 — <b>czter</b>‑dzieści, без -y.';
+  return '20 — dwa‑<b>dzieścia</b> (только 20). 30 и 40 — ‑<b>dzieści</b>. 50–90 — ‑<b>dziesiąt</b>.'}
+ if(tg.k==='h'||t==='dwie'||(tg.k==='st'&&Math.floor(n%1000/100)>=2)){
+  if(t==='dwie')return '200 — <b>dwie</b>ście: здесь «dwie», а не «dwa».';
+  return '100 — sto. 200 — dwie‑<b>ście</b>. 300 и 400 — ‑<b>sta</b>. 500–900 — ‑<b>set</b>.'}
+ if(tg.k==='t')return '1000 — <b>tysiąc</b>. 2, 3, 4 (и 22–24, 32–34…) — <b>tysiące</b>. Остальные — <b>tysięcy</b>, как «pięć kotów».';
+ return 'Здесь нужно <b>'+t+'</b>.'}
+const LVL={1:'11–99',2:'100–999',3:'тысячи'};
+function genN(l){const r=Math.random();
+ if(l===1)return r<.45?11+Math.floor(Math.random()*9):r<.7?pick([20,30,40,50,60,70,80,90]):21+Math.floor(Math.random()*79);
+ if(l===2){const h=pick([1,2,2,3,4,4,5,6,6,7,8,9,9])*100;return h+(r<.4?11+Math.floor(Math.random()*9):Math.floor(Math.random()*100))}
+ const k=r<.5?pick([1,2,3,4,5,12,14,15,22,25]):1+Math.floor(Math.random()*30);return k*1000+(Math.random()<.5?0:genN(Math.random()<.5?1:2))}
+
+/* ═══ Месяцы ═══ */
+const MON=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const ORD=['pierwszy','drugi','trzeci','czwarty','piąty','szósty','siódmy','ósmy','dziewiąty','dziesiąty','jedenasty','dwunasty'];
+const HINT={3:'kwiecień — от <i>kwiat</i> (цветок): всё цветёт.',6:'lipiec — от <i>lipa</i> (липа): в июле цветёт липа.',7:'sierpień — от <i>sierp</i> (серп): время жатвы.',
+ 8:'wrzesień — от <i>wrzos</i> (вереск): цветёт в сентябре.',10:'listopad — <i>liście padają</i>: листья падают.',1:'luty — «лютый», морозный месяц.',2:'marzec — от Марса, как «март».'};
+const FEST=[['🎆','Nowy Rok',0],['❤️','Walentynki, 14',1],['💐','Dzień Kobiet, 8',2],['🌸','Majówka, 1–3',4],['🎓','koniec roku szkolnego',5],['🏫','początek roku szkolnego, 1',8],
+ ['🕯️','Wszystkich Świętych, 1',10],['🎃','Halloween, 31',9],['🎄','Boże Narodzenie, 24–26',11]];
+
+/* ═══ Общий ход игры ═══ */
+const GAMES=[
+ {id:'foto',grp:'Цвета',ic:'🖼️',b:'Найди на фото',s:'«Dotknij: czerwona sukienka» — коснитесь предмета'},
+ {id:'zgoda',grp:'Цвета',ic:'🎨',b:'Согласуй цвет',s:'czerwony, czerwona или czerwone — по роду слова'},
+ {id:'n1',grp:'Собери число',ic:'🔢',b:'Числа 11–99',s:'jedenaście, czterdzieści, dziewięćdziesiąt'},
+ {id:'n2',grp:'Собери число',ic:'💯',b:'Числа 100–999',s:'dwieście, trzysta, pięćset'},
+ {id:'n3',grp:'Собери число',ic:'🏦',b:'Тысячи',s:'tysiąc, dwa tysiące, pięć tysięcy'},
+ {id:'mies',grp:'Месяцы',ic:'📅',b:'Месяцы',s:'расставьте по порядку и угадайте по празднику'}];
+let G=null,R=[],ri=0,ok=0,checked=false,st={};
+function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','g','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
+function list(){UI.stop();mode(false);const best=Store.setting('gryBest')||{};let last='';
+ $('ls').innerHTML=GAMES.map(g=>{const h=g.grp!==last?`<div class="grp">${g.grp}</div>`:'';last=g.grp;
+  return h+`<a class="li" data-g="${g.id}"><span class="ic">${g.ic}</span><div class="m"><b>${g.b}</b><small>${g.s}${best[g.id]!=null?' · <span style="color:#5BE39B">лучший '+best[g.id]+'%</span>':''}</small></div><span class="ar">›</span></a>`}).join('');
+ $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>start(a.dataset.g))}
+async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;$('pts').textContent='0 ✦';
+ if(id==='foto'){const D=await UI.data('mowienie');R=[];const pool=[];
+  D.tasks.filter(t=>t.kind==='opis'&&t.words).forEach(t=>{const k=t.img.split('/').pop().replace('.webp','');(FOTO[k]||[]).forEach(([w,c,alt])=>{const x=t.words.find(v=>v[0]===w);if(x)pool.push({img:t.img,w:x,c,alt:alt||[]})})});
+  R=UI.shuffle(pool).slice(0,8)}
+ if(id==='zgoda')R=UI.shuffle(EMO).slice(0,10);
+ if(id[0]==='n'){const l=+id[1],seen=new Set();R=[];while(R.length<8){const n=genN(l);if(!seen.has(n)){seen.add(n);R.push(n)}}}
+ if(id==='mies'){R=['order'].concat(UI.shuffle([...UI.shuffle(FEST).slice(0,4).map(f=>({f})),...UI.shuffle([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,4).map(o=>({o}))]))}
+ mode(true);round()}
+function score(right){if(right){ok++;$('pts').textContent=ok*10+' ✦'}}
+function feedback(html){$('rl').innerHTML=html;$('rl').hidden=false}
+function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше')}
+function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';$('nx').hidden=false;
+ $('cnt').textContent=`${G.b} · ${ri+1} из ${R.length}`;const r=R[ri],g=$('g');
+ if(G.id==='foto'){const [w,gn,ru,x,y]=r.w;const phrase=r.c?adj(r.c,gn)+' '+w:w;
+  g.innerHTML=`<div class="prompt">Dotknij: <b>${phrase}</b><small>${r.c?ru+' · '+(RU[r.c]||r.c):ru}</small></div><div class="pic" id="pc"><img src="${r.img}" alt=""></div>`;$('nx').hidden=true;
+  $('pc').onclick=e=>{if(checked)return;const b=e.currentTarget.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*100,py=(e.clientY-b.top)/b.height*100;
+   const right=[[x,y]].concat(r.alt).some(([ax,ay])=>Math.hypot((px-ax)*.75,py-ay)<9);score(right);$('nx').hidden=false;
+   $('pc').insertAdjacentHTML('beforeend',(right?'':`<i class="you" style="left:${px}%;top:${py}%"></i>`)+`<i class="ok" style="left:${x}%;top:${y}%"></i>`);
+   feedback((right?'<b class="good">Верно!</b> ':'<b class="bad">Не здесь.</b> Зелёный круг — правильное место. ')+(r.c?`<br><b>${w}</b> — ${GN[gn]}, поэтому ${colored(r.c,gn)}: ${ENDRULE[gn]}.`:''));next()};return}
+ if(G.id==='zgoda'){const [e,w,gn,c,note]=r;const right=adj(c,gn)+' '+w;
+  const wrongE=['m','f','n'].filter(x=>adj(c,x)!==adj(c,gn)).map(x=>adj(c,x)+' '+w);const oc=pick(COLORS.filter(x=>x!==c));
+  const opts=UI.shuffle([right,pick(wrongE),adj(oc,gn)+' '+w]);
+  g.innerHTML=`<div class="emo">${e}</div><div class="prompt">Jaki kolor? <small>${w} — ${GN[gn]}</small></div><div class="ch">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`;$('nx').hidden=true;
+  g.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{if(checked)return;const good=b.textContent===right;score(good);
+   g.querySelectorAll('.ch button').forEach(x=>{if(x.textContent===right)x.className='ok';else if(x===b)x.className='no'});$('nx').hidden=false;
+   feedback((good?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> Правильно: <b>'+right+'</b>. ')+`<br>${colored(c,gn)} ${w} — ${ENDRULE[gn]}. ${RU[c]?'('+RU[c]+')':''}${note?'<br>⚠ '+note:''}`);next()});return}
+ if(G.id[0]==='n'){const n=r,W=build(n),flat=W.flat();st={n,W,flat,pick:[]};
+  const pool=flat.map(t=>t.t);flat.forEach(t=>{if(TWIN[t.t]&&!pool.includes(TWIN[t.t]))pool.push(TWIN[t.t])});
+  const extra=UI.shuffle(['naście','dzieści','dziesiąt','sta','set','cztery','pięć','jeden','dwa','siedem']).filter(x=>!pool.includes(x));while(pool.length<Math.min(10,flat.length+4))pool.push(extra.shift());
+  st.tiles=UI.shuffle(pool).map(t=>T(t,(flat.find(f=>f.t===t)||{}).k||KIND[t]||'u'));
+  g.innerHTML=`<div class="num"><b>${n.toLocaleString('pl-PL')}</b><button class="say" id="sy" aria-label="Послушать">🔊</button></div>
+   <div class="ans" id="an"></div><div class="tiles" id="tl">${st.tiles.map((t,i)=>`<button class="k-${t.k}" data-i="${i}">${t.t}</button>`).join('')}</div>
+   <div class="row2"><button class="ghost" id="bk">⌫ Стереть</button></div>
+   <details class="how"><summary>Как собираются числа</summary><div><span style="--c:#5BE39B">-naście</span> — 11–19: jede‑naście, czter‑naście, pięt‑naście<br>
+   <span style="--c:#6EC8FF">-dzieścia / -dzieści</span> — 20 / 30, 40: dwa‑dzieścia, czter‑dzieści<br><span style="--c:#FFB547">-dziesiąt</span> — 50–90: pięć‑dziesiąt<br>
+   <span style="--c:#FF8FB1">-ście / -sta / -set</span> — dwie‑ście, trzy‑sta, pięć‑set<br><span style="--c:#F3D28B">tysiąc · tysiące · tysięcy</span> — 1 · 2–4 · 5+</div></details>`;
+  const draw=()=>{$('an').innerHTML=st.pick.map((i,j)=>{const t=st.tiles[i];const sp=j>0&&isStart(j)?'<i class="sp"></i>':'';return sp+`<span class="k-${t.k}">${t.t}</span>`}).join('');
+   $('tl').querySelectorAll('button').forEach(b=>b.classList.toggle('used',st.pick.includes(+b.dataset.i)));$('nx').disabled=!st.pick.length};
+  // пробел ставится там, где в правильном ответе начинается новое слово
+  const starts=[];let c=0;W.forEach(w=>{starts.push(c);c+=w.length});const isStart=j=>starts.includes(j);
+  $('tl').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(checked)return;st.pick.push(+b.dataset.i);draw()});
+  $('bk').onclick=()=>{if(checked)return;st.pick.pop();draw()};
+  $('sy').onclick=()=>UI.toggle('n-'+n,[['K',said(W)]],.9);st.draw=draw;draw();return}
+ if(G.id==='mies'){if(r==='order'){st={next:0,miss:0,order:UI.shuffle(MON.map((m,i)=>i))};
+   g.innerHTML=`<div class="prompt">Расставьте месяцы по порядку<small>нажимайте: сначала styczeń, потом luty…</small></div><div class="mgrid" id="mg">${st.order.map(i=>`<button data-i="${i}">${MON[i]}</button>`).join('')}</div>`;$('nx').hidden=true;
+   $('mg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+    if(i===st.next){$('rl').hidden=true;b.classList.remove('shake');b.classList.add('done');b.innerHTML=`${MON[i]}<small>${i+1}</small>`;st.next++;
+     if(st.next===12){const good=st.miss<=2;score(good);$('nx').hidden=false;feedback(good?`<b class="good">Отлично!</b> Ошибок: ${st.miss}.`:`<b class="bad">Ошибок: ${st.miss}.</b> Повторите порядок ещё раз позже.`);next()}}
+    else{st.miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const h=HINT[st.next];feedback(`Сейчас нужен <b>${st.next+1}-й</b> месяц.${h?' Подсказка: '+h:''}`)}});return}
+  const right=r.f?r.f[2]:r.o,opts=UI.shuffle([right,...UI.shuffle([(right+1)%12,(right+11)%12,(right+2)%12,(right+6)%12]).slice(0,2)]);
+  g.innerHTML=r.f?`<div class="emo">${r.f[0]}</div><div class="prompt">${r.f[1]}<small>в каком месяце?</small></div>`:`<div class="prompt" style="margin-top:24px">Który miesiąc jest <b>${ORD[r.o]}</b>?<small>${r.o+1}-й месяц года</small></div>`;
+  g.insertAdjacentHTML('beforeend',`<div class="ch">${opts.map(o=>`<button data-i="${o}">${MON[o]}</button>`).join('')}</div>`);$('nx').hidden=true;
+  g.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{if(checked)return;const good=+b.dataset.i===right;score(good);
+   g.querySelectorAll('.ch button').forEach(x=>{if(+x.dataset.i===right)x.className='ok';else if(x===b)x.className='no'});$('nx').hidden=false;
+   feedback((good?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> Правильно: <b>'+MON[right]+'</b>. ')+(HINT[right]?'<br>'+HINT[right]:''));next()})}}
+$('nx').onclick=()=>{
+ if(!checked&&G.id[0]==='n'){const got=st.pick.map(i=>st.tiles[i]),want=st.flat;let bad=-1;
+  for(let j=0;j<Math.max(got.length,want.length);j++){if(!got[j]||!want[j]||got[j].t!==want[j].t){bad=j;break}}
+  const right=bad<0;score(right);checked=true;$('tl').querySelectorAll('button').forEach(b=>b.classList.add('used'));
+  if(!right){const sp=$('an').querySelectorAll('span');if(sp[bad])sp[bad].classList.add('bad')}
+  const correct=st.W.map(w=>w.map(t=>`<span class="k-${t.k}" style="color:var(--c)">${t.t}</span>`).join('')).join(' ');
+  feedback((right?'<b class="good">Верно!</b> ':'<b class="bad">Не совсем.</b> ')+'<br>'+correct+(right?'':'<br>'+(want[bad]?why(want[bad],got[bad]||{},st.n):'Лишние кусочки в конце.')));
+  UI.play('n-'+st.n,[['K',said(st.W)]],.9);$('nx').textContent=ri===R.length-1?'Завершить':'Дальше';return}
+ if(!checked)return;ri++;if(ri<R.length){round();return}finish()};
+function finish(){UI.stop();const pc=Math.round(ok/R.length*100),best=Store.setting('gryBest')||{};if(best[G.id]==null||pc>best[G.id]){best[G.id]=pc;Store.setting('gryBest',best)}
+ $('pr').textContent=ok+' / '+R.length;$('pp').textContent=pc>=80?'Отлично! Можно переходить на уровень выше.':pc>=50?'Хорошо. Ещё пара раундов — и закрепится.':'Посмотрите подсказки и сыграйте ещё раз.';
+ document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
+function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}
+$('again').onclick=()=>{closePop();start(G.id)};$('tolist').onclick=()=>{closePop();list()};$('cl').onclick=list;
+const q=new URLSearchParams(location.search).get('g');q&&GAMES.find(g=>g.id===q)?start(q):list();
+</script>
+</body>
+</html>

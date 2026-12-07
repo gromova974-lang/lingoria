@@ -211,7 +211,7 @@ function pick(i){const w=T.words[i];document.querySelectorAll('#dts button').for
  const add=$('wpa'),inD=Store.hasWord(w[0]);add.classList.toggle('in',inD);add.textContent=inD?'✓ В словаре':'＋ В словарик';
  add.onclick=()=>{if(Store.hasWord(w[0]))return;Store.addWord(w[0],w[2],'Opis: '+T.title);add.classList.add('in');add.textContent='✓ В словаре';UI.toast('Слово добавлено в «Мой словарь»',1800)};
  $('wps').onclick=()=>sayPl(w[0]);sayPl(w[0])}
-function sayPl(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('pl'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+let sayLast='';function sayPl(t){try{if(speechSynthesis.speaking&&sayLast===t){speechSynthesis.cancel();return}sayLast=t;const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('pl'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 // открыт только один выдвижной блок
 document.querySelectorAll('.drs details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.drs details').forEach(o=>{if(o!==d)o.open=false})}));
 $('wt').onclick=()=>words(!$('zm').classList.contains('w'));

@@ -89,7 +89,7 @@ function unit(){const u=U[ui];spk=0;$('ey').textContent=u.lab||`Часть ${P.p
  $('spk').querySelectorAll('button').forEach(b=>b.onclick=()=>{spk=+b.dataset.i;$('spk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));play()});
  qi=0;q()}
 function play(){const [f,l]=U[ui].files[spk];$('pl').classList.add('playing');$('pb').classList.add('on');
- UI.play(f,l,rate).then(m=>{$('pl').classList.remove('playing');$('pb').classList.remove('on');if(m==='none')UI.toast('На этом устройстве нет польского голоса. Добавьте mp3 или включите голос в настройках.',3500)})}
+ UI.toggle(f,l,rate).then(m=>{$('pl').classList.remove('playing');$('pb').classList.remove('on');if(m==='none')UI.toast('На этом устройстве нет польского голоса. Добавьте mp3 или включите голос в настройках.',3500)})}
 $('pb').onclick=play;
 $('sp').querySelectorAll('button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;$('sp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
 function q(){const Q=U[ui].qs[qi];pick=null;checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';

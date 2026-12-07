@@ -64,7 +64,7 @@ const PL='ąćęłńóśźż'.split('');
 const TITLE={rec:'Что значит это слово?',recall:'Как это по-польски?',write:'Напишите по-польски',listen:'Послушайте и напишите'};
 let D=null,Q=[],i=0,ok=0,done=0,pick=null,checked=false,cur=null;
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L');
-const say=t=>UI.play('w-none',[['K',t]],.9);
+const say=t=>UI.toggle('w-none',[['K',t]],.9);
 document.addEventListener('pointerdown',()=>window._touched=1,{once:true});
 
 function start(extra){const s=Vocab.session(D,12,extra);i=0;ok=0;done=0;$('pts').textContent='0 ✦';

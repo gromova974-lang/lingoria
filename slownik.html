@@ -78,7 +78,7 @@ function render(){$('fc').hidden=true;const q=$('q').value.trim().toLowerCase();
  $('lvf').hidden=TAB==='mine'&&!q;
  $('drill').hidden=!(TAB==='mine'&&!q&&Store.words().length>=3);
  $('wl').innerHTML=L.length?L.map(row).join(''):`<div class="empty">${q?'Ничего не нашлось':'Здесь будут ваши слова. Добавляйте их кнопкой «+» из тем ниже или после чтения текстов.'}</div>`;
- $('wl').querySelectorAll('.say').forEach(b=>b.onclick=()=>UI.play('w-none',[['K',b.dataset.pl]],.9));
+ $('wl').querySelectorAll('.say').forEach(b=>b.onclick=()=>UI.toggle('w-none',[['K',b.dataset.pl]],.9));
  $('wl').querySelectorAll('.add').forEach(b=>b.onclick=()=>{const pl=b.dataset.pl;if(Store.hasWord(pl))Store.removeWord(pl);else Store.addWord(pl,b.dataset.ru,'словарь');tabs();render()})}
 $('q').oninput=render;
 // карточки: «Ещё раз» — в конец колоды, «Знаю» — убрать из колоды на сегодня

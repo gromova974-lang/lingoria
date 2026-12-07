@@ -115,3 +115,7 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .li small{font:500 17px/1.4 Lora!important;color:#ddd3f5!important}
 .li .lv{font:700 15px Lora!important;padding:5px 12px!important}
 .lead,.lead.tight{font:500 17px/1.45 Lora!important}
+/* Играет запись: вместо треугольника — пауза, повторное нажатие останавливает */
+.pbtn.on,.play.on,.playing .play{position:relative;background:radial-gradient(circle,#ffe7a0 0 50%,#c08a2e 51% 58%,transparent 59%)!important}
+.pbtn.on::after,.play.on::after,.playing .play::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:17px;transform:translate(-50%,-50%);background:linear-gradient(90deg,#3b2414 0 36%,transparent 36% 64%,#3b2414 64%)}
+.play.on svg,.playing .play svg{visibility:hidden}

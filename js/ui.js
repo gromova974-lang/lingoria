@@ -14,23 +14,30 @@
 
   /* Звук: сначала ваш mp3 (audio/<file>.mp3 или по репликам <file>-1.mp3, -2…),
      если файла нет — голос устройства. lines: [['K','текст'],['M','текст']] */
-  let current=null;
+  /* Остановка: у каждого запуска свой номер (tok). stop() меняет номер, и старый запуск
+     сразу завершается с 'stopped' — кнопки на страницах возвращаются в исходное состояние. */
+  let current=null,tok=0,curKey=null,cut=null;
   function tryAudio(src,rate){return new Promise((ok,no)=>{const a=new Audio(src);a.playbackRate=rate||1;current=a;
-    a.onended=()=>ok(true);a.onerror=()=>no();a.play().catch(no)})}
+    cut=()=>ok(false);a.onended=()=>ok(true);a.onerror=()=>no();a.play().catch(no)})}
   function voices(){try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('pl'))}catch(e){return[]}}
   function speak(text,who,rate){return new Promise(ok=>{
     try{const u=new SpeechSynthesisUtterance(text);u.lang='pl-PL';u.rate=(rate||1)*.95;const vs=voices();
       if(vs.length){u.voice=vs[who==='M'&&vs.length>1?1:0]}u.pitch=who==='M'&&vs.length<2?.75:1;
-      u.onend=()=>ok();u.onerror=()=>ok();speechSynthesis.speak(u);
+      cut=()=>ok();u.onend=()=>ok();u.onerror=()=>ok();speechSynthesis.speak(u);
       setTimeout(ok,Math.max(3000,text.length*110/(rate||1)))}catch(e){setTimeout(ok,2000)}})}
+  const keyOf=(file,lines)=>file+'|'+lines.map(l=>l[1]).join(' ');
   async function play(file,lines,rate){
-    stop();
-    try{await tryAudio('audio/'+file+'.mp3',rate);return'mp3'}catch(e){}
-    if(lines.length>1){try{for(let i=1;i<=lines.length;i++)await tryAudio('audio/'+file+'-'+i+'.mp3',rate);return'mp3'}catch(e){}}
+    stop();const my=tok,gone=()=>my!==tok;curKey=keyOf(file,lines);
+    const end=m=>{if(!gone())curKey=null;return gone()?'stopped':m};
+    try{await tryAudio('audio/'+file+'.mp3',rate);return end('mp3')}catch(e){if(gone())return'stopped'}
+    if(lines.length>1){try{for(let i=1;i<=lines.length;i++){await tryAudio('audio/'+file+'-'+i+'.mp3',rate);if(gone())return'stopped'}return end('mp3')}catch(e){if(gone())return'stopped'}}
     try{speechSynthesis.cancel()}catch(e){}
-    for(const [who,text] of lines){await speak(text,who,rate);await new Promise(r=>setTimeout(r,250))}
-    return voices().length?'tts':'none'}
-  function stop(){try{current&&current.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+    for(const [who,text] of lines){await speak(text,who,rate);if(gone())return'stopped';await new Promise(r=>setTimeout(r,250));if(gone())return'stopped'}
+    return end(voices().length?'tts':'none')}
+  // кнопка «слушать»: повторное нажатие на ту же запись останавливает её
+  function toggle(file,lines,rate){if(curKey&&curKey===keyOf(file,lines)){stop();return Promise.resolve('stopped')}return play(file,lines,rate)}
+  const playing=()=>!!curKey;
+  function stop(){tok++;curKey=null;try{current&&current.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const c=cut;cut=null;if(c)c()}
   const hasPolishVoice=()=>voices().length>0;
   try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
@@ -79,7 +86,7 @@
     addEventListener('pointerup',()=>{x0=null});
     el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);upd()}
   const hsInit=()=>document.querySelectorAll('.chips2').forEach(hscroll);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',hsInit):hsInit();
-  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,stop,hasPolishVoice,datePick,scroller,hscroll};
+  window.UI={TOPICS,PARTS,toast,data,plural,shuffle,norm,play,toggle,playing,stop,hasPolishVoice,datePick,scroller,hscroll};
 })();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях
