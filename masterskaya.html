@@ -24,14 +24,14 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .elx{display:flex;align-items:center;gap:6px;height:36px;padding:0 2px;border:0 solid;border-width:0 26px;border-image:url(img/pill-red.webp) 0 110 fill / 0 26px;font:700 17px Lora,serif;white-space:nowrap}
 
 /* карточки артефактов */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:8px}
 .card{border:22px solid;border-image:url(img/frame-green.webp) 70 fill / 22px stretch;padding:2px 4px 0;text-align:center;cursor:pointer;transition:transform .15s}
 .card:active{transform:scale(.97)}
 .card.wide{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left}
 .card.wide .info{flex:1}
 
 /* картинка: серая, окрашивается снизу вверх */
-.art{position:relative;width:104px;height:100px;margin:-6px auto 0 14%}
+.art{position:relative;width:96px;height:88px;margin:-6px auto 0 14%}
 .card.wide .art{width:90px;height:80px;margin:0}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .art .g{filter:grayscale(1) brightness(.55) contrast(.9)}
@@ -49,6 +49,12 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 .bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
 /* значок статуса в углу */
 .card{position:relative}
+.games{display:flex;align-items:center;gap:10px;margin-top:6px;border:14px solid;border-image:url(img/frame-green.webp) 70 fill / 14px stretch;padding:0 8px;text-decoration:none;color:#fff3d6;transition:transform .15s}
+.games:active{transform:scale(.98)}
+.games .gi{font-size:30px;line-height:1;text-align:center;filter:drop-shadow(0 3px 5px #000a)}
+.games div{flex:1;min-width:0}.games b{display:block;font:700 19px/1.2 Lora,serif;color:#F3D28B}
+.games small{display:block;font:500 16px/1.3 Lora,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6dcff}
+.games .ga{font:700 28px/1 Lora;color:#F3D28B}
 .seal{position:absolute;top:-12px;left:-12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 15px system-ui;color:#fff;
   border:2px solid #F3D28B;box-shadow:0 0 0 1px #5a3a12,0 2px 4px #000a}
 .seal.ok{background:radial-gradient(#3fd49a,#16794a)}.seal.bad{background:radial-gradient(#ff6b6b,#9c2020);animation:glow 1.6s infinite}.seal.none{background:radial-gradient(#8a8a8a,#3e3e3e)}
@@ -156,6 +162,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
         <div class="bar"><i></i></div>
       </div>
     </div>
+    <a class="games" href="gry.html"><span class="gi">🎲</span><div><b>Мини-игры</b><small>цвета · числа · месяцы</small></div><span class="ga">›</span></a>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
