@@ -262,7 +262,7 @@ function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx')
  if(G.id==='foto'){const [w,gn,ru,x,y]=r.w;const phrase=r.c?adj(r.c,gn)+' '+w:w;
   // уже найденное на этом фото остаётся отмеченным
   const prev=R.slice(ri-r.pk,ri).map(p=>`<i class="ok done" style="left:${p.w[3]}%;top:${p.w[4]}%"></i>`).join('');
-  g.innerHTML=`<div class="fstep">Фото ${r.pi+1} из ${r.np} · предмет ${r.pk+1} из ${r.pn}</div><div class="prompt">Dotknij: <b>${phrase}</b><small>${r.c?ru+' · '+(RU[r.c]||r.c):ru}</small></div><div class="pic" id="pc"><img src="${r.img}" alt="">${prev}</div>`;$('nx').hidden=true;
+  g.innerHTML=`<div class="fstep">Фото ${r.pi+1} из ${r.np} · предмет ${r.pk+1} из ${r.pn}</div><div class="prompt">Dotknij: <b>${phrase}</b></div><div class="pic" id="pc"><img src="${r.img}" alt="">${prev}</div>`;$('nx').hidden=true;
   $('pc').onclick=e=>{if(checked)return;const b=e.currentTarget.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*100,py=(e.clientY-b.top)/b.height*100;
    const right=[[x,y]].concat(r.alt).some(([ax,ay])=>Math.hypot((px-ax)*.75,py-ay)<9);score(right);$('nx').hidden=false;
    $('pc').insertAdjacentHTML('beforeend',(right?'':`<i class="you" style="left:${px}%;top:${py}%"></i>`)+`<i class="ok" style="left:${x}%;top:${y}%"></i>`);
