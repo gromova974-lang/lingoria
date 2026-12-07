@@ -22,6 +22,13 @@
 .pic i.you{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff6b6b}
 .fstep{font:600 15px Lora;color:#cfc4ea;text-align:center}
 .pic i.done{opacity:.6;animation:none;width:22px;height:22px;margin:-11px 0 0 -11px}
+.pic.dim::after{content:"";position:absolute;inset:0;background:#0b0816a6;z-index:1;pointer-events:none}
+.pic.dim i{z-index:2}
+.pfb{display:block!important;position:absolute;left:10px;right:10px;z-index:3;max-width:none;padding:12px 14px;border-radius:14px;background:#1a1226f0;box-shadow:inset 0 0 0 1.5px #c9973f99,0 8px 20px #000a;
+  color:#efe6ff;font:500 16px/1.4 Lora,serif;text-align:left;pointer-events:none;animation:pfb .25s ease-out}
+.pfb.top{top:10px}.pfb.bot{bottom:10px}
+.pfb .good,.pfb .bad{font-size:18px}
+@keyframes pfb{from{opacity:0}}
 .pic i.ok{box-shadow:0 0 0 3px #fff,0 0 0 6px #3fd49a,0 0 18px #3fd49a;animation:pop .4s}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
 /* название игры и стрелки по бокам фигуры */
@@ -246,6 +253,8 @@ async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts')
  mode(true);round()}
 function score(right){UI.answer(right);if(right){ok++;$('pts').textContent='✓ '+ok}}
 function feedback(html){$('rl').innerHTML=html;$('rl').hidden=false}
+// фото-игра: итог — карточкой поверх фото (фото затемняется), чтобы не листать вниз. Карточка — в половине, где нет правильного места
+function photoFb(html,y){const pc=$('pc');$('rl').innerHTML='';$('rl').hidden=true;pc.classList.add('dim');pc.insertAdjacentHTML('beforeend',`<div class="pfb ${y>50?'top':'bot'}">${html}</div>`)}
 function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше');save();arrows()}
 function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';$('nx').hidden=false;
  vi=ri;$('cnt').textContent=`${ri+1} из ${R.length}`;const r=R[ri],g=$('g');
@@ -257,7 +266,7 @@ function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx')
   $('pc').onclick=e=>{if(checked)return;const b=e.currentTarget.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*100,py=(e.clientY-b.top)/b.height*100;
    const right=[[x,y]].concat(r.alt).some(([ax,ay])=>Math.hypot((px-ax)*.75,py-ay)<9);score(right);$('nx').hidden=false;
    $('pc').insertAdjacentHTML('beforeend',(right?'':`<i class="you" style="left:${px}%;top:${py}%"></i>`)+`<i class="ok" style="left:${x}%;top:${y}%"></i>`);
-   feedback((right?'<b class="good">Верно!</b> ':'<b class="bad">Не здесь.</b> Зелёный круг — правильное место. ')+(r.c?`<br><b>${w}</b> — ${GN[gn]}, поэтому ${colored(r.c,gn)}: ${ENDRULE[gn]}.`:''));next()};return}
+   photoFb((right?'<b class="good">Верно!</b> ':'<b class="bad">Не здесь.</b> Зелёный круг — правильное место. ')+(r.c?`<br><b>${w}</b> — ${GN[gn]}, поэтому ${colored(r.c,gn)}: ${ENDRULE[gn]}.`:''),y);next()};return}
  if(G.id==='zgoda'){const [e,w,g0,c,note]=r.x,gn=gOf(w,g0),acc=r.c==='acc';
   const right=acc?form(c,gn,'acc')+' '+nAcc(w,gn):form(c,gn)+' '+w;let wr=[];
   if(!acc)wr=['m','f','n'].map(x=>form(c,x)+' '+w);

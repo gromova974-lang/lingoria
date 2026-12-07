@@ -135,15 +135,18 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 /* ═══ Нижнее меню — одно на все экраны ═══
    Одинаковые ширина, отступы, фон, иконки и выбранная вкладка на каждом экране, чтобы при переходе меню стояло на месте. */
 .nav{display:flex;justify-content:space-around;align-items:center;position:sticky;bottom:0;z-index:5;flex-shrink:0;
-  margin:auto -16px 0!important;padding:12px 22px calc(env(safe-area-inset-bottom,0px) + 14px)!important;height:auto!important;min-height:90px;
-  background:url(../img/plank-night.webp) center/100% 100% no-repeat!important;view-transition-name:nav}
+  margin:auto -6px 0!important;padding:0 24px env(safe-area-inset-bottom,0px)!important;height:calc(88px + env(safe-area-inset-bottom,0px))!important;min-height:0!important;
+  /* плашка рисуется только над полоской «домой» iPhone, не растягиваясь на неё; иконки по центру плашки */
+  background:url(../img/plank-night.webp) center top/100% 88px no-repeat!important;view-transition-name:nav}
+/* дневные экраны («Сегодня», «Тренировки») — своя дневная плашка, размеры те же */
+html:not(:has(link[href$="night.css"])) .nav{background-image:url(../img/plank.webp)!important}
 .screen>.nav{order:10}
-.nav a{position:relative;z-index:1;flex:1;max-width:84px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.nav a{position:relative;z-index:1;flex:1;max-width:84px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   color:#e9d7ae;text-decoration:none;border-radius:12px;background:none!important;filter:none!important;transition:color .3s,text-shadow .3s}
 .nav a.on{color:#FFE7A0;text-shadow:0 0 10px #ffcf6a,0 0 2px #000}
 .nav a img{object-fit:contain;filter:drop-shadow(0 2px 2px #0008);animation:none!important;transition:transform .3s,filter .3s}
 .nav a.on img{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 10px #ffcf6acc) drop-shadow(0 2px 2px #000)}
-.navglow{position:absolute;top:6px;bottom:15px;width:100px;margin-left:-50px;pointer-events:none;transition:left .45s cubic-bezier(.3,1.3,.5,1);
+.navglow{position:absolute;top:6px;height:76px;width:100px;margin-left:-50px;pointer-events:none;transition:left .45s cubic-bezier(.3,1.3,.5,1);
   background:radial-gradient(ellipse 42% 44% at 50% 46%,#ffd77a99,#ffb54733 50%,#0000 78%);mix-blend-mode:screen}
 
 /* ═══ Движение ═══
@@ -180,3 +183,7 @@ html{background:#0b0a12} /* без белой вспышки при загруз
 /* запись не загрузилась — кнопка «голосом телефона» над меню */
 .ttsoffer{position:absolute;left:16px;right:16px;bottom:112px;z-index:30;min-height:52px;padding:10px 16px;border-radius:14px;border:1px solid #c9973f;
   background:#1a1226f2;color:#FFF3D6;font:600 16px/1.3 Lora,serif;cursor:pointer;box-shadow:0 8px 24px #000a}
+
+/* приложение занимает весь экран: закреплено по краям окна, а не по 100dvh
+   (в установленном приложении на iPhone 100dvh бывает короче на высоту статус-бара — снизу оставалась тёмная полоса) */
+.phone{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;margin:0 auto!important}
