@@ -44,6 +44,8 @@
 .part{display:block;width:100%;height:46px;margin-top:8px;border:0 solid;border-width:0 24px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 24px;background:none;font:700 19px Lora,serif;color:#f3e9ff;cursor:pointer}
 .hist{display:flex;justify-content:space-between;font:500 15px Lora;color:#b8add6;margin-top:10px;padding:0 4px}
 .hist b{color:var(--gold);font:700 15px Lora}
+.plan{display:block;margin-top:8px;padding:12px 16px;border-radius:16px;background:#0008;box-shadow:inset 0 0 0 1px #c9973f66;text-decoration:none;font:500 16px/1.45 Lora;color:#d8ccf5}
+.plan b{color:#F3D28B}.plan .ok{color:#5BE39B}.plan .no{color:#ffb38a}
 .gonote{text-align:center;font:500 15px Lora;color:#cfc4ea;margin-top:12px}
 .go{margin-top:4px!important;font:700 24px "Cormorant Garamond",serif!important;color:#3b2414}
 </style>
@@ -71,6 +73,8 @@
       <div><small>до экзамена</small><span class="gold">≈ 200 <small>дней</small></span></div>
       <div class="r"><small>следующая цель</small><b>B2</b></div>
     </div>
+
+    <a class="plan" id="plan" href="nastrojki.html#days"></a>
 
     <div class="ready">
       <div class="hd"><h3>Готовность</h3><span>нужно ≥ 50% в каждой</span></div>
@@ -112,6 +116,10 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Это�
  if(PR.goal!=='B1')document.querySelector('.count .r').style.display='none';
  const d=Math.max(0,Math.ceil((ed-Date.now())/864e5));
  document.querySelector('.count .gold').innerHTML='≈ '+d+' <small>'+UI.plural(d,'день','дня','дней')+'</small>';
+ {const p=Store.plan(),N=['пн','вт','ср','чт','пт','сб','вс'],dd=p.wd.length===7?'каждый день':p.wd.map(i=>N[i]).join(', ');
+  let h='План: <b>'+dd+' · '+p.min+' мин</b> ›';
+  if(p.sessions!=null)h+='<br>До экзамена '+p.sessions+' '+UI.plural(p.sessions,'занятие','занятия','занятий')+' ≈ '+p.hours+' ч. '+(p.ok?'<span class="ok">Темп успевает ✓</span>':'<span class="no">Нужно ≈ '+p.need+' ч: '+p.tip+'.</span>');
+  document.getElementById('plan').innerHTML=h}
  const PRf=Store.profile()||{};if(PRf.tested)ht.innerHTML='<span>'+new Date(PRf.tested).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · тест на уровень</span><b>'+(PRf.level==='A0'?'A1':PRf.level)+'</b>';else ht.style.display='none';
  const ex=Store.exams();const H=document.querySelectorAll('.hist');
  if(ex.length){const e=ex[0];H[0].querySelector('span').textContent=new Date(e.date).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'})+' · пробный экзамен ›';

@@ -22,6 +22,7 @@
 .optw .opt{width:100%}
 .optw .cap{display:block;font:500 17px/1.4 Lora;color:#b3a7d4;margin:4px 0 0 58px}
 .card .dpick{margin-top:20px}
+.wdp{display:flex;gap:4px;margin-top:16px}.wdp button{flex:1;min-height:52px;border-radius:12px;border:0;cursor:pointer;font:700 17px Lora;color:#e6dcff;background:#0009;box-shadow:inset 0 0 0 1px #c9973f55}.wdp button.on{color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443)}
 .later{display:block;margin:16px auto 0;background:none;border:0;color:#cfc4ea;font:600 16px Lora;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px}
 .inp{width:100%;margin-top:20px;min-height:48px;padding:12px 14px;border-radius:14px;border:0;outline:none;font:600 18px Lora;color:#fff3d6;background:#0009;box-shadow:inset 0 0 0 1px #c9973f77}
 .inp:focus{box-shadow:inset 0 0 0 1.5px #f3d28b}
@@ -83,9 +84,9 @@
 <script>
 {
 const P={};let step=0;
-const STEPS=['hello','name','gender','goal','date','minutes','intro'];
+const STEPS=['hello','name','gender','goal','date','minutes','days','intro'];
 const v=document.getElementById('v');
-const dots=()=>`<div class="dots">${STEPS.slice(1,6).map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>`;
+const dots=()=>`<div class="dots">${STEPS.slice(1,7).map((_,i)=>`<i class="${i<step?'on':''}"></i>`).join('')}</div>`;
 
 /* Волшебная дымка над книгой: искры и клубы поднимаются, бледнеют и рассеиваются */
 function magic(cv,box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return()=>{};
@@ -122,6 +123,10 @@ function go(){const s=STEPS[step];back(step>0);
     v.innerHTML=`${dots()}<div class="card fr2"><h2>Когда экзамен?</h2><div class="sub">Выберите месяц и год, число — если уже знаете. Дату можно будет поменять в настройках.</div><div id="dp"></div><button class="later" id="lt">Пока не знаю</button></div><button class="go" id="n">Дальше</button>`;
     const get=UI.datePick(dp,P.date);n.onclick=()=>{P.date=get();step++;go()};lt.onclick=()=>{P.date=null;step++;go()}}
   else if(s==='minutes')choose('Сколько времени в день?','Рецепт дня будет рассчитан на это время.',[['15 минут','лёгкий темп',15],['30 минут','хороший темп',30],['60 минут','интенсив, быстрее всего',60]],'minutes',()=>{step++;go()});
+  else if(s==='days'){const N=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];P.wd=P.wd||[0,1,2,3,4,5,6];
+    v.innerHTML=`${dots()}<div class="card fr2"><h2>В какие дни занимаетесь?</h2><div class="sub">Отметьте свои дни. В дни отдыха серия не сгорает, а план до экзамена посчитаем по этим дням. Поменять можно в настройках.</div><div class="wdp">${N.map((d,i)=>`<button data-v="${i}">${d}</button>`).join('')}</div></div><button class="go" id="n">Дальше</button>`;
+    const bs=[...v.querySelectorAll('.wdp button')],set=()=>{bs.forEach(b=>b.classList.toggle('on',P.wd.includes(+b.dataset.v)));n.disabled=!P.wd.length};set();
+    bs.forEach(b=>b.onclick=()=>{const d=+b.dataset.v;P.wd=P.wd.includes(d)?P.wd.filter(x=>x!==d):P.wd.concat(d).sort();set()});n.onclick=()=>{if(P.wd.length){step++;go()}}}
   else if(s==='intro'){Store.setProfile(P);v.innerHTML=`${dots()}<div class="card fr2"><h2>Тест на уровень</h2><div class="sub">Грамматика, чтение и аудирование — 46 вопросов от простых к сложным, примерно 20 минут.<br><br>Если не знаете ответ, нажмите «Не знаю»: так результат будет честнее, чем при угадывании.</div></div><button class="go" id="n">Начать тест</button>`;n.onclick=startTest}}
 
 /* ---------- тест ---------- */

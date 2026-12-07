@@ -173,7 +173,7 @@ const st=Store.streak();
  e.setAttribute('aria-label',st?st+' '+UI.plural(st,'день','дня','дней')+' подряд':'Начните серию');e.title=e.getAttribute('aria-label')}
 // эликсир
 const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').style.setProperty('--p',el+'%');
-document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':'✦ Без занятий эликсир выдыхается ✦';
+document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':Store.isOff()?'✦ Сегодня день отдыха — можно и поварить ✦':'✦ Без занятий эликсир выдыхается ✦';
 // рецепт дня: состав — в js/recipe.js (общий с подсказкой «что дальше» в разделах)
 const RL=Recipe.kinds(),K=RL.map(x=>x.k),R=RL.map(x=>[x.label,x.href]);
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();

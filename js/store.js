@@ -41,11 +41,14 @@
   // Пропущенный день амулет закрывает сам — день попадает в S.saved, серия не сгорает.
   S.saved=S.saved||{};S.amulets=S.amulets||0;
   const has=k=>!!(S.days[k]||S.saved[k]);
+  // Учебные дни недели (0 — пн … 6 — вс) выбирает сам ученик. День отдыха серию не ломает и в неё не засчитывается.
+  const WD=()=>{const w=(S.profile||{}).wd;return w&&w.length?w:[0,1,2,3,4,5,6]};
+  const off=t=>!WD().includes((new Date(t).getDay()+6)%7);
   (function amuletCheck(){const today=dayKey();if(has(today))return;let t=now()-DAY,miss=[];
-    for(let i=0;i<60&&!has(dayKey(t));i++){miss.push(dayKey(t));t-=DAY}
+    for(let i=0;i<60&&!has(dayKey(t));i++){if(!off(t))miss.push(dayKey(t));t-=DAY}
     if(!has(dayKey(t))||!miss.length)return;          // не было занятий раньше или пропусков нет
     if(S.amulets>=miss.length){S.amulets-=miss.length;miss.forEach(k=>S.saved[k]=1);
-      S.settings.amNote=miss.length===1?'🛡 Амулет спас вашу серию: вчерашний пропуск не считается.':'🛡 Амулеты спасли серию: '+miss.length+' пропущенных дня не считаются.'}})();
+      S.settings.amNote=miss.length===1?'🛡 Амулет спас вашу серию: пропуск учебного дня не считается.':'🛡 Амулеты спасли серию: '+miss.length+' пропущенных учебных дня не считаются.'}})();
   save();
 
   // сила темы с учётом забывания
@@ -73,7 +76,22 @@
     recordPart(part,ok,total){if(!total)return;Store.log(part,ok,total);const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);S.xp+=ok*10;Store.touch();save()},
     touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;const st=Store.streak();
       if(st>0&&st%7===0&&S.amAward!==k){S.amAward=k;if(S.amulets<2){S.amulets++;S.settings.amNote='🛡 Новый защитный амулет за '+st+' дней подряд! Он спасёт один пропуск.'}}save()},
-    streak(){let n=0,t=now();if(!has(dayKey(t)))t-=DAY;while(has(dayKey(t))){n++;t-=DAY}return n},
+    // серия = учебные дни подряд; дни отдыха пропускаются
+    streak(){let n=0,t=now();if(!has(dayKey(t)))t-=DAY;const stop=(S.created||0)-DAY;
+      for(let i=0;i<4000&&t>stop;i++){if(has(dayKey(t)))n++;else if(!off(t))break;t-=DAY}return n},
+    studyDays:WD,isOff:t=>off(t==null?now():t),
+    // план до экзамена: сколько занятий осталось и хватает ли часов.
+    // Ориентир CEFR: один уровень (A2→B1, B1→B2) — около 200 часов занятий.
+    plan(){const P=S.profile||{},wd=WD(),min=P.minutes||60,o={wd,min,perWeek:wd.length,weekMin:wd.length*min};
+      if(!P.date||P.goal==='free')return o;
+      const ed=new Date(+P.date.slice(0,4),+P.date.slice(5,7)-1,+P.date.slice(8,10)||20).getTime();
+      let n=0;for(let t=now()+(S.days[dayKey()]?DAY:0);dayKey(t)<dayKey(ed)&&n<5000;t+=DAY)if(!off(t))n++;
+      const v=PARTS.map(p=>Store.partPct(p)).filter(x=>x!=null),avg=v.length?v.reduce((a,b)=>a+b,0)/v.length:30;
+      const need=Math.round(Math.max(0,60-avg)/60*200+(P.goal==='B2'?200:0)),hours=Math.round(n*min/60);
+      // совет — из того, что можно выставить: 15/30/60 минут и число дней
+      let tip='';if(hours<need&&n){const m=[15,30,60].find(x=>n*x/60>=need);
+        if(m)tip='поставьте '+m+' мин в день';else{const weeks=n/wd.length,d=Math.ceil(need/weeks);tip=d<=7?'60 мин и '+d+' '+(d<5?'дня':'дней')+' в неделю':'даже каждый день по 60 мин мало — занимайтесь сколько сможете, план это ориентир'}}
+      return Object.assign(o,{sessions:n,hours,need,ok:hours>=need,tip})},
     amulets(){const st=Store.streak(),r=st%7,today=!!S.days[dayKey()];return{n:S.amulets,max:2,toNext:r===0&&today?7:7-r}},
     saved:()=>S.saved,
     studiedToday:()=>!!S.days[dayKey()],

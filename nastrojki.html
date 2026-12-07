@@ -37,6 +37,8 @@
 .btns button{min-height:48px;padding:11px;border-radius:12px;border:0;cursor:pointer;font:600 15px Lora;color:#e6dcff;background:#0009;box-shadow:inset 0 0 0 1px #c9973f66}
 .btns .danger{color:#ffb8a8;box-shadow:inset 0 0 0 1px #ff8a7a66}
 .note2{font:500 17px/1.5 Lora;color:#b3a7d4;margin-top:12px}
+.seg.wd{gap:4px}.seg.wd button{min-height:48px;padding:0;font-size:16px}
+.note2 b{color:#F3D28B}
 .pop2{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);z-index:30;border:solid 24px;border-image:url(img/n-frame.webp) 90 fill / 24px;padding:0 4px;text-align:center;font:500 17px/1.5 Lora;color:#e6dcff}
 .pop2 h3{font:700 24px "Cormorant Garamond",serif;color:var(--gold)}
 .pop2 .r2{display:flex;gap:8px;margin-top:12px}.pop2 .r2 button{flex:1;padding:11px;border-radius:12px;border:0;font:700 16px Lora;cursor:pointer}
@@ -56,6 +58,8 @@
       <div class="fld"><span>Направление</span><div class="seg" id="fTrack"><button data-v="none">Общее</button><button data-v="media">Медиа·SMM</button><button data-v="bud">Стройка·IT</button></div></div>
       <div class="fld"><span>Дата экзамена</span><div id="fDate"></div></div>
       <div class="fld"><span>Время в день</span><div class="seg" id="fMin"><button data-v="15">15 мин</button><button data-v="30">30 мин</button><button data-v="60">60 мин</button></div></div>
+      <div class="fld" id="days"><span>Дни занятий</span><div class="seg wd" id="fWd"><button data-v="0">Пн</button><button data-v="1">Вт</button><button data-v="2">Ср</button><button data-v="3">Чт</button><button data-v="4">Пт</button><button data-v="5">Сб</button><button data-v="6">Вс</button></div>
+        <div class="note2" id="wdN"></div></div>
     </div>
 
     <div class="sec">
@@ -66,7 +70,7 @@
 
     <div class="sec">
       <h3>Напоминание</h3>
-      <div class="line"><div class="t"><b>Напоминать</b><small>если сегодня ещё не занимались</small></div><div class="sw" id="sw" role="switch" aria-label="Напоминание"></div></div>
+      <div class="line"><div class="t"><b>Напоминать</b><small>в учебный день, если ещё не занимались</small></div><div class="sw" id="sw" role="switch" aria-label="Напоминание"></div></div>
       <label class="fld"><span>Во сколько</span><input type="time" class="tm" id="tm" step="300"></label>
     </div>
 
@@ -97,10 +101,19 @@ const saved=()=>UI.toast('Сохранено');
 function seg(el,val,on){el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v==String(val));b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));on(b.dataset.v)}})}
 fName.value=P.name||'';fName.onchange=()=>{Store.setProfile({name:fName.value.trim()});saved()};
 seg(fGender,P.gender||'f',v=>{Store.setProfile({gender:v});saved()});
-seg(fGoal,P.goal||'B1',v=>{Store.setProfile({goal:v});saved()});
+seg(fGoal,P.goal||'B1',v=>{Store.setProfile({goal:v});saved();wdNote()});
 seg(fTrack,P.track||'none',v=>{Store.setProfile({track:v});saved()});
-seg(fMin,P.minutes||60,v=>{Store.setProfile({minutes:+v});saved()});
-UI.datePick(fDate,P.date,v=>{Store.setProfile({date:v});saved()});
+seg(fMin,P.minutes||60,v=>{Store.setProfile({minutes:+v});saved();wdNote()});
+// дни занятий: можно выбрать любые, хотя бы один
+function wdNote(){const p=Store.plan(),h=m=>m>=60?Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':''):m+' мин';
+ let t='В неделю: <b>'+p.perWeek+' '+UI.plural(p.perWeek,'день','дня','дней')+' × '+p.min+' мин = '+h(p.weekMin)+'</b>. В дни отдыха серия не сгорает, а занятие в такой день — бонус.';
+ if(p.sessions!=null)t+='<br>До экзамена <b>'+p.sessions+' '+UI.plural(p.sessions,'занятие','занятия','занятий')+' ≈ '+p.hours+' ч</b>. '+(p.ok?'Этого хватает ✓':'Нужно около '+p.need+' ч: '+p.tip+'.');
+ wdN.innerHTML=t}
+{const set=()=>{const w=Store.studyDays();fWd.querySelectorAll('button').forEach(b=>b.classList.toggle('on',w.includes(+b.dataset.v)))};set();
+ fWd.querySelectorAll('button').forEach(b=>b.onclick=()=>{let w=Store.studyDays().slice();const d=+b.dataset.v;
+  if(w.includes(d)){if(w.length===1){UI.toast('Нужен хотя бы один день занятий');return}w=w.filter(x=>x!==d)}else w.push(d);
+  Store.setProfile({wd:w.sort()});set();wdNote();saved()});wdNote()}
+UI.datePick(fDate,P.date,v=>{Store.setProfile({date:v});saved();wdNote()});
 seg(fLang,Store.setting('lang')||'ru',v=>{Store.setting('lang',v);location.reload()});
 const on=Store.setting('remind');sw.classList.toggle('on',!!on);sw.setAttribute('aria-checked',!!on);
 tm.value=Store.setting('remindAt')||'19:00';tm.disabled=!on;tm.onchange=()=>{if(!tm.value)return;Store.setting('remindAt',tm.value);UI.toast('Напомню в '+tm.value)};

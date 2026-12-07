@@ -20,6 +20,7 @@
 .grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;font:600 16px Lora;color:#cfc4ea;cursor:pointer;position:relative}
 .grid button.out{visibility:hidden}
 .grid button.fut{color:#6f6690}
+.grid button.off{color:#6f6690;background:repeating-linear-gradient(135deg,#ffffff0a 0 4px,transparent 4px 8px);border-radius:12px}
 .grid button{isolation:isolate}
 .grid button.st{color:#fff3d6;font-weight:700}
 .grid button.st::before{content:"";position:absolute;z-index:-1;left:2px;right:2px;top:12%;bottom:12%;border:1.5px solid #e0b45a;border-radius:99px;background:linear-gradient(#3b2b5e,#251a40);box-shadow:0 0 8px #ffcf6a40}
@@ -58,7 +59,7 @@
     <div class="card">
       <div class="mh"><button id="pv" aria-label="Прошлый месяц">‹</button><h2 id="mn"></h2><button id="nx" aria-label="Следующий месяц">›</button></div>
       <div class="grid" id="gr"></div>
-      <div class="legend"><span><i style="width:22px;border-radius:99px;background:linear-gradient(#3b2b5e,#251a40);box-shadow:inset 0 0 0 1.5px #e0b45a"></i><span id="zl">занятие</span></span><span><i style="background:none;color:#b98bff;width:auto;height:auto">◆</i>экзамен</span></div>
+      <div class="legend"><span><i style="width:22px;border-radius:99px;background:linear-gradient(#3b2b5e,#251a40);box-shadow:inset 0 0 0 1.5px #e0b45a"></i><span id="zl">занятие</span></span><span><i style="background:none;color:#b98bff;width:auto;height:auto">◆</i>экзамен</span><span id="offL" hidden><i style="width:22px;border-radius:6px;background:repeating-linear-gradient(135deg,#ffffff30 0 4px,transparent 4px 8px)"></i>отдых</span></div>
     </div>
     <div class="rule dayinfo" id="di"></div>
     <p class="hint" id="hn">Нажмите на день, потом на другой — выделится весь период.</p>
@@ -81,7 +82,7 @@ let ex=null;if(PR.date){ex=new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+P
 let cur=new Date(today.getFullYear(),today.getMonth(),1),a=null,b=null,sel=today;
 const inR=dt=>a&&dt>=a&&dt<=(b||a);
 const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов'};
-$('s1').textContent=Store.streak();
+$('s1').textContent=Store.streak();$('offL').hidden=Store.studyDays().length===7;
 if(ex){const n=Math.ceil((ex-today)/864e5);$('s3').textContent=n>=0?n:'✓';$('s3l').textContent=n>=0?UI.plural(n,'день','дня','дней')+' до '+(PR.goal||'B1'):'экзамен прошёл'}
 function draw(){const y=cur.getFullYear(),m=cur.getMonth();{const t=cur.toLocaleDateString(LOC,{month:'long',year:'numeric'}).replace(/\s*г\.$/,'');$('mn').textContent=t[0].toUpperCase()+t.slice(1)}
  const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let cnt=0,h=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(LOC,{weekday:'short'}).replace('.','')).map(d=>`<div class="dw">${d}</div>`).join('');
@@ -90,7 +91,7 @@ function draw(){const y=cur.getFullYear(),m=cur.getMonth();{const t=cur.toLocale
   // дни подряд — одной плашкой; плашка рвётся на краю недели
   const col=(first+d-1)%7,pv=new Date(y,m,d-1),nx=new Date(y,m,d+1);
   const r=inR(dt),sp=x=>days[key(x)]&&!inR(x);
-  const c=[r?'rg':st?'st':'',r&&st?'dot':'',r&&col>0&&d>1&&inR(pv)?'rl':'',r&&col<6&&d<n&&inR(nx)?'rr':'',!r&&st&&col>0&&d>1&&sp(pv)?'jl':'',!r&&st&&col<6&&d<n&&sp(nx)?'jr':'',+dt===+today?'td':'',dt>today&&!r?'fut':'',ex&&+dt===+ex?'ex':''].join(' ');
+  const c=[r?'rg':st?'st':'',r&&st?'dot':'',r&&col>0&&d>1&&inR(pv)?'rl':'',r&&col<6&&d<n&&inR(nx)?'rr':'',!r&&st&&col>0&&d>1&&sp(pv)?'jl':'',!r&&st&&col<6&&d<n&&sp(nx)?'jr':'',+dt===+today?'td':'',dt>today&&!r?'fut':'',!st&&!r&&Store.isOff(dt.getTime())?'off':'',ex&&+dt===+ex?'ex':''].join(' ');
   h+=`<button class="${c}" data-d="${d}" aria-label="${dt.toLocaleDateString(LOC,{day:'numeric',month:'long'})}${st?', '+Z:''}">${d}</button>`}
  $('gr').innerHTML=h;if(y===today.getFullYear()&&m===today.getMonth())$('s2').textContent=cnt;
  $('gr').querySelectorAll('button[data-d]').forEach(el=>el.onclick=()=>{const t=new Date(y,m,+el.dataset.d);
@@ -105,6 +106,7 @@ function info(){if(a&&b)return range();const k=key(sel),L=Store.dayLog(k),title=
   h+='<ul>'+Object.entries(g).map(([n,[o,t]])=>`<li>${n}${t>1?` — ${o} из ${t}`:''}</li>`).join('')+'</ul><p>Собрано <b>'+L.xp+' ✦</b></p>'}
  else if(Store.saved()[k]&&!Store.days()[k])h+='<p>🛡 Этот пропуск закрыл защитный амулет — серия не прервалась.</p>';
  else if(days[k])h+='<p>В этот день вы '+(Store.gender()==='m'?'занимались':'занимались')+'.</p>';
+ else if(Store.isOff(sel.getTime()))h+='<p>День отдыха по вашему расписанию — серия не сгорает.</p>';
  else h+=sel>today?'<p>Этот день ещё впереди.</p>':'<p>В этот день занятий не было.</p>';
  $('di').innerHTML=h;$('hn').textContent=a?'Нажмите на другой день — выделится период до него.':'Нажмите на день, потом на другой — выделится весь период.'}
 // сводка за период: сколько дней занимались, звёзды, что делали
