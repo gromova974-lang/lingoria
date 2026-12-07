@@ -10,7 +10,7 @@
 .phone{background:url(img/bg-lake.webp) center/cover}
 .phone::before{background:linear-gradient(#000a,#0004 30%,#0005 70%,#000b)}
 .card{display:flex;flex-direction:column;gap:12px}
-.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.spk{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .spk button{height:48px;border:0;border-radius:12px;background:#0008;box-shadow:inset 0 0 0 1px #c9973f77;font:700 19px Lora,serif;color:#fff3d6;cursor:pointer}
 .spk button.on{background:linear-gradient(#ffe7a0,#d9a441);color:#3b2414;box-shadow:0 0 12px #ffcf6a88}
 .script{font:500 17px/1.6 Lora;color:#eee6ff}
@@ -60,7 +60,7 @@
 const $=id=>document.getElementById(id);
 const H=[30,55,80,45,95,60,35,70,90,50,40,85,65,30,75,55,95,45,60,35,80,50,70,40];
 $('wv').innerHTML=H.map((h,i)=>`<i style="--h:${h}%;--d:${(i%7)*.12}s"></i>`).join('');
-let D=null,P=null,U=[],ui=0,qi=0,ok=0,total=0,pick=null,checked=false,rate=1,spk=0;
+let D=null,P=null,W=null,hist=[],U=[],ui=0,qi=0,ok=0,total=0,pick=null,checked=false,rate=1,spk=0;
 // одна «запись» = файл(ы) + вопросы к ним
 // одна тренировка = 5 объявлений / диалогов, одно интервью, один рассказ или один набор мнений.
 // Сначала уровень ученика и то, что ещё не звучало.
@@ -72,13 +72,19 @@ function units(p){
  if(p.part===5){const set=fresh(p.sets,1,x=>x.items[0].file)[0];P.sub=set.title;return[{files:set.items.map(i=>[i.file,i.lines]),qs:set.match.map(m=>({type:'choice',q:m.s,opts:['Osoba 1','Osoba 2','Osoba 3','Osoba 4'],a:m.a-1}))}]}
  const items=fresh(p.items,p.part<=2?5:1,x=>x.file);
  return items.map(it=>({files:[[it.file,it.lines]],qs:it.questions?it.questions.map(x=>Object.assign({type:'choice'},x)):it.tf?it.tf.map(x=>({type:'tf',q:x.s,a:x.a})):[{type:'choice',q:it.q,opts:it.opts,a:it.a}]}))}
+// полный вариант: все 5 частей подряд, у записи своя подпись части
+function unitsW(w){const R=[];w.parts.forEach(p=>{const lab=(i,n)=>`Часть ${p.part} · запись ${i+1} из ${n}`;
+ if(p.people){R.push({p:p.part,ti:p.title,lab:`Часть ${p.part} · ${p.people.length} человек`,files:p.people.map(i=>[i.file,i.lines]),qs:p.match.map(m=>({type:'choice',q:m.s,opts:p.people.map((_,i)=>'Osoba '+(i+1)),a:m.a-1}))});return}
+ p.items.forEach((it,i)=>R.push({p:p.part,ti:p.title,lab:lab(i,p.items.length),files:[[it.file,it.lines]],qs:it.questions?it.questions.map(x=>Object.assign({type:'choice'},x)):it.tf?it.tf.map(x=>({type:'tf',q:x.s,a:x.a})):[{type:'choice',q:it.q,opts:it.opts,a:it.a}]}))});return R}
+const doneW=()=>Store.setting('wDone')||{};
+function openW(id){W=D.warianty.find(w=>w.id===id);P={part:0,title:W.title,sub:''};U=unitsW(W);ui=0;qi=0;ok=0;hist=[];total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
 const doneP=()=>Store.setting('listenDone')||[];
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','q','ans','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
-function list(){UI.stop();mode(false);const dn=doneP();
- $('ls').innerHTML=D.sluchanie.map(p=>`<a class="li" data-p="${p.part}"><span class="pn">${p.part}</span><div class="m"><b>${p.title}</b><small>${p.how.split('.')[0]}.${dn.includes(p.part)?' <span style="color:#5BE39B">✓</span>':''}</small></div><span class="ar">›</span></a>`).join('');
- $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>open(+a.dataset.p))}
-function open(n){P=D.sluchanie.find(p=>p.part===n);P.sub='';U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
-function unit(){const u=U[ui];spk=0;$('ey').textContent=`Часть ${P.part} · запись ${ui+1} из ${U.length}`;$('ti').textContent=P.title+(P.sub?' · '+P.sub:'');
+function list(){UI.stop();mode(false);const dn=doneP(),dw=doneW();
+ $('ls').innerHTML=(D.warianty||[]).map(w=>`<a class="li" data-w="${w.id}"><span class="pn" style="font-size:16px">${w.lvl}</span><div class="m"><b>${w.title}</b><small>${w.sub}${dw[w.id]!=null?' · <span style="color:#5BE39B">✓ '+dw[w.id]+'%</span>':''}</small></div><span class="ar">›</span></a>`).join('')+D.sluchanie.map(p=>`<a class="li" data-p="${p.part}"><span class="pn">${p.part}</span><div class="m"><b>${p.title}</b><small>${p.how.split('.')[0]}.${dn.includes(p.part)?' <span style="color:#5BE39B">✓</span>':''}</small></div><span class="ar">›</span></a>`).join('');
+ $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>a.dataset.w?openW(a.dataset.w):open(+a.dataset.p))}
+function open(n){W=null;hist=[];P=D.sluchanie.find(p=>p.part===n);P.sub='';U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
+function unit(){const u=U[ui];spk=0;$('ey').textContent=u.lab||`Часть ${P.part} · запись ${ui+1} из ${U.length}`;$('ti').textContent=u.ti||P.title+(P.sub?' · '+P.sub:'');
  $('spk').hidden=u.files.length<2;$('spk').innerHTML=u.files.map((_,i)=>`<button class="${i?'':'on'}" data-i="${i}">${i+1}</button>`).join('');
  $('spk').querySelectorAll('button').forEach(b=>b.onclick=()=>{spk=+b.dataset.i;$('spk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));play()});
  qi=0;q()}
@@ -94,7 +100,7 @@ function q(){const Q=U[ui].qs[qi];pick=null;checked=false;$('rl').hidden=true;$(
   $('ans').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;pick=+b.dataset.i;$('ans').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));$('nx').disabled=false})}}
 function script(){return U[ui].files.map(([f,l],i)=>(U[ui].files.length>1?`<b>Osoba ${i+1}:</b> `:'')+l.map(([w,t])=>(l.length>1?`<b>${w==='K'?'Ona':'On'}:</b> `:'')+t).join('<br>')).join('<br><br>')}
 $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
- if(!checked){checked=true;const right=pick===Q.a;if(right){ok++;$('pts').textContent=ok*10+' ✦'}
+ if(!checked){checked=true;const right=pick===Q.a;hist.push([u.p,right]);if(right){ok++;$('pts').textContent=ok*10+' ✦'}
   if(Q.type==='tf')$('ans').querySelectorAll('button').forEach(b=>{b.className=(b.dataset.v==='1')===Q.a?'ok':'no'});
   else $('ans').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===Q.a);b.classList.toggle('no',i===pick&&!right)});
   const last=qi===u.qs.length-1;
@@ -102,9 +108,10 @@ $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
   $('rl').hidden=false;$('nx').textContent=last&&ui===U.length-1?'Завершить':'Дальше';return}
  qi++;if(qi<u.qs.length){q();return}
  ui++;if(ui<U.length){unit();$('scr').scrollTop=0;return}finish()};
-function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);Store.recipeHit('sluchanie');{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part));
+function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);Store.recipeHit('sluchanie');{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}if(W){const dw=doneW();dw[W.id]=Math.round(ok/total*100);Store.setting('wDone',dw)}else{const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part))}
  $('pr').textContent=ok+' / '+total;$('pp').textContent=ok/total>=.5?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Послушайте записи ещё раз с текстом.';
- $('more').hidden=P.part===5;document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
+ $('more').hidden=!!W||P.part===5;document.querySelector('#pop h3').textContent=W?'Вариант пройден':'Часть пройдена';
+ if(W)$('pp').innerHTML=W.parts.map(p=>{const h=hist.filter(x=>x[0]===p.part),k=h.filter(x=>x[1]).length;return `Часть ${p.part}: <b>${k} / ${h.length}</b>`}).join('<br>')+'<br>'+$('pp').textContent;document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
 function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}
 $('tolist').onclick=()=>{closePop();list()};$('more').onclick=()=>{closePop();open(P.part+1)};$('cl').onclick=list;
 UI.data('audio').then(d=>{D=d;const p=+new URLSearchParams(location.search).get('p');p?open(p):list()});

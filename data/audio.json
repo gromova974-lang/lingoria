@@ -2150,5 +2150,748 @@
    "Na majówkę pojechaliśmy nad jezioro na Mazury.",
    "Butelki z kaucją oddaję w sklepie przy wejściu."
   ]
- }
+ },
+ "warianty": [
+  {
+   "id": "b1a",
+   "lvl": "B1",
+   "title": "Вариант B1 · №1",
+   "sub": "как на экзамене: 5 частей, 37 вопросов",
+   "parts": [
+    {
+     "part": 1,
+     "title": "I. Короткие высказывания",
+     "how": "14 коротких фраз. На экзамене звучат один раз. Вопрос про смысл: что означает фраза, где её говорят, кто говорит.",
+     "items": [
+      {
+       "file": "b1a-1-01",
+       "lines": [
+        [
+         "K",
+         "Przepraszam, czy mogłaby pani mówić trochę wolniej? Nie wszystko zrozumiałam."
+        ]
+       ],
+       "q": "Ta wypowiedź to",
+       "opts": [
+        "skarga.",
+        "prośba.",
+        "podziękowanie."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-1-02",
+       "lines": [
+        [
+         "M",
+         "No nie, znowu nie ma ciepłej wody! To już trzeci raz w tym tygodniu, kiedy dzwonię do administracji."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza",
+       "opts": [
+        "zdziwienie.",
+        "zadowolenie.",
+        "zdenerwowanie."
+       ],
+       "a": 2
+      },
+      {
+       "file": "b1a-1-03",
+       "lines": [
+        [
+         "K",
+         "Proszę położyć bagaż na taśmie i wyjąć z kieszeni wszystkie metalowe przedmioty."
+        ]
+       ],
+       "q": "Ta wypowiedź jest typowa",
+       "opts": [
+        "na lotnisku.",
+        "na dworcu kolejowym.",
+        "w hotelu."
+       ],
+       "a": 0
+      },
+      {
+       "file": "b1a-1-04",
+       "lines": [
+        [
+         "M",
+         "Gratuluję! Naprawdę świetnie pani poszło. Komisja była pod dużym wrażeniem."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza, że kobieta",
+       "opts": [
+        "jest członkinią komisji.",
+        "musi poprawić pracę.",
+        "zdała egzamin."
+       ],
+       "a": 2
+      },
+      {
+       "file": "b1a-1-05",
+       "lines": [
+        [
+         "K",
+         "Na pani miejscu nie kupowałabym tego mieszkania. Okolica jest bardzo głośna, a do centrum daleko."
+        ]
+       ],
+       "q": "Ta wypowiedź to",
+       "opts": [
+        "zaproszenie.",
+        "rada.",
+        "obietnica."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-1-06",
+       "lines": [
+        [
+         "M",
+         "Bilety ulgowe przysługują tylko studentom i emerytom. Poproszę legitymację."
+        ]
+       ],
+       "q": "Ta wypowiedź jest typowa dla",
+       "opts": [
+        "kontrolera biletów.",
+        "fryzjera.",
+        "listonosza."
+       ],
+       "a": 0
+      },
+      {
+       "file": "b1a-1-07",
+       "lines": [
+        [
+         "K",
+         "Szkoda, że nie mogłeś przyjść. Wszyscy pytali, gdzie jesteś."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza, że on",
+       "opts": [
+        "zorganizował spotkanie.",
+        "spóźnił się na spotkanie.",
+        "nie był na spotkaniu."
+       ],
+       "a": 2
+      },
+      {
+       "file": "b1a-1-08",
+       "lines": [
+        [
+         "M",
+         "Od przyszłego miesiąca nie będę już jeździł do pracy samochodem. Kupiłem rower i bilet miesięczny."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza, że osoba",
+       "opts": [
+        "zmienia pracę.",
+        "zmienia sposób dojazdu.",
+        "sprzedaje rower."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-1-09",
+       "lines": [
+        [
+         "K",
+         "Ten lek należy brać dwa razy dziennie po jedzeniu, najlepiej przez tydzień."
+        ]
+       ],
+       "q": "Ta wypowiedź jest typowa",
+       "opts": [
+        "w aptece.",
+        "w restauracji.",
+        "w banku."
+       ],
+       "a": 0
+      },
+      {
+       "file": "b1a-1-10",
+       "lines": [
+        [
+         "M",
+         "Niestety, nie mogę panu pomóc. Tymi sprawami zajmuje się inny wydział, piętro wyżej."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza, że urzędnik",
+       "opts": [
+        "prosi o dokumenty.",
+        "kieruje klienta gdzie indziej.",
+        "załatwia sprawę."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-1-11",
+       "lines": [
+        [
+         "K",
+         "Myślałam, że będzie gorzej. Film był długi, ale w ogóle się nie nudziłam."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza, że film",
+       "opts": [
+        "był za krótki.",
+        "był nudny.",
+        "jej się podobał."
+       ],
+       "a": 2
+      },
+      {
+       "file": "b1a-1-12",
+       "lines": [
+        [
+         "M",
+         "Uwaga, dzieci! Zostawiamy plecaki w szatni i ustawiamy się parami przy drzwiach."
+        ]
+       ],
+       "q": "Ta wypowiedź jest typowa dla",
+       "opts": [
+        "opiekuna wycieczki szkolnej.",
+        "ratownika.",
+        "sprzedawcy."
+       ],
+       "a": 0
+      },
+      {
+       "file": "b1a-1-13",
+       "lines": [
+        [
+         "K",
+         "Zgadzam się z tobą w stu procentach. Ja też uważam, że ten projekt jest za drogi."
+        ]
+       ],
+       "q": "Ta wypowiedź oznacza",
+       "opts": [
+        "wątpliwość.",
+        "zgodę.",
+        "sprzeciw."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-1-14",
+       "lines": [
+        [
+         "M",
+         "Przepraszam, że przeszkadzam. Czy to miejsce jest wolne?"
+        ]
+       ],
+       "q": "Ta wypowiedź to",
+       "opts": [
+        "przeprosiny za spóźnienie.",
+        "skarga.",
+        "pytanie o pozwolenie."
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "part": 2,
+     "title": "II. Диалоги",
+     "how": "6 диалогов, звучат два раза. Ответ часто не звучит прямо, его нужно понять по смыслу.",
+     "items": [
+      {
+       "file": "b1a-2-01",
+       "lines": [
+        [
+         "K",
+         "Słyszałam, że zmieniasz mieszkanie. To prawda?"
+        ],
+        [
+         "M",
+         "Jeszcze nie wiem. Wczoraj oglądałem jedno na Mokotowie. Jest jasne i blisko metra."
+        ],
+        [
+         "K",
+         "No to w czym problem?"
+        ],
+        [
+         "M",
+         "Czynsz jest o pięćset złotych wyższy niż teraz. Muszę to jeszcze przemyśleć."
+        ],
+        [
+         "K",
+         "Ja bym się nie zastanawiała. Oszczędzisz godzinę dziennie na dojazdach."
+        ],
+        [
+         "M",
+         "Może masz rację, ale dam sobie czas do końca tygodnia."
+        ]
+       ],
+       "q": "Z tego dialogu dowiadujemy się, że mężczyzna",
+       "opts": [
+        "już wynajął nowe mieszkanie.",
+        "jeszcze nie podjął decyzji.",
+        "uważa, że mieszkanie jest za ciemne."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-2-02",
+       "lines": [
+        [
+         "M",
+         "Pani Ewo, czy mogłaby pani jutro zostać dłużej? Mamy ważnego klienta o siedemnastej."
+        ],
+        [
+         "K",
+         "Jutro? Obiecałam synowi, że odbiorę go z treningu."
+        ],
+        [
+         "M",
+         "Rozumiem. A gdyby spotkanie było rano, o ósmej?"
+        ],
+        [
+         "K",
+         "To żaden problem, mogę przyjść wcześniej."
+        ],
+        [
+         "M",
+         "Świetnie. W takim razie zadzwonię do klienta i zapytam, czy mu to pasuje."
+        ]
+       ],
+       "q": "Z tego dialogu dowiadujemy się, że",
+       "opts": [
+        "kobieta nie może jutro zostać po pracy.",
+        "spotkanie na pewno odbędzie się rano.",
+        "kobieta nie chce brać udziału w spotkaniu."
+       ],
+       "a": 0
+      },
+      {
+       "file": "b1a-2-03",
+       "lines": [
+        [
+         "K",
+         "I jak, smakowało?"
+        ],
+        [
+         "M",
+         "Zupa była pyszna, ale na drugie danie czekaliśmy prawie godzinę."
+        ],
+        [
+         "K",
+         "Mówiłam ci, że w sobotę wieczorem zawsze jest tam tłok."
+        ],
+        [
+         "M",
+         "Następnym razem zarezerwujemy stolik na wcześniejszą godzinę."
+        ]
+       ],
+       "q": "Z tego dialogu dowiadujemy się, że",
+       "opts": [
+        "jedzenie było niesmaczne.",
+        "w restauracji było dużo gości.",
+        "kobieta nigdy nie była w tej restauracji."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-2-04",
+       "lines": [
+        [
+         "M",
+         "Wybierasz się w weekend na ten koncert w parku?"
+        ],
+        [
+         "K",
+         "Bardzo bym chciała, ale prognoza jest fatalna. Ma padać przez cały dzień."
+        ],
+        [
+         "M",
+         "Organizatorzy piszą, że w razie deszczu przeniosą koncert do hali sportowej."
+        ],
+        [
+         "K",
+         "Naprawdę? To zmienia postać rzeczy. Kupię bilet jeszcze dziś."
+        ]
+       ],
+       "q": "Z tego dialogu dowiadujemy się, że kobieta",
+       "opts": [
+        "zrezygnowała z koncertu.",
+        "zdecydowała się pójść na koncert.",
+        "ma już bilet."
+       ],
+       "a": 1
+      },
+      {
+       "file": "b1a-2-05",
+       "lines": [
+        [
+         "K",
+         "Panie doktorze, czy mogę już wrócić do biegania?"
+        ],
+        [
+         "M",
+         "Kolano wygląda dużo lepiej, ale na razie proponuję basen albo rower."
+        ],
+        [
+         "K",
+         "A kiedy będę mogła biegać?"
+        ],
+        [
+         "M",
+         "Jeśli za miesiąc nie będzie bólu, zaczniemy powoli: dwa razy w tygodniu po dwadzieścia minut."
+        ]
+       ],
+       "q": "Z tego dialogu dowiadujemy się, że lekarz",
+       "opts": [
+        "zabrania uprawiania sportu.",
+        "pozwala biegać od razu.",
+        "na razie zaleca inny sport."
+       ],
+       "a": 2
+      },
+      {
+       "file": "b1a-2-06",
+       "lines": [
+        [
+         "M",
+         "Kupiłaś już prezent dla Kasi?"
+        ],
+        [
+         "K",
+         "Myślałam o książce, ale ona chyba ma wszystkie nowości."
+        ],
+        [
+         "M",
+         "A może bilet do teatru? Kiedyś mówiła, że dawno nie była."
+        ],
+        [
+         "K",
+         "Dobry pomysł, tylko nie wiem, na co chciałaby pójść. Zapytam jej siostrę."
+        ]
+       ],
+       "q": "Z tego dialogu dowiadujemy się, że",
+       "opts": [
+        "kobieta kupiła już książkę.",
+        "mężczyzna kupił bilet do teatru.",
+        "kobieta chce się dowiedzieć, jaki spektakl wybrać."
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "part": 3,
+     "title": "III. Интервью · Kawiarnia naprawcza",
+     "how": "Интервью около 3,5 минут, звучит два раза. 5 вопросов.",
+     "items": [
+      {
+       "file": "b1a-3",
+       "lines": [
+        [
+         "K",
+         "Dzień dobry Państwu. W naszym studiu jest dziś pan Tomasz Wróbel, który od dwóch lat prowadzi w Gdańsku kawiarnię naprawczą. Dzień dobry, panie Tomaszu."
+        ],
+        [
+         "M",
+         "Dzień dobry, dziękuję za zaproszenie."
+        ],
+        [
+         "K",
+         "Zacznijmy od podstaw. Czym właściwie jest kawiarnia naprawcza? Wiele osób myśli, że to po prostu kawiarnia."
+        ],
+        [
+         "M",
+         "To prawda, nazwa trochę myli. Kawa oczywiście jest, ale nie ona jest najważniejsza. Raz w miesiącu, w sobotę, spotykamy się w domu kultury i naprawiamy rzeczy, które ludzie przynoszą z domu: lampy, tostery, rowery, ubrania, czasem zabawki. Wszystko robią wolontariusze, a goście nic nie płacą. Jeśli ktoś chce, może zostawić datek na części."
+        ],
+        [
+         "K",
+         "Kim są ci wolontariusze?"
+        ],
+        [
+         "M",
+         "To bardzo różni ludzie. Mamy emerytowanego elektryka, studentów politechniki i krawcową, która przez trzydzieści lat szyła kostiumy w teatrze. Jest też pan, który zawodowo jest księgowym, ale w wolnym czasie naprawia stare radia. Najważniejsze jest to, że nie naprawiamy za kogoś, tylko razem z nim. Właściciel siada obok i patrzy, co robimy. Często następnym razem potrafi już sam wymienić bezpiecznik albo przyszyć guzik."
+        ],
+        [
+         "K",
+         "Skąd pomysł na takie miejsce?"
+        ],
+        [
+         "M",
+         "Pierwsze kawiarnie naprawcze powstały w Holandii, ponad dziesięć lat temu. Ja przeczytałem o nich w internecie, kiedy zepsuł mi się ekspres do kawy. W serwisie usłyszałem, że naprawa się nie opłaca i lepiej kupić nowy. Bardzo mnie to zdenerwowało, bo ekspres miał tylko trzy lata. Okazało się, że wystarczyło wymienić jedną małą uszczelkę za kilka złotych."
+        ],
+        [
+         "K",
+         "Ile rzeczy udaje się naprawić?"
+        ],
+        [
+         "M",
+         "Mniej więcej dwie trzecie. Najtrudniej jest z nowoczesną elektroniką, bo producenci projektują urządzenia tak, że nie da się ich otworzyć bez specjalnych narzędzi. Za to ubrania i rowery naprawiamy prawie zawsze."
+        ],
+        [
+         "K",
+         "Co było najdziwniejszą rzeczą, którą ktoś przyniósł?"
+        ],
+        [
+         "M",
+         "Chyba stary gramofon po dziadku. Starsza pani przyniosła go w walizce i powiedziała, że nie słuchała na nim muzyki od czterdziestu lat. Naprawa trwała aż trzy spotkania, bo musieliśmy szukać części na aukcjach internetowych. Kiedy w końcu zagrał, pani się popłakała. Takie chwile są dla nas najlepszą nagrodą."
+        ],
+        [
+         "K",
+         "A czy zawodowe serwisy nie traktują was jak konkurencji?"
+        ],
+        [
+         "M",
+         "Na początku trochę się tego obawiałem, ale jest odwrotnie. Jeśli naprawa jest skomplikowana albo potrzebna jest gwarancja, sami wysyłamy ludzi do serwisu. Dwa warsztaty z naszej dzielnicy dają nam nawet zniżki na części."
+        ],
+        [
+         "K",
+         "Kto do was przychodzi?"
+        ],
+        [
+         "M",
+         "Na początku przychodzili głównie starsi ludzie, którzy pamiętają czasy, kiedy niczego się nie wyrzucało. Teraz coraz częściej pojawiają się młodzi rodzice i studenci. Dla nich to nie tylko kwestia pieniędzy, ale też ekologii. Każda naprawiona rzecz to mniej śmieci."
+        ],
+        [
+         "K",
+         "Jakie ma pan plany na przyszłość?"
+        ],
+        [
+         "M",
+         "Chcielibyśmy spotykać się częściej, co dwa tygodnie, ale do tego potrzebujemy większej sali i nowych wolontariuszy. Szukamy zwłaszcza osób, które znają się na komputerach i telefonach. Zapraszam wszystkich chętnych. Nie trzeba być ekspertem, wystarczy chcieć się uczyć."
+        ],
+        [
+         "K",
+         "Bardzo dziękuję za rozmowę."
+        ]
+       ],
+       "questions": [
+        {
+         "q": "W kawiarni naprawczej",
+         "opts": [
+          "trzeba zapłacić za naprawę.",
+          "goście mogą dobrowolnie dać pieniądze.",
+          "sprzedaje się używane rzeczy."
+         ],
+         "a": 1
+        },
+        {
+         "q": "Wolontariusze",
+         "opts": [
+          "naprawiają rzeczy razem z właścicielami.",
+          "są zawodowymi mechanikami.",
+          "spotykają się codziennie."
+         ],
+         "a": 0
+        },
+        {
+         "q": "Pan Tomasz założył kawiarnię naprawczą, ponieważ",
+         "opts": [
+          "stracił pracę w serwisie.",
+          "w serwisie odradzono mu naprawę ekspresu.",
+          "przez kilka lat mieszkał w Holandii."
+         ],
+         "a": 1
+        },
+        {
+         "q": "Najrzadziej udaje się naprawić",
+         "opts": [
+          "ubrania.",
+          "rowery.",
+          "nowoczesną elektronikę."
+         ],
+         "a": 2
+        },
+        {
+         "q": "Kawiarnia naprawcza chciałaby",
+         "opts": [
+          "otworzyć się w innym mieście.",
+          "organizować spotkania częściej.",
+          "zatrudnić elektryka."
+         ],
+         "a": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "part": 4,
+     "title": "IV. TAK / NIE · Rozmowa o śnie",
+     "how": "Разговор в радиостудии, звучит два раза. 6 утверждений: TAK или NIE.",
+     "items": [
+      {
+       "file": "b1a-4",
+       "lines": [
+        [
+         "M",
+         "Witam w audycji „Zdrowie na co dzień”. Moim gościem jest doktor Anna Kowalczyk, która zajmuje się zaburzeniami snu. Pani doktor, czy Polacy śpią za mało?"
+        ],
+        [
+         "K",
+         "Niestety tak. Z badań wynika, że co trzeci dorosły Polak śpi krócej niż sześć godzin, a potrzebujemy średnio od siedmiu do dziewięciu. Co ciekawe, wiele osób w ogóle nie widzi problemu. Mówią: jestem przyzwyczajony, wystarczy mi kawa."
+        ],
+        [
+         "M",
+         "A kawa nie wystarczy?"
+        ],
+        [
+         "K",
+         "Kawa może pomóc na godzinę czy dwie, ale nie zastąpi snu. Po kilku tygodniach takiego życia mamy problemy z koncentracją, łatwiej się denerwujemy i częściej chorujemy. Brak snu wpływa też na wagę, bo zmęczony organizm domaga się słodyczy."
+        ],
+        [
+         "M",
+         "Co najbardziej przeszkadza nam w zasypianiu?"
+        ],
+        [
+         "K",
+         "Na pierwszym miejscu jest telefon. Większość z nas przegląda internet w łóżku, a światło ekranu oszukuje mózg, że jest jeszcze dzień. Radzę odkładać telefon co najmniej godzinę przed snem, najlepiej do innego pokoju. Wiem, że to trudne. Sama długo nie mogłam się do tego przekonać."
+        ],
+        [
+         "M",
+         "A co z weekendem? Ja w tygodniu śpię mało, ale w sobotę odsypiam do południa."
+        ],
+        [
+         "K",
+         "To bardzo popularny sposób, ale niestety nie działa tak, jak myślimy. Długi sen w weekend trochę pomaga, ale rozregulowuje zegar biologiczny i w niedzielę wieczorem nie możemy zasnąć. Lepiej kłaść się spać i wstawać o podobnej porze każdego dnia, także w sobotę i w niedzielę."
+        ],
+        [
+         "M",
+         "Czy sport pomaga dobrze spać?"
+        ],
+        [
+         "K",
+         "Tak, ruch w ciągu dnia bardzo pomaga. Ale uwaga: intensywny trening późnym wieczorem może mieć odwrotny skutek. Wieczorem lepiej wybrać spacer albo spokojną jogę."
+        ],
+        [
+         "M",
+         "A drzemka w ciągu dnia? Czy to dobry pomysł?"
+        ],
+        [
+         "K",
+         "Krótka drzemka, do dwudziestu minut, może dodać nam energii, zwłaszcza po obiedzie. Problem zaczyna się wtedy, kiedy śpimy w dzień godzinę czy dwie. Wieczorem nie jesteśmy zmęczeni i koło się zamyka. Podobnie jest z ciężką kolacją. Ostatni posiłek najlepiej zjeść dwie, trzy godziny przed snem."
+        ],
+        [
+         "M",
+         "A tabletki nasenne?"
+        ],
+        [
+         "K",
+         "Tylko po konsultacji z lekarzem i tylko na krótko. Wiele osób kupuje leki bez recepty i bierze je miesiącami. To nie rozwiązuje przyczyny problemu, a organizm szybko się do nich przyzwyczaja."
+        ],
+        [
+         "M",
+         "Na koniec: jedna rada dla naszych słuchaczy?"
+        ],
+        [
+         "K",
+         "Traktujcie sen tak samo poważnie jak jedzenie i ruch. To nie jest strata czasu, tylko inwestycja w zdrowie."
+        ]
+       ],
+       "tf": [
+        {
+         "s": "Wielu Polaków uważa, że krótki sen nie jest dla nich problemem.",
+         "a": true
+        },
+        {
+         "s": "Według lekarki kawa może zastąpić kilka godzin snu.",
+         "a": false
+        },
+        {
+         "s": "Pani doktor zawsze odkładała telefon przed snem.",
+         "a": false
+        },
+        {
+         "s": "Odsypianie w weekend może utrudnić zasypianie w niedzielę.",
+         "a": true
+        },
+        {
+         "s": "Lekarka odradza wieczorem każdą aktywność fizyczną.",
+         "a": false
+        },
+        {
+         "s": "Lekarka uważa, że sen jest tak samo ważny jak jedzenie i ruch.",
+         "a": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "part": 5,
+     "title": "V. Кто это говорит · Urlop",
+     "how": "5 человек рассказывают об отпуске, звучит два раза. К каждому утверждению выберите человека. Один человек может подходить к двум утверждениям.",
+     "people": [
+      {
+       "file": "b1a-5-01",
+       "lines": [
+        [
+         "K",
+         "Ja od lat jeżdżę na urlop w to samo miejsce, nad jezioro na Mazurach. Znajomi się śmieją, że to nudne, ale dla mnie to idealny odpoczynek. Znam właścicieli pensjonatu, wiem, gdzie są najlepsze ryby, i nie muszę niczego planować. Przyjeżdżam, rozpakowuję się i po prostu odpoczywam. W tym roku pierwszy raz pojechała ze mną dorosła córka i też była zachwycona."
+        ]
+       ]
+      },
+      {
+       "file": "b1a-5-02",
+       "lines": [
+        [
+         "M",
+         "Ja nie wyobrażam sobie wakacji bez planu. Kilka miesięcy wcześniej rezerwuję tanie loty i noclegi, bo wtedy ceny są najniższe. W zeszłym roku za tydzień w Portugalii zapłaciłem mniej niż koledzy za weekend w Zakopanem. Przygotowuję też listę miejsc, które chcę zobaczyć każdego dnia. Żona mówi, że to bardziej praca niż odpoczynek, ale ja lubię mieć wszystko pod kontrolą."
+        ]
+       ]
+      },
+      {
+       "file": "b1a-5-03",
+       "lines": [
+        [
+         "K",
+         "Odkąd mamy dzieci, wybieramy hotele z basenem i animacjami. Wiem, że to żadna przygoda, ale po całym roku pracy chcę, żeby ktoś inny gotował i sprzątał. Dzieci są zajęte, a my możemy wreszcie poczytać książkę. To kosztuje sporo, ale uważam, że warto. Kiedy dzieci będą starsze, może spróbujemy czegoś bardziej ambitnego."
+        ]
+       ]
+      },
+      {
+       "file": "b1a-5-04",
+       "lines": [
+        [
+         "M",
+         "Ja najchętniej spędzam urlop aktywnie. W tym roku przeszliśmy z żoną szlak w Bieszczadach i spaliśmy w schroniskach. Wieczorem byliśmy tak zmęczeni, że zasypialiśmy o dziewiątej. Leżenie na plaży to dla mnie strata czasu. Po dwóch dniach zaczynam się nudzić. Na przyszły rok planujemy spływ kajakowy."
+        ]
+       ]
+      },
+      {
+       "file": "b1a-5-05",
+       "lines": [
+        [
+         "K",
+         "Od dwóch lat w ogóle nie wyjeżdżam latem, bo wszędzie są tłumy i wysokie ceny. Urlop biorę we wrześniu albo w październiku. Pogoda bywa jeszcze piękna, a w muzeach i restauracjach nie trzeba stać w kolejkach. No i hotele są wtedy dużo tańsze. Szefowa na początku nie była zadowolona, ale już się przyzwyczaiła."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Ta osoba dokładnie planuje każdy dzień urlopu.",
+       "a": 2
+      },
+      {
+       "s": "Ta osoba nie lubi odpoczywać na plaży.",
+       "a": 4
+      },
+      {
+       "s": "Ta osoba wybiera miejsce, które dobrze zna.",
+       "a": 1
+      },
+      {
+       "s": "Ta osoba rezerwuje podróż z dużym wyprzedzeniem.",
+       "a": 2
+      },
+      {
+       "s": "Ta osoba unika wyjazdów w sezonie.",
+       "a": 5
+      },
+      {
+       "s": "Ta osoba płaci więcej za wygodę.",
+       "a": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
