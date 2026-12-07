@@ -70,6 +70,13 @@
     </div>
 
     <div class="sec">
+      <h3>Звук</h3>
+      <div class="fld"><span>Звуки нажатий и ответов</span><div class="seg" id="fSfx"><button data-v="1">Вкл</button><button data-v="0">Выкл</button></div></div>
+      <div class="fld"><span>Фоновая музыка</span><div class="seg" id="fMus"><button data-v="1">Вкл</button><button data-v="0">Выкл</button></div></div>
+      <div class="note2">Тихие колокольчики. Музыка начинается с первого касания экрана и молчит в аудировании, диктанте, говорении и на экзамене. В беззвучном режиме телефона звуков нет.</div>
+    </div>
+
+    <div class="sec">
       <h3>Напоминание</h3>
       <div class="note2" style="margin-top:0">Приложение работает без сервера и не может само присылать уведомления. Поэтому напоминание ставится в календарь телефона: в ваши учебные дни, в выбранное время.</div>
       <label class="fld"><span>Во сколько</span><input type="time" class="tm" id="tm" step="300"></label>
@@ -118,6 +125,8 @@ function wdNote(){const p=Store.plan(),h=m=>m>=60?Math.floor(m/60)+' ч'+(m%60?'
   if(w.includes(d)){if(w.length===1){UI.toast('Нужен хотя бы один день занятий');return}w=w.filter(x=>x!==d)}else w.push(d);
   Store.setProfile({wd:w.sort()});set();wdNote();saved()});wdNote()}
 UI.datePick(fDate,P.date,v=>{Store.setProfile({date:v});saved();wdNote()});
+seg(fSfx,Store.setting('sfx')===false?'0':'1',v=>{window.Zvuk?Zvuk.setSfx(v==='1'):Store.setting('sfx',v==='1')});
+seg(fMus,Store.setting('music')===true?'1':'0',v=>{window.Zvuk?Zvuk.setMusic(v==='1'):Store.setting('music',v==='1')});
 seg(fLang,Store.setting('lang')||'ru',v=>{Store.setting('lang',v);location.reload()});
 // напоминание = повторяющееся событие календаря (.ics) по учебным дням
 tm.value=Store.setting('remindAt')||'19:00';tm.onchange=()=>{if(tm.value)Store.setting('remindAt',tm.value)};

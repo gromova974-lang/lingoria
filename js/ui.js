@@ -119,6 +119,8 @@
   const hsInit=()=>document.querySelectorAll('.chips2').forEach(hscroll);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',hsInit):hsInit();
   window.UI={TOPICS,PARTS,esc,download,toast,data,plural,shuffle,norm,play,toggle,playing,stop,hasPolishVoice,datePick,scroller,hscroll};
 })();
+// звуки и музыка — отдельный файл, подключается на всех экранах
+{const z=document.createElement('script');z.src='js/zvuk.js';z.defer=true;document.head.appendChild(z)}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))}
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях
    (с плавным переходом), орнамент по центру и растянутую середину под ними. */
