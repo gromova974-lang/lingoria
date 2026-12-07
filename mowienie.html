@@ -66,12 +66,10 @@
 .instr{margin:0;font:700 19px/1.35 Lora,serif;color:#fff3d6}
 .instr small{display:block;margin-top:4px;font:500 16px/1.4 Lora;color:#cfc4ea}
 /* два выдвижных блока рядом; открытый — на всю ширину */
-.drs{display:flex;flex-wrap:wrap;gap:8px}
-.drs details{flex:1 1 28%;min-width:0}
+.drs{display:flex;flex-direction:column;gap:8px}
 .drs details ol.plan{margin:0 0 12px;padding-left:22px}
-.drs details[open]{flex-basis:100%}
-.drs summary{line-height:1.25;gap:4px}
-.drs details:not([open]){padding:0 10px}
+.drs details.ph{padding:0 16px;background:#160f28e6;box-shadow:inset 0 0 0 1.5px #c9973f88}
+.drs summary{min-height:56px!important;font-size:18px!important}
 details.ph{border-radius:12px;background:#0006;box-shadow:inset 0 0 0 1px #c9973f55;padding:0 12px}
 details.ph summary{min-height:52px;display:flex;align-items:center;font:700 17px Lora;color:var(--gold);cursor:pointer;list-style:none}
 details.ph summary::after{content:"›";margin-left:auto;font-size:20px;transition:transform .2s}
@@ -135,10 +133,10 @@ audio{width:100%;height:44px}
       <div class="role" id="role" hidden></div>
       <p class="instr" id="ins" hidden>Proszę opisać ilustrację.<small>Без вопросов, как на экзамене.</small></p>
       <ol class="plan" id="plan"></ol>
-      <div class="drs"><details class="ph" id="chkw" hidden><summary>Что описать</summary><ol class="plan" id="chk"></ol></details>
+    </div>
+    <div class="drs" id="drs"><details class="ph" id="chkw" hidden><summary>Что описать</summary><ol class="plan" id="chk"></ol></details>
       <details class="ph" id="askw" hidden><summary>Вопросы</summary><ul id="ask"></ul></details>
       <details class="ph" id="phw"><summary id="phs">Полезные фразы</summary><ul id="phr"></ul></details></div>
-    </div>
     <div class="prep" id="pb" hidden><button class="tm tmb" id="tm2" aria-label="Засечь минуту на подготовку">1:00<small>подготовка</small></button><button class="go" id="toRec">К ответу</button></div>
     <div class="rec" id="rc" hidden>
       <div class="tm" id="tm">1:00</div>
@@ -167,10 +165,10 @@ let D=null,T=null,K='',rec=null,chunks=[],sr=null,heard='',left=60,tick=null,pha
 const doneM=()=>Store.setting('speakDone')||[];
 // в описании иллюстрации план — общая памятка экзамена, а вопросы задания идут как вопросы экзаменатора
 const PL=()=>T.kind==='opis'&&D.opisPlan?D.opisPlan:T.plan;
-function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);$('tp').hidden=!on;if(on)step('prep');else['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
+function mode(on){['hd','ld','kd','ls'].forEach(i=>$(i).hidden=on);$('tp').hidden=!on;if(on)step('prep');else['cd','drs','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=true);$('scr').scrollTop=0}
 // шаги на одном экране, чтобы не листать: подготовка (задание, план, фразы) → ответ (план и микрофон) → разбор (запись, что услышал телефон, самооценка)
-function step(s){const V={prep:['cd','pb'],rec:['cd','rc'],done:['au','said','cr','sv','rr']}[s];
- ['cd','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=!V.includes(i));$('scr').classList.toggle('rec',s==='rec');$('scr').scrollTop=0;
+function step(s){const V={prep:['cd','drs','pb'],rec:['cd','drs','rc'],done:['au','said','cr','sv','rr']}[s];
+ ['cd','drs','pb','rc','au','said','cr','sv','rr'].forEach(i=>$(i).hidden=!V.includes(i));$('scr').classList.toggle('rec',s==='rec');$('scr').scrollTop=0;
  if(s!=='done'){$('said').innerHTML='';$('au').removeAttribute('src')}}
 $('plan').onclick=()=>$('plan').classList.contains('chk')&&$('plan').classList.toggle('full');
 $('toRec').onclick=()=>{clearInterval(tick);tick=null;left=0;show();step('rec')};
