@@ -20,6 +20,8 @@
 .pic img{width:100%;height:100%;display:block;object-fit:cover}
 .pic i{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:none}
 .pic i.you{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff6b6b}
+.fstep{font:600 15px Lora;color:#cfc4ea;text-align:center}
+.pic i.done{opacity:.6;animation:none;width:22px;height:22px;margin:-11px 0 0 -11px}
 .pic i.ok{box-shadow:0 0 0 3px #fff,0 0 0 6px #3fd49a,0 0 18px #3fd49a;animation:pop .4s}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
 /* название игры и стрелки по бокам фигуры */
@@ -202,7 +204,7 @@ const FEST=[['🎆','Nowy Rok',0],['❤️','Walentynki, 14',1],['💐','Dzień 
 
 /* ═══ Общий ход игры ═══ */
 const GAMES=[
- {id:'foto',grp:'Цвета',ic:'🖼️',b:'Найди на фото',s:'«Dotknij: czerwona sukienka» — коснитесь предмета'},
+ {id:'foto',grp:'Цвета',ic:'🖼️',b:'Найди на фото',s:'3 фото, на каждом найдите 5 предметов по цвету'},
  {id:'zgoda',grp:'Цвета',ic:'🎨',b:'Согласуй цвет',s:'czerwona róża, czarnego kota — род и винительный падеж'},
  {id:'n1',grp:'Собери число',ic:'🔢',b:'Числа 11–99',s:'jedenaście, czterdzieści, dziewięćdziesiąt'},
  {id:'n2',grp:'Собери число',ic:'💯',b:'Числа 100–999',s:'dwieście, trzysta, pięćset'},
@@ -227,7 +229,10 @@ function list(){UI.stop();mode(false);const best=Store.setting('gryBest')||{};le
 async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts').textContent='✓ 0';
  if(id==='foto'){const D=await UI.data('mowienie');R=[];const pool=[];
   D.tasks.filter(t=>t.kind==='opis'&&t.words).forEach(t=>{const k=t.img.split('/').pop().replace('.webp','');(FOTO[k]||[]).forEach(([w,c,alt])=>{const x=t.words.find(v=>v[0]===w);if(x)pool.push({img:t.img,w:x,c,alt:alt||[]})})});
-  R=UI.shuffle(pool).slice(0,8)}
+  // 3 фото, на каждом — до 5 предметов разных цветов подряд (а не одно фото ради одного цвета)
+  const by={};pool.forEach(x=>(by[x.img]=by[x.img]||[]).push(x));
+  const imgs=UI.shuffle(Object.keys(by).filter(k=>by[k].length>=3)).slice(0,3);
+  imgs.forEach((k,pi)=>{const it=UI.shuffle(by[k]).slice(0,5);it.forEach((x,pk)=>R.push(Object.assign(x,{pi,pk,pn:it.length,np:imgs.length})))})}
  if(id==='zgoda'){const seen=new Set(),u=UI.shuffle(EMO).filter(x=>!seen.has(x[1])&&seen.add(x[1]));
   // в винительном нужны разные случаи: женский, живой мужской, остальные
   const acc=[],rest=[];for(const x of u){const g=gOf(x[1],x[2]);if(acc.length<5&&((g==='f'&&acc.filter(a=>gOf(a[1],a[2])==='f').length<2)||(g==='ma'&&acc.filter(a=>gOf(a[1],a[2])==='ma').length<2)||(!['f','ma'].includes(g)&&acc.filter(a=>!['f','ma'].includes(gOf(a[1],a[2]))).length<1)))acc.push(x);else rest.push(x)}
@@ -242,7 +247,9 @@ function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx')
  vi=ri;$('cnt').textContent=`${ri+1} из ${R.length}`;const r=R[ri],g=$('g');
  setTimeout(arrows);
  if(G.id==='foto'){const [w,gn,ru,x,y]=r.w;const phrase=r.c?adj(r.c,gn)+' '+w:w;
-  g.innerHTML=`<div class="prompt">Dotknij: <b>${phrase}</b><small>${r.c?ru+' · '+(RU[r.c]||r.c):ru}</small></div><div class="pic" id="pc"><img src="${r.img}" alt=""></div>`;$('nx').hidden=true;
+  // уже найденное на этом фото остаётся отмеченным
+  const prev=R.slice(ri-r.pk,ri).map(p=>`<i class="ok done" style="left:${p.w[3]}%;top:${p.w[4]}%"></i>`).join('');
+  g.innerHTML=`<div class="fstep">Фото ${r.pi+1} из ${r.np} · предмет ${r.pk+1} из ${r.pn}</div><div class="prompt">Dotknij: <b>${phrase}</b><small>${r.c?ru+' · '+(RU[r.c]||r.c):ru}</small></div><div class="pic" id="pc"><img src="${r.img}" alt="">${prev}</div>`;$('nx').hidden=true;
   $('pc').onclick=e=>{if(checked)return;const b=e.currentTarget.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*100,py=(e.clientY-b.top)/b.height*100;
    const right=[[x,y]].concat(r.alt).some(([ax,ay])=>Math.hypot((px-ax)*.75,py-ay)<9);score(right);$('nx').hidden=false;
    $('pc').insertAdjacentHTML('beforeend',(right?'':`<i class="you" style="left:${px}%;top:${py}%"></i>`)+`<i class="ok" style="left:${x}%;top:${y}%"></i>`);

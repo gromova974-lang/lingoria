@@ -59,6 +59,16 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 .opt>*{position:relative;z-index:1}
 .opt.on i{opacity:1;background:radial-gradient(circle at 35% 30%,#fff7d6,#f3d28b 60%,#c9973f)!important;box-shadow:0 0 0 1.5px #7a4f1a,0 1px 3px #0006!important;color:#3b2414!important}
 .opts,.choices{gap:4px!important}
+/* текст ответа — по центру плашки; если ответ длинный, ui.js уменьшает шрифт (до 15 px), а если и так в три строки —
+   плашка становится простой рамкой (.tall), чтобы золотой круг не раздувался вместе с кнопкой */
+.opt{font-size:16px!important;line-height:1.2!important}
+.opt>span{flex:1;text-align:center}
+.opt.tall{background:linear-gradient(#2a1d45f2,#1a1230f2)!important;border-radius:18px!important;box-shadow:inset 0 0 0 1.5px #c9973f,0 3px 8px #0007!important;padding:10px 16px 10px 52px!important}
+.opt.tall i{box-shadow:inset 0 0 0 1.5px #c9973f!important;color:#f3d28b!important}
+.opt.tall.on{background:linear-gradient(#ffe7a3,#e5b04f)!important;color:#3b2414!important}
+.opt.tall.on::before{display:none}
+.opt.tall.on i{color:#3b2414!important}
+.qbox .q{text-align:center}
 /* Кнопка воспроизведения — деревянная с лозой */
 .play{background:url(../img/play.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:drop-shadow(0 3px 6px #000b)}
 .play svg{display:none!important}

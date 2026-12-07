@@ -17,7 +17,7 @@
 .hero p,.lead{font:500 17px/1.55 Lora;color:#e6dcff;text-align:center}
 .card{border:solid 30px;border-image:url(img/card-frame.webp) 130 fill / 30px;padding:4px 2px 6px}
 .card h2{font:700 28px/1.2 "Cormorant Garamond",serif;color:var(--gold);text-align:center}
-.card .sub{font:500 17px/1.5 Lora;color:#cfc4ea;text-align:center;margin-top:8px}
+.card .sub{font:500 17px/1.5 Lora;color:#cfc4ea;text-align:center;text-wrap:balance;margin-top:8px}
 .opts{display:flex;flex-direction:column;gap:12px;margin-top:20px}
 .optw .opt{width:100%}
 .optw .cap{display:block;font:500 17px/1.4 Lora;color:#b3a7d4;margin:4px 0 0 58px}
@@ -38,11 +38,23 @@
 .sec{font:600 15px Lora;color:#b8a9e6;text-align:center}
 .q{font:700 20px/1.45 Lora;color:#fff3d6;text-align:center;margin-top:4px}
 .q .gap{display:inline-block;min-width:3.2em;border-bottom:2.5px solid #c9973f;color:#ffe7a0}
-.txt{font:500 17px/1.55 Lora;color:#2b1a0e;background:#f3e3c3;border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 1px #c9a46a,0 3px 10px #0006}
+.txt{font:500 18px/1.6 Lora;text-align:justify;hyphens:auto;-webkit-hyphens:auto;color:#2b1a0e;background:#f3e3c3;border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 1px #c9a46a,0 3px 10px #0006}
 .play{width:60px;height:56px;margin:6px auto 0;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 5px #e6c27a,0 4px 12px #000}
 .play svg{width:22px;height:22px;fill:#3b2414}
 .play.on{animation:pulse 1.2s infinite}
+/* чтение в тесте: текст во всю ширину, свёрнут с прокруткой; круглая кнопка разворачивает целиком. Вопрос и ответы — тоже во всю ширину */
+.rd{display:flex;flex-direction:column;gap:12px}
+.rbox{position:relative;padding-bottom:22px}
+.rbox .txt{max-height:34vh;overflow:auto;scrollbar-width:none;padding-bottom:30px}
+.rbox .txt::-webkit-scrollbar{display:none}
+.rbox.open .txt{max-height:none;overflow:visible}
+.rmore{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 2px #5a3a12,0 0 0 4px #e6c27a,0 4px 10px #000a;font:700 22px/1 system-ui;color:#3b2414}
+.rmore[hidden]{display:none}
+.rmore svg{width:22px;height:22px;fill:none;stroke:#3b2414;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.rbox.open .rmore svg{transform:rotate(180deg)}
+.rd .q{margin-top:0}
 .row2{display:flex;gap:8px}
 .row2 .go{flex:1}
 .idk{flex:0 0 34%;height:54px;border:0 solid;border-width:0 22px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 22px;background:none;font:700 17px Lora,serif;color:#f3e9ff;cursor:pointer}
@@ -105,7 +117,7 @@ function magic(cv,box){if(matchMedia('(prefers-reduced-motion: reduce)').matches
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame);return()=>{run=false;ro.disconnect()}}
 function choose(title,sub,opts,key,next){
-  v.innerHTML=`${dots()}<div class="card fr2"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<div class="optw"><button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}</span></button>${o[1]?`<small class="cap">${o[1]}</small>`:''}</div>`).join('')}</div></div>`;
+  v.innerHTML=`${dots()}<div class="card fr2"><h2>${title}</h2>${sub?`<div class="sub">${sub}</div>`:''}<div class="opts">${opts.map((o,i)=>`<div class="optw"><button class="opt" data-i="${i}"><i>${i+1}</i><span>${o[0]}</span></button></div>`).join('')}</div></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add('on');P[key]=opts[+b.dataset.i][2];setTimeout(next,220)})}
 function back(show){sback.hidden=!show}
 sback.onclick=e=>{e.preventDefault();e.stopPropagation();if(inTest){UI.stop();if(k>0){k--;showQ()}else{inTest=false;step=STEPS.indexOf('intro');go()}}else if(step>0){step--;if(STEPS[step]==='date'&&P.goal==='free')step--;go()}};
@@ -140,12 +152,16 @@ async function startTest(){inTest=true;if(Q.length){k=0;showQ();return}const [t,
 const SEC={g:'Грамматика',r:'Чтение',l:'Аудирование'};
 function showQ(){const q=Q[k];let sel=null;back(true);
   v.innerHTML=`<div class="ttop"><span>${SEC[q.kind]}</span><span>${k+1} из ${Q.length}</span></div><div class="prog"><i style="--p:${k/Q.length*100}%"></i></div>
-   <div class="card fr2">${q.kind==='r'?`<div class="txt">${q.text}</div>`:''}${q.kind==='l'?`<div class="sec">Нажмите и послушайте</div><button class="play" id="pl"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button>`:''}
+   ${q.kind==='r'?`<div class="rd"><div class="rbox"><div class="txt" id="rt" lang="pl">${q.text}</div><button class="rmore" id="rm" aria-label="Показать весь текст" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+   <div class="q">${q.s}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('')}</div></div>`:`<div class="card fr2">${q.kind==='l'?`<div class="sec">Нажмите и послушайте</div><button class="play" id="pl"><svg viewBox="0 0 16 18"><path d="M2 1l13 8-13 8z"/></svg></button>`:''}
    <div class="q">${q.kind==='g'?q.s.replace('___','<span class="gap">&nbsp;</span>'):q.s}</div>
-   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('')}</div></div>
+   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABC'[i]}</i><span>${o}</span></button>`).join('')}</div></div>`}
    <div class="row2"><button class="idk" id="idk">Не знаю</button><button class="go" id="nx" disabled>Дальше</button></div>`;
   v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=q.opts[+b.dataset.i];v.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));nx.disabled=false;
     const gp=v.querySelector('.gap');if(gp)gp.textContent=sel});
+  if(q.kind==='r'){const bx=v.querySelector('.rbox'),t=v.querySelector('#rt'),m=v.querySelector('#rm');UI.scroller(t);
+    const fits=()=>{m.hidden=!bx.classList.contains('open')&&t.scrollHeight<=t.clientHeight+2};fits();
+    m.onclick=()=>{const o=bx.classList.toggle('open');m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'Свернуть текст':'Показать весь текст');fits()}}
   if(q.kind==='l')pl.onclick=()=>{pl.classList.add('on');UI.toggle(q.file,q.lines).then(()=>pl.classList.remove('on'))};
   idk.onclick=()=>next(null);nx.onclick=()=>next(sel)}
 function next(a){UI.stop();ans[k]=a;k++;if(k<Q.length)showQ();else finish()}

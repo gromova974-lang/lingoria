@@ -29,11 +29,15 @@
       cut=()=>ok();u.onend=()=>ok();u.onerror=()=>ok();speechSynthesis.speak(u);
       setTimeout(ok,Math.max(3000,text.length*110/(rate||1)))}catch(e){setTimeout(ok,2000)}})}
   const keyOf=(file,lines)=>file+'|'+lines.map(l=>l[1]).join(' ');
+  // список готовых mp3 (audio/index.json, его пишет tools/audio_index.py). Если записи нет — голос телефона
+  // включается сразу, ещё внутри нажатия: iPhone блокирует звук, запущенный позже, после неудачной загрузки.
+  let HAVE=null;try{fetch('audio/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a))HAVE=new Set(a)}).catch(()=>{})}catch(e){}
+  const hasMp3=f=>!HAVE||HAVE.has(f);
   async function play(file,lines,rate){
     stop();const my=tok,gone=()=>my!==tok;curKey=keyOf(file,lines);
     const end=m=>{if(!gone())curKey=null;return gone()?'stopped':m};
-    try{await tryAudio('audio/'+file+'.mp3',rate);return end('mp3')}catch(e){if(gone())return'stopped'}
-    if(lines.length>1){try{for(let i=1;i<=lines.length;i++){await tryAudio('audio/'+file+'-'+i+'.mp3',rate);if(gone())return'stopped'}return end('mp3')}catch(e){if(gone())return'stopped'}}
+    if(hasMp3(file)){try{await tryAudio('audio/'+file+'.mp3',rate);return end('mp3')}catch(e){if(gone())return'stopped'}}
+    if(lines.length>1&&hasMp3(file+'-1')){try{for(let i=1;i<=lines.length;i++){await tryAudio('audio/'+file+'-'+i+'.mp3',rate);if(gone())return'stopped'}return end('mp3')}catch(e){if(gone())return'stopped'}}
     try{speechSynthesis.cancel()}catch(e){}
     for(const [who,text] of lines){await speak(text,who,rate);if(gone())return'stopped';await new Promise(r=>setTimeout(r,250));if(gone())return'stopped'}
     return end(voices().length?'tts':'none')}
@@ -57,6 +61,15 @@
     (document.body).appendChild(el)}
   addEventListener('storeproblem',e=>banner(e.detail));
   const sbInit=()=>{try{banner(Store.problem())}catch(e){}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',sbInit):sbInit();
+  // длинные варианты ответа: шрифт меньше (не ниже 15 px), пока плашка не станет в две строки; иначе — простая рамка .tall
+  function fitOpts(){document.querySelectorAll('.opt').forEach(b=>{if(!b.offsetParent)return;const key=b.textContent+'|'+b.clientWidth;if(b._fit===key)return;
+    b.classList.remove('tall');b.style.removeProperty('font-size');let f=16;while(b.offsetHeight>58&&f>15){f--;b.style.setProperty('font-size',f+'px','important')}
+    if(b.offsetHeight>58)b.classList.add('tall');b._fit=b.textContent+'|'+b.clientWidth});
+    // в одном списке все плашки одного вида: если хоть одна стала рамкой — рамками все
+    document.querySelectorAll('.opts,.choices').forEach(g=>{const o=g.querySelectorAll('.opt');if([...o].some(x=>x.classList.contains('tall')))o.forEach(x=>x.classList.add('tall'))})}
+  let fq=0;const fitLater=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fitOpts()})};
+  const foInit=()=>{new MutationObserver(fitLater).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});addEventListener('resize',fitLater);fitLater()};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',foInit):foInit();
   // клавиатура: Enter/пробел нажимают элементы-кнопки (role="button"), как настоящие кнопки
   document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role="button"]:not(button)')){e.preventDefault();e.target.click()}});
   // ссылки «в работе»
