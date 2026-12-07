@@ -22,8 +22,15 @@
 .pic i.you{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff6b6b}
 .pic i.ok{box-shadow:0 0 0 3px #fff,0 0 0 6px #3fd49a,0 0 18px #3fd49a;animation:pop .4s}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
+/* название игры и стрелки по бокам фигуры */
+.gt{font:700 19px/1.2 Lora;color:var(--gold);text-align:center;letter-spacing:.02em}
+.stage{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:4px}
+.stage .fig{min-width:0;display:flex;flex-direction:column;align-items:center}
+.stage>button{width:52px;height:52px;border-radius:50%;border:0;background:#0008;box-shadow:inset 0 0 0 1.5px #c9973f;color:var(--gold);font:700 28px/1 Lora;cursor:pointer;padding:0 0 4px}
+.stage>button:disabled{opacity:.25;cursor:default}
+.view{font:600 15px Lora;color:#cfc4ea;text-align:center}
 /* согласование */
-.emo{font-size:96px;line-height:1.1;text-align:center;filter:drop-shadow(0 6px 10px #000a)}
+.emo{font-size:104px;line-height:1.1;text-align:center;filter:drop-shadow(0 6px 10px #000a)}
 .ch{display:flex;flex-direction:column;gap:8px}
 .ch button{min-height:56px;padding:8px 16px;border:0;border-radius:14px;background:#1b1530e6;box-shadow:inset 0 0 0 1px #c9973f77;font:700 20px Lora,serif;color:#fff3d6;cursor:pointer;text-align:left}
 .ch button.ok{background:#14412de6;box-shadow:inset 0 0 0 2px #3fd49a}
@@ -57,6 +64,13 @@ details.how div span{font-weight:700;color:var(--c)}
 .mgrid button.shake{animation:sh .35s;box-shadow:inset 0 0 0 2px #ff6b6b}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .mgrid button small{display:block;font:600 13px Lora;color:#8fe7b8}
+.mgrid button.gone{visibility:hidden}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px;border-radius:16px;background:#0b0816cc;box-shadow:inset 0 0 0 1px #c9973f66}
+.cal h4{grid-column:1/-1;font:700 17px Lora;color:var(--gold);margin:0 0 2px}
+.cal div{min-height:40px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:10px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff14;font:700 15px Lora;color:#6f6690}
+.cal div i{font-style:normal;font-size:15px;flex-shrink:0}
+.cal div.f{background:#14412d;box-shadow:inset 0 0 0 1.5px #3fd49a;color:#bff5d9;animation:pop .35s}
+.cal div.now{box-shadow:inset 0 0 0 2px #F3D28B;color:#F3D28B}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/train.css">
@@ -97,10 +111,21 @@ const GN={m:'м. р.',f:'ж. р.',n:'ср. р.',pl:'мн. ч.'};
 // прилагательное в нужном роде: czerwony → czerwona / czerwone; niebieski → niebieska / niebieskie
 function adj(base,g){if(g==='m')return base;const st=base.slice(0,-1);return base.endsWith('i')?(g==='f'?st+'a':base+'e'):(g==='f'?st+'a':st+'e')}
 const endOf=(base,g)=>g==='m'?base.slice(-1):g==='f'?'a':base.endsWith('i')?'ie':'e';
-const COLORS=['czerwony','zielony','żółty','niebieski','biały','czarny','różowy','fioletowy','pomarańczowy','brązowy','szary'];
-const RU={czerwony:'красный',zielony:'зелёный','żółty':'жёлтый',niebieski:'синий, голубой','biały':'белый',czarny:'чёрный','różowy':'розовый',fioletowy:'фиолетовый','pomarańczowy':'оранжевый','brązowy':'коричневый',szary:'серый',rudy:'рыжий','beżowy':'бежевый'};
+// падежи прилагательного: kto? co? (mianownik) и kogo? co? (biernik, «Widzę…»). ma — живое мужского рода
+function form(base,g,cas){const s=base.slice(0,-1),soft=base.endsWith('i'),e=soft?'ie':'e';
+ if(cas==='acc'){if(g==='ma')return s+(soft?'iego':'ego');if(g==='f')return s+'ą'}
+ return g==='m'||g==='ma'?base:g==='f'?s+'a':s+e}
+const genOf=(base)=>base.slice(0,-1)+(base.endsWith('i')?'ich':'ych');
+const ANIM={kot:'kota','słoń':'słonia','niedźwiedź':'niedźwiedzia',flaming:'flaminga',wieloryb:'wieloryba',kurczak:'kurczaka',lis:'lisa',krab:'kraba','łabędź':'łabędzia','żółw':'żółwia','miś':'misia'};
+const gOf=(w,g)=>g==='m'&&ANIM[w]?'ma':g;
+const nAcc=(w,g)=>g==='ma'?ANIM[w]:g==='f'&&w.endsWith('a')?w.slice(0,-1)+'ę':w;
+const QW={m:'Jaki jest',ma:'Jaki jest',f:'Jaka jest',n:'Jakie jest',pl:'Jakie są'};
+const ACCRULE={m:'неживое мужского рода: в винительном <b>как в именительном</b> (Widzę czerwony balon)',ma:'живое мужского рода: прилагательное <b>-ego</b>, существительное <b>-a</b> (Widzę czarnego kota)',
+ f:'женский род: прилагательное <b>-ą</b>, существительное <b>-ę</b> (Widzę czerwoną różę)',n:'средний род: в винительном <b>не меняется</b> (Widzę białe jajko)',pl:'множественное число (вещи, животные): <b>не меняется</b> (Widzę czerwone wiśnie)'};
+const COLORS=['czerwony','zielony','żółty','niebieski','biały','czarny','różowy','fioletowy','pomarańczowy','brązowy','szary','złoty','srebrny','błękitny'];
+const RU={czerwony:'красный',zielony:'зелёный','żółty':'жёлтый',niebieski:'синий, голубой','biały':'белый',czarny:'чёрный','różowy':'розовый',fioletowy:'фиолетовый','pomarańczowy':'оранжевый','brązowy':'коричневый',szary:'серый',rudy:'рыжий','beżowy':'бежевый','złoty':'золотой',srebrny:'серебряный','błękitny':'голубой'};
 function colored(base,g){const a=adj(base,g),e=endOf(base,g);return a.slice(0,a.length-e.length)+`<span class="end">${e}</span>`}
-const ENDRULE={m:'мужской род → окончание <b>-y / -i</b>',f:'женский род → окончание <b>-a</b>',n:'средний род → окончание <b>-e</b>',pl:'множественное число (вещи, животные) → окончание <b>-e</b>'};
+const ENDRULE={ma:'мужской род → окончание <b>-y / -i</b>',m:'мужской род → окончание <b>-y / -i</b>',f:'женский род → окончание <b>-a</b>',n:'средний род → окончание <b>-e</b>',pl:'множественное число (вещи, животные) → окончание <b>-e</b>'};
 // 1) Найди на фото: точки берутся из слов-подсказок заданий «Opis ilustracji»
 const FOTO={
  garaz:[['kanister','czerwony'],['szafka na narzędzia','czerwony'],['wiadro','biały'],['przedłużacz','żółty'],['opony','czarny'],['taboret','brązowy']],
@@ -121,7 +146,13 @@ const EMO=[['🍋','cytryna','f','żółty'],['🍅','pomidor','m','czerwony'],[
  ['🐳','wieloryb','m','niebieski'],['🍌','banan','m','żółty'],['🥛','mleko','n','biały'],['🥒','ogórek','m','zielony'],['🍇','winogrona','pl','fioletowy'],
  ['🐭','mysz','f','szary','mysz — женский род, хотя без -a (как noc, sól)'],['❄️','śnieg','m','biały'],['🍊','pomarańcza','f','pomarańczowy'],['🍫','czekolada','f','brązowy'],
  ['🫐','borówki','pl','niebieski'],['🌽','kukurydza','f','żółty'],['🍓','truskawki','pl','czerwony'],['🌊','morze','n','niebieski'],['🥚','jajko','n','biały'],
- ['🐥','kurczak','m','żółty'],['🧀','ser','m','żółty'],['🍒','wiśnie','pl','czerwony'],['🥑','awokado','n','zielony','awokado — средний род и не склоняется'],['🦊','lis','m','rudy']];
+ ['🐥','kurczak','m','żółty'],['🧀','ser','m','żółty'],['🍒','wiśnie','pl','czerwony'],['🥑','awokado','n','zielony','awokado — средний род и не склоняется'],['🦊','lis','m','rudy'],
+ ['❤️','serce','n','czerwony'],['💙','serce','n','niebieski'],['💚','serce','n','zielony'],['🖤','serce','n','czarny'],['🩵','serce','n','błękitny'],
+ ['🚕','taksówka','f','żółty'],['🚒','wóz strażacki','m','czerwony'],['🚑','karetka','f','biały'],['👖','dżinsy','pl','niebieski'],['🎈','balon','m','czerwony'],
+ ['📕','książka','f','czerwony'],['📘','książka','f','niebieski'],['🏀','piłka','f','pomarańczowy'],['🪨','kamień','m','szary'],['🌙','księżyc','m','żółty'],['☀️','słońce','n','żółty'],
+ ['🦢','łabędź','m','biały'],['🐦‍⬛','wrona','f','czarny'],['🦀','krab','m','czerwony'],['🐞','biedronka','f','czerwony'],['🥇','medal','m','złoty'],['🥈','medal','m','srebrny'],
+ ['🍉','arbuz','m','zielony'],['🌶️','papryczka','f','czerwony'],['🫒','oliwki','pl','zielony'],['🥥','kokos','m','brązowy'],['🐢','żółw','m','zielony'],['🍑','brzoskwinia','f','pomarańczowy'],
+ ['🧸','miś','m','brązowy'],['🐑','owca','f','biały']];
 
 /* ═══ Числа ═══ */
 const U=['','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem','dziewięć'];
@@ -161,6 +192,7 @@ function genN(l){const r=Math.random();
  const k=r<.5?pick([1,2,3,4,5,12,14,15,22,25]):1+Math.floor(Math.random()*30);return k*1000+(Math.random()<.5?0:genN(Math.random()<.5?1:2))}
 
 /* ═══ Месяцы ═══ */
+const SEA=["❄️", "❄️", "🌸", "🌸", "🌸", "☀️", "☀️", "☀️", "🍂", "🍂", "🍂", "❄️"];
 const MON=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
 const ORD=['pierwszy','drugi','trzeci','czwarty','piąty','szósty','siódmy','ósmy','dziewiąty','dziesiąty','jedenasty','dwunasty'];
 const HINT={3:'kwiecień — от <i>kwiat</i> (цветок): всё цветёт.',6:'lipiec — от <i>lipa</i> (липа): в июле цветёт липа.',7:'sierpień — от <i>sierp</i> (серп): время жатвы.',
@@ -171,48 +203,67 @@ const FEST=[['🎆','Nowy Rok',0],['❤️','Walentynki, 14',1],['💐','Dzień 
 /* ═══ Общий ход игры ═══ */
 const GAMES=[
  {id:'foto',grp:'Цвета',ic:'🖼️',b:'Найди на фото',s:'«Dotknij: czerwona sukienka» — коснитесь предмета'},
- {id:'zgoda',grp:'Цвета',ic:'🎨',b:'Согласуй цвет',s:'czerwony, czerwona или czerwone — по роду слова'},
+ {id:'zgoda',grp:'Цвета',ic:'🎨',b:'Согласуй цвет',s:'czerwona róża, czarnego kota — род и винительный падеж'},
  {id:'n1',grp:'Собери число',ic:'🔢',b:'Числа 11–99',s:'jedenaście, czterdzieści, dziewięćdziesiąt'},
  {id:'n2',grp:'Собери число',ic:'💯',b:'Числа 100–999',s:'dwieście, trzysta, pięćset'},
  {id:'n3',grp:'Собери число',ic:'🏦',b:'Тысячи',s:'tysiąc, dwa tysiące, pięć tysięcy'},
  {id:'mies',grp:'Месяцы',ic:'📅',b:'Месяцы',s:'расставьте по порядку и угадайте по празднику'}];
-let G=null,R=[],ri=0,ok=0,checked=false,st={};
+let G=null,R=[],ri=0,ok=0,checked=false,st={},vi=0,H=[];
+// фигура со стрелками ‹ › по бокам: листать уже пройденные задания (и пальцем — свайпом)
+const stage=fig=>`<div class="stage"><button class="sl" aria-label="Предыдущее задание">‹</button><div class="fig">${fig}</div><button class="sr" aria-label="Следующее задание">›</button></div>`;
+function arrows(){const l=$('g').querySelector('.sl'),r=$('g').querySelector('.sr');if(!l)return;
+ l.disabled=vi===0;r.disabled=vi===ri&&!checked;l.onclick=()=>view(vi-1);r.onclick=()=>{if(vi<ri)view(vi+1);else if(checked)$('nx').click()}}
+function save(){H[ri]={g:$('g').innerHTML,rl:$('rl').innerHTML}}
+function view(i){if(i<0||i>ri)return;if(i===ri&&!H[ri]){round();return}vi=i;const h=H[i];$('g').innerHTML=h.g;$('rl').innerHTML=h.rl;$('rl').hidden=!h.rl;
+ $('g').querySelectorAll('button,details').forEach(b=>{if(!b.closest('.stage')||b.classList.contains('say'))b.style.pointerEvents='none'});
+ $('cnt').textContent=`${i+1} из ${R.length}`;$('nx').hidden=false;$('nx').disabled=false;$('nx').textContent=i<ri?'К текущему заданию':ri===R.length-1?'Завершить':'Дальше';arrows()}
+{let x0=null;addEventListener('touchstart',e=>{x0=e.target.closest('#g')&&!e.target.closest('.tiles,.pic,.mgrid')?e.touches[0].clientX:null},{passive:true});
+ addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<60)return;const b=$('g').querySelector(dx>0?'.sl':'.sr');if(b&&!b.disabled)b.click()},{passive:true})}
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','g','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
 function list(){UI.stop();mode(false);const best=Store.setting('gryBest')||{};let last='';
  $('ls').innerHTML=GAMES.map(g=>{const h=g.grp!==last?`<div class="grp">${g.grp}</div>`:'';last=g.grp;
   return h+`<a class="li" data-g="${g.id}"><span class="ic">${g.ic}</span><div class="m"><b>${g.b}</b><small>${g.s}${best[g.id]!=null?' · <span style="color:#5BE39B">лучший '+best[g.id]+'%</span>':''}</small></div><span class="ar">›</span></a>`}).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>start(a.dataset.g))}
-async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;$('pts').textContent='0 ✦';
+async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts').textContent='0 ✦';
  if(id==='foto'){const D=await UI.data('mowienie');R=[];const pool=[];
   D.tasks.filter(t=>t.kind==='opis'&&t.words).forEach(t=>{const k=t.img.split('/').pop().replace('.webp','');(FOTO[k]||[]).forEach(([w,c,alt])=>{const x=t.words.find(v=>v[0]===w);if(x)pool.push({img:t.img,w:x,c,alt:alt||[]})})});
   R=UI.shuffle(pool).slice(0,8)}
- if(id==='zgoda')R=UI.shuffle(EMO).slice(0,10);
+ if(id==='zgoda'){const seen=new Set(),u=UI.shuffle(EMO).filter(x=>!seen.has(x[1])&&seen.add(x[1]));
+  // в винительном нужны разные случаи: женский, живой мужской, остальные
+  const acc=[],rest=[];for(const x of u){const g=gOf(x[1],x[2]);if(acc.length<5&&((g==='f'&&acc.filter(a=>gOf(a[1],a[2])==='f').length<2)||(g==='ma'&&acc.filter(a=>gOf(a[1],a[2])==='ma').length<2)||(!['f','ma'].includes(g)&&acc.filter(a=>!['f','ma'].includes(gOf(a[1],a[2]))).length<1)))acc.push(x);else rest.push(x)}
+  while(acc.length<5)acc.push(rest.pop());R=rest.slice(0,5).map(x=>({x,c:'nom'})).concat(UI.shuffle(acc).map(x=>({x,c:'acc'})))}
  if(id[0]==='n'){const l=+id[1],seen=new Set();R=[];while(R.length<8){const n=genN(l);if(!seen.has(n)){seen.add(n);R.push(n)}}}
  if(id==='mies'){R=['order'].concat(UI.shuffle([...UI.shuffle(FEST).slice(0,4).map(f=>({f})),...UI.shuffle([0,1,2,3,4,5,6,7,8,9,10,11]).slice(0,4).map(o=>({o}))]))}
  mode(true);round()}
 function score(right){if(right){ok++;$('pts').textContent=ok*10+' ✦'}}
 function feedback(html){$('rl').innerHTML=html;$('rl').hidden=false}
-function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше')}
+function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше');save();arrows()}
 function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';$('nx').hidden=false;
- $('cnt').textContent=`${G.b} · ${ri+1} из ${R.length}`;const r=R[ri],g=$('g');
+ vi=ri;$('cnt').textContent=`${ri+1} из ${R.length}`;const r=R[ri],g=$('g');
+ setTimeout(arrows);
  if(G.id==='foto'){const [w,gn,ru,x,y]=r.w;const phrase=r.c?adj(r.c,gn)+' '+w:w;
   g.innerHTML=`<div class="prompt">Dotknij: <b>${phrase}</b><small>${r.c?ru+' · '+(RU[r.c]||r.c):ru}</small></div><div class="pic" id="pc"><img src="${r.img}" alt=""></div>`;$('nx').hidden=true;
   $('pc').onclick=e=>{if(checked)return;const b=e.currentTarget.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*100,py=(e.clientY-b.top)/b.height*100;
    const right=[[x,y]].concat(r.alt).some(([ax,ay])=>Math.hypot((px-ax)*.75,py-ay)<9);score(right);$('nx').hidden=false;
    $('pc').insertAdjacentHTML('beforeend',(right?'':`<i class="you" style="left:${px}%;top:${py}%"></i>`)+`<i class="ok" style="left:${x}%;top:${y}%"></i>`);
    feedback((right?'<b class="good">Верно!</b> ':'<b class="bad">Не здесь.</b> Зелёный круг — правильное место. ')+(r.c?`<br><b>${w}</b> — ${GN[gn]}, поэтому ${colored(r.c,gn)}: ${ENDRULE[gn]}.`:''));next()};return}
- if(G.id==='zgoda'){const [e,w,gn,c,note]=r;const right=adj(c,gn)+' '+w;
-  const wrongE=['m','f','n'].filter(x=>adj(c,x)!==adj(c,gn)).map(x=>adj(c,x)+' '+w);const oc=pick(COLORS.filter(x=>x!==c));
-  const opts=UI.shuffle([right,pick(wrongE),adj(oc,gn)+' '+w]);
-  g.innerHTML=`<div class="emo">${e}</div><div class="prompt">Jaki kolor? <small>${w} — ${GN[gn]}</small></div><div class="ch">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`;$('nx').hidden=true;
+ if(G.id==='zgoda'){const [e,w,g0,c,note]=r.x,gn=gOf(w,g0),acc=r.c==='acc';
+  const right=acc?form(c,gn,'acc')+' '+nAcc(w,gn):form(c,gn)+' '+w;let wr=[];
+  if(!acc)wr=['m','f','n'].map(x=>form(c,x)+' '+w);
+  else{const nom=form(c,gn)+' '+w;wr=[nom,form(c,gn,'acc')+' '+w,form(c,gn)+' '+nAcc(w,gn),form(c,'f','acc')+' '+nAcc(w,gn),(gn==='pl'?genOf(c):form(c,'ma','acc'))+' '+w]}
+  const opts=UI.shuffle([right,...UI.shuffle([...new Set(wr)].filter(x=>x!==right)).slice(0,2)]);
+  g.innerHTML=`<div class="gt">${acc?'Винительный падеж':'Согласуй цвет'}</div>${stage(`<div class="emo">${e}</div>`)}
+   <div class="prompt">${acc?'Widzę… <small>'+w+' — '+GN[g0]+(gn==='ma'?', живое':'')+' · цвет: '+(RU[c]||c).split(',')[0]+'</small>':QW[gn]+' '+w+'?<small>'+w+' — '+GN[g0]+'</small>'}</div>
+   <div class="ch">${opts.map(o=>`<button>${o}</button>`).join('')}</div>
+   <details class="how"><summary>Окончания цвета</summary><div><b>Kto? Co?</b> czerwony (м.) · czerwona (ж.) · czerwone (ср., мн.)<br><b>Widzę kogo? co?</b> czerwony balon · czarnego kota · czerwoną różę · czerwone jabłko · czerwone wiśnie<br>На <b>-ki</b>: niebieski → niebieska, niebieskie, niebieskiego</div></details>`;$('nx').hidden=true;
   g.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{if(checked)return;const good=b.textContent===right;score(good);
    g.querySelectorAll('.ch button').forEach(x=>{if(x.textContent===right)x.className='ok';else if(x===b)x.className='no'});$('nx').hidden=false;
-   feedback((good?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> Правильно: <b>'+right+'</b>. ')+`<br>${colored(c,gn)} ${w} — ${ENDRULE[gn]}. ${RU[c]?'('+RU[c]+')':''}${note?'<br>⚠ '+note:''}`);next()});return}
+   feedback((good?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> Правильно: <b>'+right+'</b>. ')+'<br>'+(acc?ACCRULE[gn]:`${colored(c,g0==='pl'?'pl':g0)} ${w} — ${ENDRULE[gn]}`)+'. '+(RU[c]?'('+RU[c]+')':'')+(note?'<br>⚠ '+note:''));next()});return}
  if(G.id[0]==='n'){const n=r,W=build(n),flat=W.flat();st={n,W,flat,pick:[]};
   const pool=flat.map(t=>t.t);flat.forEach(t=>{if(TWIN[t.t]&&!pool.includes(TWIN[t.t]))pool.push(TWIN[t.t])});
   const extra=UI.shuffle(['naście','dzieści','dziesiąt','sta','set','cztery','pięć','jeden','dwa','siedem']).filter(x=>!pool.includes(x));while(pool.length<Math.min(10,flat.length+4))pool.push(extra.shift());
   st.tiles=UI.shuffle(pool).map(t=>T(t,(flat.find(f=>f.t===t)||{}).k||KIND[t]||'u'));
-  g.innerHTML=`<div class="num"><b>${n.toLocaleString('pl-PL')}</b><button class="say" id="sy" aria-label="Послушать">🔊</button></div>
+  g.innerHTML=`<div class="gt">${G.b}</div>${stage(`<div class="num"><b>${n.toLocaleString('pl-PL')}</b><button class="say" id="sy" aria-label="Послушать">🔊</button></div>`)}
    <div class="ans" id="an"></div><div class="tiles" id="tl">${st.tiles.map((t,i)=>`<button class="k-${t.k}" data-i="${i}">${t.t}</button>`).join('')}</div>
    <div class="row2"><button class="ghost" id="bk">⌫ Стереть</button></div>
    <details class="how"><summary>Как собираются числа</summary><div><span style="--c:#5BE39B">-naście</span> — 11–19: jede‑naście, czter‑naście, pięt‑naście<br>
@@ -226,25 +277,27 @@ function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx')
   $('bk').onclick=()=>{if(checked)return;st.pick.pop();draw()};
   $('sy').onclick=()=>UI.toggle('n-'+n,[['K',said(W)]],.9);st.draw=draw;draw();return}
  if(G.id==='mies'){if(r==='order'){st={next:0,miss:0,order:UI.shuffle(MON.map((m,i)=>i))};
-   g.innerHTML=`<div class="prompt">Расставьте месяцы по порядку<small>нажимайте: сначала styczeń, потом luty…</small></div><div class="mgrid" id="mg">${st.order.map(i=>`<button data-i="${i}">${MON[i]}</button>`).join('')}</div>`;$('nx').hidden=true;
+   g.innerHTML=`<div class="gt">Месяцы</div><div class="prompt">Расставьте по порядку<small>нажимайте месяцы — они встанут в календарь</small></div><div class="mgrid" id="mg">${st.order.map(i=>`<button data-i="${i}">${MON[i]}</button>`).join('')}</div>
+    <div class="cal" id="cal"><h4>Kalendarz</h4>${MON.map((m,i)=>`<div class="${i?'':'now'}"><i>${SEA[i]}</i>${i+1}</div>`).join('')}</div>`;$('nx').hidden=true;
    $('mg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
-    if(i===st.next){$('rl').hidden=true;b.classList.remove('shake');b.classList.add('done');b.innerHTML=`${MON[i]}<small>${i+1}</small>`;st.next++;
+    if(i===st.next){$('rl').hidden=true;b.classList.remove('shake');b.classList.add('gone');const cs=$('cal').querySelectorAll('div');cs[i].className='f';cs[i].innerHTML=`<i>${SEA[i]}</i>${MON[i]}`;st.next++;if(cs[st.next])cs[st.next].classList.add('now');
      if(st.next===12){const good=st.miss<=2;score(good);$('nx').hidden=false;feedback(good?`<b class="good">Отлично!</b> Ошибок: ${st.miss}.`:`<b class="bad">Ошибок: ${st.miss}.</b> Повторите порядок ещё раз позже.`);next()}}
     else{st.miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const h=HINT[st.next];feedback(`Сейчас нужен <b>${st.next+1}-й</b> месяц.${h?' Подсказка: '+h:''}`)}});return}
   const right=r.f?r.f[2]:r.o,opts=UI.shuffle([right,...UI.shuffle([(right+1)%12,(right+11)%12,(right+2)%12,(right+6)%12]).slice(0,2)]);
-  g.innerHTML=r.f?`<div class="emo">${r.f[0]}</div><div class="prompt">${r.f[1]}<small>в каком месяце?</small></div>`:`<div class="prompt" style="margin-top:24px">Który miesiąc jest <b>${ORD[r.o]}</b>?<small>${r.o+1}-й месяц года</small></div>`;
+  g.innerHTML='<div class="gt">Месяцы</div>'+(r.f?stage(`<div class="emo">${r.f[0]}</div>`)+`<div class="prompt">${r.f[1]}<small>в каком месяце?</small></div>`:stage(`<div class="emo">📅</div>`)+`<div class="prompt">Który miesiąc jest <b>${ORD[r.o]}</b>?<small>${r.o+1}-й месяц года</small></div>`);
   g.insertAdjacentHTML('beforeend',`<div class="ch">${opts.map(o=>`<button data-i="${o}">${MON[o]}</button>`).join('')}</div>`);$('nx').hidden=true;
   g.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{if(checked)return;const good=+b.dataset.i===right;score(good);
    g.querySelectorAll('.ch button').forEach(x=>{if(+x.dataset.i===right)x.className='ok';else if(x===b)x.className='no'});$('nx').hidden=false;
    feedback((good?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> Правильно: <b>'+MON[right]+'</b>. ')+(HINT[right]?'<br>'+HINT[right]:''));next()})}}
 $('nx').onclick=()=>{
- if(!checked&&G.id[0]==='n'){const got=st.pick.map(i=>st.tiles[i]),want=st.flat;let bad=-1;
+ if(vi===ri&&!checked&&G.id[0]==='n'){const got=st.pick.map(i=>st.tiles[i]),want=st.flat;let bad=-1;
   for(let j=0;j<Math.max(got.length,want.length);j++){if(!got[j]||!want[j]||got[j].t!==want[j].t){bad=j;break}}
   const right=bad<0;score(right);checked=true;$('tl').querySelectorAll('button').forEach(b=>b.classList.add('used'));
   if(!right){const sp=$('an').querySelectorAll('span');if(sp[bad])sp[bad].classList.add('bad')}
   const correct=st.W.map(w=>w.map(t=>`<span class="k-${t.k}" style="color:var(--c)">${t.t}</span>`).join('')).join(' ');
   feedback((right?'<b class="good">Верно!</b> ':'<b class="bad">Не совсем.</b> ')+'<br>'+correct+(right?'':'<br>'+(want[bad]?why(want[bad],got[bad]||{},st.n):'Лишние кусочки в конце.')));
-  UI.play('n-'+st.n,[['K',said(st.W)]],.9);$('nx').textContent=ri===R.length-1?'Завершить':'Дальше';return}
+  UI.play('n-'+st.n,[['K',said(st.W)]],.9);$('nx').textContent=ri===R.length-1?'Завершить':'Дальше';save();arrows();return}
+ if(vi<ri){view(ri);return}
  if(!checked)return;ri++;if(ri<R.length){round();return}finish()};
 function finish(){UI.stop();Store.log('gry',ok,R.length);const pc=Math.round(ok/R.length*100),best=Store.setting('gryBest')||{};if(best[G.id]==null||pc>best[G.id]){best[G.id]=pc;Store.setting('gryBest',best)}
  $('pr').textContent=ok+' / '+R.length;$('pp').textContent=pc>=80?'Отлично! Можно переходить на уровень выше.':pc>=50?'Хорошо. Ещё пара раундов — и закрепится.':'Посмотрите подсказки и сыграйте ещё раз.';
