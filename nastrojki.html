@@ -42,6 +42,7 @@
 .pop2{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);z-index:30;border:solid 24px;border-image:url(img/n-frame.webp) 90 fill / 24px;padding:0 4px;text-align:center;font:500 17px/1.5 Lora;color:#e6dcff}
 .pop2 h3{font:700 24px "Cormorant Garamond",serif;color:var(--gold)}
 .pop2 .r2{display:flex;gap:8px;margin-top:12px}.pop2 .r2 button{flex:1;padding:11px;border-radius:12px;border:0;font:700 16px Lora;cursor:pointer}
+.btns button.hl{box-shadow:0 0 0 2px #F3D28B,0 0 16px #ffcf6a88}
 </style>
 </head>
 <body>
@@ -70,8 +71,10 @@
 
     <div class="sec">
       <h3>Напоминание</h3>
-      <div class="line"><div class="t"><b>Напоминать</b><small>в учебный день, если ещё не занимались</small></div><div class="sw" id="sw" role="switch" aria-label="Напоминание"></div></div>
+      <div class="note2" style="margin-top:0">Приложение работает без сервера и не может само присылать уведомления. Поэтому напоминание ставится в календарь телефона: в ваши учебные дни, в выбранное время.</div>
       <label class="fld"><span>Во сколько</span><input type="time" class="tm" id="tm" step="300"></label>
+      <div class="btns" style="margin-top:16px"><button id="bCal">Добавить в календарь телефона</button></div>
+      <div class="note2" id="calN"></div>
     </div>
 
     <div class="sec">
@@ -115,16 +118,27 @@ function wdNote(){const p=Store.plan(),h=m=>m>=60?Math.floor(m/60)+' ч'+(m%60?'
   Store.setProfile({wd:w.sort()});set();wdNote();saved()});wdNote()}
 UI.datePick(fDate,P.date,v=>{Store.setProfile({date:v});saved();wdNote()});
 seg(fLang,Store.setting('lang')||'ru',v=>{Store.setting('lang',v);location.reload()});
-const on=Store.setting('remind');sw.classList.toggle('on',!!on);sw.setAttribute('aria-checked',!!on);
-tm.value=Store.setting('remindAt')||'19:00';tm.disabled=!on;tm.onchange=()=>{if(!tm.value)return;Store.setting('remindAt',tm.value);UI.toast('Напомню в '+tm.value)};
-sw.onclick=()=>{const v=!sw.classList.contains('on');sw.classList.toggle('on',v);sw.setAttribute('aria-checked',v);Store.setting('remind',v);tm.disabled=!v;UI.toast(v?'Напомню в '+tm.value:'Напоминание выключено')};
-bExp.onclick=()=>{const blob=new Blob([Store.exportJSON()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lingoria-progress-'+Store.dayKey()+'.json';a.click();UI.toast('Копия сохранена в загрузки')};
+// напоминание = повторяющееся событие календаря (.ics) по учебным дням
+tm.value=Store.setting('remindAt')||'19:00';tm.onchange=()=>{if(tm.value)Store.setting('remindAt',tm.value)};
+function calNote(){const c=Store.setting('calAdded');calN.textContent=c?'Добавлено '+new Date(c.at).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+': '+c.days+', '+c.time+'. Если поменяете дни или время — добавьте заново, а старое событие удалите в календаре.':''}calNote();
+bCal.onclick=()=>{const BY=['MO','TU','WE','TH','FR','SA','SU'],N=['пн','вт','ср','чт','пт','сб','вс'],wd=Store.studyDays(),[hh,mm]=(tm.value||'19:00').split(':').map(Number),min=(Store.profile()||{}).minutes||30;
+ const d=new Date();d.setHours(hh,mm,0,0);while(!wd.includes((d.getDay()+6)%7)||d<new Date())d.setDate(d.getDate()+1);
+ const p=n=>String(n).padStart(2,'0'),loc=x=>x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+'T'+p(x.getHours())+p(x.getMinutes())+'00',z=new Date(),utc=z.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const url=location.href.replace(/nastrojki\.html.*$/,'index.html');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lingoria//RU','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:lingoria-remind-'+Date.now()+'@lingoria','DTSTAMP:'+utc,'DTSTART:'+loc(d),'DURATION:PT'+min+'M',
+  'RRULE:FREQ=WEEKLY;BYDAY='+wd.map(i=>BY[i]).join(','),'SUMMARY:Lingoria · польский '+min+' мин','DESCRIPTION:Рецепт дня ждёт. '+url,'URL:'+url,
+  'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Пора варить эликсир','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lingoria-napominanie.ics';document.body.appendChild(a);a.click();a.remove();
+ Store.setting('remindAt',tm.value||'19:00');Store.setting('calAdded',{at:Date.now(),days:wd.length===7?'каждый день':wd.map(i=>N[i]).join(', '),time:tm.value||'19:00'});calNote();
+ UI.toast('Откройте файл — телефон предложит добавить событие в календарь',4500)};
+bExp.onclick=()=>{Store.setting('lastExport',Date.now());const blob=new Blob([Store.exportJSON()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lingoria-progress-'+Store.dayKey()+'.json';a.click();UI.toast('Копия сохранена в загрузки')};
 bImp.onclick=()=>fImp.click();
 fImp.onchange=()=>{const f=fImp.files[0];if(!f)return;f.text().then(t=>{try{Store.importJSON(t);UI.toast('Прогресс загружен');setTimeout(()=>location.reload(),800)}catch(e){UI.toast(e.message)}})};
 bRe.onclick=()=>{const p=document.createElement('div');p.className='pop2';p.innerHTML='<h3>Пройти тест заново?</h3>Прогресс, серия и ошибки начнутся с нуля. Если хотите их сохранить, сначала нажмите «Сохранить копию прогресса».<div class="r2"><button id="rN" style="background:#2a2140;color:#efe6ff">Отмена</button><button id="rY" style="background:#e0a443;color:#3b2414">Начать заново</button></div>';
   document.querySelector('.phone').appendChild(p);rN.onclick=()=>p.remove();rY.onclick=()=>{const lang=Store.setting('lang');Store.reset();if(lang)Store.setting('lang',lang);location.replace('start.html')}};
 }
 </script>
+<script>if(location.hash==='#bExp')setTimeout(()=>{{const sc=document.querySelector('.screen');sc.scrollTop+=bExp.getBoundingClientRect().top-sc.getBoundingClientRect().top-sc.clientHeight/2}bExp.classList.add('hl')},300)</script>
 <script src="js/nav.js"></script>
 </body>
 </html>

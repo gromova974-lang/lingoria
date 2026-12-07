@@ -67,13 +67,18 @@
     groupPct:ids=>{const v=ids.map(i=>eff(S.topics[i])).filter(x=>x!=null);return v.length?pct(v.reduce((a,b)=>a+b,0)/v.length):null},
     partPct(part){if(part==='gramatyka')return Store.groupPct(B1_TOPICS);return pct(eff(S.parts[part]))},
     parts(){const o={};PARTS.forEach(p=>o[p]=Store.partPct(p));return o},
-    // путь к B2: B1 (все части ≥ 50%) — это 60% пути
-    elixir(){const v=PARTS.map(p=>Store.partPct(p)||0);return Math.round(v.reduce((a,b)=>a+b,0)/v.length*0.6)},
+    // Эликсир — путь к B2 по шкале экзамена. Отметка B1 (60) = каждая часть ≥ 50%, как порог на экзамене;
+    // B2 (100) = каждая часть 100%. Часть до 50% даёт 0–60, выше 50% — 60–100. Пока хотя бы одна часть
+    // ниже 50% или ещё не проверена, эликсир не переходит отметку B1 (не больше 59).
+    elixir(){const v=PARTS.map(p=>Store.partPct(p)),k=v.filter(x=>x!=null);if(!k.length)return 0;
+      const f=p=>p<=50?p/50*60:60+(p-50)/50*40,e=k.reduce((a,p)=>a+f(p),0)/PARTS.length;
+      return Math.round(v.some(x=>x==null||x<50)?Math.min(59,e):e)},
+    elixirInfo(){const v=PARTS.map(p=>[p,Store.partPct(p)]);return{untested:v.filter(x=>x[1]==null).map(x=>x[0]),below:v.filter(x=>x[1]!=null&&x[1]<50).map(x=>x[0])}},
     weakest(){const pp=Store.parts();let best=null;for(const k of PARTS){const v=pp[k];const score=v==null?-1:v;if(best==null||score<best[1])best=[k,score]}return{part:best[0],pct:pp[best[0]]}},
     weakestTopic(){let b=null;for(const k of B1_TOPICS){const v=eff(S.topics[k]);if(b==null||v<b[1])b=[k,v]}return b[0]},
     // результат занятия по теме грамматики
-    recordTopic(id,ok,total){if(!total)return;Store.log('g:'+id,ok,total);const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;S.xp+=ok*10;Store.touch();save()},
-    recordPart(part,ok,total){if(!total)return;Store.log(part,ok,total);const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);S.xp+=ok*10;Store.touch();save()},
+    recordTopic(id,ok,total){if(!total)return;Store.log('g:'+id,ok,total);const o=S.topics[id]||(S.topics[id]={p:.3,last:now(),half:3,n:0});learn(o,ok/total);if(id==='g08'||id==='g13')S.stats.endingsOk+=ok;save()},
+    recordPart(part,ok,total){if(!total)return;Store.log(part,ok,total);const o=S.parts[part]||(S.parts[part]={p:.3,last:now(),half:5,n:0});learn(o,ok/total);save()},
     touch(){const k=dayKey();S.days[k]=(S.days[k]||0)+1;const st=Store.streak();
       if(st>0&&st%7===0&&S.amAward!==k){S.amAward=k;if(S.amulets<2){S.amulets++;S.settings.amNote='🛡 Новый защитный амулет за '+st+' дней подряд! Он спасёт один пропуск.'}}save()},
     // серия = учебные дни подряд; дни отдыха пропускаются
@@ -102,9 +107,12 @@
     dueCounts(){const t=now(),d=[0,0,0];S.errors.forEach(e=>{if(e.due<=t)d[0]++;else if(e.due<=t+DAY*1.5)d[1]++;else if(e.due<=t+DAY*3.5)d[2]++});return d},
     gradeError(id,g){const e=S.errors.find(x=>x.id===id);if(!e)return;const IV=[1,3,7,14,30,60];
       if(g===0){e.step=0;e.due=now()+10*60e3}else if(g===1){e.due=now()+DAY}else{e.due=now()+IV[Math.min(e.step,IV.length-1)]*DAY;e.step++}
-      if(g>0)S.xp+=5;Store.log('rev',g>0?1:0,1);save()},
+      Store.log('rev',g>0?1:0,1)},
     // журнал дня: что делали, сколько верно, сколько ✦ — для итога дня и календаря
-    log(kind,ok,total){const k=dayKey(),L=S.log||(S.log={}),d=L[k]||(L[k]={xp:0,acts:[],min:0});d.acts.push([kind,ok,total,now()]);d.xp+=kind==='rev'?(ok?5:0):ok*10;save()},
+    // Любое законченное занятие проходит через log: пишет журнал дня, начисляет ✦ и отмечает день как учебный.
+    // ✦: 10 за верный ответ, 5 за повторение ошибки; мини-игры — без ✦.
+    log(kind,ok,total){const k=dayKey(),L=S.log||(S.log={}),d=L[k]||(L[k]={xp:0,acts:[],min:0});d.acts.push([kind,ok,total,now()]);
+      const x=kind==='rev'?(ok?5:0):kind==='gry'?0:ok*10;d.xp+=x;S.xp+=x;Store.touch()},
     dayLog:k=>(S.log||{})[k||dayKey()]||null,
     days:()=>S.days,
     // мой словарь

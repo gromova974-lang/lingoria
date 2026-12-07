@@ -46,5 +46,5 @@ h1{flex:1;font:700 32px/1 "Cormorant Garamond",serif;color:var(--gold);text-shad
   background:linear-gradient(90deg,#0000,#ffcf6a 30%,#fff3c4 50%,#ffcf6a 70%,#0000);box-shadow:0 0 12px 3px #ffb547cc}
 .navglow::before{content:"";position:absolute;left:50%;bottom:-1px;width:7px;height:7px;margin-left:-3.5px;transform:rotate(45deg);background:#fff3c4;box-shadow:0 0 10px 3px #ffcf6a;animation:glow 2s infinite}
 .nav img{height:32px;max-width:48px;object-fit:contain;filter:drop-shadow(0 2px 2px #0008)}
-.toast{position:absolute;left:50%;bottom:112px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:14px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 15px Lora,serif;white-space:nowrap;transition:.3s;z-index:9;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:112px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:14px;background:#1a1226ee;border:1px solid #c9973f;color:#FFF3D6;font:600 15px Lora,serif;width:max-content;max-width:90%;text-align:center;line-height:1.4;transition:.3s;z-index:9;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}

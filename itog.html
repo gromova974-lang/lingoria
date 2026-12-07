@@ -51,7 +51,7 @@
 const LOC=Store.setting('lang')==='pl'?'pl-PL':'ru-RU';
 const $=id=>document.getElementById(id);
 const L=Store.dayLog()||{xp:0,acts:[]},R=Store.recipeToday();
-const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов',or:'Орфография',wymowa:'Произношение',wf:'Словообразование'};
+const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов',or:'Орфография',wymowa:'Произношение',wf:'Словообразование',gry:'Мини-игры'};
 {const t=new Date().toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});$('dt').textContent=t[0].toUpperCase()+t.slice(1)}
 $('xp').textContent=L.xp+' ✦';
 let ok=0,tot=0;const g={};

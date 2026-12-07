@@ -81,7 +81,7 @@ let ex=null;if(PR.date){ex=new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+P
 // период: a — первый нажатый день, b — второй; без b выделен один день
 let cur=new Date(today.getFullYear(),today.getMonth(),1),a=null,b=null,sel=today;
 const inR=dt=>a&&dt>=a&&dt<=(b||a);
-const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов'};
+const NAMES={sluchanie:'Аудирование',czytanie:'Чтение',pisanie:'Письмо',mowienie:'Говорение',rev:'Повторение ошибок',words:'Карточки слов',or:'Орфография',wymowa:'Произношение',wf:'Словообразование',gry:'Мини-игры'};
 $('s1').textContent=Store.streak();$('offL').hidden=Store.studyDays().length===7;
 if(ex){const n=Math.ceil((ex-today)/864e5);$('s3').textContent=n>=0?n:'✓';$('s3l').textContent=n>=0?UI.plural(n,'день','дня','дней')+' до '+(PR.goal||'B1'):'экзамен прошёл'}
 function draw(){const y=cur.getFullYear(),m=cur.getMonth();{const t=cur.toLocaleDateString(LOC,{month:'long',year:'numeric'}).replace(/\s*г\.$/,'');$('mn').textContent=t[0].toUpperCase()+t.slice(1)}

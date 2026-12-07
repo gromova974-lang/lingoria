@@ -98,6 +98,8 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
 .tube{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
 .toprow{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:2px}
 .toprow .streak{align-self:auto;margin-top:0}
+.marks span.goal{color:#F3D28B;text-shadow:0 0 8px #ffcf6a}
+#tube{cursor:pointer}
 </style>
 <link rel="stylesheet" href="css/app.css">
 <style>
@@ -173,7 +175,12 @@ const st=Store.streak();
  e.setAttribute('aria-label',st?st+' '+UI.plural(st,'день','дня','дней')+' подряд':'Начните серию');e.title=e.getAttribute('aria-label')}
 // эликсир
 const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').style.setProperty('--p',el+'%');
-document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':Store.isOff()?'✦ Сегодня день отдыха — можно и поварить ✦':'✦ Без занятий эликсир выдыхается ✦';
+// заголовок по цели; отметка цели — ярче; тап по эликсиру объясняет шкалу
+{const G=(Store.profile()||{}).goal,PN={sluchanie:'аудирование',czytanie:'чтение',gramatyka:'грамматику',pisanie:'письмо',mowienie:'говорение'},I=Store.elixirInfo();
+ document.querySelector('.ehead h1').textContent=G==='free'?'Эликсир':'Эликсир '+(G||'B1');
+ const mk=document.querySelectorAll('.marks span');mk.forEach(m=>m.classList.toggle('goal',m.textContent===(G==='B2'?'B2':'B1')));
+ document.getElementById('tube').onclick=()=>UI.toast(I.untested.length?'Отметка B1 — это ≥ 50% в каждой части, как на экзамене. Ещё не проверены: '+I.untested.map(k=>PN[k]).join(', ')+'.':I.below.length?'Отметка B1 — это ≥ 50% в каждой части. Ниже порога: '+I.below.map(k=>PN[k]).join(', ')+'.':'Все части выше порога 50% — уровень B1 по шкале экзамена ✦',5000)}
+document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':Store.isOff()?'✦ Сегодня день отдыха — можно и поварить ✦':'✦ Без занятий эликсир выдыхается ✦';
 // рецепт дня: состав — в js/recipe.js (общий с подсказкой «что дальше» в разделах)
 const RL=Recipe.kinds(),K=RL.map(x=>x.k),R=RL.map(x=>[x.label,x.href]);
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
@@ -187,6 +194,25 @@ function upd(){const d=rows.filter(r=>r.classList.contains('done')).length;
  go.textContent=d==0?'Начать':d==rows.length?'Готово!':'Продолжить';
  go.onclick=()=>{if(n)location.href=R[rows.indexOf(n)][1];else location.href='itog.html'}}
 upd();
+// Защита прогресса: прогресс живёт только в браузере. iPhone стирает данные сайта, который не открывали 7 дней,
+// если он не добавлен на экран «Домой». Поэтому: просим браузер хранить данные надёжно, подсказываем установить
+// приложение и раз в две недели напоминаем сохранить копию. Не чаще раза в 3 дня, не в первый день.
+let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});
+(function(){if(window.self!==window.top||!Store.setting('tour'))return;
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const D=864e5,nd=Object.keys(Store.days()).length,last=Store.setting('nudgeAt')||0;if(nd<2||Date.now()-last<3*D)return;
+ const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const ex=Store.setting('lastExport')||0;let h=null,btn=null,go=null;
+ if(!solo&&!Store.setting('installNo')){h='<b>Сохраните Lingoria на телефоне</b>'+(ios?'Нажмите «Поделиться» внизу Safari, затем «На экран „Домой“». Без этого iPhone может стереть прогресс, если не заходить неделю.':'Меню браузера ⋮ → «Добавить на главный экран». Так приложение открывается одним касанием и прогресс хранится надёжнее.');
+  btn=!ios?'Установить':null;go=()=>{if(BIP){BIP.prompt();BIP=null}else UI.toast('Меню браузера ⋮ → «Добавить на главный экран»',4500)}}
+ else if(nd>=5&&Date.now()-ex>14*D){h='<b>Сохраните копию прогресса</b>Прогресс хранится только на этом телефоне. Копия поможет, если телефон потеряется или браузер очистит данные.';btn='Сохранить копию';go=()=>location.href='nastrojki.html#bExp'}
+ if(!h)return;Store.setting('nudgeAt',Date.now());
+ const st=document.createElement('style');st.textContent=`.keep{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:45;padding:16px;border-radius:18px;background:linear-gradient(#241a3cf5,#160f28f5);box-shadow:inset 0 0 0 1.5px #c9973f99,0 12px 30px #000c;color:#efe6ff;font:500 17px/1.45 Lora,serif}
+.keep b{display:block;font:700 19px/1.3 Lora,serif;color:#F3D28B;margin-bottom:4px}.keep .bs{display:flex;gap:8px;margin-top:12px}
+.keep button{flex:1;min-height:48px;border-radius:14px;border:0;font:700 17px Lora,serif;cursor:pointer}.keep .y{background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414}.keep .n{background:none;color:#cfc4ea;box-shadow:inset 0 0 0 1px #c9973f66}`;document.head.appendChild(st);
+ const k=document.createElement('div');k.className='keep';k.setAttribute('role','status');k.innerHTML=h+'<div class="bs">'+(btn?'<button class="y">'+btn+'</button>':'')+'<button class="n">'+(btn?'Позже':'Понятно')+'</button></div>';
+ document.querySelector('.phone').appendChild(k);const close=()=>k.remove();
+ k.querySelector('.n').onclick=close;if(btn)k.querySelector('.y').onclick=()=>{close();go()}})();
 // знакомство при первом запуске: три подсказки — рецепт, тренировки, экзамен
 (function(){if(window.self!==window.top||Store.setting('tour'))return;
  const ph=document.querySelector('.phone'),nav=[...document.querySelectorAll('.nav a')];

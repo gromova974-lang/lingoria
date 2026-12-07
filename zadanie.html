@@ -262,7 +262,7 @@ function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='ch
 bc.onclick=check;
 function next(){document.querySelector('.phone').classList.remove('dim');n++;if(n<Q.length){load();return}
  for(const t in res)Store.recordTopic(t,res[t].ok,res[t].n);
- Store.recipeHit('gram');
+ Store.recipeHit(MIX?'mix':'gram');
  tube.style.setProperty('--p','100%');
  sheet.className='sheet on good final';
  sheet.innerHTML=`<h3>Зелье сварено!</h3><span class="gold">${right} из ${Q.length}</span><div class="why">Вы получили ${score} ✦. ${right<Q.length?'Ошибки попали в «Повторение ошибок».':'Без единой ошибки!'}</div><button class="train" onclick="location.href='index.html'">На главную</button>`}
