@@ -14,6 +14,154 @@
  ],
  "tasks": [
   {
+   "id": "ma1",
+   "kind": "monolog",
+   "lvl": "A2",
+   "title": "O sobie",
+   "plan": [
+    "Jak masz na imię i skąd jesteś?",
+    "Gdzie mieszkasz i z kim?",
+    "Czym się zajmujesz?",
+    "Co lubisz robić w wolnym czasie?"
+   ],
+   "phrases": [
+    "Mam na imię… i jestem z Białorusi.",
+    "Mieszkam w… z…",
+    "Pracuję jako… / Uczę się…",
+    "W wolnym czasie lubię…"
+   ]
+  },
+  {
+   "id": "ma2",
+   "kind": "monolog",
+   "lvl": "A2",
+   "title": "Mój zwykły dzień",
+   "plan": [
+    "O której wstajesz i co jesz na śniadanie?",
+    "Jak jedziesz do pracy albo na kurs?",
+    "Co robisz po południu?",
+    "Co robisz wieczorem?"
+   ],
+   "phrases": [
+    "Zwykle wstaję o…",
+    "Na śniadanie jem…",
+    "Jadę do pracy autobusem / tramwajem.",
+    "Wieczorem oglądam… / czytam…"
+   ]
+  },
+  {
+   "id": "ma3",
+   "kind": "monolog",
+   "lvl": "A2",
+   "title": "Moja rodzina",
+   "plan": [
+    "Ile osób jest w twojej rodzinie?",
+    "Kto to jest i gdzie mieszka?",
+    "Czym się zajmują?",
+    "Jak często się widzicie?"
+   ],
+   "phrases": [
+    "Moja rodzina jest mała / duża.",
+    "Mam starszego brata / młodszą siostrę.",
+    "Mama pracuje jako…",
+    "Widzimy się raz w tygodniu / w święta."
+   ]
+  },
+  {
+   "id": "ma4",
+   "kind": "monolog",
+   "lvl": "A2",
+   "title": "Moje mieszkanie",
+   "plan": [
+    "Gdzie jest twoje mieszkanie?",
+    "Ile ma pokoi?",
+    "Co jest w twoim pokoju?",
+    "Co ci się podoba, a co nie?"
+   ],
+   "phrases": [
+    "Mieszkam w bloku / w kamienicy na…",
+    "Mieszkanie ma dwa pokoje, kuchnię i łazienkę.",
+    "W moim pokoju jest…",
+    "Podoba mi się…, ale nie podoba mi się…"
+   ]
+  },
+  {
+   "id": "sa1",
+   "kind": "sytuacja",
+   "lvl": "A2",
+   "title": "W sklepie",
+   "role": "Jesteś w sklepie z ubraniami. Chcesz kupić kurtkę.",
+   "plan": [
+    "Przywitaj się i powiedz, czego szukasz.",
+    "Powiedz, jaki rozmiar i kolor chcesz.",
+    "Zapytaj o cenę.",
+    "Zapytaj, czy możesz zapłacić kartą."
+   ],
+   "phrases": [
+    "Dzień dobry, szukam kurtki.",
+    "Noszę rozmiar M. Czy jest w kolorze niebieskim?",
+    "Ile kosztuje ta kurtka?",
+    "Czy mogę zapłacić kartą?"
+   ]
+  },
+  {
+   "id": "sa2",
+   "kind": "sytuacja",
+   "lvl": "A2",
+   "title": "Na poczcie",
+   "role": "Jesteś na poczcie. Chcesz wysłać paczkę do Mińska.",
+   "plan": [
+    "Przywitaj się i powiedz, co chcesz wysłać i dokąd.",
+    "Zapytaj, ile to kosztuje.",
+    "Zapytaj, kiedy paczka dojdzie.",
+    "Podziękuj i pożegnaj się."
+   ],
+   "phrases": [
+    "Dzień dobry, chciałabym / chciałbym wysłać paczkę na Białoruś.",
+    "Ile kosztuje przesyłka?",
+    "Kiedy paczka dojdzie?",
+    "Dziękuję, do widzenia."
+   ]
+  },
+  {
+   "id": "sa3",
+   "kind": "sytuacja",
+   "lvl": "A2",
+   "title": "W restauracji",
+   "role": "Jesteś w restauracji z koleżanką. Kelner podchodzi do stolika.",
+   "plan": [
+    "Poproś o menu.",
+    "Zamów danie i napój.",
+    "Zapytaj, czy danie jest ostre albo wegetariańskie.",
+    "Poproś o rachunek."
+   ],
+   "phrases": [
+    "Poproszę menu.",
+    "Dla mnie zupa pomidorowa i woda.",
+    "Czy to danie jest ostre?",
+    "Poproszę rachunek."
+   ]
+  },
+  {
+   "id": "sa4",
+   "kind": "sytuacja",
+   "lvl": "A2",
+   "title": "Na dworcu",
+   "role": "Jesteś na dworcu. Chcesz pojechać pociągiem do Krakowa.",
+   "plan": [
+    "Zapytaj, o której jest pociąg do Krakowa.",
+    "Kup bilet w jedną stronę albo w obie strony.",
+    "Zapytaj, z którego peronu odjeżdża pociąg.",
+    "Zapytaj, ile trwa podróż."
+   ],
+   "phrases": [
+    "O której jest najbliższy pociąg do Krakowa?",
+    "Poproszę bilet normalny w obie strony.",
+    "Z którego peronu odjeżdża pociąg?",
+    "Ile trwa podróż?"
+   ]
+  },
+  {
    "id": "o1",
    "kind": "opis",
    "lvl": "B1",

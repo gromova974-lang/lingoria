@@ -191,7 +191,7 @@ let release=null;
 const closeSheet=()=>{shade.classList.remove('on');ts.classList.remove('on');if(release){const r=release;release=null;r()}};shade.onclick=closeSheet;tsx.onclick=closeSheet;
 document.querySelectorAll('.grid .card:not(#wcard)').forEach((c,i)=>{const k=ORDER[i],v=pp[k];c.removeAttribute('data-soon');c.removeAttribute('onclick');
  c.style.setProperty('--p',(v||0)+'%');const pc=c.querySelector('.pc');if(pc){pc.innerHTML=v==null?'':v+'<small>%</small>';pc.hidden=v==null}
- const seal=c.querySelector('.seal');seal.className='seal '+(v==null?'none':v>=50?'ok':'bad');seal.textContent=v==null?'?':v>=50?'✓':'!';
+ const seal=c.querySelector('.seal');{const m=Store.passMark();seal.className='seal '+(v==null?'none':v>=m?'ok':'bad');seal.textContent=v==null?'?':v>=m?'✓':'!'}
  c.onclick=()=>openPart(k)});
 wcard.onclick=()=>openPart('slowa');
 // карточки открываются и с клавиатуры (Enter/пробел — общий обработчик role="button" в ui.js)

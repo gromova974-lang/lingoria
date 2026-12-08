@@ -173,12 +173,12 @@ const el=Store.elixir();pct.textContent=el+'%';document.getElementById('tube').s
 {const G=(Store.profile()||{}).goal,PN={sluchanie:'аудирование',czytanie:'чтение',gramatyka:'грамматику',pisanie:'письмо',mowienie:'говорение'},I=Store.elixirInfo();
  document.querySelector('.ehead h1').textContent=G==='free'?'Эликсир':'Эликсир '+(G||'B1');
  const mk=document.querySelectorAll('.marks span');mk.forEach(m=>m.classList.toggle('goal',m.textContent===(G==='B2'?'B2':'B1')));
- document.getElementById('tube').onclick=()=>UI.toast(I.untested.length?'Отметка B1 — это ≥ 50% в каждой части, как на экзамене. Ещё не проверены: '+I.untested.map(k=>PN[k]).join(', ')+'.':I.below.length?'Отметка B1 — это ≥ 50% в каждой части. Ниже порога: '+I.below.map(k=>PN[k]).join(', ')+'.':'Все части выше порога 50% — уровень B1 по шкале экзамена ✦',5000)}
+ document.getElementById('tube').onclick=()=>UI.toast((I.mark===60?'Для B2 на экзамене нужно ≥ 60% в каждой части.':'Для B1 на экзамене нужно ≥ 50% в каждой части.')+(I.untested.length?' Ещё не проверены: '+I.untested.map(k=>PN[k]).join(', ')+'.':I.below.length?' Ниже порога: '+I.below.map(k=>PN[k]).join(', ')+'.':' Все части выше порога ✦'),5000)}
 document.querySelector('.sub').innerHTML=Store.studiedToday()?'✦ Сегодня вы уже варили эликсир ✦':Store.isOff()?'✦ Сегодня день отдыха — можно и поварить ✦':'✦ Без занятий эликсир выдыхается ✦';
 // рецепт дня: состав — в js/recipe.js (общий с подсказкой «что дальше» в разделах)
 const RL=Recipe.kinds(),K=RL.map(x=>x.k),R=RL.map(x=>[x.label,x.href]);
 const rows=[...document.querySelectorAll('.row')],done=Store.recipeToday();
-const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.5,.17,.17,.16];
+const MIN=(Store.profile()&&Store.profile().minutes)||60,SPLIT=[.3,.3,.2,.2];
 rows.forEach((r,i)=>{r.dataset.t=Math.max(2,Math.round(MIN*SPLIT[i]))+' мин'});document.querySelector('.time').textContent='⏱ '+MIN+' мин';
 rows.forEach((r,i)=>{r.querySelector('img').src=RL[i].ico;r.querySelector('span').textContent=R[i][0];r.classList.toggle('done',done.includes(i));r.onclick=()=>location.href=R[i][1]});
 const go=document.getElementById('go');

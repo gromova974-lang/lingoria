@@ -233,7 +233,7 @@ async function start(){if(asking)return;const my=++att;asking=true;clearInterval
  $('mic').classList.add('on');$('mic').setAttribute('aria-label','Остановить запись');
  tick=setInterval(()=>{left++;show();if(left>=180)stop()},1000)}
 function stop(){phase='done';clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}
- $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');if(left<45)UI.toast('Меньше 45 секунд — на экзамене этого мало. Можно записать заново',3500);
+ $('mic').classList.remove('on');$('mic').setAttribute('aria-label','Записать заново');{const mn=T.lvl==='A1'||T.lvl==='A2'?20:45;if(left<mn)UI.toast(mn===45?'Меньше 45 секунд — на экзамене этого мало. Можно записать заново':'Меньше 20 секунд — попробуйте сказать по фразе на каждый пункт плана',3500)}
  $('cr').innerHTML=D.criteria.map((c,i)=>`<label><input type="checkbox" data-i="${i}">${c}</label>`).join('');step('done');if(rec)$('au').hidden=false;
  // разбор — только для этой же попытки: выход в список, другое задание или новая запись его отменяют
  const my=att;clearTimeout(fbT);fbT=setTimeout(()=>{fbT=0;if(my===att&&phase==='done')feedback()},700)}
@@ -267,7 +267,13 @@ $('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;St
  const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');setTimeout(list,1200)};
 $('cl').onclick=list;
 UI.data('mowienie').then(d=>{D=d;$('kd').innerHTML='<button class="on" data-k="">Все</button>'+Object.entries(d.kinds).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
- $('kd').querySelectorAll('button').forEach(b=>b.onclick=()=>{K=b.dataset.k;$('kd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list()});list()});
+ $('kd').querySelectorAll('button').forEach(b=>b.onclick=()=>{K=b.dataset.k;$('kd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list()});const qp=new URLSearchParams(location.search),LVQ=qp.get('lvl'),IDQ=qp.get('id');
+ if(IDQ&&d.tasks.some(t=>t.id===IDQ))open(IDQ);
+ else if(LVQ){// из рецепта дня: задание по уровню грамматики; сделанные — в конец, выбор стабилен в течение дня
+  const ok={lo:t=>t.lvl==='A2'&&t.kind!=='opis',mid:t=>t.lvl==='A2'||(t.lvl==='B1'&&t.kind==='sytuacja'),hi:t=>t.lvl==='B1',b2:t=>t.lvl==='B2'||t.lvl==='B1'}[LVQ]||(t=>t.lvl==='B1');
+  const TR=(Store.profile()||{}).track,dn=doneM(),pool=d.tasks.filter(t=>(!t.tr||t.tr===TR)&&ok(t)),fresh=pool.filter(t=>!dn.includes(t.id)),P=fresh.length?fresh:pool;
+  if(P.length)open(P[Math.floor(Date.now()/864e5)%P.length].id);else list()}
+ else list()});
 </script>
 <script src="js/nav.js"></script>
 </body>

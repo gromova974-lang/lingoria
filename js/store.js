@@ -189,7 +189,9 @@
     elixir(){const v=PARTS.map(p=>Store.partPct(p)),k=v.filter(x=>x!=null);if(!k.length)return 0;
       const f=p=>p<=50?p/50*60:60+(p-50)/50*40,e=k.reduce((a,p)=>a+f(p),0)/PARTS.length;
       return Math.round(v.some(x=>x==null||x<50)?Math.min(59,e):e)},
-    elixirInfo(){const v=PARTS.map(p=>[p,Store.partPct(p)]);return{untested:v.filter(x=>x[1]==null).map(x=>x[0]),below:v.filter(x=>x[1]!=null&&x[1]<50).map(x=>x[0])}},
+    // порог сдачи каждой части: B1 — 50%, B2 — 60% (Dz.U. 2016 poz. 405, §23)
+    passMark:()=>((S.profile||{}).goal==='B2'?60:50),
+    elixirInfo(){const m=Store.passMark(),v=PARTS.map(p=>[p,Store.partPct(p)]);return{mark:m,untested:v.filter(x=>x[1]==null).map(x=>x[0]),below:v.filter(x=>x[1]!=null&&x[1]<m).map(x=>x[0])}},
     weakest(){const pp=Store.parts();let best=null;for(const k of PARTS){const v=pp[k];const score=v==null?-1:v;if(best==null||score<best[1])best=[k,score]}return{part:best[0],pct:pp[best[0]]}},
     weakestTopic(){let b=null;for(const k of B1_TOPICS){const v=eff(S.topics[k]);if(b==null||v<b[1])b=[k,v]}return b[0]},
     // результат занятия по теме грамматики

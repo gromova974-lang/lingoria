@@ -36,7 +36,7 @@
 .pt .n em{font:500 15px Lora;font-style:normal;color:#9d93b8}
 .thr{position:relative;height:7px;border-radius:9px;background:#0009;box-shadow:inset 0 1px 2px #000,0 0 0 1px #c9973f55;margin-top:3px}
 .thr i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(90deg,var(--c),#fff9);box-shadow:0 0 6px var(--c)}
-.thr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
+.thr::after{content:"";position:absolute;left:var(--m,50%);top:-4px;bottom:-4px;width:2px;background:var(--gold);box-shadow:0 0 5px var(--gold)}
 
 .go{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:56px;margin-top:12px;border:0 solid;border-width:0 30px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 30px;background:none;color:#3b2414;cursor:pointer;animation:pulse 2.4s infinite}
 .go b{font:700 24px/1 "Cormorant Garamond",serif}
@@ -110,6 +110,7 @@ document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('Это�
  document.querySelectorAll('.ready .pt').forEach((el,i)=>{const k=ORDER[i],v=pp[k];el.classList.toggle('none',v==null);
   el.querySelector('.n').innerHTML=UI.PARTS[k]+(v==null?'<em>нет данных</em>':'<span class="gold">'+v+'<small>%</small></span>');
   el.querySelector('.thr').style.setProperty('--p',(v||0)+'%')});
+{const m=Store.passMark();document.querySelectorAll('.thr').forEach(t=>t.style.setProperty('--m',m+'%'));const h=document.querySelector('.ready .hd span');if(h)h.textContent='нужно ≥ '+m+'% в каждой'}
  const PR=Store.profile()||{},M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
  let ed=PR.date?new Date(+PR.date.slice(0,4),+PR.date.slice(5,7)-1,+PR.date.slice(8,10)||20):new Date(Date.now()+182*864e5);
  document.querySelector('.chip').textContent=(PR.goal==='free'?'Ориентир':(PR.goal||'B1'))+' · '+M[ed.getMonth()]+' '+ed.getFullYear();

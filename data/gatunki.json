@@ -1,6 +1,230 @@
 {
- "_info": "Жанры письма из экзамена PKPJ (certyfikatpolski.pl): B1 — list prywatny, zaproszenie, ogłoszenie, e-mail; B2 — krótka forma (gratulacje, zaproszenie) и дłuższa (list formalny, reklamacja, artykuł, rozprawka). Длина — ориентир для тренировки. check — что приложение ищет в тексте (обращение, прощание, ключевые элементы).",
+ "_info": "Жанры письма из экзамена PKPJ (certyfikatpolski.pl): B1 — list prywatny, zaproszenie, ogłoszenie, e-mail; B2 — krótka forma (gratulacje, zaproszenie) и дłuższa (list formalny, reklamacja, artykuł, rozprawka). Длина — ориентир для тренировки. check — что приложение ищет в тексте (обращение, прощание, ключевые элементы). A1–A2 (pytania, wiadomosc, sms, kartka, email_a2) — короткие задания по формату письменной части PKPJ A1/A2 (короткое сообщение, открытка, e-mail): для начала, пока экзаменационный текст B1 слишком труден.",
  "genres": [
+  {
+   "id": "pytania",
+   "lvl": "A1",
+   "name": "Odpowiedzi o sobie",
+   "ru": "Ответы о себе",
+   "ico": "img/ico-text.webp",
+   "len": [
+    15,
+    40
+   ],
+   "task": "Odpowiedz na pytania pełnymi zdaniami: Jak masz na imię i skąd jesteś? Gdzie teraz mieszkasz? Co lubisz robić w wolnym czasie?",
+   "parts": [
+    "Odpowiedź na pierwsze pytanie",
+    "Odpowiedź na drugie pytanie",
+    "Odpowiedź na trzecie pytanie"
+   ],
+   "phrases": [
+    "Mam na imię…",
+    "Jestem z Białorusi.",
+    "Mieszkam w…",
+    "W wolnym czasie lubię…"
+   ],
+   "check": [
+    [
+     "Три полных предложения",
+     "[.!?][^.!?]+[.!?][^.!?]+[.!?]"
+    ],
+    [
+     "Глагол в 1-м лице (jestem, mam, lubię…)",
+     "\\p{L}+(ę|em|am)(?!\\p{L})"
+    ]
+   ],
+   "sample": "Mam na imię Anna i jestem z Białorusi, z Mińska. Teraz mieszkam w Warszawie, na Woli. W wolnym czasie lubię czytać książki i spacerować po parku.",
+   "more": [
+    {
+     "task": "Odpowiedz na pytania pełnymi zdaniami: Gdzie pracujesz albo się uczysz? Jak wygląda twój zwykły dzień? Co robisz w weekend?",
+     "sample": "Pracuję w biurze w centrum miasta. Wstaję o siódmej, jem śniadanie i jadę do pracy tramwajem. Wracam do domu o szóstej. W weekend odpoczywam, gotuję i spotykam się z przyjaciółmi."
+    }
+   ]
+  },
+  {
+   "id": "wiadomosc",
+   "lvl": "A2",
+   "name": "Wiadomość na kartce",
+   "ru": "Записка",
+   "ico": "img/ico-text.webp",
+   "len": [
+    20,
+    40
+   ],
+   "task": "Wychodzisz z domu. Napisz wiadomość do współlokatorki: gdzie idziesz, kiedy wrócisz i o co ją prosisz.",
+   "parts": [
+    "Zwrot do osoby",
+    "Gdzie idziesz / co się stało",
+    "Kiedy wrócisz / kiedy jesteś w domu",
+    "Prośba",
+    "Podpis"
+   ],
+   "phrases": [
+    "Asiu!",
+    "Idę do…",
+    "Wrócę około…",
+    "Czy możesz…?",
+    "Dzięki!"
+   ],
+   "check": [
+    [
+     "Куда идёшь или когда будешь",
+     "(idę|jadę|wrócę|będę)"
+    ],
+    [
+     "Просьба",
+     "(czy (możesz|może|mogłabyś|mógłbyś)|proszę|kup|nakarm|odbierz|zadzwoń)"
+    ]
+   ],
+   "sample": "Asiu!\nIdę do lekarza, a potem do sklepu. Wrócę około 19:00. Czy możesz nakarmić kota i odebrać moją paczkę od sąsiada? Klucz jest u niego. Dzięki!\nAnia",
+   "more": [
+    {
+     "task": "Sąsiada nie ma w domu. Zostaw mu wiadomość: kim jesteś, jaki masz problem (np. woda w łazience) i jak się z tobą skontaktować.",
+     "sample": "Dzień dobry!\nJestem Anna z mieszkania nr 8, piętro niżej. W mojej łazience na suficie jest woda. Czy może Pan sprawdzić swoją łazienkę? Będę w domu po 17:00. Proszę zadzwonić: 600 123 456.\nAnna"
+    }
+   ]
+  },
+  {
+   "id": "sms",
+   "lvl": "A2",
+   "name": "SMS do znajomego",
+   "ru": "Сообщение другу",
+   "ico": "img/ico-text.webp",
+   "len": [
+    20,
+    40
+   ],
+   "task": "Nie możesz przyjść na spotkanie z koleżanką. Napisz SMS: przeproś, wyjaśnij dlaczego i zaproponuj inny termin.",
+   "parts": [
+    "Zwrot do osoby",
+    "Przeprosiny i powód",
+    "Propozycja",
+    "Pożegnanie"
+   ],
+   "phrases": [
+    "Cześć Kasiu!",
+    "Przepraszam, ale dzisiaj nie mogę przyjść, bo…",
+    "Może spotkamy się w…?",
+    "Pa, do zobaczenia!"
+   ],
+   "check": [
+    [
+     "Обращение",
+     "^(cześć|hej|witaj|dzień dobry|droga|drogi|kochana|kochany)"
+    ],
+    [
+     "Предложение (может, давай…)",
+     "(może|proponuję|co powiesz|pasuje|jutro|pojutrze|w (poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę))"
+    ],
+    [
+     "Прощание",
+     "(?<!\\p{L})(pa|do zobaczenia|pozdrawiam|buziaki|całuję|na razie)(?!\\p{L})"
+    ]
+   ],
+   "sample": "Cześć Kasiu! Przepraszam, ale dzisiaj nie mogę przyjść do kawiarni, bo mam gorączkę. Może spotkamy się w sobotę o 15:00? Daj znać. Pa, do zobaczenia!",
+   "more": [
+    {
+     "task": "Spóźnisz się na spotkanie z kolegą. Napisz SMS: że się spóźnisz, dlaczego i o której będziesz. Zaproponuj, gdzie może na ciebie poczekać.",
+     "sample": "Hej Marku! Przepraszam, spóźnię się około 20 minut, bo autobus ma awarię. Będę o 18:20. Może poczekasz na mnie w kawiarni obok kina? Do zobaczenia!"
+    }
+   ]
+  },
+  {
+   "id": "kartka",
+   "lvl": "A2",
+   "name": "Kartka z wakacji",
+   "ru": "Открытка из отпуска",
+   "ico": "img/ico-text.webp",
+   "len": [
+    30,
+    50
+   ],
+   "task": "Jesteś na wakacjach nad morzem. Napisz kartkę do przyjaciółki: gdzie jesteś, z kim, jaka jest pogoda i co robisz.",
+   "parts": [
+    "Zwrot do osoby",
+    "Gdzie i z kim jesteś",
+    "Pogoda",
+    "Co robisz",
+    "Pozdrowienia i podpis"
+   ],
+   "phrases": [
+    "Kochana Olu!",
+    "Pozdrawiam z…",
+    "Jestem tu z…",
+    "Pogoda jest piękna. / Cały czas pada.",
+    "Codziennie chodzę na plażę.",
+    "Ściskam, …"
+   ],
+   "check": [
+    [
+     "Обращение",
+     "^(cześć|hej|witaj|dzień dobry|droga|drogi|kochana|kochany)"
+    ],
+    [
+     "Погода",
+     "(pogod|słońc|słoneczn|pada|deszcz|ciepło|zimno|gorąco|wieje|stopni)"
+    ],
+    [
+     "Прощание",
+     "(pozdrawiam|pozdrowienia|ściskam|całuję|buziaki|do zobaczenia)"
+    ]
+   ],
+   "sample": "Kochana Olu!\nPozdrawiam z Gdańska! Jestem tu z mamą od trzech dni. Pogoda jest piękna, jest słonecznie i ciepło. Codziennie chodzimy na plażę, a wieczorem spacerujemy po starym mieście. Wracam w niedzielę.\nŚciskam, Anna",
+   "more": [
+    {
+     "task": "Jesteś na wycieczce w górach. Napisz kartkę do kolegi z pracy: gdzie jesteś, jak długo, jaka jest pogoda i co ci się najbardziej podoba.",
+     "sample": "Drogi Tomku!\nPozdrawiam z Zakopanego! Jestem tu na tydzień. Pogoda jest zmienna: rano świeci słońce, a po południu często pada. Najbardziej podobają mi się góry i drewniane domy. Wczoraj byłam na Gubałówce.\nPozdrawiam, Anna"
+    }
+   ]
+  },
+  {
+   "id": "email_a2",
+   "lvl": "A2",
+   "name": "Krótki e-mail",
+   "ru": "Короткое письмо",
+   "ico": "img/ico-text.webp",
+   "len": [
+    40,
+    60
+   ],
+   "task": "Koleżanka z kursu była chora i nie była na zajęciach. Napisz do niej e-mail: co robiliście na lekcji, jakie jest zadanie domowe i kiedy jest następna lekcja.",
+   "parts": [
+    "Zwrot do osoby",
+    "Co było na lekcji / kim jesteś",
+    "Najważniejsza informacja",
+    "Kiedy",
+    "Pożegnanie i podpis"
+   ],
+   "phrases": [
+    "Cześć Marto!",
+    "Na lekcji rozmawialiśmy o…",
+    "Na czwartek musimy…",
+    "Następna lekcja jest w…",
+    "Zdrowiej szybko!",
+    "Pozdrawiam"
+   ],
+   "check": [
+    [
+     "Обращение",
+     "^(cześć|hej|witaj|dzień dobry|droga|drogi|kochana|kochany)"
+    ],
+    [
+     "Когда (день или час)",
+     "(poniedział|wtor|środ|czwart|piąt|sobot|niedziel|jutro|o \\d|godzin)"
+    ],
+    [
+     "Прощание",
+     "(?<!\\p{L})(pozdrawiam|pozdrowienia|do zobaczenia|ściskam|trzymaj się|pa)(?!\\p{L})"
+    ]
+   ],
+   "sample": "Cześć Marto!\nNa wczorajszej lekcji rozmawialiśmy o zakupach i uczyliśmy się dopełniacza. Pani Ewa dała nam zadanie domowe: ćwiczenie 5 na stronie 42 i krótki tekst o ulubionym sklepie. Następna lekcja jest w czwartek o 18:00. Zdrowiej szybko!\nPozdrawiam, Anna",
+   "more": [
+    {
+     "task": "Chcesz zaprosić nową sąsiadkę na kawę. Napisz e-mail: przedstaw się, napisz, gdzie mieszkasz, zaproponuj dzień i godzinę i poproś o odpowiedź.",
+     "sample": "Dzień dobry Pani Krystyno!\nNazywam się Anna Kowalczyk i od miesiąca mieszkam w mieszkaniu numer 12, piętro wyżej. Chciałabym zaprosić Panią na kawę i ciasto w sobotę o 16:00. Bardzo proszę o odpowiedź, czy ten termin Pani pasuje.\nPozdrawiam serdecznie, Anna"
+    }
+   ]
+  },
   {
    "id": "prywatny",
    "lvl": "B1",

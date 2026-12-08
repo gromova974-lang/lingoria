@@ -3,24 +3,40 @@
 // Он фиксируется на весь день, чтобы отметки «сделано» не съезжали.
 (function(){
 const ICO={gram:'book',mix:'book',tekst:'book',czytanie:'book',sluchanie:'audio',diktant:'audio',wymowa:'audio',mowienie:'audio',povt:'repeat',slowa:'repeat',pisanie:'text',orto:'text'};
+// Правила и источники — review/RECIPE-RULES.md. Коротко:
+// 1) грамматика каждый день, темы вперемешку; 2) понимание каждый день — аудирование или чтение по очереди,
+// более слабое чаще (на экзамене каждая часть сдаётся отдельно); 3) повторение ошибок или слов;
+// 4) говорение или письмо по очереди, трудность — по освоению грамматики; раз в неделю вместо них — произношение или орфография.
+// Задания для пункта 4 подбираются при составлении рецепта и хранятся до конца дня (Store.recipeSet), чтобы ссылка не менялась.
+const W_BANDS={lo:['pytania','wiadomosc','sms'],mid:['kartka','email_a2','ogloszenie','zaproszenie'],hi:['prywatny','zaproszenie','ogloszenie'],b2:['gratulacje','formalny','reklamacja','rozprawka','artykul']};
+const W_RU={pytania:'ответы о себе',wiadomosc:'записка',sms:'сообщение другу',kartka:'открытка',email_a2:'короткое письмо',ogloszenie:'объявление',zaproszenie:'приглашение',prywatny:'личное письмо',gratulacje:'поздравление',formalny:'официальное письмо',reklamacja:'жалоба',rozprawka:'эссе',artykul:'статья'};
+function gramAvg(){const TS=Object.keys(UI.TOPICS).filter(k=>+k.slice(1)<=18);return TS.reduce((a,k)=>a+(Store.topicPct(k)||0),0)/TS.length}
+function band(){const g=gramAvg(),goal=(Store.profile()||{}).goal;return g<40?'lo':g<60?'mid':goal==='B2'&&g>=75?'b2':'hi'}
 function kinds(){
  const wt=Store.recipeTopic(),due=Store.due().length,DAY=Math.floor(Date.now()/864e5);
  const KIND={gram:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],mix:['Грамматика: всё вперемешку','zadanie.html?t=mix'],tekst:['Грамматика в тексте','tekst.html'],
   sluchanie:['Аудирование: диалоги','sluchanie.html'],diktant:['Диктант по аудио','diktant.html'],czytanie:['Чтение: текст с вопросами','czytanie.html'],
-  pisanie:['Письмо: короткий текст','gatunki.html'],mowienie:['Говорение: монолог','mowienie.html'],
+  pisanie:['Письмо','gatunki.html'],mowienie:['Говорение','mowienie.html'],
   povt:['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],slowa:['Слова: карточки','slowa.html'],orto:['Орфография: ó/u, rz/ż','ortografia.html'],wymowa:['Произношение','wymowa.html']};
- let K=Store.recipeKinds();
- // Письмо — самое трудное. В рецепт оно попадает, когда грамматика в среднем освоена хотя бы на 60%:
- // раньше писать целый текст бесполезно. В «Тренировках» письмо доступно всегда.
- const TS=Object.keys(UI.TOPICS).filter(k=>+k.slice(1)<=18),gAvg=TS.reduce((a,k)=>a+(Store.topicPct(k)||0),0)/TS.length,canWrite=gAvg>=60;
- if(K&&!canWrite&&K.includes('pisanie')){const i=K.indexOf('pisanie');if(Store.recipeToday().includes(i))Store.recipeUnset(i);K=null}
+ let K=Store.recipeKinds(),X=Store.setting('rx')||{};const today=String(DAY);
+ // рецепт, составленный по старым правилам, пересобираем, если сегодня ещё ничего не сделано
+ if(K&&X.day!==today&&!Store.recipeToday().length)K=null;
  if(!K||K.some(k=>!KIND[k])){
   const g=DAY%3===2?(DAY%2?'tekst':'mix'):'gram';
-  // части экзамена от слабой к сильной, непройденные — первыми. Через день — вторая по слабости, чтобы не застревать на одной
-  const pp=Store.parts(),SK=['sluchanie','czytanie','pisanie','mowienie'].filter(k=>k!=='pisanie'||canWrite).map(k=>[k,pp[k]==null?-1:pp[k]]).sort((a,b)=>a[1]-b[1]);
-  let sk=SK[DAY%2&&SK[1][1]-SK[0][1]<25?1:0][0];if(sk==='sluchanie'&&DAY%3===1)sk='diktant';
-  const third=due?'povt':'slowa',SMALL=['orto','wymowa','slowa'].filter(k=>k!==third);
-  K=[g,sk,third,SMALL[DAY%SMALL.length]];Store.recipeSet(K)}
+  // понимание: слабая часть 4 дня из 7; если она ниже порога экзамена, а другая выше — 5 из 7. Не проверенная считается слабой.
+  const pp=Store.parts(),thr=Store.passMark(),L=pp.sluchanie,R=pp.czytanie;
+  const weakL=L==null||(R!=null&&L<=R),weak=weakL?'sluchanie':'czytanie',strong=weakL?'czytanie':'sluchanie',wv=weakL?L:R,sv=weakL?R:L;
+  const five=wv!=null&&sv!=null&&wv<thr&&sv>=thr,d7=DAY%7,useWeak=five?(d7!==1&&d7!==4):d7%2===0;
+  let sk=useWeak?weak:strong;if(sk==='sluchanie'&&DAY%3===1)sk='diktant';
+  const third=due?'povt':'slowa';
+  // пункт 4: раз в неделю — разминка (произношение / орфография по очереди недель), иначе говорение и письмо через день
+  const fourth=d7===3?(Math.floor(DAY/7)%2?'orto':'wymowa'):(DAY%2?'pisanie':'mowienie');
+  K=[g,sk,third,fourth];X={day:today,band:band()};Store.setting('rx',X);Store.recipeSet(K)}
+ if(X.day!==today){X={day:today,band:band()};Store.setting('rx',X)}
+ // конкретное задание для пункта 4 (по уровню грамматики), выбирается по дню — одно и то же весь день
+ const pick=(arr,salt)=>arr[(DAY+salt)%arr.length];
+ if(K[3]==='pisanie'){const id=pick(W_BANDS[X.band]||W_BANDS.hi,0);KIND.pisanie=['Письмо: '+W_RU[id],'gatunki.html?g='+id]}
+ if(K[3]==='mowienie')KIND.mowienie=['Говорение: '+({lo:'коротко, уровень A2',mid:'ситуация или картинка',hi:'задание B1',b2:'задание B2'}[X.band]),'mowienie.html?lvl='+X.band]
  const done=Store.recipeToday();
  return K.map((k,i)=>({k,label:KIND[k][0],href:KIND[k][1],ico:'img/ico-'+ICO[k]+'.webp',done:done.includes(i)}));
 }
