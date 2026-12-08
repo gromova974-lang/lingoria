@@ -8,7 +8,8 @@
   const QUIET=/(sluchanie|diktant|probnyj|mowienie|wymowa)\.html/.test(location.pathname);
   let ctx=null,master=null,lastGesture=0,lastTap=null;
   // скрытую страницу не будим: ни звуки, ни музыка не создают источников, пока экран не виден
-  function ac(){if(document.hidden)return null;if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=1;master.connect(ctx.destination)}
+  let held=false;
+  function ac(){if(document.hidden||held)return null;if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=1;master.connect(ctx.destination)}
     if(ctx.state==='suspended')ctx.resume();return ctx}
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   // одна нота: тон, длительность, громкость, тип волны, сдвиг по времени
@@ -76,5 +77,7 @@
     mus.out.gain.setTargetAtTime(busy?0:.5,t,.4)},500);
   // страница скрыта: останавливаем планировщик колокольчиков и аудиочасы; вернулась — продолжаем с чистой очереди
   document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden){if(mus)mus.pause();ctx.suspend()}else{ctx.resume().then(()=>{if(mus)mus.resume()},()=>{})}});
-  window.Zvuk={sfx,startMusic,stopMusic,setMusic(on){Store.setting('music',!!on);on?startMusic():stopMusic()},setSfx(on){Store.setting('sfx',!!on);if(on)sfx('ok')}};
+  // на время распознавания речи музыка и звуки молчат: на iPhone общий аудиоканал мешает микрофону
+  function hold(on){held=!!on;if(!ctx)return;if(on){if(mus)mus.pause();ctx.suspend()}else if(!document.hidden){ctx.resume().then(()=>{if(mus&&!held)mus.resume()},()=>{})}}
+  window.Zvuk={sfx,hold,startMusic,stopMusic,setMusic(on){Store.setting('music',!!on);on?startMusic():stopMusic()},setSfx(on){Store.setting('sfx',!!on);if(on)sfx('ok')}};
 })();

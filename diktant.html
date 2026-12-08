@@ -82,7 +82,7 @@
     </div>
     <div class="rule" id="rule"></div>
 
-    <div class="kbd" id="kbd"><small style="display:block;font:600 15px Lora;color:#e6dcff;margin:-6px 0 6px 4px">Польских букв нет на клавиатуре телефона — они здесь</small><div class="keys" id="keys"></div></div>
+    <div class="kbd" id="kbd"><div class="keys" id="keys"></div></div>
     <button class="go cm-bot" id="go">Проверить</button>
 
     <nav class="nav">
@@ -96,6 +96,7 @@
 <script>
 let P=[],F=[];
 let n=0,score=0,rate=.95,checked=false;
+tx.addEventListener('focus',()=>UI.tip(kbd,'keys','Нет польских букв на клавиатуре? Нажимайте их здесь'));
 keys.innerHTML='ąćęłńóśźż'.split('').map(k=>`<button class="key">${k}</button>`).join('');
 keys.querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();if(checked)return;const s=tx.selectionStart,t=tx.selectionEnd;tx.value=tx.value.slice(0,s)+b.textContent+tx.value.slice(t);tx.setSelectionRange(s+1,s+1);tx.focus()});
 document.querySelectorAll('.speeds [data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('.speeds [data-r]').forEach(x=>x.classList.toggle('on',x===b));say()});

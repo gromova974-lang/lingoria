@@ -35,6 +35,7 @@
 .sb.mic svg{margin-left:0}
 .sb.on{animation:pulse 1s ease-in-out infinite}
 .mic2{display:block;width:96px;height:96px;margin:4px auto;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.mic2 img{width:100%;height:100%;display:block}
+.selfm{display:flex;gap:8px;margin-top:10px}.selfm button{flex:1;min-height:48px;border-radius:14px;border:0;font:700 17px Lora,serif;cursor:pointer;background:#2a2042;color:#efe6ff;box-shadow:inset 0 0 0 1px #c9973f88}.selfm #sy{background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414}
 .mic2.on{animation:pulse 1s ease-in-out infinite;box-shadow:0 0 0 0 #ff5a4a}
 @keyframes pulse{50%{box-shadow:0 0 0 3px #5a3a12,0 0 0 12px #ff5a4a44}}
 .opts{display:flex;gap:8px}
@@ -131,18 +132,29 @@ function pick(i){if(done)return;done=true;const [w,a]=Q[k],good=i===a;if(good)ok
  wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Верно!</b>':'Здесь звук <b>'+g.opts[a]+'</b>. Послушайте ещё раз и сравните.';wy.hidden=false;
  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false}
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\s]/gu,'').trim();
-function stopRec(){try{rec&&rec.abort()}catch(e){}rec=null}
-function listen(w){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){UI.toast('Этот браузер не распознаёт речь. Откройте приложение в Chrome.',3500);return}
- if(rec){stopRec();mb.classList.remove('on');return}
- rec=new R();rec.lang='pl-PL';rec.interimResults=false;rec.maxAlternatives=5;mb.classList.add('on');st.textContent='слушаю…';
- rec.onresult=e=>{const alts=[...e.results[0]].map(x=>clean(x.transcript)),t=clean(w),good=alts.some(a=>a===t||a.split(' ').includes(t));
-  done=true;if(good)ok++;st.innerHTML='телефон услышал: <b>'+(alts[0]||'—')+'</b>';
+// Распознавание речи: в Safari на iPhone (особенно в приложении с экрана «Домой») оно часто молчит — не присылает
+// ни результата, ни ошибки. Поэтому: сторож на 7 с, кнопка всегда останавливает, музыка на время записи стоит,
+// а если телефон ничего не распознал — человек отмечает сам, сравнив себя с образцом.
+let wd=0;
+function micOff(){clearTimeout(wd);wd=0;const m=document.getElementById('mb');if(m)m.classList.remove('on');try{window.Zvuk&&Zvuk.hold&&Zvuk.hold(false)}catch(e){}}
+function stopRec(){const r=rec;rec=null;micOff();if(r){r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}}
+function self(msg){if(done)return;$('st').textContent=msg;
+ wy.className='why';wy.innerHTML='Скажите слово вслух, послушайте образец ещё раз и отметьте сами:<div class="selfm"><button id="sy">Получилось</button><button id="sn">Ещё нет</button></div>';wy.hidden=false;
+ const fin=g=>{if(done)return;done=true;if(g)ok++;wy.innerHTML=g?'<b>Отлично!</b>':'Послушайте образец и повторите медленно — потом дальше.';nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true};
+ $('sy').onclick=()=>fin(true);$('sn').onclick=()=>fin(false)}
+function listen(w){if(done)return;if(rec){const r=rec;stopRec();self('запись остановлена');return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){self('этот браузер не распознаёт речь');return}
+ UI.stop();try{window.Zvuk&&Zvuk.hold&&Zvuk.hold(true)}catch(e){}
+ const r=new R();rec=r;r.lang='pl-PL';r.continuous=false;r.interimResults=false;r.maxAlternatives=5;mb.classList.add('on');$('st').textContent='слушаю… скажите слово';
+ wd=setTimeout(()=>{if(rec===r){stopRec();self('телефон не распознал речь')}},7000);
+ r.onresult=e=>{if(rec!==r)return;stopRec();const alts=[...e.results[0]].map(x=>clean(x.transcript)),t=clean(w),good=alts.some(a=>a===t||a.split(' ').includes(t));
+  done=true;if(good)ok++;$('st').innerHTML='телефон услышал: <b>'+UI.esc(alts[0]||'—')+'</b>';
   wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Отлично!</b> Телефон узнал слово.':'Телефон услышал другое слово. Послушайте образец и попробуйте ещё раз — или идите дальше.';wy.hidden=false;
-  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true};
- rec.onerror=e=>{st.textContent=e.error==='not-allowed'?'нет доступа к микрофону':'не расслышала, попробуйте ещё раз'};
- rec.onend=()=>{mb&&mb.classList.remove('on');rec=null};
- try{rec.start()}catch(e){rec=null;mb.classList.remove('on')}}
+  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true;if(!good){done=false;mb.onclick=()=>listen(w)}};
+ r.onerror=e=>{if(rec!==r)return;stopRec();self(e.error==='not-allowed'||e.error==='service-not-allowed'?'нет доступа к микрофону или к распознаванию речи':'не расслышала')};
+ r.onend=()=>{if(rec!==r)return;stopRec();self('не расслышала')};
+ try{r.start()}catch(e){stopRec();self('распознавание речи недоступно')}}
 nx.onclick=()=>{stopRec();if(k<Q.length-1){k++;q();return}finish()};
 sk.onclick=()=>{stopRec();if(k<Q.length-1){k++;q();return}finish()};
 function finish(){UI.stop();Store.log('wymowa',ok,Q.length);Store.recipeHit('wymowa');const st=stat();if(mode==='hear'){st[g.id]=Math.round(ok/Q.length*100);Store.setting('wymowa',st)}

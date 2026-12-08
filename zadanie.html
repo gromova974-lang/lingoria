@@ -43,7 +43,6 @@
 .tov.on{display:flex}.tov iframe{flex:1;border:0;width:100%}
 .tov .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #c9973f;background:#1b1530;color:#F3D28B;font:400 24px/1 Lora;cursor:pointer}
 .kbd{margin-top:14px;border:solid;border-width:18px 22px;border-image:url(img/t-panel.webp) 70 90 fill / 18px 22px;padding:0 2px}
-.kbd small{display:block;font:600 15px Lora;color:#e6dcff;margin:-6px 0 6px 4px}
 .keys{display:flex;justify-content:space-between;gap:4px}
 .key{flex:1;height:46px;background:url(img/t-key.webp) center/100% 100% no-repeat;border:0;font:700 20px Lora;color:#fff3d6;cursor:pointer;text-shadow:0 1px 2px #000}
 .key:active{transform:scale(.9);filter:brightness(1.3)}
@@ -52,12 +51,13 @@
 .hint{border-width:0 20px;border-image:url(img/t-plate2.webp) 0 120 fill / 0 20px;color:#f3e9ff}
 .check{border-width:0 20px;border-image:url(img/t-btn-gold.webp) 0 140 fill / 0 20px;color:#3b2414;animation:pulse 2.4s infinite}
 .btn:disabled{opacity:.45;animation:none}
-.note2{text-align:left;font:500 17px/1.35 Lora;color:#6b4e30;margin:8px 70px 0 4px}
-.table{flex:0 0 0;position:static}
-.quill{position:absolute;right:-20px;bottom:96px;width:156px;pointer-events:none;filter:drop-shadow(0 8px 6px #000);z-index:3;animation:qf 5s ease-in-out infinite;transform-origin:50% 100%}
+.book{position:relative;margin-bottom:56px}
+.quill{position:absolute;right:-40px;bottom:-104px;width:108px;pointer-events:none;filter:drop-shadow(0 8px 6px #000);z-index:3;animation:qf 5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes qf{50%{transform:rotate(-2deg)}}
 .hintbox{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#5a3a8a1a;border:1px dashed #8a6ab8;font:500 17px/1.4 Lora;color:#3d2a5a}
 .hintbox.on{display:block}
+.hintbox .hm{font:700 22px Lora;letter-spacing:.04em;color:#5a3a12}.hintbox .hm i{font-style:normal;color:#a88352;letter-spacing:.12em}
+.hintbox small{font:600 15px Lora;color:#7a5a3a;margin-left:6px}.hintbox .hr{font:500 15px/1.4 Lora;color:#5a4a6a;margin-top:4px}
 
 /* лист с результатом */
 .sheet{position:absolute;left:0;right:0;bottom:92px;z-index:8;padding:18px 20px 26px;border-radius:26px;margin:0 8px;transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .35s;
@@ -130,6 +130,7 @@
 .phone.dim2::after{opacity:1}
 .choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .choices .opt{padding:11px 14px;border-radius:14px;border:0;cursor:pointer;text-align:left;font:600 16px Lora;color:#2b1a0e;background:#fff8e6cc;box-shadow:inset 0 0 0 1.5px #c9973f88,0 2px 6px #0003}
+.choices .opt.gone{opacity:.3;filter:grayscale(1);pointer-events:none}
 .choices .opt.on{background:#ffe7a0;box-shadow:inset 0 0 0 2px #b07a2a,0 0 12px #ffcf6a88}
 .sent .gap{display:inline-block;min-width:3.5em;border-bottom:3px solid #c9973f;color:#7a4a0c;font-weight:700;padding:0 4px;text-align:center}
 .sent .gap.ok{color:#1d7a46;border-color:#2fbf71}.sent .gap.bad{color:#a3301f;border-color:#e0533f}
@@ -164,11 +165,10 @@
       <div class="sent" id="sent"></div>
       <div class="inf" id="inf"></div>
       <div class="hintbox" id="hb"></div>
-      <div class="kbd"><small>Польских букв нет на клавиатуре телефона — они здесь</small><div class="keys" id="keys"></div></div>
+      <div class="kbd"><div class="keys" id="keys"></div></div>
       <div class="btns"><button class="btn hint" id="bh">Подсказка</button><button class="btn check" id="bc">Проверить</button></div>
-      <div class="note2">Подсказка — это правило, а не ответ. С ней верный ответ даёт 5 ✦ вместо 10</div>
+      <img class="quill" src="img/t-quill.webp" alt="">
     </div>
-    <div class="table"><img class="quill" src="img/t-quill.webp" alt=""></div>
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
       <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
@@ -230,19 +230,31 @@ const answers=q=>[].concat(q.a).map(UI.norm);
 function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
  document.querySelector('.instr').innerHTML=EX[q.type]||'';
- who.innerHTML='<span>'+(q.who||UI.TOPICS[q.t])+'</span>'+(TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.hint||'';
+ who.innerHTML='<span>'+(q.who||UI.TOPICS[q.t])+'</span>'+(TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
   sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
-  document.querySelector('.kbd').style.display='none';bh.style.display='none';ch.style.display='';document.querySelector('.note2').style.display='none';
+  document.querySelector('.kbd').style.display='none';ch.style.display='';
   ch.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('');
   ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));const a=inp();a.textContent=b.dataset.v;a.dataset.v=b.dataset.v})
  }else{
   sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');sent.innerHTML=q.s.replace('___',`<input id="ans" style="width:${w*.56+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
-  document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';document.querySelector('.note2').style.display=q.hint?'':'none';
+  document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';
+  UI.tip(document.querySelector('.kbd'),'keys','Нет польских букв на клавиатуре? Нажимайте их здесь');
   inp().onkeydown=e=>{if(e.key=='Enter')check()};setTimeout(()=>inp().focus(),150)}
- bh.disabled=!q.hint;bc.disabled=false;sheet.className='sheet'}
-bh.onclick=()=>{hinted=true;hb.classList.add('on');bh.disabled=true;inp().focus&&inp().focus()};
+ bh.disabled=false;bc.disabled=false;sheet.className='sheet'}
+bh.onclick=()=>{if(checked)return;hinted=true;bh.disabled=true;const q=Q[n];
+ if(q.type==='choice'){const good=answers(q),bad=[...ch.querySelectorAll('.opt')].filter(b=>!good.includes(UI.norm(b.dataset.v)));const x=bad[Math.floor(Math.random()*bad.length)];
+  if(x){x.disabled=true;x.classList.add('gone');if(x.classList.contains('on')){x.classList.remove('on');inp().innerHTML='&nbsp;';inp().dataset.v=''}}
+  UI.tip(document.querySelector('.btns'),'hint','Подсказка убирает один неверный вариант. С ней верный ответ даёт 5 ✦ вместо 10');return}
+ hb.classList.add('on');UI.tip(document.querySelector('.btns'),'hint','Подсказка открывает начало слова. С ней верный ответ даёт 5 ✦ вместо 10');inp().focus&&inp().focus()};
+// Подсказка по самому слову: показываем начало ответа (общее с начальной формой, но не всё слово) и сколько букв осталось
+function hintOf(q){const base=String(q.inf||'').toLowerCase().split(/[\s,\/]+/).filter(Boolean);
+ const one=w=>{const L=[...w],lw=w.toLowerCase();let k=0;for(const b of base){let i=0;while(i<b.length&&i<lw.length&&b[i]===lw[i])i++;k=Math.max(k,i)}
+  const cap=L.length-Math.max(1,Math.ceil(L.length*.3));k=k>=2?Math.min(k,cap):Math.min(Math.ceil(L.length*.35),cap);k=Math.max(k,L.length>1?1:0);
+  return {show:L.slice(0,k).join(''),rest:L.length-k}};
+ const parts=String([].concat(q.a)[0]).split(' ').map(one),left=parts.reduce((a,p)=>a+p.rest,0);
+ return '<b class="hm">'+parts.map(p=>UI.esc(p.show)+'<i>'+'_'.repeat(p.rest)+'</i>').join(' ')+'</b> <small>ещё '+left+' '+UI.plural(left,'буква','буквы','букв')+'</small>'+(q.hint?'<div class="hr">'+q.hint+'</div>':'')}
 function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='choice'?(el.dataset.v||''):el.value).trim(),v=UI.norm(raw);
  if(!v){UI.toast(q.type==='choice'?'Выберите вариант':'Впишите ответ');return}
  checked=true;const ok=answers(q).includes(v);UI.answer(ok);el.classList.add(ok?'ok':'bad');if(el.readOnly!==undefined)el.readOnly=true;bc.disabled=true;bh.disabled=true;

@@ -152,6 +152,8 @@ $('tx').oninput=upd;
 $('ks').innerHTML='ąćęłńóśźż'.split('').map(k=>`<button class="key">${k}</button>`).join('');
 $('ks').querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();ins(b.textContent);$('tx').focus()});
 $('ck').onclick=()=>{upd();const t=$('tx').value.trim();if(!t){$('tx').focus();return}const w=words(t),[lo,hi]=G.len;
+ // пара слов — ещё не текст: не проверяем, не засчитываем в рецепт и в готовность
+ if(w<Math.ceil(lo/2)){UI.toast('Пока слишком коротко: напишите хотя бы '+Math.ceil(lo/2)+' слов, тогда текст можно проверить',4000);$('tx').focus();return}
  const res=G.check.map(([name,re])=>[name,new RegExp(re,'imu').test(t)]);res.push(['Длина '+lo+'–'+hi+' слов (сейчас '+w+')',w>=lo*.9&&w<=hi*1.15]);
  const n=res.filter(r=>r[1]).length;
  $('rl').innerHTML='<div class="res">'+res.map(([a,b])=>`<div class="${b?'y':'n'}">${b?'✓':'✕'} ${a}</div>`).join('')+'</div><div style="margin-top:8px">'+(n===res.length?'<b class="good">Все элементы жанра на месте.</b> Сравните с образцом: на экзамене ещё оценивают грамматику, словарь и пунктуацию.':n===res.length-1&&!res[res.length-1][1]?'<b class="good">Элементы жанра на месте.</b> Осталось попасть в нужную длину: на экзамене за слишком короткий текст снимают баллы.':'<b class="bad">Не хватает элементов жанра.</b> Загляните в структуру и фразы выше.')+'</div>';

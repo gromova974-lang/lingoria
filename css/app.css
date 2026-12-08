@@ -187,3 +187,13 @@ html{background:#0b0a12} /* без белой вспышки при загруз
 /* приложение занимает весь экран: закреплено по краям окна, а не по 100dvh
    (в установленном приложении на iPhone 100dvh бывает короче на высоту статус-бара — снизу оставалась тёмная полоса) */
 .phone{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;margin:0 auto!important}
+
+/* клавиатура телефона открыта: меню не прыгает вверх, буквы — над клавиатурой */
+html.kb .nav{display:none!important}
+.kbfloat{position:fixed!important;left:8px!important;right:8px!important;z-index:60!important;margin:0!important;max-width:504px;margin-inline:auto!important}
+.keys.kbfloat{padding:6px;border-radius:14px;background:#1b1530f2;box-shadow:0 0 0 1px #c9973f88,0 6px 20px #000a}
+/* совет один раз */
+.cotip{position:absolute;left:0;right:0;bottom:calc(100% + 10px);z-index:30;padding:10px 14px;border-radius:14px;background:#2a1f45;box-shadow:inset 0 0 0 1.5px #F3D28B,0 8px 20px #000b;color:#fff3d6;font:600 16px/1.35 Lora,serif;text-align:left;animation:cotip .3s ease-out both;transition:opacity .3s}
+.cotip::after{content:"";position:absolute;left:28px;top:100%;border:8px solid transparent;border-top-color:#F3D28B}
+.cotip.out{opacity:0}
+@keyframes cotip{from{opacity:0;transform:translateY(6px)}}

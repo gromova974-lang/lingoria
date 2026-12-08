@@ -7,13 +7,17 @@ function kinds(){
  const wt=Store.recipeTopic(),due=Store.due().length,DAY=Math.floor(Date.now()/864e5);
  const KIND={gram:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],mix:['Грамматика: всё вперемешку','zadanie.html?t=mix'],tekst:['Грамматика в тексте','tekst.html'],
   sluchanie:['Аудирование: диалоги','sluchanie.html'],diktant:['Диктант по аудио','diktant.html'],czytanie:['Чтение: текст с вопросами','czytanie.html'],
-  pisanie:['Письмо: жанр экзамена','gatunki.html'],mowienie:['Говорение: монолог','mowienie.html'],
+  pisanie:['Письмо: короткий текст','gatunki.html'],mowienie:['Говорение: монолог','mowienie.html'],
   povt:['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],slowa:['Слова: карточки','slowa.html'],orto:['Орфография: ó/u, rz/ż','ortografia.html'],wymowa:['Произношение','wymowa.html']};
  let K=Store.recipeKinds();
+ // Письмо — самое трудное. В рецепт оно попадает, когда грамматика в среднем освоена хотя бы на 60%:
+ // раньше писать целый текст бесполезно. В «Тренировках» письмо доступно всегда.
+ const TS=Object.keys(UI.TOPICS).filter(k=>+k.slice(1)<=18),gAvg=TS.reduce((a,k)=>a+(Store.topicPct(k)||0),0)/TS.length,canWrite=gAvg>=60;
+ if(K&&!canWrite&&K.includes('pisanie')){const i=K.indexOf('pisanie');if(Store.recipeToday().includes(i))Store.recipeUnset(i);K=null}
  if(!K||K.some(k=>!KIND[k])){
   const g=DAY%3===2?(DAY%2?'tekst':'mix'):'gram';
   // части экзамена от слабой к сильной, непройденные — первыми. Через день — вторая по слабости, чтобы не застревать на одной
-  const pp=Store.parts(),SK=['sluchanie','czytanie','pisanie','mowienie'].map(k=>[k,pp[k]==null?-1:pp[k]]).sort((a,b)=>a[1]-b[1]);
+  const pp=Store.parts(),SK=['sluchanie','czytanie','pisanie','mowienie'].filter(k=>k!=='pisanie'||canWrite).map(k=>[k,pp[k]==null?-1:pp[k]]).sort((a,b)=>a[1]-b[1]);
   let sk=SK[DAY%2&&SK[1][1]-SK[0][1]<25?1:0][0];if(sk==='sluchanie'&&DAY%3===1)sk='diktant';
   const third=due?'povt':'slowa',SMALL=['orto','wymowa','slowa'].filter(k=>k!==third);
   K=[g,sk,third,SMALL[DAY%SMALL.length]];Store.recipeSet(K)}

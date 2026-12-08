@@ -141,6 +141,27 @@ UI.modal=(el,close)=>{const from=document.activeElement,bg=[...document.querySel
     const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===el)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
   document.addEventListener('keydown',key,true);requestAnimationFrame(()=>{const f=el.querySelector(F);(f||el).focus({preventScroll:true})});
   return()=>{document.removeEventListener('keydown',key,true);bg.forEach(x=>x.inert=false);try{from&&from.focus&&from.focus({preventScroll:true})}catch(e){}}};
+// Совет один раз: пузырь над элементом, исчезает от касания или через 7 с
+UI.tip=(el,key,text)=>{try{if(!el||!el.offsetParent||Store.setting('tip_'+key))return;Store.setting('tip_'+key,1);
+ if(getComputedStyle(el).position==='static')el.style.position='relative';
+ const b=document.createElement('div');b.className='cotip';b.setAttribute('role','status');b.textContent=text;el.appendChild(b);
+ const off=()=>{b.classList.add('out');setTimeout(()=>b.remove(),300);removeEventListener('pointerdown',off,true)};
+ setTimeout(()=>addEventListener('pointerdown',off,true),400);setTimeout(off,7000)}catch(e){}};
+// Клавиатура телефона: пока открыта — нижнее меню прячем, а польские буквы держим прямо над ней
+(function(){const H=document.documentElement,vv=window.visualViewport;if(!vv||!matchMedia('(pointer:coarse)').matches)return;
+ const txt=e=>e&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(button|checkbox|radio|range|submit|reset|file|color|image)$/i.test(e.type)));
+ let full=vv.height,bar=null,sp=null;
+ const unfloat=()=>{if(bar){bar.classList.remove('kbfloat');bar.style.top='';bar=null}if(sp){sp.remove();sp=null}};
+ function upd(){if(!H.classList.contains('kb'))full=Math.max(full,vv.height);
+  const open=txt(document.activeElement)&&vv.height<full*.8;H.classList.toggle('kb',open);
+  if(!open){unfloat();return}
+  const bottom=vv.offsetTop+vv.height;
+  if(!bar){const k=[...document.querySelectorAll('.keys')].find(x=>x.offsetParent);if(!k)return;const b=k.closest('.kbd')||k,r=b.getBoundingClientRect();
+   if(r.bottom<=bottom-4&&r.top>=vv.offsetTop)return;
+   sp=document.createElement('div');sp.style.height=r.height+'px';b.before(sp);bar=b;b.classList.add('kbfloat')}
+  bar.style.top=Math.round(bottom-bar.offsetHeight-6)+'px'}
+ const later=()=>setTimeout(upd,60);
+ vv.addEventListener('resize',upd);vv.addEventListener('scroll',upd);document.addEventListener('focusin',later);document.addEventListener('focusout',later)})();
 UI.answer=ok=>{try{dispatchEvent(new CustomEvent('answer',{detail:{ok:!!ok}}))}catch(e){}};
 // звуки и музыка — отдельный файл, подключается на всех экранах
 {const z=document.createElement('script');z.src='js/zvuk.js';z.defer=true;document.head.appendChild(z)}

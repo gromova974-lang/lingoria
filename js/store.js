@@ -264,6 +264,7 @@
       else{const i=k.indexOf(kind);if(i>=0)Store.recipeDone(i)}
       try{window.dispatchEvent(new CustomEvent('lessondone',{detail:kind}))}catch(e){}},
     recipeToday:()=>S.recipe[dayKey()]||[],
+    recipeUnset(i){const r=S.recipe[dayKey()];if(r&&r.includes(i)){S.recipe[dayKey()]=r.filter(x=>x!==i);save()}},
     recipeTopic(){S.rtopic=S.rtopic||{};const k=dayKey();if(!S.rtopic[k]){S.rtopic[k]=Store.weakestTopic();save()}return S.rtopic[k]},
     // экзамены
     addExam(r){S.exams.unshift(Object.assign({date:now()},r));save()},
