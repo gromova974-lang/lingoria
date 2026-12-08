@@ -79,8 +79,11 @@
 .splash .art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .splash img{width:100%;height:100%;display:block}
 .splash .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-.splash .hit{position:absolute;left:23%;top:72.4%;width:54%;height:9.6%;border:0;border-radius:40px;background:transparent;cursor:pointer;transition:filter .2s,transform .15s}
-.splash .hit:active{transform:scale(.97);background:#fff2}
+.splash .art{container-type:inline-size}
+.splash .tag{position:absolute;left:0;right:0;top:26.5%;margin:0;text-align:center;font:italic 500 4.3cqw/1.3 Lora,Georgia,serif;color:#fff3d6;text-shadow:0 2px 6px #000c,0 0 14px #2a145599}
+.splash .hit{position:absolute;left:17%;top:70%;width:66%;height:auto;padding:0;border:0;border-radius:40px;background:transparent;cursor:pointer;transition:filter .2s,transform .15s;animation:pulse 2.4s infinite}
+.splash .hit img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px #000a)}
+.splash .hit:active{transform:scale(.97)}
 .splash .hit:focus-visible{outline:2px solid #ffe7a0}
 .lead{font:500 17px/1.5 Lora;color:#e6dcff;text-align:center;margin:0 8px 16px}
 .sback{position:absolute;z-index:6;left:14px;top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -92,6 +95,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="lib">
 <script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
@@ -110,7 +114,7 @@ const dots=()=>`<div class="dots">${STEPS.slice(1,7).map((_,i)=>`<i class="${i<s
 function magic(cv,box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return()=>{};
   const c=cv.getContext('2d');let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),run=true,P=[],last=performance.now();
   const size=()=>{W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0)};size();const ro=new ResizeObserver(size);ro.observe(box);
-  const SRC={x:.5,y:.47,w:.22},TOP=.28;   // откуда идёт свечение (центр разворота книги) и докуда тает
+  const SRC={x:.5,y:.52,w:.22},TOP=.3;   // откуда идёт свечение (центр разворота книги) и докуда тает
   function spawn(kind){const x=SRC.x+(Math.random()-.5)*SRC.w;return{k:kind,x,y:SRC.y+Math.random()*.03,vx:(Math.random()-.5)*.012,vy:-(kind?.05+Math.random()*.05:.07+Math.random()*.08),
     r:kind?.035+Math.random()*.03:.003+Math.random()*.005,ph:Math.random()*6.28,sw:.02+Math.random()*.04,hue:265+Math.random()*30}}
   function frame(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;c.clearRect(0,0,W,H);
@@ -129,8 +133,8 @@ function back(show){sback.hidden=!show}
 sback.onclick=e=>{e.preventDefault();e.stopPropagation();if(inTest){UI.stop();if(k>0){k--;showQ()}else{inTest=false;step=STEPS.indexOf('intro');go()}}else if(step>0){step--;if(STEPS[step]==='date'&&P.goal==='free')step--;go()}};
 function go(){const s=STEPS[step];back(step>0);
   document.querySelector('.phone').classList.toggle('splashing',s==='hello');
-  if(s==='hello'){v.innerHTML=`<div class="splash" id="spl"><div class="art" id="art"><img src="img/splash.webp" alt="Lingoria — мир польского языка: стартуй или пиздуй"><canvas class="fx" id="fx"></canvas><button class="hit" id="n" aria-label="Начать"></button></div></div>`;
-    const fit=()=>{const W=spl.clientWidth,H=spl.clientHeight,k=W/H>999/1575?H/1575:Math.max(W/999,H/1575);art.style.width=999*k+'px';art.style.height=1575*k+'px'};fit();addEventListener('resize',fit);
+  if(s==='hello'){v.innerHTML=`<div class="splash" id="spl"><div class="art" id="art"><img src="img/splash.webp" alt="Lingoria — мир польского языка начинается здесь"><canvas class="fx" id="fx"></canvas><p class="tag">Мир польского языка<br>начинается здесь</p><button class="hit" id="n" aria-label="Начать"><img src="img/v2/btn-start.webp" alt=""></button></div></div>`;
+    const fit=()=>{const W=spl.clientWidth,H=spl.clientHeight,k=W/H>941/1672?H/1672:Math.max(W/941,H/1672);art.style.width=941*k+'px';art.style.height=1672*k+'px'};fit();addEventListener('resize',fit);
     const stopFx=magic(fx,art);
     n.onclick=()=>{removeEventListener('resize',fit);stopFx();step++;go()}}
   else if(s==='name'){v.innerHTML=`${dots()}<p class="lead">Сначала познакомимся и узнаем ваш уровень — это займёт минут 10.</p><div class="card fr2"><h2>Как вас зовут?</h2><div class="sub">Чтобы приложение обращалось к вам по имени. Можно пропустить.</div><input class="inp" id="nm" maxlength="30" autocomplete="given-name" placeholder="Имя"></div><button class="go" id="n">Дальше</button>`;

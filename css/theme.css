@@ -1,0 +1,86 @@
+/* ═══ Новый дизайн: ночная библиотека, фиолетовые панели с золотым кантом и цветами ═══
+   Подключается последним на всех экранах. Плашки, рамки и кнопки перерисованы под тем же именем файла,
+   здесь — то, что задаётся стилями: фоны, заголовки, строки списков, чипы, варианты ответа, меню. */
+:root{--gold:#F3D28B;--cream:#FFF3D6;--violet:#2b1640;--violet2:#3d1f5a;--rim:#d9a441}
+
+/* Фоны: зал с окном — для всех ночных экранов, лес — «Тренировки» и «Сегодня» */
+.phone,.lib .phone,.phone.lib{background:url(../img/v2/bg-hall.webp) center/cover,#140b22!important}
+.phone::before{background:linear-gradient(#0d061a99,#0d061522 24%,#0d061522 58%,#0d0615b0)!important}
+html:not(:has(link[href$="night.css"])) .phone{background:url(../img/v2/bg-forest.webp) center/cover,#0e0c1c!important}
+html{background:#140b22}
+
+/* Заголовок экрана: светлое золото и орнамент под ним */
+.head h1,.title h1{color:#FBE9C4!important;text-shadow:0 2px 0 #0009,0 0 16px #f3d28b55!important;
+  background:url(../img/v2/divider.webp) left bottom/min(100%,220px) auto no-repeat;padding-bottom:12px}
+
+/* Строки списков (чтение, аудирование, говорение, жанры, слова…) */
+.li{position:relative;border-radius:22px!important;
+  background:url(../img/v2/flowers-sm-r.webp) right -2px bottom -4px/32px auto no-repeat,linear-gradient(#45235f,#2a1340)!important;
+  box-shadow:inset 0 0 0 2px #e0ac4f,inset 0 0 0 3.5px #5a2e12,inset 0 0 0 5px #c9973f55,0 4px 10px #000a!important}
+.li b{color:#FBE9C4!important}
+.li small{color:#e2d6f7!important}
+.li .lv{color:#3b2414!important;background:url(../img/v2/gold-pill.webp) center/100% 100% no-repeat!important;border-radius:0!important;
+  min-width:52px;text-align:center;padding:8px 12px!important;margin-right:6px;text-shadow:0 1px 0 #fff6}
+.li .ar{color:#F3D28B!important}
+.li img:not(.ph){filter:drop-shadow(0 2px 3px #000)}
+
+/* Чипы-фильтры */
+.chips2 button,.chips button:not([data-plate]){background:linear-gradient(#45235f,#2a1340)!important;box-shadow:inset 0 0 0 1.5px #e0ac4f,0 2px 6px #0008!important;color:#f1e6ff!important}
+.chips2 button.on,.chips button.on:not([data-plate]){background:url(../img/v2/gold-pill.webp) center/100% 100% no-repeat!important;box-shadow:0 0 12px #ffcf6a66!important;color:#3b2414!important}
+
+/* Варианты ответа: фиолетовая плашка с цветами, буква — в золотой монете */
+.opt i{background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c75a 55%,#c98a22)!important;box-shadow:0 0 0 1.5px #7a4a10,0 2px 3px #0008!important;
+  width:30px!important;height:30px!important;margin-top:-15px!important;left:20px!important;font:700 16px Lora,serif!important;color:#3b2414!important}
+.opt{padding-left:62px!important;padding-right:36px!important;color:#fbf1ff!important;font-weight:600!important}
+.opt.tall{background:linear-gradient(#45235f,#2a1340)!important;box-shadow:inset 0 0 0 2px #e0ac4f,0 3px 8px #0007!important}
+.opt.tall i{background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c75a 55%,#c98a22)!important;color:#3b2414!important}
+.opt.tall.on{background:linear-gradient(#ffe7a3,#e5b04f)!important}
+
+/* Скорость, «правда/ложь», мелкие кнопки */
+.speeds button{background:linear-gradient(#45235f,#2a1340)!important;box-shadow:inset 0 0 0 1.5px #e0ac4f!important;color:#f1e6ff!important;min-height:40px}
+.speeds button.on{background:url(../img/v2/gold-pill.webp) center/100% 100% no-repeat!important;box-shadow:none!important;color:#3b2414!important}
+.rule{background:linear-gradient(#3a1d52f0,#24113af0)!important;box-shadow:inset 0 0 0 1.5px #e0ac4f99,0 4px 10px #0008!important}
+.inp,.dsel{background:#1a0d2ad9!important;box-shadow:inset 0 0 0 1.5px #c9973f99!important}
+
+/* Волна плеера — сиреневая, как в макете */
+.wave i{background:#8a63c9!important}
+.playing .wave i{background:linear-gradient(#f1e6ff,#b48cff)!important}
+
+/* Меню: деревянная плашка с цветами по краям — одна на все экраны */
+.nav,html:not(:has(link[href$="night.css"])) .nav{background:url(../img/v2/plank.webp) center top/100% 88px no-repeat!important}
+
+/* Значок «!» и «?» на карточках тренировок */
+.seal.bad{background:url(../img/v2/alert.webp) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;width:34px!important;height:34px!important}
+.seal.none{background:url(../img/v2/ask.webp) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;width:34px!important;height:34px!important}
+
+/* Карточка «развернуть» и круглые монеты — в фиолетово-золотом стиле */
+.exp,.gear{background-color:#3a1d52}
+
+/* Всплывающие советы и тосты */
+.toast,.cotip,.ttsoffer{background:#2e1747f2!important;box-shadow:inset 0 0 0 1.5px #e0ac4f,0 8px 20px #000b!important;border:0!important}
+
+/* Заголовок: орнамент под текстом, не поверх */
+.head h1,.title h1{padding-bottom:16px!important;line-height:1.05!important;background-position:left bottom!important;background-size:auto 15px!important}
+
+/* «Тренировки»: иконки цветные, процент — в тёмной плашке в правом верхнем углу, шкала — золотая трубка */
+.grid .card .art .g{filter:none!important}
+.grid .card .art{margin:4px auto 0!important;width:104px!important;height:84px!important;position:static!important}
+.grid .card .art img{position:static!important;width:100%!important;height:100%!important}
+.grid .card .art .c{display:none!important}
+.grid .card .pc{position:absolute!important;top:-10px!important;right:-10px!important;bottom:auto!important;left:auto!important;padding:3px 10px 4px!important;border-radius:99px;
+  background:#1b0d29e6!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#FBE9C4!important;box-shadow:inset 0 0 0 1.5px #c9973f;
+  filter:none!important;font:700 18px/1.1 Lora,serif!important}
+.grid .card .pc:empty{display:none}
+.grid .card .pc small{font-size:14px!important}
+.grid .card::after{content:"";position:absolute;left:50%;top:-30px;width:44px;height:22px;margin-left:-22px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1b8'/%3E%3Cstop offset='1' stop-color='%23c98a22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 15 Q12 15 16 12 M42 15 Q32 15 28 12' stroke='%23e0ac4f' stroke-width='1.5' fill='none'/%3E%3Cpath d='M22 3 L28 12 L22 21 L16 12Z' fill='%234a2366' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.grid .card .bar{background:#1b0d29!important;box-shadow:inset 0 1px 2px #000a,0 0 0 1.5px #c9973f!important;height:12px!important}
+.grid .card .bar i{background:linear-gradient(#ffe7a0,#f0b43c)!important;box-shadow:0 0 8px #ffcf6a88!important}
+.games .gi{width:52px!important;height:52px!important;object-fit:contain;flex-shrink:0}
+.games{border-width:22px!important}
+
+/* Плашки, которые стали фиолетовыми: светлый текст */
+[data-plate="plate-title"],.plate{color:#FBE9C4!important}
+/* Кнопки скорости в диктанте — капсулы */
+.speeds button{border:0!important;border-image:none!important;border-radius:99px!important;padding:0 14px!important;height:40px!important}
+.plate h2,[data-plate="plate-title"] h2{color:#FBE9C4!important;text-shadow:0 1px 2px #000a}

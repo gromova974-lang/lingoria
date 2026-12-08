@@ -169,7 +169,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
 /* Плашки без швов: вместо нарезки border-image рисуем края в натуральных пропорциях
    (с плавным переходом), орнамент по центру и растянутую середину под ними. */
 (function(){
-  const DIM={'t-btn-gold':[244,140],'t-plate2':[216,120],'t-plate':[155,150],'t-pill':[118,100],'pill-red':[85,110],'pill-green':[123,110],'plate-title':[154,140],'n-btn':[150,180],'btn-gold':[195,160]};
+  const DIM={'t-btn-gold':[195,130],'t-plate2':[287,150],'t-plate':[120,95],'t-pill':[122,95],'pill-red':[85,110],'pill-green':[123,110],'plate-title':[120,95],'n-btn':[195,130],'btn-gold':[195,130]};
   const P=Object.keys(DIM);
   const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));
   function size(el){const n=el.dataset.plate;if(!DIM[n])return;const h=el.getBoundingClientRect().height;if(!h)return;const [H,s]=DIM[n],f=Math.floor(s*.45),cw=h*(s+f)/H,ins=cw*(s/(s+f))*.55;

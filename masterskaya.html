@@ -111,6 +111,7 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 <script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script><script src="js/vocab.js"></script>
@@ -152,12 +153,12 @@ h1{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 2p
         <div class="bar"><i></i></div>
       </div>
       <div class="card words" id="wcard" style="--p:0%;--glow:#F3D28B">
-        <div class="art"><img class="g" src="img/t-book.webp" alt=""><img class="c" src="img/t-book.webp" alt=""><span class="pc" id="wpc"></span></div>
+        <div class="art"><img class="g" src="img/art-words.webp" alt=""><img class="c" src="img/art-words.webp" alt=""><span class="pc" id="wpc"></span></div>
         <div class="name">Слова</div>
         <div class="bar"><i></i></div>
       </div>
     </div>
-    <a class="games" href="gry.html"><span class="gi">🎲</span><div><b>Мини-игры</b><small>цвета · числа · месяцы</small></div><span class="ga">›</span></a>
+    <a class="games" href="gry.html"><img class="gi" src="img/v2/dice.webp" alt=""><div><b>Мини-игры</b><small>цвета · числа · месяцы</small></div><span class="ga">›</span></a>
 
     <nav class="nav">
       <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
@@ -182,7 +183,7 @@ const TR={gramatyka:[['kotel.html','Темы грамматики','падежи
  pisanie:[['gatunki.html','Жанры экзамена','письмо, объявление, жалоба, эссе, статья — с образцами'],['pismo.html','Короткий текст','свободный текст с проверкой']],
  slowa:[['slowa.html','Карточки слов','новые слова и повторение по кривой забывания'+(WS.due?' · к повторению '+WS.due:'')],['slownik.html','Словарь','2300 слов по темам экзамена и свои слова']],
  mowienie:[['mowienie.html','Задания на говорение','описание картинки, монолог, ситуация, мнение'],['wymowa.html','Произношение','звуки, которые путают русскоговорящие']]};
-const ART={slowa:'t-book',gramatyka:'art-1',czytanie:'art-2',sluchanie:'art-3',pisanie:'art-4',mowienie:'art-5'};
+const ART={slowa:'art-words',gramatyka:'art-1',czytanie:'art-2',sluchanie:'art-3',pisanie:'art-4',mowienie:'art-5'};
 const REC=Recipe.kinds().filter(x=>!x.done).map(x=>x.href.split('?')[0]);
 function openPart(k){const v=pp[k];tsi.src='img/'+ART[k]+'.webp';tsh.textContent=k==='slowa'?'Слова':UI.PARTS[k];tss.textContent=k==='slowa'?'выучено '+WS.total+' '+UI.plural(WS.total,'слово','слова','слов')+' из '+WTOT:v==null?'ещё нет данных · порог 50%':'готовность '+v+'% · порог 50%';
  tsl.innerHTML=TR[k].map(([h,b,d])=>`<a href="${h}"${REC.includes(h.split('?')[0])?' class="rec"':''}>${REC.includes(h.split('?')[0])?'<em>в рецепте</em>':''}<b>${b}</b><span>${d}</span></a>`).join('');
