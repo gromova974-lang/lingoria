@@ -90,8 +90,8 @@
   background:none!important;box-shadow:none!important;filter:drop-shadow(0 20px 30px #000);
   transform:translateY(-46%) scale(.92)!important}
 .sheet.on{transform:translateY(-50%) scale(1)!important}
-.sheet.good:not(.bad){top:auto;bottom:178px!important;transform:translateY(20px)!important}
-.sheet.good.on{transform:none!important}
+
+
 .grab{display:none}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tag{font:600 15px Lora;color:#ff7b8f;border:1.5px solid #ff7b8f;border-radius:8px;padding:2px 8px;box-shadow:0 0 8px #ff5c7a55}
@@ -119,7 +119,7 @@
 /* кнопка «Правило» на столе */
 .rulewrap{position:absolute;left:6px;top:50%;transform:translateY(-46%);width:250px;height:96px;z-index:4}
 .rulewrap .vines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px #000a);transition:filter .4s}
-.rulewrap .vines .bell{filter:drop-shadow(0 0 4px #9b7bff)}
+.rulewrap .vines .bell{filter:brightness(1.15)}
 .rulebtn{position:absolute;left:44px;top:24px;z-index:2;width:172px;height:50px;border:0 solid;border-width:0 30px;border-image:url(img/t-plate.webp) 0 150 fill / 0 30px;background:none;
   font:700 24px "Cormorant Garamond",serif;color:#f3d9a0;cursor:pointer;transition:filter .3s;text-shadow:0 1px 2px #000}
 .rulebtn:disabled{filter:grayscale(1) brightness(.5);color:#c9c4cf;cursor:default}
@@ -338,7 +338,7 @@ function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='ch
    ${q.ru?`<div class="exinf">${UI.esc(q.ru)}</div>`:''}<div class="expl">${q.why}</div>
    <div class="sbtns"><button class="nb" id="nx">Дальше</button></div>${TH[q.t]?'<button class="rl" onclick="rule()">Открыть правило</button>':''}
    <div class="again">Задание вернётся в «Повторение ошибок»</div>`;
- document.querySelector('.phone').classList.toggle('dim',!ok);
+ document.querySelector('.phone').classList.add('dim');
  document.getElementById('nx').onclick=next}
 bc.onclick=check;
 function next(){document.querySelector('.phone').classList.remove('dim');n++;if(n<Q.length){load();return}

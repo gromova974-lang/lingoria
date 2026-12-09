@@ -53,7 +53,7 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 .opt:active{transform:scale(.98)}
 .opt i{position:absolute!important;left:22px!important;top:50%!important;width:24px!important;height:24px!important;margin-top:-12px;border-radius:50%;box-shadow:none!important;background:none!important;
   display:grid!important;place-items:center;font:700 13px Lora,serif!important;font-style:normal!important;color:#5a3a12!important}
-.opt.on{background:none!important;color:#3b2414!important;filter:drop-shadow(0 0 10px #ffcf6a66)}
+.opt.on{background:none!important;color:#3b2414!important}
 .opt{isolation:isolate}
 .opt.on::before{content:"";position:absolute;left:-6px;right:-6px;top:-9%;bottom:-6%;z-index:-1;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
 .opt>*{position:relative;z-index:1}
@@ -70,7 +70,7 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
 .opt.tall.on i{color:#3b2414!important}
 .qbox .q{text-align:center}
 /* Кнопка воспроизведения — деревянная с лозой */
-.play{background:url(../img/play.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:drop-shadow(0 3px 6px #000b)}
+.play{background:url(../img/play.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 .play svg{display:none!important}
 .play.on::before,.play.on::after{border-radius:50%}
 /* Списки занимают всё место; экран без меню (знакомство) — по центру */
@@ -101,7 +101,7 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .sbar i{position:absolute;left:0;right:0;height:19px;cursor:pointer}
 .sbar .up{top:0;background:url(../img/sb-top.webp) center top/100% 100% no-repeat}
 .sbar .dn{bottom:0;background:url(../img/sb-bot.webp) center bottom/100% 100% no-repeat}
-.sbar:not(.long) b{position:absolute;left:2.5px;right:2.5px;background:url(../img/sb-thumb.webp) center/100% 100% no-repeat;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
+.sbar:not(.long) b{position:absolute;left:2.5px;right:2.5px;background:url(../img/sb-thumb.webp) center/100% 100% no-repeat;cursor:grab;touch-action:none}
 
 /* Меню: только значки, без подписей (текст остаётся для экранных чтецов) */
 .nav a{font-size:0!important;gap:0!important}
@@ -116,7 +116,7 @@ html:has(link[href$="night.css"]) .screen>*:not(.list){flex-shrink:0}
 .sbar.long::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../img/sb3-top.webp) center top/100% auto no-repeat,url(../img/sb3-bot.webp) center bottom/100% auto no-repeat}
 .sbar.long .up{height:32px;background:none;z-index:3}
 .sbar.long .dn{height:32px;background:none;z-index:3}
-.sbar.long b{position:absolute;z-index:2;left:10.5px;width:13px;border:solid 0;border-width:12px 0;border-image:url(../img/sb3-thumb.webp) 24 0 fill / 12px 0;background:none;cursor:grab;touch-action:none;filter:drop-shadow(0 0 4px #ffcf6a88)}
+.sbar.long b{position:absolute;z-index:2;left:10.5px;width:13px;border:solid 0;border-width:12px 0;border-image:url(../img/sb3-thumb.webp) 24 0 fill / 12px 0;background:none;cursor:grab;touch-action:none}
 
 /* Крупная шкала: подписи ≥15, текст 17, названия 19 Lora; Cormorant только от 24px */
 .li{min-height:72px!important;padding:10px 14px!important;gap:14px!important}
@@ -145,7 +145,7 @@ html:not(:has(link[href$="night.css"])) .nav{background-image:url(../img/plank.w
   color:#e9d7ae;text-decoration:none;border-radius:12px;background:none!important;filter:none!important;transition:color .3s,text-shadow .3s}
 .nav a.on{color:#FFE7A0;text-shadow:0 0 10px #ffcf6a,0 0 2px #000}
 .nav a img{object-fit:contain;filter:drop-shadow(0 2px 2px #0008);animation:none!important;transition:transform .3s,filter .3s}
-.nav a.on img{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 10px #ffcf6acc) drop-shadow(0 2px 2px #000)}
+.nav a.on img{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 2px 2px #000);background:radial-gradient(closest-side,#ffcf6a99,#ffcf6a00)}
 .navglow{position:absolute;top:6px;height:76px;width:100px;margin-left:-50px;pointer-events:none;transition:left .45s cubic-bezier(.3,1.3,.5,1);
   background:radial-gradient(ellipse 42% 44% at 50% 46%,#ffd77a99,#ffb54733 50%,#0000 78%);mix-blend-mode:screen}
 
@@ -172,7 +172,7 @@ html{background:#0b0a12} /* без белой вспышки при загруз
 }
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
-@keyframes okpop{0%{scale:1}40%{scale:1.04;filter:brightness(1.3) drop-shadow(0 0 12px #3fd49a)}100%{scale:1}}
+@keyframes okpop{0%{scale:1}40%{scale:1.04;filter:brightness(1.3)}100%{scale:1}}
 @keyframes shake{0%,100%{translate:0}20%{translate:-6px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
 /* уменьшение движения: никаких анимаций, в том числе у псевдоэлементов и переходов между экранами */
 @media (prefers-reduced-motion:reduce){
@@ -197,3 +197,22 @@ html.kb .nav{display:none!important}
 .cotip::after{content:"";position:absolute;left:28px;top:100%;border:8px solid transparent;border-top-color:#F3D28B}
 .cotip.out{opacity:0}
 @keyframes cotip{from{opacity:0;transform:translateY(6px)}}
+
+/* разбор ответа по центру (UI.verdict) */
+.vwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px calc(env(safe-area-inset-bottom,0px) + 16px);background:#0a0520c4}
+
+.vbox{position:relative;width:100%;max-width:420px;max-height:100%;display:flex;flex-direction:column;gap:12px;padding:44px 14px 14px;border-radius:22px;background:linear-gradient(#3b1d62,#22103e);border:1.5px solid #e0ac4f;box-shadow:inset 0 0 0 3px #1b0c31,inset 0 0 0 4px #e0ac4f66,0 20px 50px #000c;color:#eee6ff;font:500 17px/1.5 Lora,serif}
+.vx{position:absolute;top:9px;right:9px;width:34px;height:34px;border-radius:50%;border:1.5px solid #e0ac4f;background:#2a1350;color:#ffe7a0;font:600 16px/1 Lora,serif;cursor:pointer;z-index:2}
+.vbody{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 4px}
+.vbody>*{margin:0!important;max-width:none!important}
+.vbody>.rule,.vbody>.why,.vbody>#rule,.vbody>.said{display:block!important;background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:0!important;flex-shrink:0}
+.vbody .good,.vbody>.why>b:first-child{font-size:23px}
+.vbody .bad{font-size:20px}
+.vbody .right{display:block;font:700 20px/1.4 Lora,serif;color:#5BE39B;margin-bottom:6px}
+.vbody audio{width:100%;flex-shrink:0}
+.vfoot{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.vfoot>button{position:static!important;margin:0!important;width:100%;flex-shrink:0}
+.vfoot>.grade{display:flex!important;margin:0!important}
+.vfoot>.vok{min-height:48px;border:0;border-radius:999px;cursor:pointer;color:#3b2414;font:700 19px Lora,serif;background:linear-gradient(#ffedb0,#f6c453 55%,#d99527);box-shadow:inset 0 0 0 1.5px #fff0b8,inset 0 0 0 3px #b9761c}
+.vdiff{font:600 18px/1.9 Lora,serif}
+.vdiff .ok{color:#d7f7e6}.vdiff .bad{color:#ff8f86;text-decoration:line-through}.vdiff .fix{color:#7CF0B8;margin-left:4px}

@@ -92,10 +92,10 @@ details.ph ul{margin:0 0 12px;padding-left:20px;font:500 17px/1.55 Lora;color:#f
 #scr.rec .mic{width:96px;height:96px}
 .ghostb{display:block;width:100%;min-height:48px;border:0;border-radius:99px;background:#0007;box-shadow:inset 0 0 0 1px #c9973f;font:700 16px Lora;color:var(--gold);cursor:pointer}
 .rec{display:flex;flex-direction:column;align-items:center;gap:8px}
-.mic{width:128px;height:128px;border:0;padding:0;cursor:pointer;position:relative;background:url(img/mic.webp) center/contain no-repeat;filter:drop-shadow(0 8px 14px #000c) drop-shadow(0 0 18px #ffcf6a55);transition:transform .15s}
+.mic{width:128px;height:128px;border:0;padding:0;cursor:pointer;position:relative;background:url(img/mic.webp) center/contain no-repeat;border-radius:50%;box-shadow:0 8px 18px #000a,0 0 22px #ffcf6a55;transition:transform .15s}
 .mic:active{transform:scale(.94)}
 /* идёт запись: красноватое свечение и расходящееся кольцо */
-.mic.on{filter:drop-shadow(0 8px 14px #000c) drop-shadow(0 0 22px #ff6b6bcc)}
+.mic.on{box-shadow:0 8px 18px #000a,0 0 26px 4px #ff6b6bcc}
 .mic.on::before{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid #ff8f86;animation:ring 1.4s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
 .tm{font:700 34px Lora;color:var(--gold)}
@@ -248,7 +248,7 @@ const cp=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i}
 const same=(a,b)=>cp(a,b)>=Math.max(4,Math.min(a.length,b.length)-3);
 const toks=t=>(t.toLowerCase().match(/\p{L}+/gu)||[]);
 function feedback(){const h=heard.trim(),box=$('said');
- if(!h){setTimeout(()=>checkTools(''),0);box.innerHTML=(window.SpeechRecognition||window.webkitSpeechRecognition)?'Телефон не распознал речь. Говорите ближе к микрофону, громче и без долгих пауз.':'Этот браузер не умеет распознавать речь, поэтому разбора не будет. Послушайте запись и оцените себя по критериям ниже. Распознавание работает в Chrome.';box.hidden=false;return}
+ if(!h){setTimeout(()=>{checkTools('');UI.verdict([$('au'),box,$('sv'),$('rr')])},0);box.innerHTML=(window.SpeechRecognition||window.webkitSpeechRecognition)?'Телефон не распознал речь. Говорите ближе к микрофону, громче и без долгих пауз.':'Этот браузер не умеет распознавать речь, поэтому разбора не будет. Послушайте запись и оцените себя по критериям ниже. Распознавание работает в Chrome.';box.hidden=false;return}
  const H=toks(h),has=k=>H.some(w=>same(k,w));
  const keys=x=>toks(x).filter(w=>w.length>=4&&!QW.has(w));
  const plan=PL().map(p=>{const k=keys(p.replace(/<[^>]+>/g,'')),hit=k.filter(has);return[p,k.length?hit.length>=Math.min(2,Math.ceil(k.length/3)):false,hit]});
@@ -266,7 +266,7 @@ function feedback(){const h=heard.trim(),box=$('said');
   <h4>Итог</h4><div class="st"><span>${H.length} ${UI.plural(H.length,"слово","слова","слов")}</span>${wpm?`<span>${wpm} слов в минуту</span>`:''}<span>связок: ${used.length}</span>${phr.length?`<span>фраз из списка: ${phr.length}</span>`:''}</div>
   <div style="margin-top:8px;font:500 15px/1.45 Lora;color:#cfc4ea">${plan.every(p=>p[1])?'Все пункты плана прозвучали.':'Пункты с ○ не прозвучали или телефон их не расслышал — проверьте по записи.'} ${used.length<3?'Добавьте связки: <b>bo, dlatego, ale, moim zdaniem</b>.':''} ${wpm&&wpm<60?'Темп медленный: на B1 обычно 70–110 слов в минуту.':''}</div>
   <div style="margin-top:6px;font:500 15px/1.4 Lora;color:#a99cc9">Золотом — слова из плана и фраз, зелёным — связки. Распознавание иногда ошибается, особенно с акцентом.</div>`;
- box.hidden=false;checkTools(h)}
+ box.hidden=false;checkTools(h);UI.verdict([$('au'),box,$('sv'),$('rr')])}
 // образец правильного ответа и копия своего текста для проверки грамматики (у учителя или в чате с ИИ)
 let WZ={};fetch('data/wzory.json').then(r=>r.json()).then(d=>WZ=d).catch(()=>{});
 function checkTools(h){const box=$('said'),fem=(Store.gender?Store.gender():'f')!=='m',w=(WZ[T.id]||'').replace(/\{([^|{}]*)\|([^{}]*)\}/g,(m,a,b)=>fem?a:b);

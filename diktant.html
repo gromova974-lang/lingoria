@@ -30,7 +30,7 @@
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
 .speeds{display:flex;justify-content:center;gap:6px;margin-top:12px}
 .speeds button{height:30px;padding:0 2px;border:0 solid;border-width:0 16px;border-image:url(img/t-pill.webp) 0 100 fill / 0 16px;background:none;font:600 15px Lora;color:#cfc4ea;cursor:pointer;white-space:nowrap}
-.speeds button.on{color:var(--gold);font-weight:700;filter:drop-shadow(0 0 6px #ffcf6a88)}
+.speeds button.on{color:var(--gold);font-weight:700}
 
 .book{margin:8px -4px 0;border:solid;border-width:30px 28px 34px 26px;border-image:url(img/t-book.webp) 130 110 130 100 fill / 30px 28px 34px 26px;padding:0 6px;filter:drop-shadow(0 12px 14px #000c)}
 .book small{display:block;font:600 15px Lora;color:#7a5a3a}
@@ -132,7 +132,8 @@ function check(){if(checked){n++;if(n<P.length){load();return}finish();return}
  if(bad&&k>=0){const word=W[k].replace(/[.,!?;:—]/g,'');Store.addError({t:'dykt',s:W.map((w,i)=>i===k?w.replace(word,'___'):w).join(' '),hint:'орфография',a:word,wrote,why:wt})}
  if(!bad){score+=10;pts.textContent=score+' ✦';rule.innerHTML='<b style="color:#5BE39B">Верно! +10 ✦</b> Без единой ошибки.'}
  else rule.innerHTML=`<b style="color:#ff8f86">Ошибок: ${bad}.</b> ${wt}`;
- rule.classList.add('on');go.textContent=n<P.length-1?'Следующая фраза':'Завершить'}
+ rule.classList.add('on');go.textContent=n<P.length-1?'Следующая фраза':'Завершить';
+ const dif=out.cloneNode(true);dif.removeAttribute('id');dif.className='vdiff';UI.verdict([rule,dif,go])}
 go.onclick=check;tx.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();check()}};
 function finish(){Store.recordPart('sluchanie',score/10,P.length);Store.recipeHit('diktant');tube.style.setProperty('--p','100%');cnt.textContent='диктант готов';book.classList.add('checked');
  out.innerHTML=`<span class="ok">Готово: ${score/10} из ${P.length} фраз без ошибок.</span>`;rule.innerHTML='Слова с ошибками попадут в «Повторение ошибок».';go.textContent='На главную';go.onclick=()=>location.href='index.html';if(Recipe.run.on())go.hidden=true}

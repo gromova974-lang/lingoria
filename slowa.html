@@ -13,7 +13,7 @@
 .word.ru{font:700 24px/1.3 Lora;color:#fff3d6}
 .meta{font:500 15px Lora;color:#b8a9e6}
 .new{display:inline-block;font:700 15px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#d9a441);border-radius:99px;padding:3px 10px}
-.say{width:56px;height:52px;border:0;background:url(img/play.webp) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 3px 5px #000a)}
+.say{width:56px;height:52px;border:0;background:url(img/play.webp) center/contain no-repeat;cursor:pointer}
 .say:active{transform:scale(.92)}
 .say.big{width:84px;height:78px}
 .ans{display:flex;flex-direction:column;gap:8px}
@@ -113,7 +113,7 @@ $('go').onclick=()=>{const {w,t}=cur;
     // если слово забыто на «вспомнить», не ставим его в очередь второй раз
     $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':msg+' ')+`<div style="margin-top:4px"><b>${UI.esc(Vocab.clean(w.pl))}</b> — ${UI.esc(w.ru)}</div>`;$('rl').hidden=false;
     if(t!=='rec')say(t==='write'||t==='listen'?cur.p.pl:Vocab.clean(w.pl));
-    $('go').textContent=i<Q.length-1?'Дальше':'Завершить';$('go').disabled=false;$('r2').hidden=true;return}
+    $('go').textContent=i<Q.length-1?'Дальше':'Завершить';$('go').disabled=false;$('r2').hidden=true;UI.verdict([$('rl'),$('go')]);return}
   next()};
 function next(){i++;if(i<Q.length)show();else finish()}
 $('sk').onclick=()=>{if(checked){next();return}next()};

@@ -101,7 +101,7 @@ function answer(b){if(done)return;done=true;const x=Q[k],good=b.textContent===x.
  qc.innerHTML=`<div class="w${x.s.length>18?' sent':''}">${render(x.s,x.a,good?'ok':'bad')}</div>`;
  wy.className='why'+(good?'':' bad');wy.innerHTML=(good?'<b>Верно.</b> ':'<b>Правильно: '+x.s.replace(/_+/,x.a)+'</b>. ')+(x.why||'');wy.hidden=false;
  if(!good)Store.addError({t:'or',s:x.s.replace(/_+/,'___'),hint:x.opts.join(' / '),a:x.a,wrote:b.textContent,why:x.why||''});
- nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false}
+ nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;UI.verdict([wy,nx])}
 nx.onclick=()=>{if(k<Q.length-1){k++;q();return}finish()};
 function finish(){Store.log('or',ok,Q.length);Store.recipeHit('orto');if(T.id!=='mix'){const st=stat();st[T.id]=Math.round(ok/Q.length*100);Store.setting('orto',st)}
  pr.textContent=ok+' / '+Q.length;pp.textContent=ok===Q.length?'Без ошибок!':ok/Q.length>=.75?'Хорошо. Ошибки попали в «Повторение».':'Перечитайте правило и попробуйте ещё раз.';

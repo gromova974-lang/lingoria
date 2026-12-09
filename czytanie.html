@@ -83,7 +83,7 @@ $('nx').onclick=()=>{const Q=T.qs[qi];
   if(Q.type==='tf'){$('ans').querySelectorAll('button').forEach(b=>{const v=b.dataset.v==='1';b.className=v===Q.a?'ok':'no'})}
   else $('ans').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===Q.a);b.classList.toggle('no',i===pick&&!right)});
   $('rl').innerHTML=(right?'<b class="good">Верно!</b> ':'<b class="bad">Неверно.</b> ')+Q.why;$('rl').hidden=false;
-  $('nx').textContent=qi<T.qs.length-1?'Дальше':'Завершить';return}
+  $('nx').textContent=qi<T.qs.length-1?'Дальше':'Завершить';UI.verdict([$('rl'),$('nx')]);return}
  qi++;if(qi<T.qs.length){q();return}finish()};
 function finish(){Store.recordPart('czytanie',ok,T.qs.length);Store.recipeHit('czytanie');const dn=done();if(!dn.includes(T.id))Store.setting('readDone',dn.concat(T.id));
  $('pr').textContent=ok+' / '+T.qs.length;$('pp').textContent=ok===T.qs.length?'Без ошибок! Чтение в эликсире растёт.':ok>=T.qs.length/2?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Перечитайте текст и попробуйте ещё раз.';

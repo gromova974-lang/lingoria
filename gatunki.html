@@ -162,7 +162,7 @@ $('ck').onclick=()=>{upd();const t=$('tx').value.trim();if(!t){$('tx').focus();r
  $('scb').onclick=()=>selfCheck(t);
  $('rl').hidden=false;Store.recordPart('pisanie',n,res.length,attId(t));Store.recipeHit('pisanie');
  if(n===res.length){const dn=Store.setting('writeDone')||[];if(!dn.includes(G.id))Store.setting('writeDone',dn.concat(G.id))}
- $('rl').scrollIntoView({behavior:'smooth',block:'center'})};
+ UI.verdict([$('rl')],{close:'#scb'})};
 // попытка = жанр + версия текста: повторная проверка того же текста и самооценка заменяют её результат, а не добавляют новый
 function attId(t){let h=0;for(const c of t)h=(h*31+c.codePointAt(0))|0;return G.key+'|'+t.length+'|'+h}
 // самопроверка по критериям письменной части PKPJ: 0 — нет, 1 — частично, 2 — да

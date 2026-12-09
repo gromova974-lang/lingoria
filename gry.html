@@ -255,8 +255,8 @@ async function start(id){G=GAMES.find(g=>g.id===id);ri=0;ok=0;H=[];vi=0;$('pts')
 function score(right){UI.answer(right);if(right){ok++;$('pts').textContent='✓ '+ok}}
 function feedback(html){$('rl').innerHTML=html;$('rl').hidden=false}
 // фото-игра: итог — карточкой поверх фото (фото затемняется), чтобы не листать вниз. Карточка — в половине, где нет правильного места
-function photoFb(html,y){const pc=$('pc');$('rl').innerHTML='';$('rl').hidden=true;pc.classList.add('dim');pc.insertAdjacentHTML('beforeend',`<div class="pfb ${y>50?'top':'bot'}">${html}</div>`)}
-function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше');save();arrows()}
+function photoFb(html){feedback(html)}
+function next(label){checked=true;$('nx').disabled=false;$('nx').textContent=ri===R.length-1?'Завершить':(label||'Дальше');save();arrows();if(!$('rl').hidden)UI.verdict([$('rl'),$('nx')])}
 function round(){checked=false;$('rl').hidden=true;$('nx').disabled=true;$('nx').textContent='Проверить';$('nx').hidden=false;
  vi=ri;$('cnt').textContent=`${ri+1} из ${R.length}`;const r=R[ri],g=$('g');
  setTimeout(arrows);
@@ -317,7 +317,7 @@ $('nx').onclick=()=>{
   if(!right){const sp=$('an').querySelectorAll('span');if(sp[bad])sp[bad].classList.add('bad')}
   const correct=st.W.map(w=>w.map(t=>`<span class="k-${t.k}" style="color:var(--c)">${t.t}</span>`).join('')).join(' ');
   feedback((right?'<b class="good">Верно!</b> ':'<b class="bad">Не совсем.</b> ')+'<br>'+correct+(right?'':'<br>'+(want[bad]?why(want[bad],got[bad]||{},st.n):'Лишние кусочки в конце.')));
-  UI.play('n-'+st.n,[['K',said(st.W)]],.9);$('nx').textContent=ri===R.length-1?'Завершить':'Дальше';save();arrows();return}
+  UI.play('n-'+st.n,[['K',said(st.W)]],.9);$('nx').textContent=ri===R.length-1?'Завершить':'Дальше';save();arrows();UI.verdict([$('rl'),$('nx')]);return}
  if(vi<ri){view(ri);return}
  if(!checked)return;ri++;if(ri<R.length){round();return}finish()};
 function finish(){UI.stop();Store.log('gry',ok,R.length);const pc=Math.round(ok/R.length*100),best=Store.setting('gryBest')||{};if(best[G.id]==null||pc>best[G.id]){best[G.id]=pc;Store.setting('gryBest',best)}

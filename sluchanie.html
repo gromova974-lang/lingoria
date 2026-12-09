@@ -118,7 +118,7 @@ $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
   else $('ans').querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('on',i===Q.a);b.classList.toggle('no',i===pick&&!right)});
   const last=qi===u.qs.length-1;
   $('rl').innerHTML=(right?'<b class="good">Верно!</b>':'<b class="bad">Неверно.</b> Правильно: <b>'+(Q.type==='tf'?(Q.a?'Prawda':'Fałsz'):Q.opts[Q.a])+'</b>')+(last?'<div class="script" style="margin-top:8px"><b>Текст записи</b><br>'+script()+'</div>':'');
-  $('rl').hidden=false;$('nx').textContent=last&&ui===U.length-1?'Завершить':'Дальше';return}
+  $('rl').hidden=false;$('nx').textContent=last&&ui===U.length-1?'Завершить':'Дальше';UI.verdict([$('rl'),$('nx')]);return}
  qi++;if(qi<u.qs.length){q();return}
  ui++;if(ui<U.length){unit();$('scr').scrollTop=0;return}finish()};
 function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);Store.recipeHit('sluchanie');{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}if(W){const dw=doneW();dw[W.id]=Math.round(ok/total*100);Store.setting('wDone',dw)}else{const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part))}

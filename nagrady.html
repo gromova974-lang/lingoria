@@ -10,7 +10,7 @@
 .phone{background:url(img/bg-awards.webp) center/cover}
 .phone::before{background:linear-gradient(#0006,#0000 20%,#0000 80%,#0007)}
 .screen{padding:0 26px}
-.orn{display:block;width:100px;margin:-4px auto -8px;filter:drop-shadow(0 0 10px #ffcf6a66)}
+.orn{display:block;width:100px;margin:-4px auto -8px}
 .title{display:flex;align-items:center;justify-content:center;gap:10px}
 .title h1{flex:none;font-size:38px}
 .title img{height:30px;transform:rotate(-90deg)}
@@ -40,7 +40,7 @@
 .remind .t{flex:1}
 .sw{position:relative;width:68px;height:35px;flex-shrink:0;cursor:pointer;background:url(img/toggle-track.webp) center/100% 100% no-repeat;filter:grayscale(.9) brightness(.55);transition:filter .3s}
 .sw::after{content:"";position:absolute;top:11%;height:77.5%;width:40%;left:6%;background:url(img/toggle-knob.webp) center/100% 100% no-repeat;transition:left .3s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 2px 2px #0008)}
-.sw.on{filter:drop-shadow(0 0 8px #ffcf6a88)}
+.sw.on{filter:none;border-radius:999px;box-shadow:0 0 10px #ffcf6a88}
 .sw.on::after{left:54%}
 .bd.lock img{filter:grayscale(1) brightness(.5) drop-shadow(0 4px 8px #000a)}
 .backup{display:flex;gap:8px;margin:10px 0 6px}

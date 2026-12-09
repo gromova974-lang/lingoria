@@ -131,7 +131,7 @@ function pick(i){if(done)return;done=true;const [w,a]=Q[k],good=i===a;if(good)ok
  op.querySelectorAll('button').forEach(b=>{const j=+b.dataset.i;if(j===a)b.classList.add('ok');else if(j===i)b.classList.add('no')});
  qc.querySelector('.hint').innerHTML=`Это слово: <b style="font-size:24px;color:#FFE7A0">${w}</b>`;
  wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Верно!</b>':'Здесь звук <b>'+g.opts[a]+'</b>. Послушайте ещё раз и сравните.';wy.hidden=false;
- nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false}
+ nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;UI.verdict([wy,nx])}
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\s]/gu,'').trim();
 // Распознавание речи: в Safari на iPhone (особенно в приложении с экрана «Домой») оно часто молчит — не присылает
 // ни результата, ни ошибки. Поэтому: сторож на 7 с, кнопка всегда останавливает, музыка на время записи стоит,
@@ -141,7 +141,7 @@ function micOff(){clearTimeout(wd);wd=0;const m=document.getElementById('mb');if
 function stopRec(){const r=rec;rec=null;micOff();if(r){r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}}
 function self(msg){if(done)return;$('st').textContent=msg;
  wy.className='why';wy.innerHTML='Скажите слово вслух, послушайте образец ещё раз и отметьте сами:<div class="selfm"><button id="sy">Получилось</button><button id="sn">Ещё нет</button></div>';wy.hidden=false;
- const fin=g=>{if(done)return;done=true;if(g)ok++;wy.innerHTML=g?'<b>Отлично!</b>':'Послушайте образец и повторите медленно — потом дальше.';nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true};
+ const fin=g=>{if(done)return;done=true;if(g)ok++;wy.innerHTML=g?'<b>Отлично!</b>':'Послушайте образец и повторите медленно — потом дальше.';nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true;UI.verdict([wy,nx])};
  $('sy').onclick=()=>fin(true);$('sn').onclick=()=>fin(false)}
 function listen(w){if(done)return;if(rec){const r=rec;stopRec();self('запись остановлена');return}
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -152,7 +152,7 @@ function listen(w){if(done)return;if(rec){const r=rec;stopRec();self('запис
  r.onresult=e=>{if(rec!==r)return;stopRec();const alts=[...e.results[0]].map(x=>clean(x.transcript)),t=clean(w),good=alts.some(a=>a===t||a.split(' ').includes(t));
   done=true;if(good)ok++;$('st').innerHTML='телефон услышал: <b>'+UI.esc(alts[0]||'—')+'</b>';
   wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Отлично!</b> Телефон узнал слово.':'Телефон услышал другое слово. Послушайте образец и попробуйте ещё раз — или идите дальше.';wy.hidden=false;
-  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true;if(!good){done=false;mb.onclick=()=>listen(w)}};
+  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;sk.hidden=true;if(!good){done=false;mb.onclick=()=>listen(w)}UI.verdict([wy,nx])};
  r.onerror=e=>{if(rec!==r)return;stopRec();self(e.error==='not-allowed'||e.error==='service-not-allowed'?'нет доступа к микрофону или к распознаванию речи':'не расслышала')};
  r.onend=()=>{if(rec!==r)return;stopRec();self('не расслышала')};
  try{r.start()}catch(e){stopRec();self('распознавание речи недоступно')}}

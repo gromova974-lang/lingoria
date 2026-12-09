@@ -21,14 +21,14 @@
 .parts div{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 15px Lora;color:#8f86a8;width:58px}
 .parts img{height:34px;max-width:46px;object-fit:contain;filter:grayscale(1) brightness(.45);transition:.3s}
 .parts .cur{color:var(--gold)}
-.parts .cur img{filter:drop-shadow(0 0 10px #b79bffcc);transform:scale(1.15)}
+.parts .cur img{filter:none;background:radial-gradient(closest-side,#b79bffaa,#b79bff00);transform:scale(1.15)}
 .parts .cur::after{content:"";width:26px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px #ffcf6a}
 
 .card{margin-top:10px;border:solid 30px;border-image:url(img/card-frame.webp) 120 fill / 30px;padding:0 2px}
 .eyebrow{font:600 15px Lora;color:#b8a9e6;letter-spacing:.04em}
 .card h2{font:700 24px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin-top:2px}
 .player{display:flex;align-items:center;gap:12px;margin-top:10px}
-.play{width:50px;height:46px;background:url(img/play.webp) center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 3px 5px #000a);border-radius:50%;border:0;flex-shrink:0;cursor:pointer;display:grid;place-items:center;
+.play{width:50px;height:46px;background:url(img/play.webp) center/contain no-repeat!important;box-shadow:none!important;border-radius:50%;border:0;flex-shrink:0;cursor:pointer;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#fff3c4,#f3c969 45%,#a8741f);box-shadow:0 0 0 3px #5a3a12,0 0 0 5px #e6c27a,0 4px 12px #000,0 0 18px #ffcf6a66;transition:transform .15s}
 .play:active{transform:scale(.92)}
 .play:disabled{filter:grayscale(1) brightness(.6);cursor:default}
@@ -58,7 +58,7 @@ button.opt{width:100%;border:0;text-align:left;-webkit-appearance:none;appearanc
 .pop{position:absolute;left:14px;right:14px;top:50%;z-index:10;border:solid 26px;border-image:url(img/n-frame.webp) 90 fill / 26px;padding:0 4px;filter:drop-shadow(0 20px 30px #000);
   transform:translateY(-46%) scale(.92);opacity:0;visibility:hidden;transition:.3s;text-align:center}
 .pop.on{transform:translateY(-50%) scale(1);opacity:1;visibility:visible}
-.pop img{height:70px;filter:drop-shadow(0 0 14px #b79bff)}
+.pop img{height:70px}
 .pop h3{font:700 28px "Cormorant Garamond",serif;color:var(--gold);margin-top:4px}
 .pop p{font:500 17px/1.5 Lora;color:#ddd3f5;margin:6px 0 4px}
 .pop .row2{display:flex;gap:8px;margin-top:12px}

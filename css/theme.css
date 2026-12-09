@@ -90,7 +90,8 @@ html{background:#140b22}
 .rhead>*{min-width:0;flex-shrink:1}
 .rhead .plate{--safe:.5}
 /* Красная плашка времени крупнее и ближе к фиолетовой, чтобы часики и минуты не заезжали на листики */
-.recipe .rhead{justify-content:center;flex-wrap:wrap;gap:2px;margin-left:-6px!important;margin-right:-6px!important}
-.recipe .rhead .plate{flex-shrink:0}
-.recipe .rhead .plate h2{font-size:24px!important}
-.rhead .time{--safe:.78;height:42px;flex-shrink:0;font-size:16px!important}
+/* «Рецепт дня» и время — всегда в одну строку; на узком телефоне уменьшаются вместе */
+.recipe .rhead{container-type:inline-size;justify-content:center;flex-wrap:nowrap;gap:2px;margin-left:-6px!important;margin-right:-6px!important}
+.recipe .rhead .plate{flex:0 0 auto;height:min(46px,15cqw)}
+.recipe .rhead .plate h2{font-size:min(23px,7.4cqw)!important;white-space:nowrap}
+.recipe .rhead .time{--safe:.86;flex:0 0 auto;height:min(42px,13.8cqw);font-size:min(16px,5.2cqw)!important;white-space:nowrap}

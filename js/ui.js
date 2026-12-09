@@ -195,3 +195,25 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
   function start(){scan(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+// Разбор ответа — окном по центру экрана, одинаково во всех разделах.
+// parts — блоки страницы: объяснения и кнопки. На время окна они переезжают в него и потом возвращаются на место,
+// поэтому кнопки «Дальше», «Сохранить» и т. п. работают как обычно. Крестик — закрыть и посмотреть на задание.
+(()=>{let cur=null;
+  function close(){if(!cur)return;const c=cur;cur=null;removeEventListener('keydown',c.key,true);c.wrap.removeEventListener('click',c.click,true);
+    c.moved.forEach(([el,mark])=>{if(mark.parentNode)mark.replaceWith(el)});c.wrap.remove()}
+  UI.verdict=(parts,opt)=>{close();parts=parts.filter(el=>el&&!el.hidden);if(!parts.length)return;
+    const wrap=document.createElement('div');wrap.className='vwrap';
+    wrap.innerHTML='<div class="vbox" role="dialog" aria-modal="true" aria-label="Разбор ответа"><button class="vx" aria-label="Закрыть">✕</button><div class="vbody"></div><div class="vfoot"></div></div>';
+    const body=wrap.querySelector('.vbody'),foot=wrap.querySelector('.vfoot');
+    const moved=parts.map(el=>{const mark=document.createComment('v');if(el.parentNode)el.before(mark);(el.tagName==='BUTTON'||el.classList.contains('grade')?foot:body).appendChild(el);return[el,mark]});
+    if(!foot.children.length)foot.innerHTML='<button class="vok">Понятно</button>';
+    const shut=(opt&&opt.close)||null;
+    // сначала возвращаем блоки на место, потом срабатывает обычное действие кнопки
+    const click=e=>{const b=e.target.closest('button');if(b&&(b.classList.contains('vx')||foot.contains(b)||(shut&&b.matches(shut))))close()};
+    const key=e=>{if(e.key==='Enter'||e.key==='Escape')close()};
+    wrap.addEventListener('click',click,true);addEventListener('keydown',key,true);
+    cur={wrap,moved,click,key};if(document.activeElement)document.activeElement.blur();
+    (document.querySelector('.phone')||document.body).appendChild(wrap)};
+  UI.verdictClose=close;
+})();

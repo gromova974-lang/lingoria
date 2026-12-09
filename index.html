@@ -22,7 +22,7 @@ body{background:#0c140f;font-family:Lora,serif;color:var(--cream);display:flex;f
 .screen{position:absolute;inset:54px 0 0;display:flex;flex-direction:column;padding:6px 16px 0}
 
 /* фонарь качается */
-.lantern{position:absolute;top:-14px;left:10px;width:62px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffb84d88);z-index:2}
+.lantern{position:absolute;top:-14px;left:10px;width:62px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;z-index:2;box-sizing:content-box;padding:16px;margin:-16px;background:radial-gradient(closest-side,#ffb84d55,#ffb84d00)}
 .lantern::after{content:"";position:absolute;left:50%;top:62%;width:90px;height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffcc6688,#0000 65%);animation:glow 2.6s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(4deg)}}
 .lantern.fixed{position:absolute;z-index:0;top:calc(env(safe-area-inset-top,0px) - 34px)!important;left:4px;width:54px}
@@ -87,7 +87,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
 
 .start{display:block;margin:4px auto 0;width:78%;aspect-ratio:800/195;background:url(img/btn-gold.webp) center/100% 100% no-repeat;border:0;
   font:700 30px "Cormorant Garamond",serif;color:var(--ink);text-shadow:0 1px 0 #fff6;animation:pulse 2.4s ease-in-out infinite;cursor:pointer}
-@keyframes pulse{50%{filter:brightness(1.12) drop-shadow(0 0 14px #ffb54799)}}
+@keyframes pulse{50%{filter:brightness(1.14)}}
 
 @keyframes bob{50%{transform:translateY(-2px)}}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
