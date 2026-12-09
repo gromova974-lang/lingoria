@@ -218,3 +218,16 @@ html.kb .nav{display:none!important}
 .vsent{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:#0005}
 .grade .vok{flex:1;min-height:48px;border:0;border-radius:999px;cursor:pointer;color:#3b2414;font:700 19px Lora,serif;background:linear-gradient(#ffedb0,#f6c453 55%,#d99527);box-shadow:inset 0 0 0 1.5px #fff0b8,inset 0 0 0 3px #b9761c}
 .vwhen{color:#b8add6;font-size:15px}
+
+/* список на экране тем идёт до самой плашки меню и уходит под неё, а не обрывается в воздухе */
+html:has(link[href$="night.css"]) .screen:has(>.list:not([hidden])):has(>.nav)::after{display:none}
+html:has(link[href$="night.css"]) .screen:has(>.list:not([hidden]))>.nav{margin-top:-30px!important}
+html:has(link[href$="night.css"]) .screen>.list:has(~.nav){min-height:0;padding-bottom:30px!important;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 30px),#0000 calc(100% - 6px));mask-image:linear-gradient(#000 calc(100% - 30px),#0000 calc(100% - 6px))}
+/* установленное приложение на iPhone: окно бывает короче экрана на высоту статус-бара, и снизу оставалась тёмная полоса */
+@media (display-mode:standalone) and (orientation:portrait){
+  @supports (-webkit-touch-callout:none){
+    html{min-height:calc(100% + env(safe-area-inset-top,0px))}
+    .phone{bottom:auto!important;height:100vh!important}
+  }
+}

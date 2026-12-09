@@ -123,7 +123,7 @@ function load(){const c=Q[0];card.classList.remove('shown','fly-l','fly-r','anim
  cnt.innerHTML=`${done+1}<small> / ${TOTAL}</small>`;today.textContent=`сегодня ${Q.length}`;tube.style.setProperty('--p',(done/TOTAL*100)+'%');
  topic.textContent=UI.TOPICS[c.t]||'Ошибка';document.querySelector('.eyebrow b').textContent='ошибка от '+new Date(c.from).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'});
  {const v=UI.variants(c);hint.textContent=v?'(варианты: '+v.join(' / ')+')':c.hint&&c.hint!=='выберите вариант'?'('+c.hint+')':''}was.textContent=c.wrote;
- sent.innerHTML=c.s.replace('___',`<input id="ans" style="width:${Math.max(3,...[].concat(c.a).map(x=>x.length))*.6+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+ sent.innerHTML=UI.cleanS(c.s,c.hint).replace('___',`<input id="ans" style="width:${Math.max(3,...[].concat(c.a).map(x=>x.length))*.6+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
  rule.innerHTML='';ans.onkeydown=e=>{if(e.key=='Enter')reveal(true)};
  ghosts[1].classList.toggle('none',Q.length<2);ghosts[0].classList.toggle('none',Q.length<3)}
 function reveal(check){if(card.classList.contains('shown'))return;const c=Q[0];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
@@ -131,7 +131,7 @@ function reveal(check){if(card.classList.contains('shown'))return;const c=Q[0];c
  const shown=UI.esc(A.join(' / ')),r=Store.review(c.id,ok)||{days:1};if(ok)right++;if(r.learned)learnt++;wasOk=ok;
  const when=r.learned?'Третий раз подряд верно — карточка выучена и убрана.':ok?`Вернётся через ${r.days} ${UI.plural(r.days,'день','дня','дней')}.`:'Вернётся завтра.';
  rule.innerHTML=(ok?'<b class="good">Верно!</b>':check?`<b class="bad">Неверно.</b><div class="vline">Вы написали: <s>${UI.esc(ans.value.trim())}</s></div>`:'<b class="bad">Не помню — вот ответ.</b>')+
-  `<div class="vline">Правильно: <b class="vans">${shown}</b></div><div class="vsent">${c.s.replace('___','<b class="vans">'+UI.esc(A[0])+'</b>')}</div><div class="vline"><b>Почему:</b> ${UI.explain(c)}</div><div class="vline vwhen">${when}</div>`;
+  `<div class="vline">Правильно: <b class="vans">${shown}</b></div><div class="vsent">${UI.cleanS(c.s,c.hint).replace('___','<b class="vans">'+UI.esc(A[0])+'</b>')}</div><div class="vline"><b>Почему:</b> ${UI.explain(c)}</div><div class="vline vwhen">${when}</div>`;
  card.classList.add('shown');UI.verdict([rule,document.querySelector('.grade')])}
 let wasOk=false;
 bd.onclick=()=>reveal(false);bc.onclick=()=>reveal(true);

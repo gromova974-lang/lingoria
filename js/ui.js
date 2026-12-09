@@ -260,6 +260,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
     return why||spell(e.wrote,a)||R[e.t]||'Прочитайте предложение вслух целиком: так форма запоминается вместе с соседними словами.'};
   // если ошибка была в задании с выбором — снова даём два варианта: верный и тот, что выбрали
   UI.variants=e=>{const a=[].concat(e.a)[0],w=String(e.wrote||'');return e.hint==='выберите вариант'&&w&&w!=='—'&&w!=='не знаю'&&UI.norm(w)!==UI.norm(a)?UI.shuffle([a,w]):null};
+  UI.cleanS=(s,inf)=>inf?String(s).replace(new RegExp('\\s*\\('+String(inf).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\)'),''):s;
   UI.errTask=e=>{const v=UI.variants(e);return{t:e.t,s:e.s,a:[].concat(e.a),type:v?'choice':'input',opts:v||undefined,inf:e.hint==='выберите вариант'?'':e.hint,
     why:UI.explain(e),who:'Из ваших ошибок · '+(UI.TOPICS[e.t]||''),err:e.id,_sup:R[e.t]?'rule':'',hint:R[e.t]||''}};
 })();
