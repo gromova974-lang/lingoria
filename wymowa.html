@@ -164,7 +164,7 @@ function finish(){UI.stop();Store.log('wymowa',ok,Q.length);Store.recipeHit('wym
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
 more.onclick=()=>{close();start(mode)};tl.onclick=()=>{close();list()};
 if(Store.gender&&Store.gender()==='m')ms.textContent='Сказать самому';
-const t0=new URLSearchParams(location.search).get('t');t0?topic(t0):list();
+const t0=new URLSearchParams(location.search).get('t');if(t0)topic(t0);else{const st=stat();topic(G.slice().sort((a,b)=>(st[a.id]??-1)-(st[b.id]??-1))[0].id);Recipe.picked()}
 </script>
 <script src="js/nav.js"></script>
 </body>

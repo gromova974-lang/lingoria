@@ -254,7 +254,7 @@
     removeWord(pl){S.words=(S.words||[]).filter(w=>w.pl!==pl);save()},
     // рецепт дня
     // счётчик сваренных рецептов растёт один раз — когда отмечен последний из четырёх пунктов
-    recipeDone(i){const k=dayKey();const r=S.recipe[k]||(S.recipe[k]=[]);if(r.includes(i))return;r.push(i);if(r.length===4)S.stats.recipesDone++;save()},
+    recipeDone(i){const k=dayKey();const r=S.recipe[k]||(S.recipe[k]=[]);if(r.includes(i))return;r.push(i);if(r.length===(((S.rkinds||{})[k]||[]).length||4))S.stats.recipesDone++;save()},
     // рецепт меняется по дням: какие разделы сегодня в рецепте; раздел, завершив занятие, отмечает свой пункт.
     // Если состава на сегодня ещё нет (открыли занятие по ссылке, перешли через полночь) — отметка ждёт в rpend
     // и применяется, когда рецепт составится.

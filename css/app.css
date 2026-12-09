@@ -55,7 +55,7 @@ html:has(link[href$="night.css"]) .screen>.tight{margin-top:-8px!important}
   display:grid!important;place-items:center;font:700 13px Lora,serif!important;font-style:normal!important;color:#5a3a12!important}
 .opt.on{background:none!important;color:#3b2414!important;filter:drop-shadow(0 0 10px #ffcf6a66)}
 .opt{isolation:isolate}
-.opt.on::before{content:"";position:absolute;left:-6px;right:-6px;top:-9%;bottom:-6%;z-index:-1;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-c.webp) center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
+.opt.on::before{content:"";position:absolute;left:-6px;right:-6px;top:-9%;bottom:-6%;z-index:-1;pointer-events:none;background:url(../img/p/opton-l.webp) left center/auto 100% no-repeat,url(../img/p/opton-r.webp) right center/auto 100% no-repeat,url(../img/p/opton-m.webp) center/calc(100% - 64px) 100% no-repeat}
 .opt>*{position:relative;z-index:1}
 .opt.on i{opacity:1;background:radial-gradient(circle at 35% 30%,#fff7d6,#f3d28b 60%,#c9973f)!important;box-shadow:0 0 0 1.5px #7a4f1a,0 1px 3px #0006!important;color:#3b2414!important}
 .opts,.choices{gap:4px!important}

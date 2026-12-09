@@ -172,11 +172,12 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
   const DIM={'t-btn-gold':[139,70],'t-plate2':[139,70],'t-plate':[120,95],'t-pill':[122,95],'pill-red':[85,110],'pill-green':[123,110],'plate-title':[120,95],'n-btn':[195,130],'btn-gold':[195,130]};
   const P=Object.keys(DIM);
   const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));
-  function size(el){const n=el.dataset.plate;if(!DIM[n])return;const h=el.getBoundingClientRect().height;if(!h)return;const [H,s]=DIM[n],f=Math.floor(s*.45),cw=h*(s+f)/H,ins=cw*(s/(s+f))*.55;
+  // середина начинается там, где закругление края уже кончилось (s), иначе её золотой кант торчит над и под скруглением
+  function size(el){const n=el.dataset.plate;if(!DIM[n])return;const h=el.offsetHeight;if(!h)return;const [H,s]=DIM[n],ins=h*s/H-.5;
     el.style.backgroundSize=`auto 100%,auto 100%,auto 100%,calc(100% - ${2*ins}px) 100%`;
     const k=parseFloat(getComputedStyle(el).getPropertyValue('--safe'))||SAFE[n]||.6;const pad=Math.max(+el.dataset.pad||0,h*k);el.style.paddingLeft=el.style.paddingRight=pad+'px'}
   const SAFE={'t-pill':.95,'t-plate':.62,'t-plate2':.5,'t-btn-gold':.5,'pill-red':1.0,'pill-green':.85,'plate-title':.75,'n-btn':.8,'btn-gold':.7};
-  const FRAMES=['t-panel'];
+  const FRAMES=['t-panel'],ORN=['t-plate','t-pill','plate-title'];
   function fix(el){if(el.dataset.plate||el.dataset.frame)return;const cs=getComputedStyle(el),src=cs.borderImageSource;if(!src||src==='none')return;
     const m=src.match(/img\/([a-z0-9-]+)\.webp/);if(!m)return;const n=m[1];
     const isP=P.includes(n)&&parseFloat(cs.borderTopWidth)===0,isF=FRAMES.includes(n);if(!isP&&!isF)return;
@@ -184,7 +185,9 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
     const st=el.style;st.borderImage='none';st.borderWidth='0';
     el.dataset.pad=parseFloat(cs.paddingLeft)+bl*.5;st.paddingLeft=(parseFloat(cs.paddingLeft)+bl)+'px';st.paddingRight=(parseFloat(cs.paddingRight)+br)+'px';
     st.paddingTop=(parseFloat(cs.paddingTop)+bt)+'px';st.paddingBottom=(parseFloat(cs.paddingBottom)+bb)+'px';
-    st.backgroundImage=isF?`url(img/${n}.webp)`:`url(img/p/${n}-l.webp),url(img/p/${n}-r.webp),url(img/p/${n}-c.webp),url(img/p/${n}-m.webp)`;
+    // центральный кусок нужен только там, где в нём ромбы; на гладких плашках это яркое пятно поверх канта
+    const mid=ORN.includes(n)?`url(img/p/${n}-c.webp)`:'none';
+    st.backgroundImage=isF?`url(img/${n}.webp)`:`url(img/p/${n}-l.webp),url(img/p/${n}-r.webp),${mid},url(img/p/${n}-m.webp)`;
     st.backgroundSize=isF?'100% 100%':'auto 100%,auto 100%,auto 100%,100% 100%';
     st.backgroundPosition=isF?'center':'left center,right center,center,center';
     st.backgroundRepeat='no-repeat';st.backgroundColor='transparent';if(isP){size(el);ro.observe(el)}}

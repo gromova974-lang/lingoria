@@ -67,7 +67,7 @@ let D=null,P=null,W=null,hist=[],U=[],ui=0,qi=0,ok=0,total=0,pick=null,checked=f
 // Сначала уровень ученика и то, что ещё не звучало.
 const heardAt=()=>Store.setting('heardAt')||{};
 function fresh(list,n,key){const h=heardAt(),lv=(Store.profile()||{}).level||'A2',ok={A0:['A2'],A1:['A2'],A2:['A2','B1'],B1:['A2','B1','B2'],B2:['B1','B2']}[lv]||['A2','B1'];
- const pool=list.filter(x=>!x.lvl||ok.includes(x.lvl)),use=pool.length>=n?pool:list;
+ const same=list.every(x=>x.lvl===list[0].lvl),pool=same?list:list.filter(x=>!x.lvl||ok.includes(x.lvl)),use=pool.length>=n?pool:list;
  return use.map(x=>[x,(h[key(x)]||0)+Math.random()*1e5]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(x=>x[0])}
 function units(p){
  if(p.part===5){const set=fresh(p.sets,1,x=>x.items[0].file)[0];P.sub=p.sets.length>1?set.title:'';return[{files:set.items.map(i=>[i.file,i.lines]),qs:set.match.map(m=>({type:'choice',q:m.s,opts:set.items.map((_,i)=>'Osoba '+(i+1)),a:m.a-1}))}]}
@@ -79,16 +79,24 @@ function unitsW(w){const R=[];w.parts.forEach(p=>{const lab=(i,n)=>`Часть $
  p.items.forEach((it,i)=>R.push({p:p.part,ti:p.title,lab:lab(i,p.items.length),files:[[it.file,it.lines]],qs:it.questions?it.questions.map(x=>Object.assign({type:'choice'},x)):it.tf?it.tf.map(x=>({type:'tf',q:x.s,a:x.a})):[{type:'choice',q:it.q,opts:it.opts,a:it.a}]}))});return R}
 const doneW=()=>Store.setting('wDone')||{};
 function openW(id){W=D.warianty.find(w=>w.id===id);P={part:0,title:W.title,sub:''};U=unitsW(W);ui=0;qi=0;ok=0;hist=[];total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
-// части 1–5 = те же части из всех вариантов (это записи с живой озвучкой)
-function PARTS(){return[1,2,3,4,5].map(n=>{const ws=(D.warianty||[]).filter(w=>w.parts.some(p=>p.part===n)),ps=ws.map(w=>w.parts.find(p=>p.part===n));if(!ps.length)return null;
- const b={part:n,title:ps[0].title.split(' · ')[0],how:ps[0].how};
- if(n===5)b.sets=ps.map((p,i)=>({title:ws[i].title,items:p.people,match:p.match}));else b.items=ps.flatMap(p=>p.items);return b}).filter(Boolean)}
+// части 1–5: все записи из банка (без mp3 читает голос телефона) плюс те же части из полных вариантов
+function PARTS(){return[1,2,3,4,5].map(n=>{const base=D.sluchanie.find(p=>p.part===n),ws=(D.warianty||[]).filter(w=>w.parts.some(p=>p.part===n)),ps=ws.map(w=>w.parts.find(p=>p.part===n));
+ if(!base&&!ps.length)return null;
+ const b={part:n,title:base?base.title:ps[0].title.split(' · ')[0],how:base?base.how:ps[0].how};
+ if(n===5)b.sets=((base&&base.sets)||[]).concat(ps.map((p,i)=>({title:ws[i].title,lvl:ws[i].lvl,items:p.people,match:p.match})));
+ else b.items=((base&&base.items)||[]).concat(ps.flatMap((p,i)=>p.items.map(x=>Object.assign({lvl:ws[i].lvl},x))));
+ return b}).filter(Boolean)}
 const doneP=()=>Store.setting('listenDone')||[];
 function mode(on){['hd','ld','ls'].forEach(i=>$(i).hidden=on);['tp','cd','q','ans','nx'].forEach(i=>$(i).hidden=!on);$('rl').hidden=true;$('scr').scrollTop=0}
 function list(){UI.stop();mode(false);const dn=doneP(),dw=doneW();
  $('ls').innerHTML=(D.warianty||[]).map(w=>`<a class="li" data-w="${w.id}"><span class="pn" style="font-size:16px">${w.lvl}</span><div class="m"><b>${w.title}</b><small>${w.sub}${dw[w.id]!=null?' · <span style="color:#5BE39B">✓ '+dw[w.id]+'%</span>':''}</small></div><span class="ar">›</span></a>`).join('')+PARTS().map(p=>`<a class="li" data-p="${p.part}"><span class="pn">${p.part}</span><div class="m"><b>${p.title}</b><small>${p.how.split('.')[0]}.${dn.includes(p.part)?' <span style="color:#5BE39B">✓</span>':''}</small></div><span class="ar">›</span></a>`).join('');
  $('ls').querySelectorAll('.li').forEach(a=>a.onclick=()=>a.dataset.w?openW(a.dataset.w):open(+a.dataset.p))}
 function open(n){W=null;hist=[];P=PARTS().find(p=>p.part===n);P.sub='';U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
+function openNext(lv){const near={A2:['A2'],B1:['B1'],B2:['B2','B1']}[lv]||['A2'],last=Store.setting('lpart')||{};
+ const all=PARTS().map(p=>{const pool=(p.part===5?p.sets:p.items).filter(x=>near.includes(x.lvl));return pool.length?[p,pool]:null}).filter(Boolean);
+ if(!all.length){list();return}
+ const [p,pool]=all.sort((a,b)=>(last[a[0].part]||0)-(last[b[0].part]||0)||a[0].part-b[0].part)[0];
+ W=null;hist=[];P=Object.assign({},p,p.part===5?{sets:pool}:{items:pool});P.sub='';U=units(P);ui=0;qi=0;ok=0;total=U.reduce((a,u)=>a+u.qs.length,0);mode(true);$('pts').textContent='0 ✦';unit()}
 function unit(){const u=U[ui];spk=0;$('ey').textContent=u.lab||`Часть ${P.part} · запись ${ui+1} из ${U.length}`;$('ti').textContent=u.ti||P.title+(P.sub?' · '+P.sub:'');
  $('spk').hidden=u.files.length<2;$('spk').innerHTML=u.files.map((_,i)=>`<button class="${i?'':'on'}" data-i="${i}">${i+1}</button>`).join('');
  $('spk').querySelectorAll('button').forEach(b=>b.onclick=()=>{spk=+b.dataset.i;$('spk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));play()});
@@ -115,11 +123,12 @@ $('nx').onclick=()=>{const u=U[ui],Q=u.qs[qi];
  ui++;if(ui<U.length){unit();$('scr').scrollTop=0;return}finish()};
 function finish(){UI.stop();Store.recordPart('sluchanie',ok,total);Store.recipeHit('sluchanie');{const h=heardAt();U.forEach(u=>h[u.files[0][0]]=Date.now());Store.setting('heardAt',h)}if(W){const dw=doneW();dw[W.id]=Math.round(ok/total*100);Store.setting('wDone',dw)}else{const dn=doneP();if(!dn.includes(P.part))Store.setting('listenDone',dn.concat(P.part))}
  $('pr').textContent=ok+' / '+total;$('pp').textContent=ok/total>=.5?'Порог 50% пройден, как на экзамене.':'Ниже порога 50%. Послушайте записи ещё раз с текстом.';
- $('more').hidden=!!W||P.part===5;document.querySelector('#pop h3').textContent=W?'Вариант пройден':'Часть пройдена';
+ $('more').hidden=!!W;$('more').textContent='Дальше';if(!W){const l=Store.setting('lpart')||{};l[P.part]=Date.now();Store.setting('lpart',l)}document.querySelector('#pop h3').textContent=W?'Вариант пройден':'Часть пройдена';
  if(W)$('pp').innerHTML=W.parts.map(p=>{const h=hist.filter(x=>x[0]===p.part),k=h.filter(x=>x[1]).length;return `Часть ${p.part}: <b>${k} / ${h.length}</b>`}).join('<br>')+'<br>'+$('pp').textContent;document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
 function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}
-$('tolist').onclick=()=>{closePop();list()};$('more').onclick=()=>{closePop();open(P.part+1)};$('cl').onclick=list;
-UI.data('audio').then(d=>{D=d;const p=+new URLSearchParams(location.search).get('p');p?open(p):list()});
+$('tolist').onclick=()=>{closePop();list()};$('more').onclick=()=>{closePop();openNext(Recipe.level())};$('cl').onclick=list;
+UI.data('audio').then(d=>{D=d;const q=new URLSearchParams(location.search),p=+q.get('p'),lv=q.get('lvl');
+ if(p){open(p);return}openNext(lv||Recipe.level());if(!lv)Recipe.picked()});
 </script>
 <script src="js/przypisy.js"></script><script src="js/nav.js"></script>
 </body>

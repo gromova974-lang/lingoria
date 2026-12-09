@@ -108,7 +108,8 @@ function finish(){Store.log('or',ok,Q.length);Store.recipeHit('orto');if(T.id!==
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
 const close=()=>{document.querySelector('.phone').classList.remove('dim');pop.classList.remove('on')};
 more.onclick=()=>{close();open(T.id)};tl.onclick=()=>{close();list()};
-fetch('data/ortografia.json').then(r=>r.json()).then(d=>{D=d;const t=new URLSearchParams(location.search).get('t');t?open(t):list()});
+fetch('data/ortografia.json').then(r=>r.json()).then(d=>{D=d;const t=new URLSearchParams(location.search).get('t');if(t){open(t);return}
+ const st=stat(),n=d.topics.slice().sort((a,b)=>(st[a.id]??-1)-(st[b.id]??-1))[0];open(n.id);Recipe.picked()});
 </script>
 <script src="js/nav.js"></script>
 <style>#scr{gap:14px!important}</style>

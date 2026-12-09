@@ -177,7 +177,7 @@ function selfCheck(t){const sc=$('sc'),sel=Array(Pisz.CRIT.length).fill(null);
   UI.toast(sum===8?'8 из 8 — отличный текст ✦':'Сохранено: '+sum+' из 8. Поработайте над: '+low.join(', '),3500);$('scs').disabled=true};
  sc.hidden=false;sc.scrollIntoView({behavior:'smooth',block:'start'})}
 $('cl').onclick=()=>M===2?mode(1):list();
-UI.data('gatunki').then(d=>{D=d;const id=new URLSearchParams(location.search).get('g');id?open(id):list()});
+UI.data('gatunki').then(d=>{D=d;const id=new URLSearchParams(location.search).get('g');open(id||Recipe.writing());if(!id)Recipe.picked()});
 </script>
 <script src="js/pisz.js"></script>
 <script src="js/przypisy.js"></script><script src="js/nav.js"></script>

@@ -135,7 +135,7 @@ function check(){if(checked){n++;if(n<P.length){load();return}finish();return}
  rule.classList.add('on');go.textContent=n<P.length-1?'Следующая фраза':'Завершить'}
 go.onclick=check;tx.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();check()}};
 function finish(){Store.recordPart('sluchanie',score/10,P.length);Store.recipeHit('diktant');tube.style.setProperty('--p','100%');cnt.textContent='диктант готов';book.classList.add('checked');
- out.innerHTML=`<span class="ok">Готово: ${score/10} из ${P.length} фраз без ошибок.</span>`;rule.innerHTML='Слова с ошибками попадут в «Повторение ошибок».';go.textContent='На главную';go.onclick=()=>location.href='index.html'}
+ out.innerHTML=`<span class="ok">Готово: ${score/10} из ${P.length} фраз без ошибок.</span>`;rule.innerHTML='Слова с ошибками попадут в «Повторение ошибок».';go.textContent='На главную';go.onclick=()=>location.href='index.html';if(Recipe.run.on())go.hidden=true}
 UI.data('audio').then(d=>{const idx=UI.shuffle(d.dyktando.items.map((_,i)=>i)).slice(0,8);P=idx.map(i=>d.dyktando.items[i]);F=idx.map(i=>'d-'+String(i+1).padStart(2,'0'));load()});
 </script>
 <script src="js/nav.js"></script>

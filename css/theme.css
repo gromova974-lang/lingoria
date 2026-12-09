@@ -19,14 +19,15 @@ html{background:#140b22}
   box-shadow:inset 0 0 0 2px #e0ac4f,inset 0 0 0 3.5px #5a2e12,inset 0 0 0 5px #c9973f55,0 4px 10px #000a!important}
 .li b{color:#FBE9C4!important}
 .li small{color:#e2d6f7!important}
-.li .lv{color:#3b2414!important;background:url(../img/v2/gold-pill.webp) center/100% 100% no-repeat!important;border-radius:0!important;
+.li .lv{color:#3b2414!important;background:linear-gradient(#ffedb0,#f6c453 55%,#d99527)!important;box-shadow:inset 0 0 0 1.5px #fff0b8,inset 0 0 0 3px #b9761c!important;border-radius:99px!important;
   min-width:52px;text-align:center;padding:8px 12px!important;margin-right:6px;text-shadow:0 1px 0 #fff6}
 .li .ar{color:#F3D28B!important}
 .li img:not(.ph){filter:drop-shadow(0 2px 3px #000)}
 
 /* Чипы-фильтры */
 .chips2 button,.chips button:not([data-plate]){background:linear-gradient(#45235f,#2a1340)!important;box-shadow:inset 0 0 0 1.5px #e0ac4f,0 2px 6px #0008!important;color:#f1e6ff!important}
-.chips2 button.on,.chips button.on:not([data-plate]){background:url(../img/v2/gold-pill.webp) center/100% 100% no-repeat!important;box-shadow:0 0 12px #ffcf6a66!important;color:#3b2414!important}
+/* выбранный чип — та же капсула с кантом, что и фиолетовые соседи, только золотая */
+.chips2 button.on,.chips button.on:not([data-plate]){background:linear-gradient(#ffedb0,#f6c453 55%,#d99527)!important;box-shadow:inset 0 0 0 1.5px #fff0b8,inset 0 0 0 3px #b9761c,0 2px 6px #0008!important;color:#3b2414!important}
 
 /* Варианты ответа: фиолетовая плашка с цветами, буква — в золотой монете */
 .opt i{background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c75a 55%,#c98a22)!important;box-shadow:0 0 0 1.5px #7a4a10,0 2px 3px #0008!important;
@@ -38,7 +39,7 @@ html{background:#140b22}
 
 /* Скорость, «правда/ложь», мелкие кнопки */
 .speeds button{background:linear-gradient(#45235f,#2a1340)!important;box-shadow:inset 0 0 0 1.5px #e0ac4f!important;color:#f1e6ff!important;min-height:40px}
-.speeds button.on{background:url(../img/v2/gold-pill.webp) center/100% 100% no-repeat!important;box-shadow:none!important;color:#3b2414!important}
+.speeds button.on{background:linear-gradient(#ffedb0,#f6c453 55%,#d99527)!important;box-shadow:inset 0 0 0 1.5px #fff0b8,inset 0 0 0 3px #b9761c!important;color:#3b2414!important}
 .rule{background:linear-gradient(#3a1d52f0,#24113af0)!important;box-shadow:inset 0 0 0 1.5px #e0ac4f99,0 4px 10px #0008!important}
 .inp,.dsel{background:#1a0d2ad9!important;box-shadow:inset 0 0 0 1.5px #c9973f99!important}
 
@@ -88,4 +89,8 @@ html{background:#140b22}
 .rhead{min-width:0}
 .rhead>*{min-width:0;flex-shrink:1}
 .rhead .plate{--safe:.5}
-.rhead .time{--safe:.42;font-size:15px!important}
+/* Красная плашка времени крупнее и ближе к фиолетовой, чтобы часики и минуты не заезжали на листики */
+.recipe .rhead{justify-content:center;flex-wrap:wrap;gap:2px;margin-left:-6px!important;margin-right:-6px!important}
+.recipe .rhead .plate{flex-shrink:0}
+.recipe .rhead .plate h2{font-size:24px!important}
+.rhead .time{--safe:.78;height:42px;flex-shrink:0;font-size:16px!important}

@@ -365,6 +365,108 @@
      ],
      "a": 1,
      "lvl": "B2"
+    },
+    {
+     "file": "s1-101",
+     "lines": [
+      [
+       "K",
+       "Szanowni klienci, informujemy, że dzisiaj sklep będzie otwarty tylko do godziny osiemnastej. Zapraszamy jutro od ósmej rano."
+      ]
+     ],
+     "q": "O której dzisiaj zamykają sklep?",
+     "opts": [
+      "o ósmej",
+      "o osiemnastej",
+      "o dwudziestej"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-102",
+     "lines": [
+      [
+       "M",
+       "Uwaga pasażerowie! Autobus numer sto dwa nie zatrzymuje się dzisiaj na przystanku Dworzec. Proszę wysiąść na przystanku Park."
+      ]
+     ],
+     "q": "Gdzie powinni wysiąść pasażerowie?",
+     "opts": [
+      "na przystanku Dworzec",
+      "na przystanku Park",
+      "na przystanku Rynek"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-103",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry, tu gabinet dentystyczny. Pani wizyta w środę o dziesiątej jest odwołana. Proszę zadzwonić i wybrać nowy termin."
+      ]
+     ],
+     "q": "Co ma zrobić pacjentka?",
+     "opts": [
+      "przyjść w środę o dziesiątej",
+      "zadzwonić i umówić nowy termin",
+      "wysłać e-mail"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-104",
+     "lines": [
+      [
+       "M",
+       "W sobotę zapraszamy wszystkich mieszkańców na festyn w parku. Będą koncerty, gry dla dzieci i darmowe lody."
+      ]
+     ],
+     "q": "Co będzie na festynie za darmo?",
+     "opts": [
+      "lody",
+      "bilety na koncert",
+      "napoje"
+     ],
+     "a": 0,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-105",
+     "lines": [
+      [
+       "K",
+       "Uwaga, z powodu remontu winda nie działa od poniedziałku do czwartku. Prosimy korzystać ze schodów."
+      ]
+     ],
+     "q": "Jak długo nie będzie działać winda?",
+     "opts": [
+      "jeden dzień",
+      "od poniedziałku do czwartku",
+      "cały miesiąc"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s1-106",
+     "lines": [
+      [
+       "M",
+       "Jutro w całym kraju będzie padać deszcz. Temperatura nie przekroczy dziesięciu stopni. Nie zapomnijcie parasoli."
+      ]
+     ],
+     "q": "Jaka będzie jutro pogoda?",
+     "opts": [
+      "słoneczna i ciepła",
+      "deszczowa i chłodna",
+      "śnieżna"
+     ],
+     "a": 1,
+     "lvl": "A2"
     }
    ]
   },
@@ -1038,6 +1140,184 @@
      ],
      "a": 1,
      "lvl": "B2"
+    },
+    {
+     "file": "s2-101",
+     "lines": [
+      [
+       "K",
+       "Przepraszam, gdzie jest apteka?"
+      ],
+      [
+       "M",
+       "Prosto, a potem w lewo, obok banku."
+      ],
+      [
+       "K",
+       "Daleko?"
+      ],
+      [
+       "M",
+       "Nie, pięć minut pieszo."
+      ]
+     ],
+     "q": "Gdzie jest apteka?",
+     "opts": [
+      "obok banku",
+      "obok poczty",
+      "naprzeciwko szkoły"
+     ],
+     "a": 0,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-102",
+     "lines": [
+      [
+       "M",
+       "Co robisz w sobotę?"
+      ],
+      [
+       "K",
+       "Rano sprzątam, a po południu idę do kina z siostrą."
+      ],
+      [
+       "M",
+       "A w niedzielę?"
+      ],
+      [
+       "K",
+       "W niedzielę odpoczywam."
+      ]
+     ],
+     "q": "Z kim kobieta idzie do kina?",
+     "opts": [
+      "z koleżanką",
+      "z siostrą",
+      "z mężem"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-103",
+     "lines": [
+      [
+       "K",
+       "Poproszę kilogram jabłek i pół kilo pomidorów."
+      ],
+      [
+       "M",
+       "Proszę bardzo. Coś jeszcze?"
+      ],
+      [
+       "K",
+       "Nie, dziękuję. Ile płacę?"
+      ],
+      [
+       "M",
+       "Czternaście złotych."
+      ]
+     ],
+     "q": "Ile płaci kobieta?",
+     "opts": [
+      "cztery złote",
+      "czternaście złotych",
+      "czterdzieści złotych"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-104",
+     "lines": [
+      [
+       "M",
+       "Dlaczego nie byłaś wczoraj na kursie?"
+      ],
+      [
+       "K",
+       "Bolała mnie głowa i miałam gorączkę."
+      ],
+      [
+       "M",
+       "A jak się czujesz dzisiaj?"
+      ],
+      [
+       "K",
+       "Już dużo lepiej."
+      ]
+     ],
+     "q": "Dlaczego kobieta nie przyszła na kurs?",
+     "opts": [
+      "musiała pracować",
+      "była chora",
+      "zapomniała"
+     ],
+     "a": 1,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-105",
+     "lines": [
+      [
+       "K",
+       "Halo, chciałabym zamówić pizzę."
+      ],
+      [
+       "M",
+       "Jaką?"
+      ],
+      [
+       "K",
+       "Dużą, z pieczarkami i serem, bez szynki."
+      ],
+      [
+       "M",
+       "Będzie za czterdzieści minut."
+      ]
+     ],
+     "q": "Czego kobieta nie chce na pizzy?",
+     "opts": [
+      "sera",
+      "pieczarek",
+      "szynki"
+     ],
+     "a": 2,
+     "lvl": "A2"
+    },
+    {
+     "file": "s2-106",
+     "lines": [
+      [
+       "M",
+       "Mamo, nie mogę znaleźć kluczy."
+      ],
+      [
+       "K",
+       "Szukałeś w kurtce?"
+      ],
+      [
+       "M",
+       "Tak, tam ich nie ma."
+      ],
+      [
+       "K",
+       "To zobacz na stole w kuchni."
+      ],
+      [
+       "M",
+       "Są! Dziękuję."
+      ]
+     ],
+     "q": "Gdzie były klucze?",
+     "opts": [
+      "w kurtce",
+      "na stole w kuchni",
+      "w plecaku"
+     ],
+     "a": 1,
+     "lvl": "A2"
     }
    ]
   },
@@ -1539,6 +1819,199 @@
        "a": 1
       }
      ]
+    },
+    {
+     "file": "s3-101",
+     "lines": [
+      [
+       "K",
+       "Dzień dobry. Jak ma pan na imię i co pan robi?"
+      ],
+      [
+       "M",
+       "Mam na imię Marek i jestem piekarzem."
+      ],
+      [
+       "K",
+       "O której pan wstaje?"
+      ],
+      [
+       "M",
+       "Bardzo wcześnie, o trzeciej w nocy. O czwartej zaczynam pracę."
+      ],
+      [
+       "K",
+       "Co pan lubi w swojej pracy?"
+      ],
+      [
+       "M",
+       "Lubię zapach świeżego chleba i to, że po południu mam wolne."
+      ],
+      [
+       "K",
+       "A co pan robi po południu?"
+      ],
+      [
+       "M",
+       "Najpierw śpię godzinę, a potem idę z psem na spacer."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Kim jest Marek?",
+       "opts": [
+        "kucharzem",
+        "piekarzem",
+        "kierowcą"
+       ],
+       "a": 1
+      },
+      {
+       "q": "O której Marek zaczyna pracę?",
+       "opts": [
+        "o trzeciej",
+        "o czwartej",
+        "o szóstej"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co Marek robi na początku po pracy?",
+       "opts": [
+        "śpi",
+        "gotuje",
+        "idzie na spacer"
+       ],
+       "a": 0
+      }
+     ],
+     "lvl": "A2"
+    },
+    {
+     "file": "s3-102",
+     "lines": [
+      [
+       "M",
+       "Anno, od kiedy mieszkasz w Krakowie?"
+      ],
+      [
+       "K",
+       "Od dwóch lat. Przyjechałam tutaj do pracy."
+      ],
+      [
+       "M",
+       "Gdzie pracujesz?"
+      ],
+      [
+       "K",
+       "W małej kawiarni niedaleko rynku."
+      ],
+      [
+       "M",
+       "Czy lubisz Kraków?"
+      ],
+      [
+       "K",
+       "Tak, bardzo. Tylko mieszkania są drogie."
+      ],
+      [
+       "M",
+       "Jak uczysz się polskiego?"
+      ],
+      [
+       "K",
+       "Rozmawiam z klientami i dwa razy w tygodniu chodzę na kurs."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Od kiedy Anna mieszka w Krakowie?",
+       "opts": [
+        "od roku",
+        "od dwóch lat",
+        "od pięciu lat"
+       ],
+       "a": 1
+      },
+      {
+       "q": "Co się Annie nie podoba?",
+       "opts": [
+        "drogie mieszkania",
+        "praca",
+        "pogoda"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Jak często Anna chodzi na kurs?",
+       "opts": [
+        "codziennie",
+        "raz w tygodniu",
+        "dwa razy w tygodniu"
+       ],
+       "a": 2
+      }
+     ],
+     "lvl": "A2"
+    },
+    {
+     "file": "s3-103",
+     "lines": [
+      [
+       "K",
+       "Piotrze, jaki sport lubisz?"
+      ],
+      [
+       "M",
+       "Najbardziej lubię pływać."
+      ],
+      [
+       "K",
+       "Jak często chodzisz na basen?"
+      ],
+      [
+       "M",
+       "Trzy razy w tygodniu, zwykle rano przed pracą."
+      ],
+      [
+       "K",
+       "Pływasz sam?"
+      ],
+      [
+       "M",
+       "W tygodniu sam, a w sobotę z córką. Ona ma siedem lat i uczy się pływać."
+      ]
+     ],
+     "questions": [
+      {
+       "q": "Jaki sport lubi Piotr najbardziej?",
+       "opts": [
+        "pływanie",
+        "bieganie",
+        "piłkę nożną"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Kiedy Piotr zwykle chodzi na basen?",
+       "opts": [
+        "rano",
+        "wieczorem",
+        "w nocy"
+       ],
+       "a": 0
+      },
+      {
+       "q": "Z kim Piotr pływa w sobotę?",
+       "opts": [
+        "z kolegą",
+        "z córką",
+        "z żoną"
+       ],
+       "a": 1
+      }
+     ],
+     "lvl": "A2"
     }
    ]
   },
@@ -1770,6 +2243,102 @@
       }
      ],
      "lvl": "B2"
+    },
+    {
+     "file": "s4-101",
+     "lines": [
+      [
+       "K",
+       "Nazywam się Ola i mam dwadzieścia pięć lat. Mieszkam we Wrocławiu z koleżanką. Pracuję w sklepie z książkami od poniedziałku do piątku. Do pracy chodzę pieszo, bo to tylko dziesięć minut. Wieczorem lubię gotować, ale nie lubię zmywać. W weekendy jeżdżę do rodziców na wieś."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Ola mieszka sama.",
+       "a": false
+      },
+      {
+       "s": "Ola pracuje w księgarni.",
+       "a": true
+      },
+      {
+       "s": "Ola jeździ do pracy autobusem.",
+       "a": false
+      },
+      {
+       "s": "Ola lubi gotować.",
+       "a": true
+      },
+      {
+       "s": "W weekendy Ola odwiedza rodziców.",
+       "a": true
+      }
+     ],
+     "lvl": "A2"
+    },
+    {
+     "file": "s4-102",
+     "lines": [
+      [
+       "M",
+       "Mój ostatni urlop spędziłem nad morzem. Pojechałem tam pociągiem z żoną i synem. Mieszkaliśmy w małym pensjonacie blisko plaży. Przez trzy dni padał deszcz, więc zwiedzaliśmy muzea. Potem świeciło słońce i codziennie się kąpaliśmy. Najbardziej smakowała nam świeża ryba."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Mężczyzna był na urlopie w górach.",
+       "a": false
+      },
+      {
+       "s": "Rodzina podróżowała pociągiem.",
+       "a": true
+      },
+      {
+       "s": "Pensjonat był daleko od plaży.",
+       "a": false
+      },
+      {
+       "s": "Kiedy padał deszcz, zwiedzali muzea.",
+       "a": true
+      },
+      {
+       "s": "Smakowała im ryba.",
+       "a": true
+      }
+     ],
+     "lvl": "A2"
+    },
+    {
+     "file": "s4-103",
+     "lines": [
+      [
+       "K",
+       "Od miesiąca mam psa. Nazywa się Borys, jest mały i czarny. Rano wychodzę z nim przed śniadaniem, a wieczorem idziemy na długi spacer do parku. Borys lubi bawić się piłką, ale boi się dużych psów. Kiedy jestem w pracy, opiekuje się nim moja sąsiadka."
+      ]
+     ],
+     "tf": [
+      {
+       "s": "Borys mieszka u kobiety od roku.",
+       "a": false
+      },
+      {
+       "s": "Borys jest mały.",
+       "a": true
+      },
+      {
+       "s": "Rano kobieta najpierw je śniadanie, a potem idzie z psem.",
+       "a": false
+      },
+      {
+       "s": "Borys boi się dużych psów.",
+       "a": true
+      },
+      {
+       "s": "Gdy kobieta pracuje, psem zajmuje się sąsiadka.",
+       "a": true
+      }
+     ],
+     "lvl": "A2"
     }
    ]
   },
@@ -2100,6 +2669,136 @@
       {
        "s": "Ta osoba była mile zaskoczona atmosferą u obcych ludzi.",
        "a": 1
+      }
+     ]
+    },
+    {
+     "title": "Śniadanie",
+     "lvl": "A2",
+     "how": "Четыре коротких мнения на одну тему.",
+     "items": [
+      {
+       "file": "s5-101",
+       "speaker": 1,
+       "lines": [
+        [
+         "K",
+         "Rano nigdy nie jem. Piję tylko mocną kawę, a pierwszy posiłek jem w pracy około jedenastej."
+        ]
+       ]
+      },
+      {
+       "file": "s5-102",
+       "speaker": 2,
+       "lines": [
+        [
+         "M",
+         "Dla mnie śniadanie jest najważniejsze. Codziennie robię jajecznicę z pomidorami."
+        ]
+       ]
+      },
+      {
+       "file": "s5-103",
+       "speaker": 3,
+       "lines": [
+        [
+         "K",
+         "Jem owsiankę z owocami, bo jest zdrowa i szybko się ją robi."
+        ]
+       ]
+      },
+      {
+       "file": "s5-104",
+       "speaker": 4,
+       "lines": [
+        [
+         "M",
+         "W tygodniu jem kanapkę w autobusie, a porządne śniadanie robię tylko w niedzielę."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Nie je śniadania w domu rano, pije tylko kawę.",
+       "a": 1
+      },
+      {
+       "s": "Codziennie je jajka.",
+       "a": 2
+      },
+      {
+       "s": "Wybiera śniadanie, które jest zdrowe i szybkie.",
+       "a": 3
+      },
+      {
+       "s": "Ma czas na dobre śniadanie tylko w niedzielę.",
+       "a": 4
+      }
+     ]
+    },
+    {
+     "title": "Wolny czas",
+     "lvl": "A2",
+     "how": "Четыре коротких мнения на одну тему.",
+     "items": [
+      {
+       "file": "s5-105",
+       "speaker": 1,
+       "lines": [
+        [
+         "M",
+         "Po pracy biegam w parku. To pomaga mi się zrelaksować."
+        ]
+       ]
+      },
+      {
+       "file": "s5-106",
+       "speaker": 2,
+       "lines": [
+        [
+         "K",
+         "Najlepiej odpoczywam z książką. Czytam przed snem przynajmniej godzinę."
+        ]
+       ]
+      },
+      {
+       "file": "s5-107",
+       "speaker": 3,
+       "lines": [
+        [
+         "M",
+         "Lubię spotykać się z kolegami i razem grać w gry planszowe."
+        ]
+       ]
+      },
+      {
+       "file": "s5-108",
+       "speaker": 4,
+       "lines": [
+        [
+         "K",
+         "W wolnym czasie uprawiam rośliny na balkonie. Mam już pomidory i zioła."
+        ]
+       ]
+      }
+     ],
+     "match": [
+      {
+       "s": "Odpoczywa, kiedy czyta.",
+       "a": 2
+      },
+      {
+       "s": "Uprawia sport na świeżym powietrzu.",
+       "a": 1
+      },
+      {
+       "s": "Hoduje warzywa w domu.",
+       "a": 4
+      },
+      {
+       "s": "Spędza czas ze znajomymi przy grach.",
+       "a": 3
       }
      ]
     }

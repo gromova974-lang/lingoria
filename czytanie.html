@@ -92,12 +92,15 @@ function finish(){Store.recordPart('czytanie',ok,T.qs.length);Store.recipeHit('c
  document.querySelector('.phone').classList.add('dim');$('pop').classList.add('on')}
 function closePop(){document.querySelector('.phone').classList.remove('dim');$('pop').classList.remove('on')}
 $('tolist').onclick=()=>{closePop();list()};
-$('more').onclick=()=>{closePop();const dn=done();const nx=D.texts.find(t=>!dn.includes(t.id))||D.texts[(D.texts.indexOf(T)+1)%D.texts.length];open(nx.id)};
+// следующий текст: непрочитанный нужного уровня, потом по кругу
+function nextText(lv){const dn=done(),pool=D.texts.filter(t=>t.lvl===lv),fresh=pool.filter(t=>!dn.includes(t.id));return fresh[0]||pool[Math.floor(Date.now()/864e5)%pool.length]}
+$('more').onclick=()=>{closePop();const n=nextText(Recipe.level());open(n&&n!==T?n.id:D.texts[(D.texts.indexOf(T)+1)%D.texts.length].id)};
 $('cl').onclick=list;
 // крупный пергамент: тот же текст, шрифт 20 px
 $('ex').onclick=()=>{$('sht').textContent=T.title;$('shs').textContent=$('sr').textContent;$('shtx').innerHTML=$('tx').innerHTML;$('shtx').scrollTop=0;document.querySelector('.phone').classList.add('dim');$('sh').classList.add('on')};
 $('shx').onclick=()=>{document.querySelector('.phone').classList.remove('dim');$('sh').classList.remove('on')};
-UI.data('czytanie').then(d=>{D=d;const id=new URLSearchParams(location.search).get('id');id?open(id):list()});
+UI.data('czytanie').then(d=>{D=d;const q=new URLSearchParams(location.search),id=q.get('id'),lv=q.get('lvl');
+ if(id){open(id);return}const n=nextText(lv||Recipe.level());if(n){open(n.id);if(!lv)Recipe.picked()}else list()});
 </script>
 <script src="js/przypisy.js"></script><script src="js/nav.js"></script>
 </body>

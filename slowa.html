@@ -119,7 +119,7 @@ function next(){i++;if(i<Q.length)show();else finish()}
 $('sk').onclick=()=>{if(checked){next();return}next()};
 $('kn').onclick=()=>{Vocab.know(cur.w.pl);Q=Q.filter((x,k)=>k<=i||x.w.pl!==cur.w.pl);UI.toast('Отмечено: будет встречаться только в письменных заданиях');next()};
 
-function finish(empty){const s=Vocab.stats(D);if(done){Store.log('words',ok,done);Store.recipeHit('slowa')}
+function finish(empty){const s=Vocab.stats(D);if(done){Store.log('words',ok,done)}if(done||(empty&&Recipe.run.on()))Store.recipeHit('slowa');
   $('ph').textContent=empty?'На сегодня всё':'Слова повторены';
   $('pr').textContent=empty?'✓':ok+' / '+done;
   $('pp').textContent=empty?'Повторять пока нечего, а новые слова на сегодня уже взяты. Можно взять ещё, если хочется.':

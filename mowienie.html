@@ -102,6 +102,9 @@ details.ph ul{margin:0 0 12px;padding-left:20px;font:500 17px/1.55 Lora;color:#f
 audio{width:100%;height:44px}
 .said{font:500 17px/1.55 Lora;color:#fff3d6;padding:10px 12px;border-radius:12px;background:#0006}
 .said mark{background:#e0a44333;color:#FFE7A0;border-radius:4px;padding:0 2px}.said mark.c{background:#5BE39B22;color:#9ff5c6}
+.verd{padding:10px 12px;border-radius:12px;font:600 16px/1.45 Lora}.verd b{display:block;font-size:19px}
+.verd.y{background:#5BE39B22;box-shadow:inset 0 0 0 1.5px #5BE39B}.verd.y b{color:#9ff5c6}.verd.n{background:#e0a44322;box-shadow:inset 0 0 0 1.5px #e0a443}.verd.n b{color:#FFE7A0}
+.who{margin:8px 0 4px;font:500 15px/1.45 Lora;color:#cfc4ea}.tools .ghostb{margin-top:10px}
 .said h4{margin:12px 0 6px;font:700 17px/1.2 Lora,serif;color:var(--gold)}.said h4:first-child{margin-top:0}
 .said .pl{display:flex;gap:8px;font:500 17px/1.4 Lora;margin-top:4px}.said .pl i{flex-shrink:0;font-style:normal;font-weight:700;width:18px}
 .said .pl.y i{color:#5BE39B}.said .pl.n{color:#cfc4ea}.said .pl.n i{color:#ff8f86}
@@ -245,7 +248,7 @@ const cp=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i}
 const same=(a,b)=>cp(a,b)>=Math.max(4,Math.min(a.length,b.length)-3);
 const toks=t=>(t.toLowerCase().match(/\p{L}+/gu)||[]);
 function feedback(){const h=heard.trim(),box=$('said');
- if(!h){box.innerHTML=(window.SpeechRecognition||window.webkitSpeechRecognition)?'Телефон не распознал речь. Говорите ближе к микрофону, громче и без долгих пауз.':'Этот браузер не умеет распознавать речь, поэтому разбора не будет. Послушайте запись и оцените себя по критериям ниже. Распознавание работает в Chrome.';box.hidden=false;return}
+ if(!h){setTimeout(()=>checkTools(''),0);box.innerHTML=(window.SpeechRecognition||window.webkitSpeechRecognition)?'Телефон не распознал речь. Говорите ближе к микрофону, громче и без долгих пауз.':'Этот браузер не умеет распознавать речь, поэтому разбора не будет. Послушайте запись и оцените себя по критериям ниже. Распознавание работает в Chrome.';box.hidden=false;return}
  const H=toks(h),has=k=>H.some(w=>same(k,w));
  const keys=x=>toks(x).filter(w=>w.length>=4&&!QW.has(w));
  const plan=PL().map(p=>{const k=keys(p.replace(/<[^>]+>/g,'')),hit=k.filter(has);return[p,k.length?hit.length>=Math.min(2,Math.ceil(k.length/3)):false,hit]});
@@ -255,26 +258,38 @@ function feedback(){const h=heard.trim(),box=$('said');
  const cn=new Set(CONN.filter(c=>!c.includes(' ')));
  const shown=UI.esc(h).replace(/\p{L}+/gu,w=>{const l=w.toLowerCase();return cn.has(l)?`<mark class="c">${w}</mark>`:isHot(l)?`<mark>${w}</mark>`:w});
  const wpm=left>5?Math.round(H.length/left*60):0;
- box.innerHTML=`<h4>Что вы сказали</h4><div>${shown}</div>
+ const hitN=plan.filter(p=>p[1]).length,passed=hitN>=Math.ceil(plan.length*.75)&&H.length>=(T.lvl==='A2'||T.lvl==='A1'?20:40);
+ box.innerHTML=`<div class="verd ${passed?'y':'n'}"><b>${passed?'✓ Задание раскрыто':'Пока не всё раскрыто'}</b>Прозвучало пунктов плана: ${hitN} из ${plan.length}.</div>
+  <div class="who">Проверяет только телефон: слова и пункты плана. <b>Грамматику он не проверяет.</b> Сравните с образцом или отдайте свой текст на проверку.</div>
+  <h4>Что вы сказали</h4><div>${shown}</div>
   <h4>Пункты плана</h4>${plan.map(([p,y])=>`<div class="pl ${y?'y':'n'}"><i>${y?'✓':'○'}</i><span>${p}</span></div>`).join('')}
   <h4>Итог</h4><div class="st"><span>${H.length} ${UI.plural(H.length,"слово","слова","слов")}</span>${wpm?`<span>${wpm} слов в минуту</span>`:''}<span>связок: ${used.length}</span>${phr.length?`<span>фраз из списка: ${phr.length}</span>`:''}</div>
   <div style="margin-top:8px;font:500 15px/1.45 Lora;color:#cfc4ea">${plan.every(p=>p[1])?'Все пункты плана прозвучали.':'Пункты с ○ не прозвучали или телефон их не расслышал — проверьте по записи.'} ${used.length<3?'Добавьте связки: <b>bo, dlatego, ale, moim zdaniem</b>.':''} ${wpm&&wpm<60?'Темп медленный: на B1 обычно 70–110 слов в минуту.':''}</div>
   <div style="margin-top:6px;font:500 15px/1.4 Lora;color:#a99cc9">Золотом — слова из плана и фраз, зелёным — связки. Распознавание иногда ошибается, особенно с акцентом.</div>`;
- box.hidden=false}
+ box.hidden=false;checkTools(h)}
+// образец правильного ответа и копия своего текста для проверки грамматики (у учителя или в чате с ИИ)
+let WZ={};fetch('data/wzory.json').then(r=>r.json()).then(d=>WZ=d).catch(()=>{});
+function checkTools(h){const box=$('said'),fem=(Store.gender?Store.gender():'f')!=='m',w=(WZ[T.id]||'').replace(/\{([^|{}]*)\|([^{}]*)\}/g,(m,a,b)=>fem?a:b);
+ box.querySelector('.tools')?.remove();const el=document.createElement('div');el.className='tools';
+ el.innerHTML=(w?`<h4>Образец ответа</h4><div lang="pl">${UI.esc(w)}</div><button class="ghostb" data-a="say">🔊 Послушать образец</button>`:'<h4>Образец ответа</h4><div>Для этого задания образца пока нет — сверьтесь с полезными фразами.</div>')+
+  (h?'<button class="ghostb" data-a="copy">Скопировать мой ответ на проверку</button>':'');
+ box.appendChild(el);box.hidden=false;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='say'){sayPl(w);return}
+  const q='Я учу польский (уровень '+T.lvl+'). Это распознанная запись моего устного ответа на задание «'+T.title+'». Исправь грамматические ошибки, объясни каждую по-русски и покажи правильный вариант. Знаки препинания не оценивай.\n\n'+h;
+  (navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>UI.toast('Скопировано. Вставьте в чат с Claude или отправьте преподавателю',4000),()=>UI.toast('Не получилось скопировать — выделите текст вручную',3000))})}
 let fbT=0;
 function stopAll(){att++;clearTimeout(fbT);fbT=0;asking=false;clearInterval(tick);try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{sr&&sr.stop()}catch(e){}}
 $('mic').onclick=()=>phase==='rec'?stop():start();
-$('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);Store.recipeHit('mowienie');
- const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');setTimeout(list,1200)};
+$('sv').onclick=()=>{const n=$('cr').querySelectorAll('input:checked').length;Store.recordPart('mowienie',n,D.criteria.length);Store.recipeHit(T.kind==='opis'?'obraz':'mowienie');
+ const dn=doneM();if(!dn.includes(T.id))Store.setting('speakDone',dn.concat(T.id));UI.toast(n===4?'Отлично! Говорение в эликсире растёт ✦':'Сохранено: '+n+' из 4. Попробуйте это задание ещё раз завтра');if(Recipe.run.on())$('sv').hidden=true;else setTimeout(list,1200)};
 $('cl').onclick=list;
 UI.data('mowienie').then(d=>{D=d;$('kd').innerHTML='<button class="on" data-k="">Все</button>'+Object.entries(d.kinds).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
  $('kd').querySelectorAll('button').forEach(b=>b.onclick=()=>{K=b.dataset.k;$('kd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));list()});const qp=new URLSearchParams(location.search),LVQ=qp.get('lvl'),IDQ=qp.get('id');
  if(IDQ&&d.tasks.some(t=>t.id===IDQ))open(IDQ);
- else if(LVQ){// из рецепта дня: задание по уровню грамматики; сделанные — в конец, выбор стабилен в течение дня
-  const ok={lo:t=>t.lvl==='A2'&&t.kind!=='opis',mid:t=>t.lvl==='A2'||(t.lvl==='B1'&&t.kind==='sytuacja'),hi:t=>t.lvl==='B1',b2:t=>t.lvl==='B2'||t.lvl==='B1'}[LVQ]||(t=>t.lvl==='B1');
+ else{const B=LVQ||Recipe.band(),OP=LVQ?qp.get('kind')==='opis':doneM().length%2===0;if(!LVQ)Recipe.picked();// из рецепта дня: задание по уровню грамматики; сделанные — в конец, выбор стабилен в течение дня
+  const L=({lo:'A2',mid:'A2',hi:'B1',b2:'B2'})[B]||'B1',ok=t=>t.lvl===L&&(t.kind==='opis')===OP;
   const TR=(Store.profile()||{}).track,dn=doneM(),pool=d.tasks.filter(t=>(!t.tr||t.tr===TR)&&ok(t)),fresh=pool.filter(t=>!dn.includes(t.id)),P=fresh.length?fresh:pool;
-  if(P.length)open(P[Math.floor(Date.now()/864e5)%P.length].id);else list()}
- else list()});
+  if(P.length)open(P[Math.floor(Date.now()/864e5)%P.length].id);else list()}});
 </script>
 <script src="js/nav.js"></script>
 </body>

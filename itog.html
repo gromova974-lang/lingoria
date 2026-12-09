@@ -58,7 +58,7 @@ $('xp').textContent=L.xp+' ✦';
 let ok=0,tot=0;const g={};
 L.acts.forEach(([k,o,t])=>{ok+=o;tot+=t;const n=k.startsWith('g:')?'Грамматика: '+(UI.TOPICS[k.slice(2)]||'').toLowerCase():NAMES[k]||k;g[n]=g[n]||[0,0];g[n][0]+=o;g[n][1]+=t});
 $('s1').textContent=L.acts.length;$('s2').textContent=tot?Math.round(ok/tot*100)+'%':'—';$('s3').textContent=Store.streak();
-$('hp').textContent=!L.acts.length?'Сегодня вы ещё не занимались. Начните с рецепта дня.':R.length>=4?'Рецепт дня сварен полностью. Эликсир: '+Store.elixir()+'%.':'Рецепт дня: '+R.length+' из 4. Эликсир: '+Store.elixir()+'%.';
+$('hp').textContent=!L.acts.length?'Сегодня вы ещё не занимались. Начните с рецепта дня.':R.length>=Recipe.kinds().length?'Рецепт дня сварен полностью. Эликсир: '+Store.elixir()+'%.':'Рецепт дня: '+R.length+' из '+Recipe.kinds().length+'. Эликсир: '+Store.elixir()+'%.';
 $('ac').innerHTML=Object.keys(g).length?Object.entries(g).map(([n,[o,t]])=>`<div><span>${n}</span><b>${o} / ${t}</b></div>`).join(''):'<div><span>Пока пусто</span></div>';
 // совет на завтра: самая слабая часть и сколько ошибок вернётся на повторение
 const w=Store.weakest(),dc=Store.dueCounts();
