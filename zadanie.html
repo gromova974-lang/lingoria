@@ -261,7 +261,8 @@ function putStart(D){SL=D.slowa;const i=D.lessons.findIndex(x=>x.id===PUT);PL0=D
   Q=[...UI.shuffle(PL0.e.slice()).map(q=>tag(q,'e')),...UI.shuffle(prev).slice(0,6).map(q=>tag(q,'r')),...PL0.k.map(q=>tag(q,'k'))]}
  KN=PL0.k.length;document.title=PL0.title+' · Lingoria';
  if(PART===1)putIntro();else load()}
-function putIntro(){cnt.textContent='Урок '+PL0.n;document.querySelector('.instr').innerHTML='<b>'+PL0.title+':</b> '+PL0.ru;
+function LN(){return(PL0.lvl==='A1'?'':PL0.lvl+'.')+PL0.n}
+function putIntro(){cnt.textContent='Урок '+LN();document.querySelector('.instr').innerHTML='<b>'+PL0.title+':</b> '+PL0.ru;
  const ex=()=>{load();document.querySelector('.phone').classList.add('dim');sheet.className='sheet on good ex';
   sheet.innerHTML='<h3>Разберём примеры</h3>'+PL0.ex.map(q=>`<div class="ans exs">${q.s.replace('___','<b>'+UI.esc(q.a[0])+'</b>')}</div><div class="exinf">${UI.esc(q.ru)}</div><div class="why">${q.why}</div>`).join('')+'<button class="train" id="nx">Теперь сами</button>';
   document.getElementById('nx').onclick=()=>{sheet.className='sheet';document.querySelector('.phone').classList.remove('dim')}};
@@ -292,7 +293,7 @@ function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
  {const r=document.getElementById('rut');if(r)r.className='rut'}
  document.querySelector('.instr').innerHTML=PUT?PSTEP[q._st]||'':LAD&&q._st?`<b>Шаг ${q._st-1} из 3:</b> ${STEP[q._st]}`:(EX[q.type]||'');
- who.innerHTML='<span>'+(q.who||(PUT?(q._st==='r'?'Повторение':'Урок '+PL0.n):UI.TOPICS[q.t]))+'</span>'+(PUT?(q.ru?'<button class="rulep" onclick="trn()">Перевод</button>':'')+'<button class="rulep" onclick="rule()">Правило</button>':TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
+ who.innerHTML='<span>'+(q.who||(PUT?(q._st==='r'?'Повторение':'Урок '+LN()):UI.TOPICS[q.t]))+'</span>'+(PUT?(q.ru?'<button class="rulep" onclick="trn()">Перевод</button>':'')+'<button class="rulep" onclick="rule()">Правило</button>':TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
   sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
