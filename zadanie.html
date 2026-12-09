@@ -41,6 +41,12 @@
 .rl{display:block;margin:10px auto 0;padding:0;border:0;background:none;font:600 16px Lora;color:#c9973f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tov{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;background:#0b0a12}
 .tov.on{display:flex}
+.sheet .exinf{font:500 15px/1.35 Lora;color:#cfc4ea;margin-top:4px}
+.sent .w{cursor:pointer;border-bottom:1px dotted #8a7a5a88}
+.wb{position:absolute;z-index:9;max-width:80%;padding:8px 12px;border-radius:12px;background:#1b1530;box-shadow:inset 0 0 0 1px #c9973f99,0 6px 16px #000a;font:500 15px/1.35 Lora;color:#eee6ff;opacity:0;pointer-events:none;transition:opacity .2s}
+.wb.on{opacity:1}.wb b{color:#FFE7A0}
+.rut{display:none;font:500 15px/1.35 Lora;color:#6b5a3a;margin-top:4px}.rut.on{display:block}
+.sheet.final .rl{display:block;margin:10px auto 0;background:none;border:0;font:600 15px Lora;color:#cfc4ea;text-decoration:underline;min-height:44px}
 .tov .tgo{display:none;margin:8px 16px calc(env(safe-area-inset-bottom,0px) + 14px);width:auto}
 .tov.intro .tgo{display:block}.tov.intro .x{display:none}
 .sheet.ex .exs{font:600 20px/1.4 Lora,serif}.sheet.ex .exs b{color:#7CF0B8}.sheet.ex .exwho,.sheet.ex .exinf{font:500 15px/1.3 Lora;color:#cfc4ea;margin-top:4px}.tov iframe{flex:1;border:0;width:100%}
@@ -187,16 +193,18 @@
 
 <script>
 const GROUP={g01:'padezhi',g02:'padezhi',g03:'padezhi',g04:'padezhi',g05:'padezhi',g06:'padezhi',g07:'padezhi',g08:'vremya',g09:'vremya',g10:'vremya',g11:'glagol',g12:'glagol',g13:'glagol',g14:'svyazki',g15:'svyazki',g16:'svyazki',g17:'svyazki',g18:'svyazki',g19:'glagol',g20:'glagol',g21:'padezhi',g22:'padezhi',g23:'glagol',g24:'svyazki',g25:'svyazki'};
-const qs=new URLSearchParams(location.search),T=qs.get('t')||Store.weakestTopic(),MIX=T==='mix';
+const qs=new URLSearchParams(location.search),PUT=qs.get('put'),PART=+(qs.get('part')||1)===2?2:1,MIX=qs.get('t')==='mix';let T=PUT?'g09':qs.get('t')||Store.weakestTopic();
 document.querySelector('.close').href=MIX?'kotel.html':'gruppa.html#'+GROUP[T];
-const P0=MIX?100:Store.topicPct(T);let LAD=!MIX&&(P0==null||P0<40),EXM=null;
+const P0=MIX?100:Store.topicPct(T);let LAD=!PUT&&!MIX&&(P0==null||P0<40),EXM=null;
+let PL0=null,SL={},KN=0,KOK=0;if(PUT)document.querySelector('.close').href='put.html';
 const PL='ąćęłńóśźż'.split('');let Q=[],n=0,score=0,right=0,hinted=false,checked=false;const res={};
 keys.innerHTML=PL.map(k=>`<button class="key">${k}</button>`).join('');
 const inp=()=>document.getElementById('ans');
 keys.querySelectorAll('.key').forEach(b=>b.onmousedown=e=>{e.preventDefault();const i=inp();if(!i||checked)return;const s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+b.textContent+i.value.slice(t);i.setSelectionRange(s+1,s+1);i.focus()});
 const ch=document.createElement('div');ch.className='choices';document.querySelector('.kbd').after(ch);
 let EX={};
-UI.data('zadania').then(d=>{EX=d.examples;
+if(PUT)fetch('data/put.json').then(r=>r.json()).then(putStart);
+else UI.data('zadania').then(d=>{EX=d.examples;
   const G=Store.gender();d.items=d.items.filter(x=>!x.only||x.only===G).map(x=>{if(G!=='m')return x;const y=Object.assign({},x);for(const k of ['s','a','who','inf','hint','why'])if(x[k+'_m']!=null)y[k]=x[k+'_m'];return y});
   // уровень заданий: A1 — для начинающих (A0–A2), B2 — когда цель B2 или уровень уже B1+
   {const PR=Store.profile()||{},L=PR.level||'A2',hi=PR.goal==='B2'||L==='B1'||L==='B2',lo=L==='A0'||L==='A1'||L==='A2';
@@ -238,9 +246,37 @@ UI.data('zadania').then(d=>{EX=d.examples;
   for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.concat(EXM||[]).forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
   if(LAD)intro();else load()});
 // шпаргалки: открываются поверх задания, прогресс не теряется
-let TH={};fetch('data/teoria.json').then(r=>r.json()).then(d=>{TH=d.topics;const q=Q[n];if(q&&TH[q.t]&&!who.querySelector('.rulep'))who.insertAdjacentHTML('beforeend','<button class="rulep" onclick="rule()">Правило</button>')}).catch(()=>{});
-function rule(){const t=Q[n].t;if(tif.dataset.t!==t){tif.src='teoria.html?embed=1&t='+t;tif.dataset.t=t}tov.classList.add('on')}
+let TH={};fetch('data/teoria.json').then(r=>r.json()).then(d=>{TH=d.topics;const q=Q[n];if(!PUT&&q&&TH[q.t]&&!who.querySelector('.rulep'))who.insertAdjacentHTML('beforeend','<button class="rulep" onclick="rule()">Правило</button>')}).catch(()=>{});
+function rule(){if(PUT){if(tif.dataset.t!==PUT){tif.src='teoria.html?embed=1&put='+PUT;tif.dataset.t=PUT}tov.classList.add('on');return}const t=Q[n].t;if(tif.dataset.t!==t){tif.src='teoria.html?embed=1&t='+t;tif.dataset.t=t}tov.classList.add('on')}
 const answers=q=>[].concat(q.a).map(UI.norm);
+// ── Путь: урок по порядку ──
+// 1-я часть: правило (впервые — само) → разобранные примеры → выбор (в первом убран неверный) → ввод с подсказкой (3 полных, 3 только правило, 2 без).
+// 2-я часть: сами → повторение прошлых уроков вперемешку → проверка (от 80% открывается следующий урок).
+function putStart(D){SL=D.slowa;const i=D.lessons.findIndex(x=>x.id===PUT);PL0=D.lessons[i];if(!PL0){location.href='put.html';return}
+ T=PL0.t;const tag=(q,st,sup)=>Object.assign({t:T},q,{_st:st,_sup:sup||''});
+ if(PART===1)Q=[...PL0.b.map((q,j)=>tag(q,'b',j===0?'cut':'')),...PL0.c.map((q,j)=>tag(q,'c',j<3?'full':j<6?'rule':''))];
+ else{const prev=D.lessons.slice(0,i).flatMap(l=>l.c.concat(l.e).map(q=>Object.assign({t:l.t},q)));
+  Q=[...UI.shuffle(PL0.e.slice()).map(q=>tag(q,'e')),...UI.shuffle(prev).slice(0,6).map(q=>tag(q,'r')),...PL0.k.map(q=>tag(q,'k'))]}
+ KN=PL0.k.length;document.title=PL0.title+' · Lingoria';
+ if(PART===1)putIntro();else load()}
+function putIntro(){cnt.textContent='Урок '+PL0.n;document.querySelector('.instr').innerHTML='<b>'+PL0.title+':</b> '+PL0.ru;
+ const ex=()=>{load();document.querySelector('.phone').classList.add('dim');sheet.className='sheet on good ex';
+  sheet.innerHTML='<h3>Разберём примеры</h3>'+PL0.ex.map(q=>`<div class="ans exs">${q.s.replace('___','<b>'+UI.esc(q.a[0])+'</b>')}</div><div class="exinf">${UI.esc(q.ru)}</div><div class="why">${q.why}</div>`).join('')+'<button class="train" id="nx">Теперь сами</button>';
+  document.getElementById('nx').onclick=()=>{sheet.className='sheet';document.querySelector('.phone').classList.remove('dim')}};
+ if(!Store.setting('putr_'+PUT)){Store.setting('putr_'+PUT,1);tif.src='teoria.html?embed=1&put='+PUT;tif.dataset.t=PUT;tov.classList.add('on','intro');tgo.onclick=()=>{tov.classList.remove('on','intro');ex()}}
+ else ex()}
+const PSTEP={b:'<b>Шаг 1 из 2:</b> выберите вариант',c:'<b>Шаг 2 из 2:</b> впишите, подсказка поможет',e:'<b>Сами:</b> без подсказок',r:'<b>Повторение:</b> прошлые уроки',k:'<b>Проверка:</b> 4 из 5 открывают следующий урок'};
+// слова по касанию: перевод из словаря урока
+function wrapW(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(t=>{const parts=t.textContent.split(/([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+)/);if(parts.length<2)return;const f=document.createDocumentFragment();
+  parts.forEach((p,i)=>{if(i%2&&SL[p.toLowerCase()]){const x=document.createElement('span');x.className='w';x.textContent=p;f.append(x)}else if(p)f.append(p)});t.replaceWith(f)})}
+let wbT=0;function wordTip(x){const ph=document.querySelector('.phone'),r=x.getBoundingClientRect(),pr=ph.getBoundingClientRect();let b=document.getElementById('wb');
+ if(!b){b=document.createElement('div');b.id='wb';b.className='wb';ph.append(b)}
+ b.innerHTML='<b>'+UI.esc(x.textContent)+'</b> — '+UI.esc(SL[x.textContent.toLowerCase()]);b.classList.add('on');
+ const bw=b.offsetWidth;b.style.left=Math.max(8,Math.min(pr.width-bw-8,r.left-pr.left+r.width/2-bw/2))+'px';b.style.top=(r.top-pr.top-b.offsetHeight-8)+'px';
+ clearTimeout(wbT);wbT=setTimeout(()=>b.classList.remove('on'),2600)}
+sent.addEventListener('click',e=>{const x=e.target.closest('.w');if(x)wordTip(x)});
+function trn(){const q=Q[n];let r=document.getElementById('rut');if(!r){r=document.createElement('div');r.id='rut';r.className='rut';sent.after(r)}r.textContent=q.ru||'';r.classList.toggle('on')}
 const STEP={2:'выберите вариант',3:'впишите сами, подсказка поможет',4:'теперь без подсказок'};
 function intro(){cnt.textContent='Знакомство с темой';document.querySelector('.instr').innerHTML='<b>Новая тема:</b> сначала правило и пример, потом задания с подсказками';
  const first=!Store.setting('lad_'+T);
@@ -252,8 +288,9 @@ function intro(){cnt.textContent='Знакомство с темой';document.q
  else ex()}
 function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
- document.querySelector('.instr').innerHTML=LAD&&q._st?`<b>Шаг ${q._st-1} из 3:</b> ${STEP[q._st]}`:(EX[q.type]||'');
- who.innerHTML='<span>'+(q.who||UI.TOPICS[q.t])+'</span>'+(TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
+ {const r=document.getElementById('rut');if(r)r.className='rut'}
+ document.querySelector('.instr').innerHTML=PUT?PSTEP[q._st]||'':LAD&&q._st?`<b>Шаг ${q._st-1} из 3:</b> ${STEP[q._st]}`:(EX[q.type]||'');
+ who.innerHTML='<span>'+(q.who||(PUT?(q._st==='r'?'Повторение':'Урок '+PL0.n):UI.TOPICS[q.t]))+'</span>'+(PUT?(q.ru?'<button class="rulep" onclick="trn()">Перевод</button>':'')+'<button class="rulep" onclick="rule()">Правило</button>':TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
   sent.innerHTML=q.s.replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
@@ -265,6 +302,7 @@ function load(){const q=Q[n];hinted=false;checked=false;
   document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';
   UI.tip(document.querySelector('.kbd'),'keys','Нет польских букв на клавиатуре? Нажимайте их здесь');
   inp().onkeydown=e=>{if(e.key=='Enter')check()};setTimeout(()=>inp().focus(),150)}
+ if(PUT)wrapW(sent);
  bh.disabled=false;bc.disabled=false;sheet.className='sheet';
  if(q._sup==='cut')cut(),hinted=true,bh.disabled=true;
  else if(q._sup==='full'){hb.classList.add('on');hinted=true;bh.disabled=true}
@@ -287,13 +325,14 @@ function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='ch
  checked=true;const ok=answers(q).includes(v);UI.answer(ok);el.classList.add(ok?'ok':'bad');if(el.readOnly!==undefined)el.readOnly=true;bc.disabled=true;bh.disabled=true;
  const r=res[q.t]||(res[q.t]={ok:0,n:0});r.n++;
  const corr=[].concat(q.a)[0];
+ if(PUT&&q._st==='k'&&ok)KOK++;
  if(ok){r.ok++;const g=hinted?5:10;r.xp=(r.xp||0)+g;score+=g;right++;pts.textContent=score+' ✦';pts.classList.add('bump');setTimeout(()=>pts.classList.remove('bump'),300)}
  else Store.addError({t:q.t,s:q.s,hint:q.inf||'выберите вариант',a:corr,wrote:raw,why:q.why});
  sheet.className='sheet on '+(ok?'good':'bad');
- sheet.innerHTML=ok?`<h3>Верно! +${hinted?5:10} ✦</h3><div class="ans"><b>${corr}</b></div><div class="why">${q.why}</div><button class="train" id="nx">Дальше</button>`
+ sheet.innerHTML=ok?`<h3>Верно! +${hinted?5:10} ✦</h3><div class="ans"><b>${corr}</b></div>${q.ru?`<div class="exinf">${UI.esc(q.ru)}</div>`:''}<div class="why">${q.why}</div><button class="train" id="nx">Дальше</button>`
   :`<div class="shead"><h3>Почти получилось</h3>${q.trap?'<span class="tag">ловушка</span>':''}</div>
    <div class="cmp"><small>ваш ответ</small><s>${UI.esc(raw)}</s><small>верно</small><b>${corr}</b></div>
-   <div class="expl">${q.why}</div>
+   ${q.ru?`<div class="exinf">${UI.esc(q.ru)}</div>`:''}<div class="expl">${q.why}</div>
    <div class="sbtns"><button class="nb" id="nx">Дальше</button></div>${TH[q.t]?'<button class="rl" onclick="rule()">Открыть правило</button>':''}
    <div class="again">Задание вернётся в «Повторение ошибок»</div>`;
  document.querySelector('.phone').classList.toggle('dim',!ok);
@@ -303,6 +342,12 @@ function next(){document.querySelector('.phone').classList.remove('dim');n++;if(
  for(const t in res)Store.recordTopic(t,res[t].ok,res[t].n,res[t].xp||0);
  Store.recipeHit(MIX?'mix':'gram');
  tube.style.setProperty('--p','100%');
+ if(PUT){const S=Store.setting('put')||{},pr=S[PUT]||{};if(PART===1)pr.p1=1;else{pr.p2=1;pr.k=Math.max(pr.k||0,KOK)}S[PUT]=pr;Store.setting('put',S);
+  const need=Math.ceil(KN*.8),pass=KOK>=need;sheet.className='sheet on good final';
+  sheet.innerHTML=PART===1?`<h3>Первая часть готова!</h3><span class="gold">${right} из ${Q.length}</span><div class="why">Вы получили ${score} ✦. Дальше — вторая часть: сами, повторение и проверка.</div><button class="train" onclick="location.href='zadanie.html?put=${PUT}&part=2'">Вторая часть</button><button class="rl" onclick="location.href='put.html'">К списку уроков</button>`
+   :pass?`<h3>Урок пройден!</h3><span class="gold">${KOK} из ${KN}</span><div class="why">Проверка сдана, следующий урок открыт. Вы получили ${score} ✦.</div><button class="train" onclick="location.href='put.html'">К списку уроков</button>`
+   :`<h3>Почти!</h3><span class="gold">${KOK} из ${KN}</span><div class="why">Чтобы открыть следующий урок, нужно ${need} из ${KN} в проверке. Загляните в правило и пройдите вторую часть ещё раз.</div><button class="train" onclick="location.href='zadanie.html?put=${PUT}&part=2'">Ещё раз</button><button class="rl" onclick="location.href='put.html'">К списку уроков</button>`;
+  return}
  sheet.className='sheet on good final';
  sheet.innerHTML=`<h3>Зелье сварено!</h3><span class="gold">${right} из ${Q.length}</span><div class="why">Вы получили ${score} ✦. ${right<Q.length?'Ошибки попали в «Повторение ошибок».':'Без единой ошибки!'}</div><button class="train" onclick="location.href='index.html'">На главную</button>`}
 </script>

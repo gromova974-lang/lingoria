@@ -64,7 +64,13 @@ ul.ex li::before{content:"";position:absolute;left:2px;top:13px;width:6px;height
 const qs=new URLSearchParams(location.search),T=qs.get('t'),EMB=qs.has('embed');
 if(EMB)document.documentElement.classList.add('embed');
 const wrapT=h=>h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>');
-fetch('data/teoria.json').then(r=>r.json()).then(D=>{const P=D.topics;
+// урок «Пути» (?put=a1-01): правило урока
+const PUT=qs.get('put');
+if(PUT)fetch('data/put.json').then(r=>r.json()).then(D=>{const p=D.lessons.find(x=>x.id===PUT);if(!p)return;document.title=p.title+' · Lingoria';
+ tt.innerHTML=p.title+'<span class="pl">'+p.ru+'</span>';bk.href='put.html';
+ bd.innerHTML=p.rule.map(([h,html])=>`<div class="card"><h2>${h}</h2>${wrapT(html)}</div>`).join('')+
+  `<div class="card"><h2>Новые слова</h2><table>${p.words.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table></div>`});
+else fetch('data/teoria.json').then(r=>r.json()).then(D=>{const P=D.topics;
  if(T&&P[T]){const p=P[T];document.title=p.title+' · Lingoria';
   tt.innerHTML=p.title+'<span class="pl">'+p.pl+'</span>';
   const g=GRAM.find(x=>x.items.some(d=>d.id===T));if(g)bk.href='gruppa.html#'+g.id;

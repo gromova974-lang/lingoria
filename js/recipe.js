@@ -14,7 +14,9 @@ function gramAvg(){const TS=Object.keys(UI.TOPICS).filter(k=>+k.slice(1)<=18);re
 function band(){const g=gramAvg(),goal=(Store.profile()||{}).goal;return g<40?'lo':g<60?'mid':goal==='B2'&&g>=75?'b2':'hi'}
 function kinds(){
  const wt=Store.recipeTopic(),due=Store.due().length,DAY=Math.floor(Date.now()/864e5);
- const KIND={gram:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],mix:['Грамматика: всё вперемешку','zadanie.html?t=mix'],tekst:['Грамматика в тексте','tekst.html'],
+ // начинающим (A0–A1) грамматика дня — следующий урок «Пути», а не самая слабая тема
+ const LV=(Store.profile()||{}).level,BEG=LV==='A0'||LV==='A1';
+ const KIND={gram:BEG?['Грамматика: Путь, следующий урок','put.html']:['Грамматика: '+UI.TOPICS[wt].toLowerCase(),'zadanie.html?t='+wt],mix:['Грамматика: всё вперемешку','zadanie.html?t=mix'],tekst:['Грамматика в тексте','tekst.html'],
   sluchanie:['Аудирование: диалоги','sluchanie.html'],diktant:['Диктант по аудио','diktant.html'],czytanie:['Чтение: текст с вопросами','czytanie.html'],
   pisanie:['Письмо','gatunki.html'],mowienie:['Говорение','mowienie.html'],
   povt:['Повторение ошибок'+(due?' · '+due:''),'povtorenie.html'],slowa:['Слова: карточки','slowa.html'],orto:['Орфография: ó/u, rz/ż','ortografia.html'],wymowa:['Произношение','wymowa.html']};

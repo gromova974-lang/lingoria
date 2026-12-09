@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Путь от нуля до B1 · Lingoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/night.css">
+<style>
+.head h1{flex:1;min-width:0;font:700 24px/1.1 "Cormorant Garamond",serif;color:#FFE7A0;margin:0}
+.head .pl{display:block;font:500 17px/1.3 Lora;color:#b8a9e6;margin-top:2px}
+.body{flex:1 1 auto;min-width:0}
+.lvl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.lvl h2{font:700 20px/1.1 Lora,serif;color:#F3D28B;margin:0}.lvl span{font:500 15px Lora;color:#b8a9e6}
+.bar{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e0a443,#ffe7a0);border-radius:99px}
+.les{position:relative;margin-top:8px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#1b1530f0,#120e22e6);box-shadow:inset 0 0 0 1px #c9973f44,0 4px 10px #0007;color:#eee6ff}
+.les .row{display:flex;align-items:center;gap:12px}
+.les .num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 17px Lora;color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443)}
+.les .tx{flex:1;min-width:0}.les b{display:block;font:700 19px/1.2 Lora,serif;color:#FFE7A0}.les small{display:block;font:500 15px/1.3 Lora;color:#cfc4ea;margin-top:2px}
+.les .ok{flex:none;font:700 15px Lora;color:#7CF0B8}
+.les .acts{display:flex;gap:8px;margin-top:12px}
+.les .acts a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:99px;text-decoration:none;font:700 15px/1.2 Lora;padding:4px 10px;color:#eee6ff;box-shadow:inset 0 0 0 1px #c9973f88;background:#ffffff0a}
+.les .acts a.go{color:#3b2414;background:linear-gradient(#ffe7a0,#e0a443);box-shadow:0 0 12px #ffcf6a44}
+.les .acts a.rl{flex:0 0 auto;padding:4px 16px}
+.les.cur{box-shadow:inset 0 0 0 2px #e0a443,0 0 18px #e0a44344}
+.les.lock,.les.soon{opacity:.55}.les.lock .num,.les.soon .num{background:#3a3150;color:#cfc4ea}
+.les.done .num{background:linear-gradient(#a6f5cf,#3fbf86)}
+.note2{margin:16px 0 0;font:500 15px/1.45 Lora;color:#b8a9e6;text-align:center}
+</style>
+<link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<script src="js/store.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/recipe.js"></script>
+<div class="phone">
+  <div class="screen">
+    <div class="head"><a class="back" href="masterskaya.html" aria-label="Назад"></a><h1>Путь от нуля до B1<span class="pl">грамматика по порядку, простыми словами</span></h1></div>
+    <div class="body" id="bd"></div>
+    <nav class="nav">
+      <a href="index.html"><img src="img/nav-home.webp" alt="">Сегодня</a>
+      <a class="on" href="masterskaya.html"><img src="img/nav-progress.webp" alt="">Тренировки</a>
+      <a href="ekzamen.html"><img src="img/nav-exam.webp" alt="">Экзамен</a>
+      <a href="nagrady.html"><img src="img/nav-awards.webp" alt="">Награды</a>
+    </nav>
+  </div>
+</div>
+<script>
+// Урок: 1-я часть «Учим» (выбор и ввод с подсказкой), 2-я «Закрепляем» (сами, повторение, проверка).
+// Следующий урок открывается, когда проверка решена на 80% и выше.
+fetch('data/put.json').then(r=>r.json()).then(D=>{const S=Store.setting('put')||{},TOTAL=D.lessons.length+D.soon.length;
+ const passed=l=>{const r=S[l.id];return r&&r.k>=Math.ceil(l.k.length*.8)};
+ let open=true,done=0,cur=null;const html=D.lessons.map(l=>{const r=S[l.id]||{},ok=passed(l),st=ok?'done':open?'cur':'lock';if(ok)done++;
+  const h=open;if(!ok)open=false;if(st==='cur'&&!cur)cur=l.id;
+  const acts=h?`<div class="acts"><a class="${!r.p1?'go':''}" href="zadanie.html?put=${l.id}&part=1">Учим</a><a class="${r.p1&&!ok?'go':''}" href="zadanie.html?put=${l.id}&part=2">Закрепляем</a><a class="rl" href="teoria.html?put=${l.id}">Правило</a></div>`:'';
+  return `<div class="les ${st}" id="${l.id}"><div class="row"><span class="num">${l.n}</span><div class="tx"><b>${l.title}</b><small>${l.ru}</small></div>${ok?`<span class="ok">✓ ${r.k} из ${l.k.length}</span>`:st==='lock'?'<span class="ok" aria-label="закрыт">🔒</span>':''}</div>${acts}</div>`}).join('')
+  +D.soon.map(s=>`<div class="les soon"><div class="row"><span class="num">${s.n}</span><div class="tx"><b>${s.title}</b><small>${s.ru}</small></div><span class="ok">скоро</span></div></div>`).join('');
+ bd.innerHTML=`<div class="lvl"><h2>A1 · начальный</h2><span>пройдено ${done} из ${TOTAL}</span></div><div class="bar"><i style="width:${done/TOTAL*100}%"></i></div>`+html+
+  '<p class="note2">Порядок уроков — как в учебниках польского для иностранцев и требованиях экзамена. В каждом уроке только знакомые слова, а у каждого слова есть перевод по касанию.</p>';
+ const c=cur&&document.getElementById(cur);if(c&&c.offsetTop>innerHeight*.6)document.querySelector('.screen').scrollTop=c.offsetTop-120});
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>
