@@ -130,7 +130,7 @@ function q(){const [w,a]=Q[k];done=false;cnt.textContent=(k+1)+' / '+Q.length;wy
 function pick(i){if(done)return;done=true;const [w,a]=Q[k],good=i===a;if(good)ok++;
  op.querySelectorAll('button').forEach(b=>{const j=+b.dataset.i;if(j===a)b.classList.add('ok');else if(j===i)b.classList.add('no')});
  qc.querySelector('.hint').innerHTML=`Это слово: <b style="font-size:24px;color:#FFE7A0">${w}</b>`;
- wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b>Верно!</b>':'Здесь звук <b>'+g.opts[a]+'</b>. Послушайте ещё раз и сравните.';wy.hidden=false;
+ wy.className='why'+(good?'':' bad');wy.innerHTML=good?'<b class="good">Верно!</b>':`<b class="bad">Неверно.</b><div class="vline">Вы выбрали: <s>${g.opts[i]}</s></div><div class="vline">Здесь звук <b class="vans">${g.opts[a]}</b>. Послушайте ещё раз и сравните.</div>`;wy.hidden=false;
  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;UI.verdict([wy,nx])}
 const clean=s=>s.toLowerCase().replace(/[^\p{L}\s]/gu,'').trim();
 // Распознавание речи: в Safari на iPhone (особенно в приложении с экрана «Домой») оно часто молчит — не присылает

@@ -99,7 +99,7 @@ function q(){const x=Q[k];done=false;cnt.textContent=(k+1)+' / '+Q.length;wy.hid
 function answer(b){if(done)return;done=true;const x=Q[k],good=b.textContent===x.a;if(good)ok++;
  op.querySelectorAll('button').forEach(o=>{if(o.textContent===x.a)o.classList.add('ok');else if(o===b)o.classList.add('no')});
  qc.innerHTML=`<div class="w${x.s.length>18?' sent':''}">${render(x.s,x.a,good?'ok':'bad')}</div>`;
- wy.className='why'+(good?'':' bad');wy.innerHTML=(good?'<b>Верно.</b> ':'<b>Правильно: '+x.s.replace(/_+/,x.a)+'</b>. ')+(x.why||'');wy.hidden=false;
+ wy.className='why'+(good?'':' bad');wy.innerHTML=(good?'<b class="good">Верно!</b> ':`<b class="bad">Неверно.</b><div class="vline">Вы выбрали: <s>${b.textContent}</s></div><div class="vline">Правильно: <b class="vans">${x.s.replace(/_+/,x.a)}</b></div>`)+(x.why||'');wy.hidden=false;
  if(!good)Store.addError({t:'or',s:x.s.replace(/_+/,'___'),hint:x.opts.join(' / '),a:x.a,wrote:b.textContent,why:x.why||''});
  nx.textContent=k<Q.length-1?'Дальше':'Итог';nx.hidden=false;UI.verdict([wy,nx])}
 nx.onclick=()=>{if(k<Q.length-1){k++;q();return}finish()};

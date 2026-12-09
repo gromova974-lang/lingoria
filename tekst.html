@@ -104,14 +104,14 @@ function check(){if(checked){next();return}
   ins.forEach(i=>{const g=c.gaps[i.dataset.i],v=UI.norm(i.value),good=g.a.map(UI.norm).includes(v);i.readOnly=true;i.classList.add(good?'ok':'bad');
    if(good)right++;else{i.insertAdjacentHTML('afterend',`<b class="fix">${g.a[0]}</b>`);Store.addError({t:g.t,s:sentence(c,i.dataset.i),hint:g.inf,a:g.a,wrote:i.value||'—',why:'Форма слова «'+g.inf+'» в этом тексте: <b>'+g.a[0]+'</b>.'})}
    rec(g.t,good)});
-  ok=right;cd.insertAdjacentHTML('beforeend',`<div class="why${right===ins.length?'':' bad'}">${right===ins.length?'<b>Без ошибок!</b>':'Верно '+right+' из '+ins.length+'. Ошибки попали в «Повторение».'}</div>`);
+  ok=right;cd.insertAdjacentHTML('beforeend',`<div class="why${right===ins.length?'':' bad'}">${right===ins.length?'<b>Без ошибок!</b>':'<b class="bad">Верно '+right+' из '+ins.length+'.</b>'+ins.filter(i=>i.classList.contains('bad')).map(i=>`<div class="vline"><s>${UI.esc(i.value.trim()||'—')}</s> → <b class="vans">${c.gaps[i.dataset.i].a[0]}</b></div>`).join('')+'<div class="vline">Ошибки попали в «Повторение».</div>'}</div>`);
   go.textContent='Итог';UI.verdict([cd.querySelector('.why'),go])}
  else{const x=S[k],i=ins[0],v=UI.norm(i.value),good=x.a.map(UI.norm).includes(v);i.readOnly=true;i.classList.add(good?'ok':'bad');
   if(good)ok++;else{i.insertAdjacentHTML('afterend',`<b class="fix">${x.a[0]}</b>`);Store.addError({t:x.t,s:(M==='trans'?x.src+' → ':x.base+': ')+x.s,hint:M==='trans'?'используйте: '+x.use:x.base,a:x.a,wrote:i.value||'—',why:x.why})}
   rec(x.t,good);mark(x.s);
   cd.insertAdjacentHTML('beforeend',`<div class="why${good?'':' bad'}">${good?'<b>Верно!</b> ':''}${x.why}</div>`);
   go.textContent=k<S.length-1?'Дальше':'Итог';
-  const f=cd.querySelector('.fix'),w=cd.querySelector('.why');if(f&&w&&!good)w.insertAdjacentHTML('afterbegin','<b>Правильно: '+x.a[0]+'.</b> ');UI.verdict([w,go])}}
+  const f=cd.querySelector('.fix'),w=cd.querySelector('.why');if(f&&w&&!good)w.insertAdjacentHTML('afterbegin',`<b class="bad">Неверно.</b><div class="vline">Вы написали: <s>${UI.esc(i.value.trim()||'—')}</s></div><div class="vline">Правильно: <b class="vans">${x.a[0]}</b></div>`);UI.verdict([w,go])}}
 function next(){if(M!=='cloze'&&k<S.length-1){k++;show();return}finish()}
 function finish(){Store.recipeHit('tekst');for(const t in byT){const [a,n]=byT[t];if(t==='wf')Store.log('wf',a,n);else Store.recordTopic(t,a,n);delete byT[t]}
  pr.textContent=ok+' / '+total;pp.textContent=ok===total?'Без единой ошибки!':ok/total>=.6?'Хороший результат. Ошибки ждут в «Повторении».':'Есть над чем поработать. Откройте правила по темам с ошибками.';

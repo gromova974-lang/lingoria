@@ -130,7 +130,12 @@ function load(){const c=Q[0];card.classList.remove('shown','fly-l','fly-r','anim
  ghosts[1].classList.toggle('none',Q.length<2);ghosts[0].classList.toggle('none',Q.length<3)}
 function reveal(check){const c=Q[0];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
  const A=[].concat(c.a),ok=check&&A.map(UI.norm).includes(v);ans.readOnly=true;ans.classList.add(ok?'ok':'bad');if(!check)ans.value=A[0];
- rule.innerHTML=`<span class="right">${ok?'Верно: ':''}${UI.esc(A.join(' / '))}</span>${c.why||''}`;card.classList.add('shown');UI.verdict([rule,document.querySelector('.grade')])}
+ const right=UI.esc(A.join(' / ')),why=(c.why||'').replace(/^Правильно:\s*<b>[^<]*<\/b>\.?\s*/,'');
+ rule.innerHTML=(ok?'<b class="good">Верно!</b>':check?`<b class="bad">Неверно.</b><div class="vline">Вы написали: <s>${UI.esc(ans.value.trim())}</s></div>`:'<b class="bad">Не помню — вот ответ.</b>')+
+  `<div class="vline">Правильно: <b class="vans">${right}</b></div><div class="vsent">${c.s.replace('___','<b class="vans">'+UI.esc(A[0])+'</b>')}</div>${why?`<div class="vline">${why}</div>`:''}`;
+ // «Легко» — только если ответ верный
+ document.querySelector('.grade [data-g="2"]').hidden=!ok;
+ card.classList.add('shown');UI.verdict([rule,document.querySelector('.grade')])}
 bd.onclick=()=>reveal(false);bc.onclick=()=>reveal(true);
 function fly(dir,after){card.classList.add('anim',dir<0?'fly-l':'fly-r');card.style.transform='';setTimeout(after,330)}
 document.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{UI.verdictClose();const g=+b.dataset.g;if(g==0)again++;if(g==2)easy++;Store.gradeError(Q[0].id,g);
