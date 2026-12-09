@@ -57,7 +57,9 @@ const CSS=`.rnext{position:absolute;left:12px;right:12px;bottom:calc(env(safe-ar
  font:700 19px/1.2 Lora,serif;background:linear-gradient(#ffe7a3,#e5b04f);color:#3b2414;box-shadow:0 0 0 1px #8a5a1f,0 3px 8px #0008}
 /* пока идёт занятие, кнопки разделов «к списку» не нужны: дальше ведёт рецепт */
 html.rrun .pop #tolist,html.rrun .pop #more,html.rrun .pop #tl,html.rrun .pop #back,html.rrun .pop .train{display:none!important}
-html.rrun .pop{margin-top:-60px}`;
+html.rrun .pop{margin-top:-60px}
+html.rrun .sheet.final.topic .train,html.rrun .sheet.final.topic .alt{display:none!important}
+html.rrun .sheet.final.topic{top:calc(50% - 90px)!important}`;
 function style(){if(document.getElementById('rnext-css'))return;const s=document.createElement('style');s.id='rnext-css';s.textContent=CSS;document.head.appendChild(s)}
 
 function after(){
@@ -82,7 +84,7 @@ function after(){
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
 }
 // разделы сообщают о конце занятия через Store.recipeHit → событие lessondone
-window.addEventListener('lessondone',()=>{if(run.on()){style();document.documentElement.classList.add('rrun')}setTimeout(after,700)});
+window.addEventListener('lessondone',()=>{if(run.on()){style();document.documentElement.classList.add('rrun')}else if(window.ownNext)return;setTimeout(after,700)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nav a'))run.stop()},true);
 // что предложить, когда раздел открыт из меню: тот же уровень, что и в рецепте
 const curBand=()=>(Store.setting('rx')||{}).band||band(),level=()=>LVL[curBand()]||'A2';

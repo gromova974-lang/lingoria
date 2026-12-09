@@ -46,6 +46,7 @@
 .wb{position:absolute;z-index:9;max-width:80%;padding:8px 12px;border-radius:12px;background:#1b1530;box-shadow:inset 0 0 0 1px #c9973f99,0 6px 16px #000a;font:500 15px/1.35 Lora;color:#eee6ff;opacity:0;pointer-events:none;transition:opacity .2s}
 .wb.on{opacity:1}.wb b{color:#FFE7A0}
 .rut{display:none;font:500 15px/1.35 Lora;color:#6b5a3a;margin-top:4px}.rut.on{display:block}
+.sheet.final .alt{display:block;width:100%;min-height:48px;margin-top:10px;padding:8px 16px;border:0;border-radius:99px;background:#2a1d45;box-shadow:inset 0 0 0 1.5px #c9973f;color:#FFE7A0;font:700 17px/1.25 Lora,serif;cursor:pointer}
 .sheet.final .rl{display:block;margin:10px auto 0;background:none;border:0;font:600 15px Lora;color:#cfc4ea;text-decoration:underline;min-height:44px}
 .tov .tgo{display:none;margin:8px 16px calc(env(safe-area-inset-bottom,0px) + 14px);width:auto}
 .tov.intro .tgo{display:block}.tov.intro .x{display:none}
@@ -197,6 +198,8 @@ const GROUP={g01:'padezhi',g02:'padezhi',g03:'padezhi',g04:'padezhi',g05:'padezh
 const qs=new URLSearchParams(location.search),PUT=qs.get('put'),PART=+(qs.get('part')||1)===2?2:1,MIX=qs.get('t')==='mix';let T=PUT?'g09':qs.get('t')||Store.weakestTopic();
 document.querySelector('.close').href=MIX?'kotel.html':'gruppa.html#'+GROUP[T];
 const P0=MIX?100:Store.topicPct(T);let LAD=!PUT&&!MIX&&(P0==null||P0<40),EXM=null;
+let PARTS=null,PI=0;if(!PUT)window.ownNext=true; // у темы свои кнопки «дальше», карточка рецепта нужна только внутри занятия по рецепту
+const ORDER=['g01','g02','g03','g04','g05','g06','g07','g21','g22','g08','g09','g10','g11','g12','g13','g23','g19','g20','g14','g15','g16','g17','g18','g24','g25'];
 let PL0=null,SL={},KN=0,KOK=0;if(PUT)document.querySelector('.close').href='put.html';
 tbk.href=document.querySelector('.close').getAttribute('href');
 const PL='ąćęłńóśźż'.split('');let Q=[],n=0,score=0,right=0,hinted=false,checked=false;const res={};
@@ -208,6 +211,7 @@ let EX={};
 if(PUT)fetch('data/put.json').then(r=>r.json()).then(putStart);
 else UI.data('zadania').then(d=>{EX=d.examples;
   const G=Store.gender();d.items=d.items.filter(x=>!x.only||x.only===G).map(x=>{if(G!=='m')return x;const y=Object.assign({},x);for(const k of ['s','a','who','inf','hint','why'])if(x[k+'_m']!=null)y[k]=x[k+'_m'];return y});
+  const ALL=d.items;
   // уровень заданий: A1 — для начинающих (A0–A2), B2 — когда цель B2 или уровень уже B1+
   {const PR=Store.profile()||{},L=PR.level||'A2',hi=PR.goal==='B2'||L==='B1'||L==='B2',lo=L==='A0'||L==='A1'||L==='A2';
    d.items=d.items.filter(x=>!x.lvl||(x.lvl==='A1'?lo:x.lvl==='B2'?hi||x.t===T:true))}
@@ -222,8 +226,7 @@ else UI.data('zadania').then(d=>{EX=d.examples;
     const rank=L=>L.map(x=>[x,Math.abs(dif(x)-tg)+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()*1.2]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
     const all=d.items.filter(x=>x.t===k),pro=rank(all.filter(x=>x.tr)).slice(0,Math.round(n*SHARE)),gen=rank(all.filter(x=>!x.tr));
     const out=pro.concat(gen.slice(0,n-pro.length));return out.length<n?out.concat(rank(all.filter(x=>x.tr&&!pro.includes(x))).slice(0,n-out.length)):out};
-  // Темы не учатся по отдельности: в смешанной тренировке — 12 заданий из разных тем (слабые чаще, не больше двух из одной),
-  // в тренировке темы — 8 заданий по теме и 2 из других слабых тем вперемешку, как на экзамене.
+  // Смешанная тренировка: 12 заданий из разных тем (слабые чаще, не больше двух из одной).
   const HI=PRF.goal==='B2'||PRF.level==='B1'||PRF.level==='B2';
   const TOPS=Object.keys(d.topics).filter(k=>HI||!['g19','g20'].includes(k));
   const wpick=(tops,n,have)=>{const cnt={},out=[];let guard=0;
@@ -231,19 +234,25 @@ else UI.data('zadania').then(d=>{EX=d.examples;
       let r=Math.random()*sum,i=0;while(r>w[i]){r-=w[i];i++}const k=tops[i];cnt[k]=(cnt[k]||0)+1;
       const c=pick(k,cnt[k]+2).find(x=>!out.includes(x)&&!have.includes(x));if(c)out.push(c)}return out};
   const N=MIX?12:10;
-  let mine=MIX?wpick(TOPS,N,[]):pick(T,8);
-  if(!MIX)mine=mine.concat(wpick(TOPS.filter(k=>k!==T),N-mine.length,mine));
-  if(mine.length<N){for(const k of TOPS){if(mine.length>=N)break;mine=mine.concat(pick(k,N).filter(x=>!mine.includes(x)).slice(0,N-mine.length))}}
-  Q=UI.shuffle(mine.slice(0,N)).sort((a,b)=>dif(a)-dif(b));
-  // Знакомство с темой (тема новая или освоена меньше чем на 40%): правило → разобранный пример →
-  // выбор (первый — без одного неверного) → ввод с подсказкой, которая убывает (начало слова → только правило → без) → сами.
-  // Все задания по одной теме, без примеси других: новую тему сначала учат блоком, перемешивают потом.
-  if(LAD){const all=d.items.filter(x=>x.t===T),rk=L=>L.map(x=>[x,dif(x)*2+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
-   const F=rk(all.filter(x=>x.type!=='choice')),C=rk(all.filter(x=>x.type==='choice')),take=(A,B,k)=>{const o=[];while(o.length<k&&(A.length||B.length))o.push((A.length?A:B).shift());return o};
-   EXM=take(F,C,1)[0]||null;const b=take(C,F,3),c=take(F,C,3),e=take(F,C,3);
-   const tag=(q,st,sup)=>Object.assign({},q,{_st:st,_sup:sup||''});
-   const L=[...b.map((q,i)=>tag(q,2,i===0&&q.type==='choice'?'cut':'')),...c.map((q,i)=>tag(q,3,q.type==='choice'?(i===0?'cut':''):i===0?'full':i===1&&q.hint?'rule':'')),...e.map(q=>tag(q,4))];
-   if(L.length>=4)Q=L;else LAD=false}
+  if(MIX){let mine=wpick(TOPS,N,[]);
+   if(mine.length<N){for(const k of TOPS){if(mine.length>=N)break;mine=mine.concat(pick(k,N).filter(x=>!mine.includes(x)).slice(0,N-mine.length))}}
+   Q=UI.shuffle(mine.slice(0,N)).sort((a,b)=>dif(a)-dif(b))}
+  else{
+   // Тема идёт по частям, по одному правилу за раз; последняя часть — проверка всей темы вперемешку
+   PARTS=d.parts[T];const DONE=(Store.setting('parts')||{})[T]||{},want=parseInt(qs.get('p'),10);
+   PI=want>=0&&want<=PARTS.length?want:PARTS.findIndex((x,i)=>!DONE[i]);if(PI<0)PI=PARTS.length;
+   const fresh=L=>L.map(x=>[x,(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+   const mine=d.items.filter(x=>x.t===T);
+   if(PI===PARTS.length){const by=PARTS.map((x,i)=>fresh(mine.filter(y=>y.p===i)));Q=[];
+    while(Q.length<N&&by.some(a=>a.length))by.forEach(a=>{if(a.length&&Q.length<N)Q.push(a.shift())});
+    Q=UI.shuffle(Q).sort((a,b)=>dif(a)-dif(b));LAD=false}
+   else{let pool=mine.filter(x=>x.p===PI);if(pool.length<4)pool=ALL.filter(x=>x.t===T&&x.p===PI&&(!x.tr||x.tr===TRK));
+    // сначала выбор из вариантов, потом ввод
+    Q=fresh(pool).slice(0,N).sort((a,b)=>(a.type!=='choice')-(b.type!=='choice')||dif(a)-dif(b));
+    // тема ещё слабая: разобранный пример и подсказки в первых заданиях
+    if(LAD){if(Q.length>=7){const k=Q.findIndex(x=>x.type!=='choice');EXM=Q.splice(k<0?0:k,1)[0]}
+     const C=Q.filter(x=>x.type==='choice'),F=Q.filter(x=>x.type!=='choice');
+     Q=Q.map(x=>Object.assign({},x,{_sup:x===C[0]?'cut':x===F[0]?'full':x===F[1]&&x.hint?'rule':''}))}}}
   // карточки, не получившиеся дважды, подмешиваем в урок той же темы вместе с правилом
   {const have=new Set(Q.map(x=>x.s));Store.hard(MIX?null:T,2).filter(e=>!have.has(e.s)).forEach(e=>Q.splice(LAD?Q.length:2+Math.floor(Math.random()*Math.max(1,Q.length-1)),0,UI.errTask(e)))}
   // отметить показанные; старше 30 дней — забыть
@@ -284,8 +293,7 @@ let wbT=0;function wordTip(x){const ph=document.querySelector('.phone'),r=x.getB
  clearTimeout(wbT);wbT=setTimeout(()=>b.classList.remove('on'),2600)}
 sent.addEventListener('click',e=>{const x=e.target.closest('.w');if(x)wordTip(x)});
 function trn(){const q=Q[n];let r=document.getElementById('rut');if(!r){r=document.createElement('div');r.id='rut';r.className='rut';sent.after(r)}r.textContent=q.ru||'';r.classList.toggle('on')}
-const STEP={2:'выберите вариант',3:'впишите сами, подсказка поможет',4:'теперь без подсказок'};
-function intro(){cnt.textContent='Знакомство с темой';document.querySelector('.instr').innerHTML='<b>Новая тема:</b> сначала правило и пример, потом задания с подсказками';
+function intro(){cnt.textContent='Знакомство с темой';document.querySelector('.instr').innerHTML='<b>Новая тема:</b> сначала правило, потом задания с подсказками';
  const first=!Store.setting('lad_'+T);
  const ex=()=>{load();if(!EXM)return;const a=[].concat(EXM.a)[0];
   document.querySelector('.phone').classList.add('dim');sheet.className='sheet on good ex';
@@ -296,7 +304,7 @@ function intro(){cnt.textContent='Знакомство с темой';document.q
 function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
  {const r=document.getElementById('rut');if(r)r.className='rut'}
- document.querySelector('.instr').innerHTML=PUT?PSTEP[q._st]||'':LAD&&q._st?`<b>Шаг ${q._st-1} из 3:</b> ${STEP[q._st]}`:(EX[q.type]||'');
+ document.querySelector('.instr').innerHTML=PUT?PSTEP[q._st]||'':PARTS?`<b>Часть ${PI+1} из ${PARTS.length+1}:</b> ${PI<PARTS.length?PARTS[PI]:'проверка всей темы'}`:(EX[q.type]||'');
  who.innerHTML='<span>'+(q.who||(PUT?(q._st==='r'?'Повторение':'Урок '+LN()):UI.TOPICS[q.t]))+'</span>'+(PUT?(q.ru?'<button class="rulep" onclick="trn()">Перевод</button>':'')+'<button class="rulep" onclick="rule()">Правило</button>':TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
@@ -357,8 +365,21 @@ function next(){document.querySelector('.phone').classList.remove('dim');n++;if(
    :pass?`<h3>Урок пройден!</h3><span class="gold">${KOK} из ${KN}</span><div class="why">Проверка сдана, следующий урок открыт. Вы получили ${score} ✦.</div><button class="train" onclick="location.href='put.html'">К списку уроков</button>`
    :`<h3>Почти!</h3><span class="gold">${KOK} из ${KN}</span><div class="why">Чтобы открыть следующий урок, нужно ${need} из ${KN} в проверке. Загляните в правило и пройдите вторую часть ещё раз.</div><button class="train" onclick="location.href='zadanie.html?put=${PUT}&part=2'">Ещё раз</button><button class="rl" onclick="location.href='put.html'">К списку уроков</button>`;
   return}
- sheet.className='sheet on good final';
- sheet.innerHTML=`<h3>Зелье сварено!</h3><span class="gold">${right} из ${Q.length}</span><div class="why">Вы получили ${score} ✦. ${right<Q.length?'Ошибки попали в «Повторение ошибок».':'Без единой ошибки!'}</div><button class="train" onclick="location.href=document.querySelector('.close').href">Назад к темам</button><button class="rl" onclick="location.href='index.html'">На главную</button>`}
+ sheet.className='sheet on good final topic';
+ const go=(cls,label,url)=>`<button class="${cls}" onclick="location.href='${url}'">${label}</button>`;
+ const back=`<button class="rl" onclick="location.href=document.querySelector('.close').href">К темам</button>`;
+ const head=h=>`<h3>${h}</h3><span class="gold">${right} из ${Q.length}</span><div class="why">Вы получили ${score} ✦. ${right<Q.length?'Ошибки попали в «Повторение ошибок».':'Без единой ошибки!'}</div>`;
+ if(!PARTS){sheet.innerHTML=head('Зелье сварено!')+go('train','Ещё раз вперемешку','zadanie.html?t=mix')+back;return}
+ // часть засчитана от 70% верных
+ const K=PARTS.length,need=Math.ceil(Q.length*.7),pass=right>=need,SP=Store.setting('parts')||{},D=SP[T]||{};
+ if(pass){D[PI<K?PI:'c']=1;SP[T]=D;Store.setting('parts',SP)}
+ const left=[...Array(K).keys()].filter(i=>i!==PI&&!D[i]),nx=left.find(i=>i>PI)??left[0]??K;
+ const B2=(Store.profile()||{}).goal==='B2',order=ORDER.filter(k=>B2||k!=='g19'&&k!=='g20'),nt=order[(order.indexOf(T)+1)%order.length];
+ const nextPart=cls=>go(cls,'Дальше: '+(nx<K?`часть ${nx+1} из ${K+1}`:'проверка темы'),`zadanie.html?t=${T}&p=${nx}`);
+ const nextTopic=cls=>go(cls,'Следующая тема: '+UI.TOPICS[nt].toLowerCase(),'zadanie.html?t='+nt);
+ const again=cls=>go(cls,PI<K?'Ещё раз эту часть':'Ещё раз проверку',`zadanie.html?t=${T}&p=${PI}`);
+ sheet.innerHTML=pass?(PI<K?head(`Часть ${PI+1} из ${K+1} пройдена!`)+nextPart('train')+nextTopic('alt'):head('Тема пройдена!')+nextTopic('train')+again('alt'))+back
+  :head(`Почти! Нужно ${need} из ${Q.length}`)+again('train')+(PI<K?nextPart('alt'):nextTopic('alt'))+back}
 </script>
 <script src="js/nav.js"></script>
 </body>
