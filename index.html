@@ -25,6 +25,8 @@ body{background:#0c140f;font-family:Lora,serif;color:var(--cream);display:flex;f
 .lantern{position:absolute;top:-14px;left:10px;width:62px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffb84d88);z-index:2}
 .lantern::after{content:"";position:absolute;left:50%;top:62%;width:90px;height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#ffcc6688,#0000 65%);animation:glow 2.6s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(4deg)}}
+.lantern.fixed{position:absolute;z-index:0;top:calc(env(safe-area-inset-top,0px) - 34px)!important;left:4px;width:54px}
+
 @keyframes glow{50%{opacity:.45}}
 
 /* светлячки */
@@ -125,11 +127,11 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   <i class="fly" style="left:20%;top:82%;--x:25px;--y:-50px;--d:11s;animation-delay:4s"></i>
   <i class="fly" style="left:92%;top:55%;--x:-15px;--y:-70px;--d:9s;animation-delay:3s"></i>
 
+  <img class="lantern fixed" src="img/lantern.webp" alt="">
   <div class="screen">
     <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt=""><b>12</b></a></div>
 
     <div class="fr-green elix">
-      <img class="lantern" src="img/lantern.webp" alt="">
       <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>
       <div class="tube" id="tube" style="--p:35%">
         <img src="img/tube-empty.webp" alt="">

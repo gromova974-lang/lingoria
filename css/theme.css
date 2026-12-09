@@ -84,3 +84,8 @@ html{background:#140b22}
 /* Кнопки скорости в диктанте — капсулы */
 .speeds button{border:0!important;border-image:none!important;border-radius:99px!important;padding:0 14px!important;height:40px!important}
 .plate h2,[data-plate="plate-title"] h2{color:#FBE9C4!important;text-shadow:0 1px 2px #000a}
+/* «Рецепт дня» и «30 мин» помещаются в пергамент */
+.rhead{min-width:0}
+.rhead>*{min-width:0;flex-shrink:1}
+.rhead .plate{--safe:.5}
+.rhead .time{--safe:.42;font-size:15px!important}

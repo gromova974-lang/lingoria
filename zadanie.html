@@ -40,7 +40,10 @@
 .rulep{margin-left:auto;flex-shrink:0;padding:3px 10px;border-radius:99px;border:1px solid #c9973f;background:#fff4d633;font:700 15px Lora;font-style:normal;color:#7a4f1a;cursor:pointer}
 .rl{display:block;margin:10px auto 0;padding:0;border:0;background:none;font:600 16px Lora;color:#c9973f;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tov{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;background:#0b0a12}
-.tov.on{display:flex}.tov iframe{flex:1;border:0;width:100%}
+.tov.on{display:flex}
+.tov .tgo{display:none;margin:8px 16px calc(env(safe-area-inset-bottom,0px) + 14px);width:auto}
+.tov.intro .tgo{display:block}.tov.intro .x{display:none}
+.sheet.ex .exs{font:600 20px/1.4 Lora,serif}.sheet.ex .exs b{color:#7CF0B8}.sheet.ex .exwho,.sheet.ex .exinf{font:500 15px/1.3 Lora;color:#cfc4ea;margin-top:4px}.tov iframe{flex:1;border:0;width:100%}
 .tov .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #c9973f;background:#1b1530;color:#F3D28B;font:400 24px/1 Lora;cursor:pointer}
 .kbd{margin-top:14px;border:solid;border-width:18px 22px;border-image:url(img/t-panel.webp) 70 90 fill / 18px 22px;padding:0 2px}
 .keys{display:flex;justify-content:space-between;gap:4px}
@@ -179,13 +182,14 @@
   </div>
 
   <div class="sheet" id="sheet"></div>
-  <div class="tov" id="tov"><button class="x" aria-label="Закрыть" onclick="tov.classList.remove('on')">×</button><iframe id="tif" title="Правило"></iframe></div>
+  <div class="tov" id="tov"><button class="x" aria-label="Закрыть" onclick="tov.classList.remove('on')">×</button><iframe id="tif" title="Правило"></iframe><button class="train tgo" id="tgo">Понятно, к примеру</button></div>
 </div>
 
 <script>
 const GROUP={g01:'padezhi',g02:'padezhi',g03:'padezhi',g04:'padezhi',g05:'padezhi',g06:'padezhi',g07:'padezhi',g08:'vremya',g09:'vremya',g10:'vremya',g11:'glagol',g12:'glagol',g13:'glagol',g14:'svyazki',g15:'svyazki',g16:'svyazki',g17:'svyazki',g18:'svyazki',g19:'glagol',g20:'glagol',g21:'padezhi',g22:'padezhi',g23:'glagol',g24:'svyazki',g25:'svyazki'};
 const qs=new URLSearchParams(location.search),T=qs.get('t')||Store.weakestTopic(),MIX=T==='mix';
 document.querySelector('.close').href=MIX?'kotel.html':'gruppa.html#'+GROUP[T];
+const P0=MIX?100:Store.topicPct(T);let LAD=!MIX&&(P0==null||P0<40),EXM=null;
 const PL='ąćęłńóśźż'.split('');let Q=[],n=0,score=0,right=0,hinted=false,checked=false;const res={};
 keys.innerHTML=PL.map(k=>`<button class="key">${k}</button>`).join('');
 const inp=()=>document.getElementById('ans');
@@ -221,16 +225,34 @@ UI.data('zadania').then(d=>{EX=d.examples;
   if(!MIX)mine=mine.concat(wpick(TOPS.filter(k=>k!==T),N-mine.length,mine));
   if(mine.length<N){for(const k of TOPS){if(mine.length>=N)break;mine=mine.concat(pick(k,N).filter(x=>!mine.includes(x)).slice(0,N-mine.length))}}
   Q=UI.shuffle(mine.slice(0,N)).sort((a,b)=>dif(a)-dif(b));
+  // Знакомство с темой (тема новая или освоена меньше чем на 40%): правило → разобранный пример →
+  // выбор (первый — без одного неверного) → ввод с подсказкой, которая убывает (начало слова → только правило → без) → сами.
+  // Все задания по одной теме, без примеси других: новую тему сначала учат блоком, перемешивают потом.
+  if(LAD){const all=d.items.filter(x=>x.t===T),rk=L=>L.map(x=>[x,dif(x)*2+(NOW-(SEEN[x.s]||0)<WEEK?4:0)+Math.random()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+   const F=rk(all.filter(x=>x.type!=='choice')),C=rk(all.filter(x=>x.type==='choice')),take=(A,B,k)=>{const o=[];while(o.length<k&&(A.length||B.length))o.push((A.length?A:B).shift());return o};
+   EXM=take(F,C,1)[0]||null;const b=take(C,F,3),c=take(F,C,3),e=take(F,C,3);
+   const tag=(q,st,sup)=>Object.assign({},q,{_st:st,_sup:sup||''});
+   const L=[...b.map((q,i)=>tag(q,2,i===0&&q.type==='choice'?'cut':'')),...c.map((q,i)=>tag(q,3,q.type==='choice'?(i===0?'cut':''):i===0?'full':i===1&&q.hint?'rule':'')),...e.map(q=>tag(q,4))];
+   if(L.length>=4)Q=L;else LAD=false}
   // отметить показанные; старше 30 дней — забыть
-  for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
-  load()});
+  for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.concat(EXM||[]).forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
+  if(LAD)intro();else load()});
 // шпаргалки: открываются поверх задания, прогресс не теряется
 let TH={};fetch('data/teoria.json').then(r=>r.json()).then(d=>{TH=d.topics;const q=Q[n];if(q&&TH[q.t]&&!who.querySelector('.rulep'))who.insertAdjacentHTML('beforeend','<button class="rulep" onclick="rule()">Правило</button>')}).catch(()=>{});
 function rule(){const t=Q[n].t;if(tif.dataset.t!==t){tif.src='teoria.html?embed=1&t='+t;tif.dataset.t=t}tov.classList.add('on')}
 const answers=q=>[].concat(q.a).map(UI.norm);
+const STEP={2:'выберите вариант',3:'впишите сами, подсказка поможет',4:'теперь без подсказок'};
+function intro(){cnt.textContent='Знакомство с темой';document.querySelector('.instr').innerHTML='<b>Новая тема:</b> сначала правило и пример, потом задания с подсказками';
+ const first=!Store.setting('lad_'+T);
+ const ex=()=>{load();if(!EXM)return;const a=[].concat(EXM.a)[0];
+  document.querySelector('.phone').classList.add('dim');sheet.className='sheet on good ex';
+  sheet.innerHTML=`<h3>Разберём пример</h3>${EXM.who?`<div class="exwho">${UI.esc(EXM.who)}</div>`:''}<div class="ans exs">${EXM.s.replace('___','<b>'+UI.esc(a)+'</b>')}</div>${EXM.inf?`<div class="exinf">(${UI.esc(EXM.inf)})</div>`:''}<div class="why">${EXM.why||''}</div><button class="train" id="nx">Теперь сами</button>`;
+  document.getElementById('nx').onclick=()=>{sheet.className='sheet';document.querySelector('.phone').classList.remove('dim');const i=inp();if(i&&i.focus&&i.tagName==='INPUT')i.focus()}};
+ if(first){Store.setting('lad_'+T,1);tif.src='teoria.html?embed=1&t='+T;tif.dataset.t=T;tov.classList.add('on','intro');tgo.onclick=()=>{tov.classList.remove('on','intro');ex()}}
+ else ex()}
 function load(){const q=Q[n];hinted=false;checked=false;
  cnt.textContent=`${n+1} из ${Q.length}`;tube.style.setProperty('--p',(n/Q.length*100)+'%');
- document.querySelector('.instr').innerHTML=EX[q.type]||'';
+ document.querySelector('.instr').innerHTML=LAD&&q._st?`<b>Шаг ${q._st-1} из 3:</b> ${STEP[q._st]}`:(EX[q.type]||'');
  who.innerHTML='<span>'+(q.who||UI.TOPICS[q.t])+'</span>'+(TH[q.t]?'<button class="rulep" onclick="rule()">Правило</button>':'');inf.textContent=q.inf?'('+q.inf+')':'';hb.className='hintbox';hb.innerHTML=q.type==='choice'?'':hintOf(q);
  const w=Math.max(...[].concat(q.a).map(x=>x.length));
  if(q.type==='choice'){
@@ -243,12 +265,16 @@ function load(){const q=Q[n];hinted=false;checked=false;
   document.querySelector('.kbd').style.display='';bh.style.display='';ch.style.display='none';
   UI.tip(document.querySelector('.kbd'),'keys','Нет польских букв на клавиатуре? Нажимайте их здесь');
   inp().onkeydown=e=>{if(e.key=='Enter')check()};setTimeout(()=>inp().focus(),150)}
- bh.disabled=false;bc.disabled=false;sheet.className='sheet'}
+ bh.disabled=false;bc.disabled=false;sheet.className='sheet';
+ if(q._sup==='cut')cut(),hinted=true,bh.disabled=true;
+ else if(q._sup==='full'){hb.classList.add('on');hinted=true;bh.disabled=true}
+ else if(q._sup==='rule'){hb.innerHTML='<div class="hr">'+q.hint+'</div>';hb.classList.add('on');hinted=true}}
 bh.onclick=()=>{if(checked)return;hinted=true;bh.disabled=true;const q=Q[n];
- if(q.type==='choice'){const good=answers(q),bad=[...ch.querySelectorAll('.opt')].filter(b=>!good.includes(UI.norm(b.dataset.v)));const x=bad[Math.floor(Math.random()*bad.length)];
-  if(x){x.disabled=true;x.classList.add('gone');if(x.classList.contains('on')){x.classList.remove('on');inp().innerHTML='&nbsp;';inp().dataset.v=''}}
+ if(q.type==='choice'){cut();
   UI.tip(document.querySelector('.btns'),'hint','Подсказка убирает один неверный вариант. С ней верный ответ даёт 5 ✦ вместо 10');return}
- hb.classList.add('on');UI.tip(document.querySelector('.btns'),'hint','Подсказка открывает начало слова. С ней верный ответ даёт 5 ✦ вместо 10');inp().focus&&inp().focus()};
+ hb.innerHTML=hintOf(q);hb.classList.add('on');UI.tip(document.querySelector('.btns'),'hint','Подсказка открывает начало слова. С ней верный ответ даёт 5 ✦ вместо 10');inp().focus&&inp().focus()};
+function cut(){const q=Q[n],good=answers(q),bad=[...ch.querySelectorAll('.opt')].filter(b=>!good.includes(UI.norm(b.dataset.v))&&!b.disabled);const x=bad[Math.floor(Math.random()*bad.length)];
+ if(x){x.disabled=true;x.classList.add('gone');if(x.classList.contains('on')){x.classList.remove('on');inp().innerHTML='&nbsp;';inp().dataset.v=''}}}
 // Подсказка по самому слову: показываем начало ответа (общее с начальной формой, но не всё слово) и сколько букв осталось
 function hintOf(q){const base=String(q.inf||'').toLowerCase().split(/[\s,\/]+/).filter(Boolean);
  const one=w=>{const L=[...w],lw=w.toLowerCase();let k=0;for(const b of base){let i=0;while(i<b.length&&i<lw.length&&b[i]===lw[i])i++;k=Math.max(k,i)}
