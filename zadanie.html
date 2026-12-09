@@ -253,6 +253,8 @@ const answers=q=>[].concat(q.a).map(UI.norm);
 // 1-я часть: правило (впервые — само) → разобранные примеры → выбор (в первом убран неверный) → ввод с подсказкой (3 полных, 3 только правило, 2 без).
 // 2-я часть: сами → повторение прошлых уроков вперемешку → проверка (от 80% открывается следующий урок).
 function putStart(D){SL=D.slowa;const i=D.lessons.findIndex(x=>x.id===PUT);PL0=D.lessons[i];if(!PL0){location.href='put.html';return}
+ // мужской род говорящего: поля с _m заменяют обычные (Я белоруска → Я белорус)
+ if(Store.gender()==='m')D.lessons.forEach(l=>['ex','b','c','e','k'].forEach(p=>l[p]=l[p].map(q=>{const y=Object.assign({},q);for(const k in q)if(k.endsWith('_m'))y[k.slice(0,-2)]=q[k];return y})));
  T=PL0.t;const tag=(q,st,sup)=>Object.assign({t:T},q,{_st:st,_sup:sup||''});
  if(PART===1)Q=[...PL0.b.map((q,j)=>tag(q,'b',j===0?'cut':'')),...PL0.c.map((q,j)=>tag(q,'c',j<3?'full':j<6?'rule':''))];
  else{const prev=D.lessons.slice(0,i).flatMap(l=>l.c.concat(l.e).map(q=>Object.assign({t:l.t},q)));
