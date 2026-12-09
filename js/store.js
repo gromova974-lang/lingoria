@@ -20,7 +20,10 @@
     ['g11','Kalkulator zawsze szybko ___ wynik.','obliczać / obliczyć','oblicza','obliczy','«Zawsze» — регулярно → <b>несовершенный</b> вид.'],
     ['g18','Po ___ przyjechałaś? — Po siostrę.','вопрос','kogo','kiedy','<b>po</b> + винительный: po kogo? — po siostrę.']
   ];
-  const now=()=>Date.now();
+  const now=()=>Date.now(),REV_MAX=10;
+  const hardFirst=(a,b)=>(b.fails||1)-(a.fails||1)||a.due-b.due;
+  // какие ошибки уже разбирали сегодня
+  const revSeen=()=>{const r=S.settings.rev;return r&&r.d===dayKey()&&Array.isArray(r.ids)?r.ids:[]};
   const dayKey=t=>{const d=new Date(t||now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
   function fresh(){
@@ -53,7 +56,7 @@
     if(!a||Array.isArray(a)&&!a.length)return null;
     const t=str(e.t,20),sv=safeH(str(e.s,2000));
     return{id:str(e.id||(t+'|'+e.s),2000),t,s:sv,hint:str(e.hint,300),a,wrote:str(e.wrote,300),why:safeH(str(e.why,3000)),
-      from:num(e.from,now()),due:num(e.due,now()),step:Math.max(0,Math.round(num(e.step,0,0,50)))}}
+      from:num(e.from,now()),due:num(e.due,now()),step:Math.max(0,Math.round(num(e.step,0,0,50))),fails:Math.max(1,Math.round(num(e.fails,1,1,999)))}}
   let dropped=0; // сколько битых записей отброшено при последней проверке — для сообщения при импорте
   /* strict — файл из импорта: должен быть похож на настоящую копию (профиль, темы, части, дни, настройки,
      ошибки, экзамены), иначе файл вроде {"v":1} молча обнулил бы прогресс. */
@@ -234,12 +237,25 @@
     xp:()=>S.xp,
     // ошибки и интервальное повторение
     addError(e){const r=errRec(Object.assign({},e,{id:null,from:null,due:null,step:0}));if(!r)return;const old=S.errors.find(x=>x.id===r.id);
-      if(old){old.wrote=r.wrote;old.due=now();old.step=0}else S.errors.push(r);save()},
-    due:()=>S.errors.filter(e=>e.due<=now()).sort((a,b)=>a.due-b.due),
-    dueCounts(){const t=now(),d=[0,0,0];S.errors.forEach(e=>{if(e.due<=t)d[0]++;else if(e.due<=t+DAY*1.5)d[1]++;else if(e.due<=t+DAY*3.5)d[2]++});return d},
-    gradeError(id,g){const e=S.errors.find(x=>x.id===id);if(!e)return;const IV=[1,3,7,14,30,60];
-      if(g===0){e.step=0;e.due=now()+10*60e3}else if(g===1){e.due=now()+DAY}else{e.due=now()+IV[Math.min(e.step,IV.length-1)]*DAY;e.step++}
-      Store.log('rev',g>0?1:0,1)},
+      if(old){old.wrote=r.wrote;old.due=now();old.step=0;old.fails=(old.fails||1)+1;if(r.why)old.why=r.why}else{r.fails=1;S.errors.push(r)}save()},
+    // повторение — не больше 10 разных карточек в день; остальные ждут следующих дней
+    due(){const all=S.errors.filter(e=>e.due<=now()).sort(hardFirst),seen=revSeen();
+      return all.filter(e=>!seen.includes(e.id)).slice(0,Math.max(0,REV_MAX-seen.length)).concat(all.filter(e=>seen.includes(e.id)))},
+    waiting(){return S.errors.filter(e=>e.due<=now()).length-Store.due().length},
+    dueCounts(){const t=now();let one=0,three=0;S.errors.forEach(e=>{if(e.due>t){if(e.due<=t+DAY*1.5)one++;else if(e.due<=t+DAY*3.5)three++}});
+      const q=Store.waiting()+one;return[Store.due().length,Math.min(REV_MAX,q),Math.min(REV_MAX,Math.max(0,q-REV_MAX)+three)]},
+    /* ответ на карточку ошибки: оценку ставит приложение. Верно — через 3 дня, потом через 7, на третий раз подряд
+       карточка выучена и убирается. Неверно — завтра. lesson — карточка встретилась внутри урока грамматики:
+       дневной лимит повторения не тратит, а «рано» верный ответ ничего не сдвигает. */
+    review(id,ok,lesson){const i=S.errors.findIndex(x=>x.id===id);if(i<0)return null;const e=S.errors[i];
+      if(lesson&&ok&&e.due>now())return null;
+      if(!lesson){const seen=revSeen();if(!seen.includes(id))S.settings.rev={d:dayKey(),ids:seen.concat(id)}}
+      let days=1,learned=false;
+      if(ok){e.step=(e.step||0)+1;if(e.step>=3){S.errors.splice(i,1);learned=true}else{days=e.step===1?3:7;e.due=now()+days*DAY}}
+      else{e.step=0;e.fails=(e.fails||1)+1;e.due=now()+DAY}
+      if(lesson)save();else Store.log('rev',ok?1:0,1);return{learned,days}},
+    // карточки, не получившиеся хотя бы дважды: их подмешивают в урок той же темы (topic пуст — любая грамматика)
+    hard:(topic,n)=>S.errors.filter(e=>(e.fails||1)>=2&&(topic?e.t===topic:/^g\d/.test(e.t))).sort(hardFirst).slice(0,n),
     // журнал дня: что делали, сколько верно, сколько ✦ — для итога дня и календаря
     // Любое законченное занятие проходит через log: пишет журнал дня, начисляет ✦ и отмечает день как учебный.
     // ✦: 10 за верный ответ, 5 за повторение ошибки; мини-игры — без ✦. xp — если страница посчитала сама (ответ с подсказкой = 5).

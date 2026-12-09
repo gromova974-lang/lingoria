@@ -100,9 +100,7 @@
       <div class="acts"><button class="dont" id="bd">Не помню</button><button class="chk" id="bc">Проверить</button></div>
       <div class="ask">Как далось?</div>
       <div class="grade">
-        <button style="--c:#ff7b8f" data-g="0">Забыла<small>через 10 мин</small></button>
-        <button style="--c:#ffc35a" data-g="1">Трудно<small>завтра</small></button>
-        <button style="--c:#5BE39B" data-g="2">Легко<small>через 4 дня</small></button>
+        <button class="vok" id="nx">Дальше</button>
       </div>
     </div>
     <div class="swipe tight">Свайпните карту в сторону, чтобы отложить её</div>
@@ -118,38 +116,39 @@
   <div class="pop" id="pop"><h3>Повторение готово</h3><span class="gold" id="pd"></span><p id="pt"></p><button class="train" onclick="location.href='index.html'">На главную</button></div>
 </div>
 <script>
-const Q=Store.due(),TOTAL=Q.length;let done=0,again=0,easy=0;
+const Q=Store.due(),TOTAL=Q.length;let done=0,right=0,learnt=0;
 const [d0,d1,d3]=Store.dueCounts();tmr.textContent='завтра '+d1;document.querySelectorAll('.chip')[2].textContent='через 3 дня '+d3;
 const ghosts=[...document.querySelectorAll('.ghost')];
 function load(){const c=Q[0];card.classList.remove('shown','fly-l','fly-r','anim');card.style.transform='';void card.offsetWidth;card.classList.add('in');setTimeout(()=>card.classList.remove('in'),360);
  cnt.innerHTML=`${done+1}<small> / ${TOTAL}</small>`;today.textContent=`сегодня ${Q.length}`;tube.style.setProperty('--p',(done/TOTAL*100)+'%');
  topic.textContent=UI.TOPICS[c.t]||'Ошибка';document.querySelector('.eyebrow b').textContent='ошибка от '+new Date(c.from).toLocaleDateString('ru-RU',{day:'numeric',month:'numeric'});
- hint.textContent=c.hint?'('+c.hint+')':'';was.textContent=c.wrote;
+ {const v=UI.variants(c);hint.textContent=v?'(варианты: '+v.join(' / ')+')':c.hint&&c.hint!=='выберите вариант'?'('+c.hint+')':''}was.textContent=c.wrote;
  sent.innerHTML=c.s.replace('___',`<input id="ans" style="width:${Math.max(3,...[].concat(c.a).map(x=>x.length))*.6+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
  rule.innerHTML='';ans.onkeydown=e=>{if(e.key=='Enter')reveal(true)};
  ghosts[1].classList.toggle('none',Q.length<2);ghosts[0].classList.toggle('none',Q.length<3)}
-function reveal(check){const c=Q[0];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
+function reveal(check){if(card.classList.contains('shown'))return;const c=Q[0];const v=UI.norm(ans.value);if(check&&!v){ans.focus();return}
  const A=[].concat(c.a),ok=check&&A.map(UI.norm).includes(v);ans.readOnly=true;ans.classList.add(ok?'ok':'bad');if(!check)ans.value=A[0];
- const right=UI.esc(A.join(' / ')),why=(c.why||'').replace(/^Правильно:\s*<b>[^<]*<\/b>\.?\s*/,'');
+ const shown=UI.esc(A.join(' / ')),r=Store.review(c.id,ok)||{days:1};if(ok)right++;if(r.learned)learnt++;wasOk=ok;
+ const when=r.learned?'Третий раз подряд верно — карточка выучена и убрана.':ok?`Вернётся через ${r.days} ${UI.plural(r.days,'день','дня','дней')}.`:'Вернётся завтра.';
  rule.innerHTML=(ok?'<b class="good">Верно!</b>':check?`<b class="bad">Неверно.</b><div class="vline">Вы написали: <s>${UI.esc(ans.value.trim())}</s></div>`:'<b class="bad">Не помню — вот ответ.</b>')+
-  `<div class="vline">Правильно: <b class="vans">${right}</b></div><div class="vsent">${c.s.replace('___','<b class="vans">'+UI.esc(A[0])+'</b>')}</div>${why?`<div class="vline">${why}</div>`:''}`;
- // «Легко» — только если ответ верный
- document.querySelector('.grade [data-g="2"]').hidden=!ok;
+  `<div class="vline">Правильно: <b class="vans">${shown}</b></div><div class="vsent">${c.s.replace('___','<b class="vans">'+UI.esc(A[0])+'</b>')}</div><div class="vline"><b>Почему:</b> ${UI.explain(c)}</div><div class="vline vwhen">${when}</div>`;
  card.classList.add('shown');UI.verdict([rule,document.querySelector('.grade')])}
+let wasOk=false;
 bd.onclick=()=>reveal(false);bc.onclick=()=>reveal(true);
 function fly(dir,after){card.classList.add('anim',dir<0?'fly-l':'fly-r');card.style.transform='';setTimeout(after,330)}
-document.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{UI.verdictClose();const g=+b.dataset.g;if(g==0)again++;if(g==2)easy++;Store.gradeError(Q[0].id,g);
- fly(g==0?-1:1,()=>{Q.shift();done++;if(Q.length)load();else finish()})});
+let moving=false;
+function nextCard(){if(moving)return;moving=true;fly(wasOk?1:-1,()=>{Q.shift();done++;moving=false;if(Q.length)load();else finish()})}
+nx.onclick=()=>{UI.verdictClose();nextCard()};
 // свайп: карта уходит в конец колоды
 let x0=null,dx=0;
 card.addEventListener('pointerdown',e=>{if(e.target.closest('input,button'))return;x0=e.clientX;dx=0;card.classList.remove('anim');card.setPointerCapture(e.pointerId)});
 card.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
-const up=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90&&Q.length>1){fly(Math.sign(dx),()=>{Q.push(Q.shift());load();UI.toast('Карта отложена в конец колоды')})}else{card.classList.add('anim');card.style.transform=''}};
+const up=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90&&card.classList.contains('shown')){nextCard();return}if(Math.abs(dx)>90&&Q.length>1){fly(Math.sign(dx),()=>{Q.push(Q.shift());load();UI.toast('Карта отложена в конец колоды')})}else{card.classList.add('anim');card.style.transform=''}};
 card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
 function finish(){Store.recipeHit('povt');tube.style.setProperty('--p','100%');cnt.innerHTML=`${TOTAL}<small> / ${TOTAL}</small>`;today.textContent='сегодня 0';
- pd.textContent=TOTAL+' / '+TOTAL;pt.innerHTML=`Карточек «легко»: ${easy}. ${again?`Ещё раз сегодня: ${again}.`:'Сегодня всё повторено.'}<br>Остальные вернутся по расписанию.`;
+ pd.textContent=TOTAL+' / '+TOTAL;pt.innerHTML=`Верно: ${right} из ${TOTAL}.${learnt?` Выучено и убрано: ${learnt}.`:''}<br>${Store.waiting()?`Ещё ошибок в очереди: ${Store.waiting()}. Они придут в следующие дни, не больше 10 за день.`:'Остальные вернутся по расписанию.'}`;
  document.querySelector('.phone').classList.add('dim');pop.classList.add('on')}
-if(Q.length)load();else{document.getElementById('deck').innerHTML='<div class="card"><div class="sent" style="text-align:center">Сегодня повторять нечего ✦</div><p class="hint" style="text-align:center">Новые ошибки из заданий и диктанта появятся здесь.</p></div>';cnt.innerHTML='0';today.textContent='сегодня 0';Store.recipeHit('povt')}
+if(Q.length)load();else{document.getElementById('deck').innerHTML='<div class="card"><div class="sent" style="text-align:center">Сегодня повторять нечего ✦</div><p class="hint" style="text-align:center">'+(Store.waiting()?'На сегодня хватит. Остальные ошибки придут в следующие дни.':'Новые ошибки из заданий и диктанта появятся здесь.')+'</p></div>';cnt.innerHTML='0';today.textContent='сегодня 0';Store.recipeHit('povt')}
 </script>
 <script src="js/nav.js"></script>
 </body>

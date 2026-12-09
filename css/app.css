@@ -154,14 +154,8 @@ html:not(:has(link[href$="night.css"])) .nav{background-image:url(../img/plank.w
    Содержимое внутри экрана само по себе не выезжает — следующий вопрос и возврат к списку ничего не прячут. */
 html{background:#0b0a12} /* без белой вспышки при загрузке */
 @media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:vt-out .12s ease both}
-  ::view-transition-new(root){animation:vt-in .18s ease-out both}
-  ::view-transition-group(nav){animation:none}
-  ::view-transition-old(nav){display:none}
-  ::view-transition-new(nav){animation:none}
-  /* где View Transitions нет — то же короткое проявление экрана при загрузке, один раз */
-  @supports not (view-transition-name:none){.screen{animation:vt-in .18s ease-out both}}
+  /* без View Transitions: на iPhone снимки двух экранов подвешивали переход. Только короткое проявление */
+  .screen{animation:vt-in .18s ease-out backwards}
   /* отклик на нажатие: кнопка утапливается и чуть светлеет (scale — отдельно от transform, ничего не сдвигает) */
   :where(button,a,[role="button"],.opt,.li){transition:scale .12s ease,filter .2s ease}
   :where(button,a,[role="button"],.opt,.li):active:not(:disabled){scale:.96;filter:brightness(1.15)}
@@ -222,3 +216,5 @@ html.kb .nav{display:none!important}
 .vline{display:block;margin-top:4px}
 .vline s{color:#ff8f86}
 .vsent{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:#0005}
+.grade .vok{flex:1;min-height:48px;border:0;border-radius:999px;cursor:pointer;color:#3b2414;font:700 19px Lora,serif;background:linear-gradient(#ffedb0,#f6c453 55%,#d99527);box-shadow:inset 0 0 0 1.5px #fff0b8,inset 0 0 0 3px #b9761c}
+.vwhen{color:#b8add6;font-size:15px}

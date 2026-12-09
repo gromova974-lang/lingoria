@@ -242,6 +242,8 @@ else UI.data('zadania').then(d=>{EX=d.examples;
    const tag=(q,st,sup)=>Object.assign({},q,{_st:st,_sup:sup||''});
    const L=[...b.map((q,i)=>tag(q,2,i===0&&q.type==='choice'?'cut':'')),...c.map((q,i)=>tag(q,3,q.type==='choice'?(i===0?'cut':''):i===0?'full':i===1&&q.hint?'rule':'')),...e.map(q=>tag(q,4))];
    if(L.length>=4)Q=L;else LAD=false}
+  // карточки, не получившиеся дважды, подмешиваем в урок той же темы вместе с правилом
+  {const have=new Set(Q.map(x=>x.s));Store.hard(MIX?null:T,2).filter(e=>!have.has(e.s)).forEach(e=>Q.splice(LAD?Q.length:2+Math.floor(Math.random()*Math.max(1,Q.length-1)),0,UI.errTask(e)))}
   // отметить показанные; старше 30 дней — забыть
   for(const k in SEEN)if(NOW-SEEN[k]>30*864e5)delete SEEN[k];Q.concat(EXM||[]).forEach(x=>SEEN[x.s]=NOW);Store.setting('seen',SEEN);
   if(LAD)intro();else load()});
@@ -330,7 +332,9 @@ function check(){if(checked)return;const q=Q[n],el=inp();const raw=(q.type==='ch
  const corr=[].concat(q.a)[0];
  if(PUT&&q._st==='k'&&ok)KOK++;
  if(ok){r.ok++;const g=hinted?5:10;r.xp=(r.xp||0)+g;score+=g;right++;pts.textContent=score+' ✦';pts.classList.add('bump');setTimeout(()=>pts.classList.remove('bump'),300)}
+ else if(q.err)Store.review(q.err,false,true);
  else Store.addError({t:q.t,s:q.s,hint:q.inf||'выберите вариант',a:corr,wrote:raw,why:q.why});
+ if(ok&&q.err)Store.review(q.err,true,true);
  sheet.className='sheet on '+(ok?'good':'bad');
  sheet.innerHTML=ok?`<h3>Верно! +${hinted?5:10} ✦</h3><div class="ans"><b>${corr}</b></div>${q.ru?`<div class="exinf">${UI.esc(q.ru)}</div>`:''}<div class="why">${q.why}</div><button class="train" id="nx">Дальше</button>`
   :`<div class="shead"><h3>Почти получилось</h3>${q.trap?'<span class="tag">ловушка</span>':''}</div>

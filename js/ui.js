@@ -217,3 +217,49 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('
     (document.querySelector('.phone')||document.body).appendChild(wrap)};
   UI.verdictClose=close;
 })();
+
+// «Почему так» для карточки ошибки: объяснение из задания, а если его нет — по буквам или правило темы
+(()=>{const R={
+ g01:'Именительный (kto? co?) — подлежащее и после «to jest». Прилагательное согласуется в роде: dobry dom, dobra kawa, dobre wino.',
+ g02:'Родительный — после отрицания (nie mam czasu), после do, od, bez, dla, u, а также после dużo, mało и чисел от 5.',
+ g03:'Дательный (komu? czemu?) — после dać, pomagać, dziękować, podobać się. Мужской род часто -owi, мн. ч. -om.',
+ g04:'Винительный — после mam, lubię, widzę, kupuję. Женский род: -a → -ę (kawę). Живое мужского рода: -a (psa), неживое не меняется (dom).',
+ g05:'Творительный — после z (вместе с), jestem + кто, interesować się. Мужской и средний род -em, женский -ą, мн. ч. -ami.',
+ g06:'Предложный — после w, na, o, po, przy, когда речь о месте или теме: w domu, w pracy, o kocie.',
+ g07:'Звательный — обращение: Aniu! Marku! Mamo! Panie profesorze!',
+ g08:'Прошедшее время зависит от рода: on był, ona była, ono było; oni byli (есть мужчины), one były.',
+ g09:'Настоящее время идёт по типам: -m, -sz (mam, masz); -ę, -isz (mówię, mówisz); -ę, -esz (piszę, piszesz).',
+ g10:'Будущее: несовершенный вид — będę + инфинитив или форма на -ł; совершенный — одна форма (przeczytam).',
+ g11:'Несовершенный вид — процесс и повторение (czytałam codziennie). Совершенный — законченный результат (przeczytałam).',
+ g12:'Повелительное: czytaj, czytajmy, czytajcie. Вежливо — niech pan przeczyta. После nie обычно несовершенный вид: nie rób.',
+ g13:'Условное: форма на -ł + by + окончание: chciałbym, chciałabym, poszlibyśmy.',
+ g14:'У каждого предлога свой падеж: do + родительный, z кем + творительный, w где — предложный, w куда — винительный.',
+ g15:'Падеж задаёт глагол: słuchać + родительный, pomagać + дательный, czekać na + винительный, interesować się + творительный.',
+ g16:'bo — потому что, więc — поэтому, ale — но, żeby — чтобы, chociaż — хотя.',
+ g17:'Сравнение: -szy / -ejszy (starszy, ładniejszy), превосходная степень — naj- (najstarszy). «Чем» — niż или od.',
+ g18:'kto — кто, co — что, gdzie — где, dokąd — куда, skąd — откуда, kiedy — когда, ile — сколько, jaki — какой.',
+ g19:'Страдательный залог: być или zostać + причастие в нужном роде: dom został zbudowany.',
+ g20:'-ący — кто сам действует (czytający), -ny / -ty — над кем действуют (napisany), -ąc — одновременно (czytając).',
+ g21:'2, 3, 4 + именительный мн. ч. (dwa domy, trzy kobiety); от 5 — родительный мн. ч. (pięć domów).',
+ g22:'Форма местоимения зависит от падежа: mnie, mi, mną; ciebie, tobie, ci. Краткие mi, ci, go не ставят в начало фразы.',
+ g23:'iść, jechać — сейчас и в одну сторону; chodzić, jeździć — регулярно или туда и обратно.',
+ g24:'Się и краткие местоимения не стоят в начале предложения: обычно после первого слова или рядом с глаголом.',
+ g25:'Косвенная речь: powiedział, że…; вопрос — zapytała, czy…; просьба — prosił, żeby + форма на -ł.',
+ wf:'Новое слово образуют суффиксом: -ość (radość), -anie, -enie (czytanie), -ski, -cki (polski).'};
+  const plain=s=>s.replace(/[ąćęłńóśźż]/g,c=>'acelnoszz'['ąćęłńóśźż'.indexOf(c)]);
+  function spell(w,a){w=String(w||'').toLowerCase().trim();a=String(a||'').toLowerCase().trim();if(!w||w===a)return'';
+    if(w.replace(/u/g,'ó')===a.replace(/u/g,'ó'))return'<b>ó</b> и <b>u</b> звучат одинаково. Часто ó чередуется с o: wóz — wozy, stół — stoły.';
+    if(w.replace(/ż/g,'rz')===a.replace(/ż/g,'rz'))return'<b>rz</b> и <b>ż</b> звучат одинаково. Часто rz чередуется с r (morze — morski), а ż с g или z (każę — kazać).';
+    if(w.replace(/ch/g,'h')===a.replace(/ch/g,'h'))return'<b>ch</b> и <b>h</b> звучат одинаково: слово надо запомнить на вид.';
+    if(a.includes('ą')&&plain(w)!==plain(a)&&/o[mn]/.test(w))return'Носовое <b>ą</b> звучит как «он / ом», но пишется одной буквой.';
+    if(a.includes('ę')&&/e[mn]/.test(w))return'Носовое <b>ę</b> звучит как «эн / эм», но пишется одной буквой.';
+    if(plain(w)===plain(a))return'Все буквы верные, кроме польских: проверьте ą, ć, ę, ł, ń, ó, ś, ź, ż.';
+    return''}
+  UI.explain=e=>{const a=[].concat(e.a)[0];let why=String(e.why||'').replace(/^Правильно:\s*<b>[^<]*<\/b>\.?\s*/,'').trim();
+    if(/^(Сравните написание по буквам|Форма слова «)/.test(why))why='';
+    return why||spell(e.wrote,a)||R[e.t]||'Прочитайте предложение вслух целиком: так форма запоминается вместе с соседними словами.'};
+  // если ошибка была в задании с выбором — снова даём два варианта: верный и тот, что выбрали
+  UI.variants=e=>{const a=[].concat(e.a)[0],w=String(e.wrote||'');return e.hint==='выберите вариант'&&w&&w!=='—'&&w!=='не знаю'&&UI.norm(w)!==UI.norm(a)?UI.shuffle([a,w]):null};
+  UI.errTask=e=>{const v=UI.variants(e);return{t:e.t,s:e.s,a:[].concat(e.a),type:v?'choice':'input',opts:v||undefined,inf:e.hint==='выберите вариант'?'':e.hint,
+    why:UI.explain(e),who:'Из ваших ошибок · '+(UI.TOPICS[e.t]||''),err:e.id,_sup:R[e.t]?'rule':'',hint:R[e.t]||''}};
+})();
