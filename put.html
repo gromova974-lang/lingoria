@@ -25,6 +25,7 @@
 .les.cur{box-shadow:inset 0 0 0 2px #e0a443,0 0 18px #e0a44344}
 .les.lock,.les.soon{opacity:.55}.les.lock .num,.les.soon .num{background:#3a3150;color:#cfc4ea}
 .les.done .num{background:linear-gradient(#a6f5cf,#3fbf86)}
+.lvl.lv2{margin:24px 0 0}
 .note2{margin:16px 0 0;font:500 15px/1.45 Lora;color:#b8a9e6;text-align:center}
 </style>
 <link rel="stylesheet" href="css/app.css">
@@ -52,12 +53,15 @@
 // Следующий урок открывается, когда проверка решена на 80% и выше.
 fetch('data/put.json').then(r=>r.json()).then(D=>{const S=Store.setting('put')||{},TOTAL=D.lessons.length+D.soon.length;
  const passed=l=>{const r=S[l.id];return r&&r.k>=Math.ceil(l.k.length*.8)};
- let open=true,done=0,cur=null;const html=D.lessons.map(l=>{const r=S[l.id]||{},ok=passed(l),st=ok?'done':open?'cur':'lock';if(ok)done++;
+ const LV={A1:'A1 · начальный',A2:'A2 · базовый',B1:'B1 · пороговый'};
+ let open=true,done=0,cur=null;const by={};
+ D.lessons.forEach(l=>{const r=S[l.id]||{},ok=passed(l),st=ok?'done':open?'cur':'lock';if(ok)done++;
   const h=open;if(!ok)open=false;if(st==='cur'&&!cur)cur=l.id;
   const acts=h?`<div class="acts"><a class="${!r.p1?'go':''}" href="zadanie.html?put=${l.id}&part=1">Учим</a><a class="${r.p1&&!ok?'go':''}" href="zadanie.html?put=${l.id}&part=2">Закрепляем</a><a class="rl" href="teoria.html?put=${l.id}">Правило</a></div>`:'';
-  return `<div class="les ${st}" id="${l.id}"><div class="row"><span class="num">${l.n}</span><div class="tx"><b>${l.title}</b><small>${l.ru}</small></div>${ok?`<span class="ok">✓ ${r.k} из ${l.k.length}</span>`:st==='lock'?'<span class="ok" aria-label="закрыт">🔒</span>':''}</div>${acts}</div>`}).join('')
-  +D.soon.map(s=>`<div class="les soon"><div class="row"><span class="num">${s.n}</span><div class="tx"><b>${s.title}</b><small>${s.ru}</small></div><span class="ok">скоро</span></div></div>`).join('');
- bd.innerHTML=`<div class="lvl"><h2>A1 · начальный</h2><span>пройдено ${done} из ${TOTAL}</span></div><div class="bar"><i style="width:${done/TOTAL*100}%"></i></div>`+html+
+  (by[l.lvl]=by[l.lvl]||[]).push(`<div class="les ${st}" id="${l.id}"><div class="row"><span class="num">${l.n}</span><div class="tx"><b>${l.title}</b><small>${l.ru}</small></div>${ok?`<span class="ok">✓ ${r.k} из ${l.k.length}</span>`:st==='lock'?'<span class="ok" aria-label="закрыт">🔒</span>':''}</div>${acts}</div>`)});
+ D.soon.forEach(s=>(by[s.lvl]=by[s.lvl]||[]).push(`<div class="les soon"><div class="row"><span class="num">${s.n}</span><div class="tx"><b>${s.title}</b><small>${s.ru}</small></div><span class="ok">скоро</span></div></div>`));
+ bd.innerHTML=`<div class="lvl"><h2>Весь путь</h2><span>пройдено ${done} из ${TOTAL}</span></div><div class="bar"><i style="width:${done/TOTAL*100}%"></i></div>`+
+  Object.keys(by).map(k=>`<div class="lvl lv2"><h2>${LV[k]||k}</h2></div>`+by[k].join('')).join('')+
   '<p class="note2">Порядок уроков — как в учебниках польского для иностранцев и требованиях экзамена. В каждом уроке только знакомые слова, а у каждого слова есть перевод по касанию.</p>';
  const c=cur&&document.getElementById(cur);if(c&&c.offsetTop>innerHeight*.6)document.querySelector('.screen').scrollTop=c.offsetTop-120});
 </script>
