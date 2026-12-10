@@ -131,7 +131,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
   <div class="screen">
     <div class="toprow"><div style="display:flex;gap:12px"><a class="gear" href="nastrojki.html" aria-label="Настройки"></a></div><a class="streak" href="kalendar.html" style="text-decoration:none;color:inherit" aria-label="Календарь занятий"><img src="img/flame.webp" alt=""><b>12</b></a></div>
 
-    <div class="fr-green elix">
+    <div class="elix"><div class="ein">
       <div class="ehead"><h1>Эликсир B2</h1><span class="pct" id="pct">35%</span></div>
       <div class="tube" id="tube" style="--p:35%">
         <img src="img/tube-empty.webp" alt="">
@@ -141,7 +141,7 @@ h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);t
       <div class="marks"><span style="left:calc(15.62% + 68.85% * .6)">B1</span><span style="left:calc(15.62% + 68.85%)">B2</span></div>
       <div class="sub">✦ Сегодняшний рецепт добавит <b>+2%</b> ✦</div>
       <a class="pill" href="ekzamen.html" style="text-decoration:none">Моя готовность →</a>
-    </div>
+    </div></div>
 
     <div class="fr-parch recipe">
       <div class="rhead"><div class="plate"><h2>Рецепт дня</h2></div><div class="time">⏱ 60 мин</div></div>
@@ -238,6 +238,17 @@ let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e
  setTimeout(show,500)})();
 </script>
 <style>/* крупная шкала */
+/* подложка эликсира: картинка из макета, 9 частей. Ширины краёв — в cqw от самой плашки,
+   поэтому углы с цветами и звёздочки посередине не растягиваются, тянутся только боковые стороны */
+.elix{position:relative;isolation:isolate;container-type:inline-size;margin:14px -8px 0;text-align:center}
+.elix::before{content:"";position:absolute;inset:0;z-index:-1;border-style:solid;border-width:13.27cqw 25.27cqw 19.9cqw;
+  border-image:url(img/frame-elixir.webp) 146 278 219 fill stretch}
+.elix .ein{padding:5.6cqw 7.5cqw 5cqw}
+.elix .sub{font-size:15px!important;text-wrap:balance}
+/* цветы по краям главной кнопки */
+.screen>.start::before,.screen>.start::after{content:"";position:absolute;bottom:-5px;width:23%;aspect-ratio:140/128;pointer-events:none;
+  background:url(img/v2/corners-l.webp) center/contain no-repeat;left:-8%}
+.screen>.start::after{background-image:url(img/v2/corners-r.webp);left:auto;right:-8%}
 .row{min-height:52px}
 .row img{width:34px!important;height:34px!important}
 .row{min-height:48px!important;padding:4px 6px!important}
