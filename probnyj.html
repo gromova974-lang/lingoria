@@ -244,7 +244,7 @@ function startGram(){const G=Store.gender(),lvOk=x=>x.lvl!=='A1'&&(GOAL==='B2'||
  const byT={};UI.shuffle(items.slice()).forEach(x=>(byT[x.t]=byT[x.t]||[]).push(x));
  const topics=UI.shuffle(Object.keys(byT));GQ=[];
  for(const t of topics){if(GQ.length>=12)break;const L=byT[t],pick=fresh(GOAL==='B2'&&GQ.length%2===0&&L.some(x=>x.lvl==='B2')?L.filter(x=>x.lvl==='B2'):L,x=>'z:'+x.s,1)[0];if(pick)GQ.push(pick)}
- mark(GQ.map(x=>'z:'+x.s));GA=Array(GQ.length).fill(null);gi=0;gramItem()}
+ mark(GQ.map(x=>'z:'+x.s));GQ=GQ.map(x=>x.opts?Object.assign({},x,{opts:UI.shuffle(x.opts.slice())}):x);GA=Array(GQ.length).fill(null);gi=0;gramItem()}
 function gramItem(){const x=GQ[gi],s=esc(x.s).replace('___','<span class="gap">'+(x.type==='fill'&&GA[gi]?esc(GA[gi]):'&nbsp;')+'</span>');
  c2.innerHTML=`<div class="eyebrow">Грамматика · задание ${gi+1} из ${GQ.length}</div><h2>${esc(UI.TOPICS[x.t]||'Грамматика')}</h2>
   <div class="q">${s}</div>${x.inf?`<div class="inf">(${esc(x.inf)})</div>`:''}

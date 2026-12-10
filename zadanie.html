@@ -310,7 +310,7 @@ function load(){const q=Q[n];hinted=false;checked=false;
  if(q.type==='choice'){
   sent.innerHTML=UI.cleanS(q.s,q.inf).replace('___','<span class="gap" id="ans">&nbsp;</span>');sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');
   document.querySelector('.kbd').style.display='none';ch.style.display='';
-  ch.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('');
+  ch.innerHTML=UI.shuffle(q.opts.slice()).map((o,i)=>`<button class="opt" data-v="${o}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('');
   ch.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(checked)return;ch.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));const a=inp();a.textContent=b.dataset.v;a.dataset.v=b.dataset.v})
  }else{
   sent.className='sent'+(q.s.length>110?' xlong':q.s.length>70?' long':'');sent.innerHTML=UI.cleanS(q.s,q.inf).replace('___',`<input id="ans" style="width:${w*.56+.8}em" autocomplete="off" autocapitalize="off" spellcheck="false">`);
